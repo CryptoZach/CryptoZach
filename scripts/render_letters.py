@@ -1114,7 +1114,7 @@ def gen_tracker(m):
     bits = [f"{n} rulemakings", f"{n_comm} with a program letter ({n_letters} comments filed)", f"{n_open} open for comment",
             f"{n_pending} awaiting final action", f"{n_final} with a final rule"]
     out = [f'<p class="letters-meta-strip">{" &middot; ".join(esc(b) for b in bits)}</p>',
-           f'<p class="letters-outcomes-lede">One row per rulemaking, in order of Federal Register publication. The last column links each comment the program filed, with its filing date and, once the agency has posted it, the posted copy; the other rows are listed so the implementation picture is complete. Status as of {esc(fmt_date(m.verified_on))}.</p>',
+           f'<p class="letters-outcomes-lede">One row per rulemaking, in order of Federal Register publication. The last column links each comment the program filed, with its filing date and, once the agency has posted it, the posted copy; the other rows are listed so the implementation picture is complete. Rulemaking status as of {esc(fmt_date(m.verified_on))}; program letters are added as they are filed.</p>',
            '<div class="letters-timeline-table" role="region" aria-label="GENIUS Act rulemakings">',
            '  <table class="letters-timeline letters-outcomes letters-stackable tracker-table">',
            "    <thead>",

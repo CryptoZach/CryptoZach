@@ -108,7 +108,7 @@
       "name": "Operational Risk in Token Economies: How Infrastructure Failures Strengthen Adaptive Controllers Under Sustained Shocks, Expose Reputation Design Defects, and Reveal What a Bolted-On Risk Layer Can Test",
       "author": { "@id": "https://tokenization.systems/#person" },
       "datePublished": "2026-03-05",
-      "dateModified": "2026-11-07",
+      "dateModified": "2026-11-29",
       "description": "A 624-configuration battery (1,126 runs) layering operational risk onto a DePIN token economy, calibrated to published Ethereum and Filecoin data with bounding estimates for Helium and GEODNET. The adaptive controller's dispersion advantage holds across every stress scenario and widens under sustained regulatory withdrawal; a threshold-gated reputation system collapses because its recovery threshold exceeds what the uptime process can sustain.",
       "url": "https://tokenization.systems/papers/operational-risk/",
       "mainEntityOfPage": { "@type": "WebPage", "@id": "https://tokenization.systems/papers/operational-risk/" },
@@ -494,10 +494,10 @@
         <!-- MAINTENANCE: Re-verify Lido V3 stVaults and Figment Full NORS Certification status quarterly. Last re-verified November 2026. Next check: February 2027. --></p>
 
         <h2>Methods / Data</h2>
-        <p>The simulation battery comprises approximately 624 runs:</p>
+        <p>The simulation battery comprises 624 designed configurations (1,126 runs in total with 486 supplementary and 16 trajectory runs):</p>
         <ul>
           <li><strong>240 baseline runs</strong> (from the Adaptive Tokenomics paper)</li>
-          <li><strong>240 operational-risk ensemble runs</strong> (30 seeds x 8 configurations with the operational-risk layer active)</li>
+          <li><strong>240 operational-risk ensemble runs</strong> (30 seeds x 4 scenarios x 2 emission models, with the operational-risk layer active)</li>
           <li><strong>84 per-parameter sweeps</strong> (sensitivity across individual operational-risk parameters)</li>
           <li><strong>12 protocol-specific runs</strong> (Ethereum-like, Helium-like, and Filecoin-like failure profiles; subsequently re-run as a 90-run 30-seed ensemble)</li>
           <li><strong>40 correlated-shock runs</strong> (testing simultaneous infrastructure failures across operator groups)</li>
@@ -509,7 +509,7 @@
         <div class="paper-key-numbers">
           <h2>Key numbers</h2>
           <p><span class="key-num" aria-hidden="true">1</span><span class="key-num-copy"><strong>Simulation battery</strong><br>
-          ~624 runs: 240 baseline + 240 operational-risk ensemble + 84 sweeps + 12 protocol-specific + 40 correlated-shock + 8 interaction tests</span></p>
+          624 configurations (1,126 runs in total): 240 baseline + 240 operational-risk ensemble + 84 sweeps + 12 protocol-specific + 40 correlated-shock + 8 interaction tests</span></p>
           <p><span class="key-num" aria-hidden="true">2</span><span class="key-num-copy"><strong>Adaptive vs fixed-rate dispersion (compression is 3x to 6x; the gap widens under a sustained shock)</strong><br>
           Regulatory withdrawal: static CV 0.31 to 0.51; adaptive CV 0.096 to 0.080 (compression ratio 3.19x to 6.41x; change +3.22, 95% CI [+0.10, +6.85], significant only uncorrected). CV is the coefficient of variation of final node count across the seed ensemble.<br>
           Competitor shock: static CV 0.52 to 0.46; adaptive CV 0.094 to 0.085 (change in compression ratio a null: -0.16, 95% CI [-3.47, +2.83])<br>

@@ -444,9 +444,9 @@
         <p>The risk framework most institutions use for tokenization treats each participant as an independent node: the issuer, the transfer agent, the custodian, the clearinghouse, the venue. Each entity is assessed against its own operational and regulatory profile. The three strategies now under construction all route through a small number of the same entities. Securitize is the transfer agent in every strategy. DTC is the authoritative register in two of the three. Ubyx clears the cash leg in two of the three. These shared dependencies concentrate system-level risk in places where entity-level assessments produce a clean bill of health.</p>
         <p>The paper maps each strategy against the <a href="/frameworks/#mvep">MVEP</a>'s ten diligence categories, develops nine stress scenarios traced through the category failure chains, and identifies the four cross-cutting findings that shape the institutional-tokenization roadmap. The analysis is prospective: the collateral circuit is live in controlled production, the yield stack is composed from operating products, and the tokenized equity rails went from SEC approval (Nasdaq, March 18, 2026) to a signed MoU (NYSE with Securitize, March 24, 2026) in the week before the paper went to draft.</p>
 
-        <figure class="paper-figure-callout" aria-label="Figure 1 caption">
+        <figure class="paper-figure-callout" aria-label="Figure 2 caption">
           <figcaption>
-            <strong>Figure 1.</strong> Strategy 1 (the Regulated Collateral Circuit). DTC-tokenized Treasuries serve as 24/7 margin collateral. The asset leg settles on Canton Network, a permissioned blockchain designed for institutional finance. The cash leg settles in bank-issued deposit tokens (JPMD is JPMorgan's USD deposit token, live on Base, with native issuance on Canton announced January 7, 2026; BNY announced tokenized deposits on January 9, 2026, and Citi's are in development) Ubyx clears the legs together at par. The circuit satisfies all ten MVEP categories by construction; its binding constraint is Ubyx's depth across deposit-token issuers.
+            <strong>Figure 2.</strong> Strategy 1 (the Regulated Collateral Circuit). DTC-tokenized Treasuries serve as 24/7 margin collateral. The asset leg settles on Canton Network, a permissioned blockchain designed for institutional finance. The cash leg settles in bank-issued deposit tokens (JPMD is JPMorgan's USD deposit token, live on Base, with native issuance on Canton announced January 7, 2026; BNY announced tokenized deposits on January 9, 2026, and Citi's are in development). Ubyx clears the legs together at par. The circuit satisfies all ten MVEP categories by construction; its binding constraint is Ubyx's depth across deposit-token issuers.
           </figcaption>
         </figure>
 
@@ -490,7 +490,7 @@
 
         <h2>How the paper is built</h2>
         <ul>
-          <li>Infrastructure map: eight operating entities supplying institutional-tokenization building blocks (DTCC, Kinexys, Nasdaq, NYSE, Securitize, BNY, JPMorgan, Ubyx), dated March 27, 2026.</li>
+          <li>Infrastructure map: ten entities supplying institutional-tokenization building blocks (DTCC/DTC, Canton Network, Kinexys/JPMD, BNY, Ubyx, Securitize, Nasdaq, NYSE/ICE, Ondo Finance, Citi), dated March 27, 2026.</li>
           <li>MVEP mapping: each of the three strategies scored across all ten diligence categories.</li>
           <li>Stress scenarios: nine strategy-specific scenarios traced through MVEP category failure chains (three per strategy).</li>
           <li>Cross-strategy concentration analysis: Securitize as transfer agent across all three strategies; DTC and Ubyx as shared dependencies in two of three.</li>
@@ -512,7 +512,7 @@
         <div class="paper-key-numbers">
           <h2>Key numbers</h2>
           <p><span class="key-num" aria-hidden="true">1</span><span class="key-num-copy"><strong>Infrastructure map (as of March 27, 2026)</strong><br>
-          Entities in scope: 8 · Strategies analyzed: 3 · MVEP categories applied: 10 · Stress scenarios: 9</span></p>
+          Entities in scope: 10 · Strategies analyzed: 3 · MVEP categories applied: 10 · Stress scenarios: 9</span></p>
           <p><span class="key-num" aria-hidden="true">2</span><span class="key-num-copy"><strong>Approvals and announcements in the preceding six months</strong><br>
           SEC approval for Nasdaq tokenized securities: March 18, 2026 · NYSE-Securitize MoU: March 24, 2026 · BNY tokenized deposits announcement: January 9, 2026 · Barclays investment in Ubyx: January 7, 2026</span></p>
           <p><span class="key-num" aria-hidden="true">3</span><span class="key-num-copy"><strong>Strategy 2 composition</strong><br>

@@ -196,6 +196,9 @@ REC_PATTERNS = [
 REC_PATTERNS_CURRENT_ONLY = [
     re.compile(r"\b(?P<n>\d{3})-recommendation\b", re.I),
     re.compile(r"(?<!Question )\b(?P<n>\d{3})\s+(?:concrete\s+|numbered\s+)?(?:asks|recommendations|recs)\b", re.I),
+    # The recommendations page's table caption ("narrow the 172-row table"): one row per recommendation, so its row
+    # count is the total. Added 2026-11-29 (site QA finding SQA-8755f023: the caption read 148 while the table had 172).
+    re.compile(r"\b(?P<n>\d{3})-row\s+table\b", re.I),
 ]
 
 
