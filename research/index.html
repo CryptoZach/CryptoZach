@@ -778,7 +778,7 @@
           </article>
         </li>
 
-        <li id="operational-risk" data-audience="protocol-design depin" data-track="track-b" data-status="public" data-key="About 624 runs; 3x to 6x dispersion compression">
+        <li id="operational-risk" data-audience="protocol-design depin" data-track="track-b" data-status="public" data-key="624 configurations, 1,126 runs; about 2.5x to 8x dispersion compression">
           <article class="writing-item writing-card research-card research-card--compact writing-card--has-actions">
             <a class="writing-link writing-link--thumb" href="/papers/operational-risk/">
               
@@ -790,7 +790,7 @@
               <div class="writing-copy">
                 <p class="writing-teaser">What happens when infrastructure fails while operators stay.</p>
                 <p class="writing-excerpt">
-                  A 624-configuration simulation study (1,126 runs) using published failure rates for Ethereum and Filecoin and bounding estimates for Helium and GEODNET. The adaptive controller's dispersion advantage over static emission holds in every stress scenario and widens under a sustained regulatory withdrawal (compression ratio 3.19x to 6.41x once operational risk is added), while it is a null under a one-off competitor shock. Reputation-weighted governance moves in the opposite direction, and the outcome depends on one design parameter: the uptime threshold operators must clear to recover their standing. When the designer sets that bar at 99%, real-world outage rates make recovery nearly impossible, and average reputation collapses to 0.28 on a 5.0 scale before operational risk is even added, and to 0.17 with it. When the designer lowers the bar to 95%, the system stabilizes.
+                  A 624-configuration simulation study (1,126 runs) using published failure rates for Ethereum and Filecoin and bounding estimates for Helium and GEODNET. The adaptive controller's dispersion advantage over static emission holds in every stress scenario and widens under a sustained regulatory withdrawal (compression ratio 2.46x to 7.96x once operational risk is added), while it is a null under a one-off competitor shock. Reputation-weighted governance moves in the opposite direction, and the outcome depends on one design parameter: the uptime threshold operators must clear to recover their standing. When the designer sets that bar at 99%, the uptime measure drifts below it even before any outage is modeled, so recovery nearly stops, and average reputation collapses to 0.32 on a 5.0 scale before operational risk is even added, and to 0.18 with it. When the designer lowers the bar to 90%, average reputation recovers to about 2.0.
                 </p>
               </div>
             
@@ -808,7 +808,7 @@
             </div>
             <details class="card-expand card-expand--inline">
               <summary>More on relevance and audience</summary>
-              <p class="research-why"><strong>Why it matters:</strong> The collapse traces to a single design parameter: the recovery threshold was set above what operators can reliably achieve. The fix is a single parameter change (0.99 to 0.95). Risk is assigned at the infrastructure-group level; whether smaller operators face systematically higher risk is explicitly future work.</p>
+              <p class="research-why"><strong>Why it matters:</strong> The collapse traces to a single design parameter: the recovery threshold was set above what the uptime process can sustain. The fix is a single parameter change (0.99 to 0.90). Risk is assigned at the infrastructure-group level; whether smaller operators face systematically higher risk is explicitly future work.</p>
               <p class="research-audience"><strong>Who it's for:</strong> Protocol designers, infrastructure operators, operator-risk teams, and governance researchers.</p>
             </details>
           </article>

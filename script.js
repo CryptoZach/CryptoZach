@@ -7454,52 +7454,52 @@
 (function(){
   'use strict';
 
-  /* Exact simulation series from gap2_reputation_sweep.csv & counterfactual_downtime_clearance.json */
+  /* Exact simulation series from results_calibrated/gap2_reputation_sweep.csv & counterfactual_downtime_clearance.json (calibrated configuration) */
   var TAU_STEPS = [
-    { tau: 0.99, rep: 0.1841, clearCoded: 0.72428, clearDrawn: 0.63769, clearBinom: 0.63691 },
-    { tau: 0.98, rep: 0.3685, clearCoded: 0.79242, clearDrawn: 0.72132, clearBinom: 0.92496 },
-    { tau: 0.97, rep: 0.5791, clearCoded: 0.84461, clearDrawn: 0.78629, clearBinom: 0.98937 },
-    { tau: 0.96, rep: 0.7911, clearCoded: 0.88332, clearDrawn: 0.83674, clearBinom: 0.99887 },
-    { tau: 0.95, rep: 1.0007, clearCoded: 0.91316, clearDrawn: 0.87577, clearBinom: 0.9999 },
-    { tau: 0.94, rep: 1.2129, clearCoded: 0.93526, clearDrawn: 0.90575, clearBinom: 0.99999 },
-    { tau: 0.93, rep: 1.4175, clearCoded: 0.9517, clearDrawn: 0.92867, clearBinom: 1.0 },
-    { tau: 0.92, rep: 1.6154, clearCoded: 0.96424, clearDrawn: 0.94615, clearBinom: 1.0 },
-    { tau: 0.91, rep: 1.8116, clearCoded: 0.97338, clearDrawn: 0.9594, clearBinom: 1.0 },
-    { tau: 0.90, rep: 1.9974, clearCoded: 0.98032, clearDrawn: 0.96937, clearBinom: 1.0 }
+    { tau: 0.99, rep: 0.18124, clearCoded: 0.72428, clearDrawn: 0.63769, clearBinom: 0.63691 },
+    { tau: 0.98, rep: 0.36857, clearCoded: 0.79242, clearDrawn: 0.72132, clearBinom: 0.92496 },
+    { tau: 0.97, rep: 0.57163, clearCoded: 0.84461, clearDrawn: 0.78629, clearBinom: 0.98937 },
+    { tau: 0.96, rep: 0.78489, clearCoded: 0.88332, clearDrawn: 0.83674, clearBinom: 0.99887 },
+    { tau: 0.95, rep: 0.99767, clearCoded: 0.91316, clearDrawn: 0.87577, clearBinom: 0.9999 },
+    { tau: 0.94, rep: 1.20825, clearCoded: 0.93526, clearDrawn: 0.90575, clearBinom: 0.99999 },
+    { tau: 0.93, rep: 1.41672, clearCoded: 0.9517, clearDrawn: 0.92867, clearBinom: 1.0 },
+    { tau: 0.92, rep: 1.61496, clearCoded: 0.96424, clearDrawn: 0.94615, clearBinom: 1.0 },
+    { tau: 0.91, rep: 1.80644, clearCoded: 0.97338, clearDrawn: 0.9594, clearBinom: 1.0 },
+    { tau: 0.90, rep: 1.98944, clearCoded: 0.98032, clearDrawn: 0.96937, clearBinom: 1.0 }
   ];
 
   var DELTA_STEPS = [
-    { delta: 0.01, repAt99: 0.3282, repAt95: 1.3542 },
-    { delta: 0.05, repAt99: 0.2893, repAt95: 1.2819 },
-    { delta: 0.10, repAt99: 0.2522, repAt95: 1.2006 },
-    { delta: 0.15, repAt99: 0.2239, repAt95: 1.1273 },
-    { delta: 0.20, repAt99: 0.2019, repAt95: 1.0611 },
-    { delta: 0.25, repAt99: 0.1841, repAt95: 1.0007 },
-    { delta: 0.30, repAt99: 0.1697, repAt95: 0.9452 },
-    { delta: 0.40, repAt99: 0.1478, repAt95: 0.8473 },
-    { delta: 0.50, repAt99: 0.1331, repAt95: 0.7654 },
-    { delta: 1.00, repAt99: 0.1004, repAt95: 0.5183 }
+    { delta: 0.01, repAt99: 0.32118, repAt95: 1.34203 },
+    { delta: 0.05, repAt99: 0.28340, repAt95: 1.27227 },
+    { delta: 0.10, repAt99: 0.24738, repAt95: 1.19359 },
+    { delta: 0.15, repAt99: 0.21990, repAt95: 1.12229 },
+    { delta: 0.20, repAt99: 0.19843, repAt95: 1.05729 },
+    { delta: 0.25, repAt99: 0.18124, repAt95: 0.99767 },
+    { delta: 0.30, repAt99: 0.16725, repAt95: 0.94301 },
+    { delta: 0.40, repAt99: 0.14608, repAt95: 0.84628 },
+    { delta: 0.50, repAt99: 0.13156, repAt95: 0.76497 },
+    { delta: 1.00, repAt99: 0.09868, repAt95: 0.51929 }
   ];
 
-  /* Exact 30-seed bootstrap data from results_all3/headline_bootstrap.json */
+  /* Exact 30-seed bootstrap data from results_calibrated/results_all3/headline_bootstrap.json (calibrated configuration) */
   var PID_SCENARIOS = {
     regulatory: {
       label: 'Regulatory withdrawal (sustained)',
-      baseRatio: 3.19, baseCI: [1.32, 5.34], baseStaticCV: 0.307, basePidCV: 0.096, baseStaticN: 10658, basePidN: 10368,
-      opRatio: 6.41, opCI: [4.14, 9.46], opStaticCV: 0.513, opPidCV: 0.080, opStaticN: 8821, opPidN: 10585,
-      delta: '+3.22', deltaSub: '95% CI [+0.10, +6.85] · Widens under sustained withdrawal (significant only without correction for multiple comparisons)'
+      baseRatio: 2.46, baseCI: [0.11, 4.32], baseStaticCV: 0.2287, basePidCV: 0.0931, baseStaticN: 11189, basePidN: 10262,
+      opRatio: 7.96, opCI: [5.35, 11.72], opStaticCV: 0.5614, opPidCV: 0.0705, opStaticN: 8271, opPidN: 10802,
+      delta: '+5.51', deltaSub: '95% CI [+2.35, +10.04] · Widens under sustained withdrawal (survives a correction for testing three scenarios in this configuration, but not in the fallback run)'
     },
     competitor: {
       label: 'Competitor shock (one-off month 18)',
-      baseRatio: 5.53, baseCI: [3.65, 8.36], baseStaticCV: 0.518, basePidCV: 0.094, baseStaticN: 8633, basePidN: 10088,
-      opRatio: 5.37, opCI: [3.53, 7.65], opStaticCV: 0.456, opPidCV: 0.085, opStaticN: 8957, opPidN: 10234,
-      delta: '-0.16', deltaSub: '95% CI [-3.47, +2.83] · No detectable change (controller already absorbs shock)'
+      baseRatio: 6.25, baseCI: [4.04, 9.47], baseStaticCV: 0.5440, basePidCV: 0.0871, baseStaticN: 8610, basePidN: 10099,
+      opRatio: 6.90, opCI: [4.63, 10.19], opStaticCV: 0.5687, opPidCV: 0.0825, opStaticN: 8331, opPidN: 10346,
+      delta: '+0.65', deltaSub: '95% CI [-3.27, +4.54] · No detectable change (controller already absorbs shock)'
     },
     bear: {
       label: 'Bear market (prolonged price contraction)',
-      baseRatio: 4.34, baseCI: [3.12, 6.58], baseStaticCV: 0.962, basePidCV: 0.222, baseStaticN: 3137, basePidN: 6604,
-      opRatio: 4.95, opCI: [3.60, 7.42], opStaticCV: 0.988, opPidCV: 0.199, opStaticN: 4142, opPidN: 6690,
-      delta: '+0.61', deltaSub: '95% CI [-1.96, +3.39] · No detectable change; static emission disperses most in this scenario (CV 0.96 to 0.99)'
+      baseRatio: 4.38, baseCI: [3.09, 6.91], baseStaticCV: 0.9584, basePidCV: 0.2188, baseStaticN: 3900, basePidN: 6306,
+      opRatio: 5.34, opCI: [3.88, 8.04], opStaticCV: 1.0511, opPidCV: 0.1967, opStaticN: 3486, opPidN: 6338,
+      delta: '+0.96', deltaSub: '95% CI [-1.98, +3.85] · No detectable change; static emission disperses most in this scenario (CV 0.96 to 1.05)'
     }
   };
 
@@ -7524,7 +7524,8 @@
 
     function renderReputation(){
       var tIdx = tauInput ? parseInt(tauInput.value, 10) || 0 : 0;
-      var dIdx = deltaInput ? parseInt(deltaInput.value, 10) || 5 : 5;
+      var dIdx = deltaInput ? parseInt(deltaInput.value, 10) : 5;
+      if(isNaN(dIdx)) dIdx = 5;
       var tRow = TAU_STEPS[tIdx] || TAU_STEPS[0];
       var dRow = DELTA_STEPS[dIdx] || DELTA_STEPS[5];
 
@@ -7535,7 +7536,7 @@
       else if(tRow.tau === 0.95) adjRep = dRow.repAt95;
       var voteMult = adjRep === null ? null : Math.pow(1 + adjRep, 2);
 
-      if(tauValEl) tauValEl.textContent = tRow.tau.toFixed(2) + (tRow.tau === 0.99 ? ' (default)' : (tRow.tau === 0.95 ? ' (recommended)' : ''));
+      if(tauValEl) tauValEl.textContent = tRow.tau.toFixed(2) + (tRow.tau === 0.99 ? ' (default)' : (tRow.tau === 0.95 ? ' (edge of the repair)' : (tRow.tau === 0.90 ? ' (repair in both configurations)' : '')));
       if(deltaValEl) deltaValEl.textContent = dRow.delta.toFixed(2) + (dRow.delta === 0.25 ? ' (baseline)' : '');
 
       if(mRep) mRep.textContent = adjRep === null ? 'n/a' : adjRep.toFixed(2);
@@ -7543,11 +7544,13 @@
         if(adjRep === null){
           mRepSub.textContent = 'Not in the stored sweeps: the penalty sweep was run at the 0.99 and 0.95 thresholds only';
         } else if(adjRep < 0.45){
-          mRepSub.textContent = 'Collapsed (governance disabled; baseline 0.28 without op-risk)';
-        } else if(adjRep < 1.15){
-          mRepSub.textContent = 'Restored (~1.0 steady state)';
+          mRepSub.textContent = 'Collapsed (governance disabled; baseline 0.32 without op-risk)';
+        } else if(adjRep < 0.95){
+          mRepSub.textContent = 'Partial recovery, still below the 1.0 floor';
+        } else if(adjRep < 1.05){
+          mRepSub.textContent = 'At the 1.0 floor (' + adjRep.toFixed(3) + '), the edge of the collapse';
         } else {
-          mRepSub.textContent = 'High recovery (steady state ~' + adjRep.toFixed(1) + ')';
+          mRepSub.textContent = 'Above the 1.0 floor (year-5 average ~' + adjRep.toFixed(1) + ')';
         }
       }
       if(mVote) mVote.textContent = voteMult === null ? 'n/a' : voteMult.toFixed(2) + 'x';
@@ -7627,15 +7630,15 @@
       var deltaSubEl = document.getElementById('b4-p-delta-sub');
 
       if(baseRatioEl) baseRatioEl.textContent = s.baseRatio.toFixed(2) + 'x';
-      if(baseSubEl) baseSubEl.textContent = 'Static CV ' + s.baseStaticCV.toFixed(3) + ' vs PID CV ' + s.basePidCV.toFixed(3) + ' · 95% CI [' + s.baseCI[0].toFixed(2) + 'x, ' + s.baseCI[1].toFixed(2) + 'x]';
+      if(baseSubEl) baseSubEl.textContent = 'Static CV ' + s.baseStaticCV.toFixed(4) + ' vs PID CV ' + s.basePidCV.toFixed(4) + ' · 95% CI [' + s.baseCI[0].toFixed(2) + 'x, ' + s.baseCI[1].toFixed(2) + 'x]';
       if(opRatioEl) opRatioEl.textContent = s.opRatio.toFixed(2) + 'x';
-      if(opSubEl) opSubEl.textContent = 'Static CV ' + s.opStaticCV.toFixed(3) + ' vs PID CV ' + s.opPidCV.toFixed(3) + ' · 95% CI [' + s.opCI[0].toFixed(2) + 'x, ' + s.opCI[1].toFixed(2) + 'x]';
+      if(opSubEl) opSubEl.textContent = 'Static CV ' + s.opStaticCV.toFixed(4) + ' vs PID CV ' + s.opPidCV.toFixed(4) + ' · 95% CI [' + s.opCI[0].toFixed(2) + 'x, ' + s.opCI[1].toFixed(2) + 'x]';
       if(deltaEl) deltaEl.textContent = s.delta;
       if(deltaSubEl) deltaSubEl.textContent = s.deltaSub;
 
       if(!pidSvg) return;
       var W = 880, H = 260, padL = 190, padR = 90, barW = W - padL - padR;
-      var maxCV = 1.00;
+      var maxCV = 1.20;
       function wOf(cv){ return Math.max(4, (cv / maxCV) * barW); }
 
       var rows = [
@@ -7654,7 +7657,7 @@
         svg += '<rect x="' + padL + '" y="' + y + '" width="' + bw + '" height="26" rx="4" fill="' + r.color + '"/>';
         var lx = padL + parseFloat(bw) + 10, anchor = 'start', lfill = 'currentColor';
         if(lx + 180 > W){ lx = padL + parseFloat(bw) - 8; anchor = 'end'; lfill = '#ffffff'; }
-        svg += '<text x="' + lx + '" y="' + (y + 18) + '" text-anchor="' + anchor + '" font-size="12" font-weight="600" fill="' + lfill + '">CV ' + r.cv.toFixed(3) + ' (mean N = ' + r.n.toLocaleString() + ')</text>';
+        svg += '<text x="' + lx + '" y="' + (y + 18) + '" text-anchor="' + anchor + '" font-size="12" font-weight="600" fill="' + lfill + '">CV ' + r.cv.toFixed(4) + ' (mean N = ' + r.n.toLocaleString() + ')</text>';
       });
 
       pidSvg.innerHTML = svg;
