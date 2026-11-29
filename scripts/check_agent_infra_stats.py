@@ -166,6 +166,28 @@ def main():
                     drift.append(f"OVERRIDE RATIO: {path} says the gates held in about {x} of every {y}, but {o} "
                                  f"overrides in {n} attempts is {one} (the sentence must be a floor: X = Y - 1, O * Y <= N)")
 
+    # The agent page's headline strip states the same ratio in short form ("X in Y" over "attempts at a hard gate
+    # stopped"). It read 299 in 300 for a week after the body moved to 399 of every 400 (the 2026-11-21 figures),
+    # because nothing wrote or read it: both are valid floors, so the floor test alone could not see the split.
+    # It must equal the body's own ratio. Found 2026-11-29 (Claude Code pid 1139).
+    if not drift and None not in (n, o):
+        body = [(int(a.replace(",", "")), int(b.replace(",", ""))) for a, b in
+                re.findall(r"held\s+in\s+about\s+(\d[\d,]*)\s+of\s+every\s+(\d[\d,]*)", texts[AI])]
+        heads = re.findall(r"<strong>\s*(\d[\d,]*)\s+in\s+(\d[\d,]*)\s*</strong>\s*<span>\s*attempts\s+at\s+a\s+hard\s+gate\s+stopped",
+                           texts[AI])
+        if not heads:
+            print("check_agent_infra_stats: WARN pattern not found (headline ratio in the proof strip of "
+                  f"{AI}). The prose was likely reworded; update this script. Guard did not run.")
+            return 2
+        for a, b in heads:
+            x, y = int(a.replace(",", "")), int(b.replace(",", ""))
+            if body and (x, y) != body[0]:
+                drift.append(f"HEADLINE RATIO: {AI} headline strip says {x} in {y}, but its body says the gates held "
+                             f"in about {body[0][0]} of every {body[0][1]}")
+            elif x != y - 1 or o * y > n:
+                drift.append(f"HEADLINE RATIO: {AI} headline strip says {x} in {y}, which {o} overrides in {n} "
+                             "attempts do not bear out (X = Y - 1, O * Y <= N)")
+
     if drift:
         print("check_agent_infra_stats: DRIFT between the homepage gate figures and the "
               "agent-infrastructure page (its figures are regenerated from producers; the homepage must follow):")

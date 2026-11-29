@@ -297,7 +297,7 @@
         <div class="patent-toolbar__top">
           <div class="patent-search-wrap">
             <label class="visually-hidden" for="patent-search">Search patent applications by title, keyword, or serial number</label>
-            <input id="patent-search" class="patent-search" type="search" placeholder="Filter by keyword or USPTO serial (e.g., staging, provenance, 64/071,767)..." autocomplete="off" />
+            <input id="patent-search" class="patent-search" type="search" placeholder="Filter by keyword or application number (e.g., staging, provenance)..." autocomplete="off" />
           </div>
           <div class="patent-toolbar__actions">
             <a class="patent-btn patent-btn--dl" href="/patents/patents.json" download="tokenization-systems-patents.json">JSON</a>
@@ -448,7 +448,7 @@
       <figure class="b4-explorer" id="patents-crosswalk-explorer" aria-labelledby="pat-exp-title">
         <div class="b4-explorer__head">
           <div>
-            <p class="b4-explorer__kicker">Interactive IP &amp; architecture crosswalk · 82 USPTO applications · 72 families · 8 problem areas</p>
+            <p class="b4-explorer__kicker">Interactive IP &amp; architecture crosswalk · 8 problem areas</p>
             <h3 id="pat-exp-title" class="b4-explorer__title">Explore the eight technical problem areas and how they map to the empirical papers and fleet metrics</h3>
           </div>
           <div class="b4-explorer__tabs" role="tablist" aria-label="Patent portfolio interactive views">
@@ -465,7 +465,7 @@
 
         <div class="b4-explorer__panel" id="pat-panel-papers" role="tabpanel" aria-labelledby="pat-tab-papers" hidden>
           <div class="b4-explorer__summary" id="pat-pp-summary" aria-live="polite"></div>
-          <p class="fg-route-key"><strong>How to read this.</strong> Each line names the research page and the filings that implement it.</p>
+          <p class="fg-route-key"><strong>How to read this.</strong> Each line names a research page, the problem areas its work maps to, and how many filings implement it. The filings themselves are listed above, each with its application number.</p>
           <div class="b4-explorer__bars" id="pat-pp-bars"></div>
         </div>
 

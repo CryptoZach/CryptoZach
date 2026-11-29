@@ -170,6 +170,14 @@ def main() -> int:
 
         rc, out = run_cais()
         check("check_agent_infra_stats passes the written pages", rc == 0, out[-200:])
+        # The headline strip follows the same ratio, and a strip that differs from the body blocks (2026-11-29).
+        check("the agent page's headline strip follows the ratio", "<strong>999 in 1000</strong>" in ai)
+        ai_path0 = site / "agent-infrastructure" / "index.html"
+        ai_path0.write_text(ai.replace("<strong>999 in 1000</strong>", "<strong>299 in 300</strong>"), encoding="utf-8")
+        rc, out = run_cais()
+        check("a headline ratio that differs from the body blocks (exit 1) and is named",
+              rc == 1 and "HEADLINE RATIO" in out, out[-300:])
+        ai_path0.write_text(ai, encoding="utf-8")
         # 52 overrides at 20,781 attempts is one in 399.6, so "399 of every 400" would overstate the hold.
         mod.apply_hard_gate_updates(dict(gate, attempts=20781, stopped=20729, overridden=52))
         ai_path = site / "agent-infrastructure" / "index.html"

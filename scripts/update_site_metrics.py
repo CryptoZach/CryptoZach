@@ -326,6 +326,9 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
     if ratio is not None:
         ai_new = re.sub(r"(held in about )\d+ of every \d+( measured attempts)",
                         rf"\g<1>{ratio[0]} of every {ratio[1]}\g<2>", ai_new)
+        # The headline strip carries the same ratio ("399 in 400"); check_agent_infra_stats.py holds it to the body.
+        ai_new = re.sub(r"(<strong>)\d+ in \d+(</strong><span>attempts at a hard gate stopped</span>)",
+                        rf"\g<1>{ratio[0]} in {ratio[1]}\g<2>", ai_new)
     if ai_new != ai_orig:
         ai_path.write_text(ai_new, encoding="utf-8")
         changed.append("agent-infrastructure/index.html")

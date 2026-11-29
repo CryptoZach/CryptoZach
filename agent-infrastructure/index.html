@@ -102,7 +102,7 @@
     "author": { "@type": "Person", "name": "Zach Zukowski", "url": "https://tokenization.systems/" },
     "publisher": { "@type": "Organization", "name": "Tokenization Systems", "url": "https://tokenization.systems/" },
     "datePublished": "2026-08-04",
-    "dateModified": "2026-11-25",
+    "dateModified": "2026-11-29",
     "inLanguage": "en",
     "about": [
       { "@type": "Thing", "name": "AI agent infrastructure" },
@@ -214,9 +214,9 @@
       <p class="kicker kicker--subpage"><span class="kicker-dot" aria-hidden="true"></span> Agent Infrastructure</p>
       <div class="section-title">
         <h1 id="agent-infra-page-title">Run many AI agents on one codebase while keeping the work coordinated, attributable, and reproducible.</h1>
-        <p class="ai-hero-lede">We built an operating layer that isolates concurrent work, records which agent and session produced each shared result and what it relied on, keeps shared references valid, and measures whether safeguards change behavior. It has run on our own fleet since March 2026.</p>
-        <p class="ai-hero-support">The evidence is below: dated measurements from more than 98,000 commits, the controls that held, the warnings that repeated, and the failures that changed the design.</p>
-        <p class="ai-measured-as">Updated <time datetime="2026-11-25">2026-11-25</time>. Each figure carries the date it was last measured, and changes from prior measurements remain visible.</p>
+        <p class="ai-hero-lede">We built an operating layer: the software and rules that sit between AI agents and the code they share. It keeps each agent&rsquo;s work separate while many run at once, records which agent produced each shared result, in which session, and what it relied on, keeps references between records valid, and measures whether safeguards actually change what agents do. It has run on our own fleet of agents since March 2026.</p>
+        <p class="ai-hero-support">The evidence is below: dated measurements from more than 98,000 commits (saved changes to the shared code), the controls that held, the warnings that repeated, and the failures that changed the design.</p>
+        <p class="ai-measured-as">Updated <time datetime="2026-11-29">2026-11-29</time>. Each figure carries the date it was last measured, and changes from prior measurements remain visible.</p>
     <div id="ai-scale-stamp" hidden
       data-scale-commits-floored="98000"
       data-scale-concurrency-p75="18"
@@ -244,11 +244,11 @@
       </div>
       <div class="ai-proof-strip" role="list" aria-label="Headline measurements">
         <div class="ai-proof-item" role="listitem"><strong>98,000+</strong><span>commits observed since March</span></div>
-        <div class="ai-proof-item" role="listitem"><strong>18</strong><span>typical overlap; peak 57</span></div>
+        <div class="ai-proof-item" role="listitem"><strong>18</strong><span>typical concurrent sessions; peak 57</span></div>
         <div class="ai-proof-item" role="listitem"><strong>98,695</strong><span>warning firings tracked for repeats</span></div>
-        <div class="ai-proof-item ai-proof-item--held" role="listitem"><strong>299 in 300</strong><span>gated attempts refused</span></div>
+        <div class="ai-proof-item ai-proof-item--held" role="listitem"><strong>399 in 400</strong><span>attempts at a hard gate stopped</span></div>
       </div>
-      <p class="ai-note ai-strip-gloss">All figures come from one operator's fleet. The measurement sections define the repeat and override rates behind these headline results.</p>
+      <p class="ai-note ai-strip-gloss">A commit is one saved change. Concurrent sessions are agents working at the same time. A warning firing is one automatic warning shown to an agent, tracked for whether the same mistake came back. A hard gate blocks a risky action outright; the rare legitimate exception goes through a logged override. All figures come from one operator's fleet, and the <a href="#terms">key terms</a> are defined below.</p>
       <div class="primer-hero-ctas ai-hero-ctas" role="group" aria-label="Page actions">
         <a class="action primary" href="/contact/">Explore a design partnership</a>
         <a class="action secondary" href="#building">See the operating layer</a>
@@ -260,6 +260,7 @@
       <p class="page-toc-title">On this page</p>
       <div class="page-toc-list page-toc-list--compact">
         <a class="page-toc-link" href="#short-version">The argument</a>
+        <a class="page-toc-link" href="#terms">Key terms</a>
         <a class="page-toc-link" href="#building">The operating layer</a>
         <a class="page-toc-link" href="#invented-facts">Shared memory</a>
         <a class="page-toc-link" href="#scale">System scale</a>
@@ -287,6 +288,28 @@
       </div>
     </section>
 
+    <section id="terms" class="reveal explainer-section" aria-labelledby="terms-title">
+      <div class="explainer">
+        <h2 id="terms-title">Key terms in plain language</h2>
+        <p>This page uses a few terms from software engineering and from the system itself. Each is defined once here.</p>
+        <ul class="ai-not-list ai-term-list">
+          <li><strong>Agent.</strong> An AI model that carries out tasks on its own, such as writing code, drafting text, or running checks.</li>
+          <li><strong>Session.</strong> One agent's continuous run, from start to exit. Many sessions run at the same time.</li>
+          <li><strong>Commit.</strong> One saved change to the shared code and records, stored with what changed and which session changed it.</li>
+          <li><strong>Workspace.</strong> A session's own copy of the shared files, so its unsaved work cannot collide with another session's.</li>
+          <li><strong>Lease.</strong> A time-limited claim on a task. If the holder exits or the time runs out, the task returns to the queue.</li>
+          <li><strong>Warning.</strong> A message shown to an agent that is about to make a known mistake. It explains the safer action but does not stop the action. Warnings are one kind of teaching control; the tables also call them advisories.</li>
+          <li><strong>Hard gate.</strong> An automatic block that refuses one precisely defined risky action. A hard gate is one kind of enforcing control; arming a gate means switching it on.</li>
+          <li><strong>Override.</strong> The documented, logged way past a hard gate, kept for the rare case where the blocked action is legitimate.</li>
+          <li><strong>Repeat rate.</strong> The share of workspaces where a warning appeared again after its first appearance. A high rate means the warning alone did not change behavior. The measurement tool calls this saturation.</li>
+          <li><strong>Pre-commit check.</strong> An automatic test that runs whenever an agent tries to save a commit. Some only warn; hard-fail checks block the save.</li>
+          <li><strong>Shared record.</strong> The files every session reads when it starts and updates when it ends: findings, decisions, and open questions. The tables call it canonical state.</li>
+          <li><strong>Finding.</strong> A problem or result an agent records for later sessions. An ownerless finding is one no session has claimed.</li>
+          <li><strong>Context window.</strong> The amount of text an AI model can hold in view at once. Anything beyond it goes unseen.</li>
+        </ul>
+      </div>
+    </section>
+
     <section id="building" class="reveal explainer-section" aria-labelledby="building-title">
       <div class="explainer">
         <h2 id="building-title">The operating layer</h2>
@@ -294,7 +317,7 @@
         <div class="ai-lanes" role="list">
           <div class="ai-lane" role="listitem">
             <h3>Keep concurrent work isolated and recoverable</h3>
-            <p>Each session works in its own isolated working copy and staging area. Ownership is stored as a time-limited lease. If a session exits, the lease expires and its work returns to the queue instead of remaining silently claimed.</p>
+            <p>Each session works in its own copy of the files, with its own set of changes waiting to be saved. Ownership of a task is stored as a time-limited lease. If a session exits, the lease expires and its work returns to the queue instead of remaining silently claimed.</p>
             <div class="ai-lane-links">
               <a href="#coordination">See why process-based ownership failed</a>
             </div>
@@ -326,7 +349,7 @@
       <div class="explainer">
         <h2 id="invented-facts-title">Shared memory needs identity and provenance</h2>
         <p>The operating layer's second job is to keep a shared result from being trusted before it can be traced. Memory capacity and retrieval matter only after that. Before one agent reuses another's result, it needs four answers: does the referenced fact exist, which agent and session produced the result, what evidence and prior state did it use, and which commit wrote it into the durable record?</p>
-        <p>The failure that forced this design was confabulation rather than forgetting: an agent confidently cited a finding with no backing record. The next session accepted the citation as real and built more work on top of it. In shared memory, one invented identifier can become load-bearing within a few sessions.</p>
+        <p>The failure that forced this design was confabulation, stating an invented fact with confidence, rather than forgetting: an agent cited a finding that had no backing record. The next session accepted the citation as real and built more work on top of it. In shared memory, one invented identifier can become load-bearing within a few sessions.</p>
         <ol class="ai-principle-list">
           <li>
             <h3>Require valid references when work is saved</h3>
@@ -338,7 +361,7 @@
           </li>
           <li>
             <h3>Verify that instructions reached the reader</h3>
-            <p>Provenance requires confirming that the instruction reached the reader. Startup procedure files have a hard size limit; content beyond that limit can be truncated, so loading and size checks verify that the full record arrived.</p>
+            <p>Provenance also means confirming that an instruction actually reached the agent reading it. The instruction files loaded when a session starts have a hard size limit, and text past that limit can be silently cut off, so loading and size checks confirm that the full text arrived.</p>
           </li>
         </ol>
         <blockquote class="paper-thesis-line ai-thesis">
@@ -351,8 +374,8 @@
     <section id="scale" class="reveal explainer-section" aria-labelledby="scale-title">
       <div class="explainer">
         <h2 id="scale-title">System scale</h2>
-        <p>The identity rules above, and the safeguards measured in the next sections, run inside one shared repository used for research, drafting, verification, and infrastructure work. Sessions overlap in time and continue across context-window boundaries, so coordination and evidence must survive any one agent.</p>
-        <p class="ai-note">Each figure below carries its own measurement date: commits and warnings 2026-11-25, hard gates 2026-11-21, concurrency 2026-11-18, skills 2026-11-15, comment letters 2026-10-20, shared state files 2026-09-30, and pre-commit checks and the queue 2026-09-21. Values come from their producers and are never retyped.</p>
+        <p>The identity rules above, and the safeguards measured in the next sections, run inside one shared repository used for research, drafting, verification, and infrastructure work. Sessions run at the same time, and long tasks outlast any one context window (the text a model can hold in view at once), so coordination and evidence must survive any one agent.</p>
+        <p class="ai-note">Each figure below carries its own measurement date: commits and warnings 2026-11-25, hard gates 2026-11-21, concurrency 2026-11-18, skills 2026-11-15, comment letters 2026-10-20, shared record files 2026-09-30, and pre-commit checks and the queue 2026-09-21. Values come from their producers and are never retyped.</p>
         <div class="ai-metric-grid">
           <article class="ai-metric">
             <p class="ai-metric-value">98,000+</p>
@@ -367,7 +390,7 @@
           <article class="ai-metric">
             <p class="ai-metric-value">192</p>
             <p class="ai-metric-label">Pre-commit checks</p>
-            <p class="ai-metric-was">51 hard-fail; 2 cannot be bypassed</p>
+            <p class="ai-metric-was">51 block the commit; 2 cannot be bypassed</p>
           </article>
           <article class="ai-metric">
             <p class="ai-metric-value">98,695</p>
@@ -387,12 +410,12 @@
           <article class="ai-metric">
             <p class="ai-metric-value">79</p>
             <p class="ai-metric-label">Program skills</p>
-            <p class="ai-metric-was">load only when a task requires them</p>
+            <p class="ai-metric-was">task instructions that load only when needed</p>
           </article>
           <article class="ai-metric">
             <p class="ai-metric-value">33</p>
-            <p class="ai-metric-label">Shared state files</p>
-            <p class="ai-metric-was">read at start and updated at close</p>
+            <p class="ai-metric-label">Shared record files</p>
+            <p class="ai-metric-was">read when a session starts, updated when it ends</p>
           </article>
         </div>
 <!-- commit-chart:figure START (generated by scripts/render_commit_chart.py --write) -->
@@ -513,31 +536,31 @@
     <section id="measurement" class="reveal explainer-section" aria-labelledby="measurement-title">
       <div class="explainer">
         <h2 id="measurement-title">Measure whether safeguards change behavior</h2>
-        <p>A warning can fire thousands of times and still have no effect. To separate activity from effectiveness, we track what happens after a workspace first sees each warning. A workspace is one agent's isolated checkout of the shared codebase.</p>
-        <p><strong>The core metric is repeat rate</strong> (called saturation inside the instrument): the share of workspaces where the same warning appears again after its first appearance. A high repeat rate shows the warning alone is not changing the behavior; a lower rate is consistent with teaching, an observational association rather than proof of cause.</p>
+        <p>A warning can fire thousands of times and still have no effect. To separate activity from effectiveness, we track what happens after a workspace first sees each warning. A workspace is one session's own copy of the shared code.</p>
+        <p><strong>The core metric is repeat rate</strong>: the share of workspaces where the same warning appears again after its first appearance (the measurement tool calls this saturation). A high repeat rate shows the warning alone is not changing the behavior. A lower rate is consistent with the warning teaching the agent, though it shows an association, not proof of cause.</p>
         <div class="ai-finding" role="note">
           <p class="ai-finding-label">The largest result</p>
-          <p class="ai-finding-text">The warning for treating a failed command as successful generated 13,975 events, more than half of all warnings, and returned in 84% of workspaces. A trigger dashboard would make it look heavily used; outcome data showed the warning alone was not stopping the mistake.</p>
+          <p class="ai-finding-text">The warning for treating a failed command as successful generated 13,975 events, more than half of all warnings, and returned in 84% of workspaces. A dashboard that only counted firings would show a busy safeguard; outcome data showed the warning alone was not stopping the mistake.</p>
         </div>
         <div class="ai-table-wrap">
           <table class="ai-table ai-table--effectiveness ai-table--advisories">
-            <caption>What happened after warnings fired. These six classes produced 21,698 of 24,166 warnings (90%) during the 73 days through 2026-09-21 on one machine. The repeat rate is the share of workspaces where the same warning returned after its first appearance. Instrument labels appear beneath the plain-language names.</caption>
+            <caption>What happened after warnings fired. These six classes produced 21,698 of 24,166 warnings (90%) during the 73 days through 2026-09-21 on one machine. The repeat rate is the share of workspaces where the same warning returned after its first appearance. The measurement tool's internal labels appear beneath the plain-language names.</caption>
             <thead>
               <tr><th scope="col">What the warning caught</th><th scope="col" class="ai-num-head">Times fired</th><th scope="col" class="ai-num-head">Workspaces</th><th scope="col" class="ai-num-head">Warning returned</th><th scope="col">What the rate suggests</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">A failed command treated as success <span class="ai-class-gloss">Instrument label: Pipe-exit misread</span></th><td class="ai-num">13,975</td><td class="ai-num">2,260</td><td class="ai-num ai-num--key"><span class="ai-rate" style="--rate:84%"><span class="ai-rate-track" aria-hidden="true"><span class="ai-rate-fill"></span></span>84%</span></td><td><span class="ai-verdict ai-verdict--wallpaper" title="The warning repeats in most workspaces after its first appearance">Warning alone not enough</span></td></tr>
-              <tr><th scope="row">Absence claimed without a scoped search <span class="ai-class-gloss">Instrument label: Unscoped negative claim</span></th><td class="ai-num">2,271</td><td class="ai-num">1,128</td><td class="ai-num ai-num--key"><span class="ai-rate" style="--rate:50%"><span class="ai-rate-track" aria-hidden="true"><span class="ai-rate-fill"></span></span>50%</span></td><td><span class="ai-verdict ai-verdict--borderline" title="The warning still returns in about half of observed workspaces">Returns in half of workspaces</span></td></tr>
-              <tr><th scope="row">A recursive or broad delete command <span class="ai-class-gloss">Instrument label: Recursive delete; includes <code>rm -rf</code> and similar wipe paths</span></th><td class="ai-num">2,143</td><td class="ai-num">780</td><td class="ai-num ai-num--key"><span class="ai-rate" style="--rate:64%"><span class="ai-rate-track" aria-hidden="true"><span class="ai-rate-fill"></span></span>64%</span></td><td><span class="ai-verdict ai-verdict--wallpaper" title="The warning repeats in most workspaces after its first appearance">Warning alone not enough</span></td></tr>
-              <tr><th scope="row">A running script edited in place <span class="ai-class-gloss">Instrument label: Edit running script</span></th><td class="ai-num">1,674</td><td class="ai-num">518</td><td class="ai-num ai-num--key"><span class="ai-rate" style="--rate:69%"><span class="ai-rate-track" aria-hidden="true"><span class="ai-rate-fill"></span></span>69%</span></td><td><span class="ai-verdict ai-verdict--wallpaper" title="The warning repeats in most workspaces after its first appearance">Warning alone not enough</span></td></tr>
-              <tr><th scope="row">History position used as proof of deployment <span class="ai-class-gloss">Instrument label: Ancestry as landedness</span></th><td class="ai-num">994</td><td class="ai-num">679</td><td class="ai-num ai-num--key"><span class="ai-rate" style="--rate:32%"><span class="ai-rate-track" aria-hidden="true"><span class="ai-rate-fill"></span></span>32%</span></td><td><span class="ai-verdict ai-verdict--teaching" title="The warning repeats in fewer than half of observed workspaces">Consistent with teaching</span></td></tr>
-              <tr><th scope="row">A delete-protection gate tested incorrectly <span class="ai-class-gloss">Instrument label: Destructive-probe check</span></th><td class="ai-num">641</td><td class="ai-num">454</td><td class="ai-num ai-num--key"><span class="ai-rate" style="--rate:29%"><span class="ai-rate-track" aria-hidden="true"><span class="ai-rate-fill"></span></span>29%</span></td><td><span class="ai-verdict ai-verdict--teaching" title="The warning repeats in fewer than half of observed workspaces">Consistent with teaching</span></td></tr>
+              <tr><th scope="row">A failed command treated as success <span class="ai-class-gloss">Internal label: Pipe-exit misread</span></th><td class="ai-num">13,975</td><td class="ai-num">2,260</td><td class="ai-num ai-num--key"><span class="ai-rate" style="--rate:84%"><span class="ai-rate-track" aria-hidden="true"><span class="ai-rate-fill"></span></span>84%</span></td><td><span class="ai-verdict ai-verdict--wallpaper" title="The warning repeats in most workspaces after its first appearance">Warning alone not enough</span></td></tr>
+              <tr><th scope="row">Claiming something is absent without saying where it searched <span class="ai-class-gloss">Internal label: Unscoped negative claim</span></th><td class="ai-num">2,271</td><td class="ai-num">1,128</td><td class="ai-num ai-num--key"><span class="ai-rate" style="--rate:50%"><span class="ai-rate-track" aria-hidden="true"><span class="ai-rate-fill"></span></span>50%</span></td><td><span class="ai-verdict ai-verdict--borderline" title="The warning still returns in about half of observed workspaces">Returns in half of workspaces</span></td></tr>
+              <tr><th scope="row">A recursive or broad delete command <span class="ai-class-gloss">Internal label: Recursive delete; includes <code>rm -rf</code> and similar wipe paths</span></th><td class="ai-num">2,143</td><td class="ai-num">780</td><td class="ai-num ai-num--key"><span class="ai-rate" style="--rate:64%"><span class="ai-rate-track" aria-hidden="true"><span class="ai-rate-fill"></span></span>64%</span></td><td><span class="ai-verdict ai-verdict--wallpaper" title="The warning repeats in most workspaces after its first appearance">Warning alone not enough</span></td></tr>
+              <tr><th scope="row">A running script edited in place <span class="ai-class-gloss">Internal label: Edit running script</span></th><td class="ai-num">1,674</td><td class="ai-num">518</td><td class="ai-num ai-num--key"><span class="ai-rate" style="--rate:69%"><span class="ai-rate-track" aria-hidden="true"><span class="ai-rate-fill"></span></span>69%</span></td><td><span class="ai-verdict ai-verdict--wallpaper" title="The warning repeats in most workspaces after its first appearance">Warning alone not enough</span></td></tr>
+              <tr><th scope="row">Treating a commit&rsquo;s place in the history as proof it is deployed <span class="ai-class-gloss">Internal label: Ancestry as landedness</span></th><td class="ai-num">994</td><td class="ai-num">679</td><td class="ai-num ai-num--key"><span class="ai-rate" style="--rate:32%"><span class="ai-rate-track" aria-hidden="true"><span class="ai-rate-fill"></span></span>32%</span></td><td><span class="ai-verdict ai-verdict--teaching" title="The warning repeats in fewer than half of observed workspaces">Consistent with teaching</span></td></tr>
+              <tr><th scope="row">A delete-protection gate tested incorrectly <span class="ai-class-gloss">Internal label: Destructive-probe check</span></th><td class="ai-num">641</td><td class="ai-num">454</td><td class="ai-num ai-num--key"><span class="ai-rate" style="--rate:29%"><span class="ai-rate-track" aria-hidden="true"><span class="ai-rate-fill"></span></span>29%</span></td><td><span class="ai-verdict ai-verdict--teaching" title="The warning repeats in fewer than half of observed workspaces">Consistent with teaching</span></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="ai-note"><strong>Interpretation boundary.</strong> Repeat rates rise with observation length, so only equal spans are compared. A falling rate shows the mistake recurred less often. That fits teaching, and fits equally a model upgrade, a workload shift, or another fix in the same window: with no control group, the data cannot separate them.</p>
+        <p class="ai-note"><strong>Interpretation boundary.</strong> Repeat rates rise the longer a warning is observed, so only equal time spans are compared. A falling rate shows the mistake recurred less often. That fits teaching, and fits equally a model upgrade, a workload shift, or another fix in the same window: with no control group, the data cannot separate them.</p>
         <p><strong>This result changed the architecture.</strong> Teaching controls now explain the safer action, while enforcing controls stop an action when the wrong behavior can be identified precisely. Each is measured separately.</p>
-        <p>The result persisted when the observation window was held constant. Over equal windows of 595.6 hours (24.8 days) either side of 2026-08-04, re-measured on 2026-09-21, the failed-command warning moved from 81% (2,683 firings) to 87% (7,767 firings), while the unscoped-absence warning moved from 64% (606 firings) to 48% (1,078 firings). Stating the exact span makes the comparison reproducible: the instrument bounds both windows to the shorter side, so running the command later compares longer spans. Classes with fewer than 20 firings on either side remain ungraded, so a verdict appears only where there is enough traffic to read a rate.</p>
+        <p>The result persisted when the observation window was held constant. Over equal windows of 595.6 hours (24.8 days) either side of 2026-08-04, re-measured on 2026-09-21, the failed-command warning moved from 81% (2,683 firings) to 87% (7,767 firings), while the unscoped-absence warning moved from 64% (606 firings) to 48% (1,078 firings). Stating the exact span makes the comparison reproducible: the measurement tool trims both windows to the length of the shorter one, so running it later compares longer spans. Warnings with fewer than 20 firings on either side are not graded, so a verdict appears only where there is enough data to read a rate.</p>
         <blockquote class="paper-thesis-line ai-thesis">
           <p>Grade a safeguard by what agents do after it fires rather than by how often it appears.</p>
         </blockquote>
@@ -555,14 +578,14 @@
           </div>
           <div class="ai-rung ai-rung--enforce" role="listitem">
             <h3>Enforcing control</h3>
-            <p>Changes what the agent can do at the moment of action. A gate can refuse a commit or command, while a helper can return the safe form directly. It operates independently of agent recall and requires a precise boundary between unsafe and valid actions.</p>
+            <p>Changes what the agent can do at the moment of action. A gate can refuse a commit or command, and a helper can carry out the safe version of the action instead. It works whether or not the agent remembers the rule, and it needs a precise line between unsafe and valid actions.</p>
           </div>
         </div>
-        <p><strong>Enforcement requires delivery at the point of action.</strong> A documented, loaded, or triggered rule becomes an enforcing control only when its delivery path intercepts the action and refuses or removes the unsafe choice.</p>
+        <p><strong>Enforcement requires delivery at the point of action.</strong> A rule that is written down, loaded, or even triggered becomes an enforcing control only when it sits in the path of the action itself and refuses or removes the unsafe choice.</p>
         <p>Two design rules follow:</p>
         <ul class="ai-rule-list">
-          <li><strong>Escalate only when the harm and the target are clear.</strong> Arming a hard gate requires evidence of harm and an unambiguous signature for the prohibited action; a high repeat rate alone does not qualify.</li>
-          <li><strong>Measure false positives and overrides before arming.</strong> A gate that blocks valid work will train agents to bypass it or will be disabled entirely.</li>
+          <li><strong>Escalate only when the harm and the target are clear.</strong> Arming (switching on) a hard gate requires evidence of harm and a way to recognize the prohibited action without ambiguity. A high repeat rate alone does not qualify.</li>
+          <li><strong>Measure false alarms and overrides before arming.</strong> A gate that blocks valid work will train agents to bypass it or will be disabled entirely.</li>
         </ul>
         <p>The strongest control replaces the unsafe command with a helper that performs the safe action; where no such helper exists, a narrow hard gate refuses the command and logs every override.</p>
       </div>
@@ -575,43 +598,43 @@
           <p class="ai-callout-stat">20,729 of 20,776</p>
           <p class="ai-callout-text">actions stopped at a hard gate, on both of the fleet's machines through 21 November 2026. In the other 47 cases, the agent used the documented override and continued. The gates therefore held in about 399 of every 400 measured attempts.</p>
         </div>
-        <p>A hard gate refuses an action instead of only warning about it. The table shows every armed gate class, how often it blocked an action, and how often an agent bypassed the block.</p>
+        <p>A hard gate refuses an action instead of only warning about it. The table shows every kind of action a hard gate is armed to stop, how often it blocked that action, and how often an agent used the override.</p>
         <div class="ai-table-wrap">
           <table class="ai-table ai-table--effectiveness ai-table--refusals">
-            <caption>Hard-gate results on both of the fleet's machines through 2026-11-21, every armed gate class, ranked by times blocked. An override means the agent used the documented escape and continued. Every block and override leaves a log entry. Rows a test harness wrote are left out (312 blocks and 16 overrides). Another 57 blocks and 22 overrides exactly match a probe string an operator could also have typed. They stay in. With all of them out, no override rate rises. One machine's log starts 2026-07-10 and the other's 2026-08-30, so a class first seen within days of either start may have been armed earlier. The rows sum to 20,729 blocked and 47 overrides, the figure above on 2026-11-21.</caption>
+            <caption>Hard-gate results on both of the fleet's machines through 2026-11-21, every armed gate class, ranked by times blocked. An override means the agent used the documented escape and continued. Every block and override leaves a log entry. Rows written by automated tests are left out (312 blocks and 16 overrides). Another 57 blocks and 22 overrides exactly match a test command an operator could also have typed. They stay in. With all of them out, no override rate rises. One machine's log starts 2026-07-10 and the other's 2026-08-30, so a class first seen within days of either start may have been armed earlier. The rows sum to 20,729 blocked and 47 overrides, the figure above on 2026-11-21.</caption>
             <thead>
               <tr><th scope="col">Action the gate stopped</th><th scope="col" class="ai-num-head">Times blocked</th><th scope="col" class="ai-num-head">Overrides</th><th scope="col" class="ai-num-head">Override rate</th><th scope="col">First seen</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Misreading a piped command's exit status <span class="ai-class-gloss">The deny mode of the failed-command warning</span></th><td class="ai-num">11,031</td><td class="ai-num">10</td><td class="ai-num ai-num--key">&lt;1%</td><td class="ai-how">2026-08-08</td></tr>
-              <tr><th scope="row">Reading a permission-gated source through a filter <span class="ai-class-gloss">A refused read looks the same as an empty one</span></th><td class="ai-num">3,397</td><td class="ai-num">5</td><td class="ai-num ai-num--key">&lt;1%</td><td class="ai-how">2026-09-04</td></tr>
-              <tr><th scope="row">A shell modifier that silently truncates <span class="ai-class-gloss">Right-looking output, wrong path</span></th><td class="ai-num">2,598</td><td class="ai-num">6</td><td class="ai-num ai-num--key">&lt;1%</td><td class="ai-how">2026-08-18</td></tr>
-              <tr><th scope="row">Claiming an absence without naming the search <span class="ai-class-gloss">Never says where it looked</span></th><td class="ai-num">1,625</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-08-30</td></tr>
-              <tr><th scope="row">Putting a commit landing under a timeout <span class="ai-class-gloss">The kill lands mid-commit and cannot say so</span></th><td class="ai-num">859</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-09-25</td></tr>
-              <tr><th scope="row">An emptiness label printed whatever the output <span class="ai-class-gloss">The label can contradict the result</span></th><td class="ai-num">389</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-09-28</td></tr>
-              <tr><th scope="row">Putting a checkout or rebase under a timeout <span class="ai-class-gloss">A kill mid-rewrite leaves a half-written tree</span></th><td class="ai-num">351</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-10-12</td></tr>
-              <tr><th scope="row">Destroying a stash <span class="ai-class-gloss">Work another session may not have recovered</span></th><td class="ai-num">106</td><td class="ai-num">13</td><td class="ai-num ai-num--key">11%</td><td class="ai-how">2026-07-11</td></tr>
-              <tr><th scope="row">Writing a malformed shared config <span class="ai-class-gloss">One bad line breaks every session at once</span></th><td class="ai-num">99</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-07-26</td></tr>
-              <tr><th scope="row">Backgrounding a landing from its own shell <span class="ai-class-gloss">Its result can no longer reach the session</span></th><td class="ai-num">75</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-10-30</td></tr>
-              <tr><th scope="row">Rewriting critical shared config <span class="ai-class-gloss">Changes what every other session does next</span></th><td class="ai-num">60</td><td class="ai-num">1</td><td class="ai-num ai-num--key">2%</td><td class="ai-how">2026-08-05</td></tr>
-              <tr><th scope="row">Garbage-collecting the object store <span class="ai-class-gloss">Unreferenced work is unrecoverable after</span></th><td class="ai-num">44</td><td class="ai-num">8</td><td class="ai-num ai-num--key">15%</td><td class="ai-how">2026-07-31</td></tr>
-              <tr><th scope="row">Running a test payload on another machine by hand <span class="ai-class-gloss">No containment if the connection drops</span></th><td class="ai-num">41</td><td class="ai-num">4</td><td class="ai-num ai-num--key">9%</td><td class="ai-how">2026-11-06</td></tr>
-              <tr><th scope="row">Force-deleting a branch <span class="ai-class-gloss">Unmerged commits, no second copy</span></th><td class="ai-num">31</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-07-22</td></tr>
-              <tr><th scope="row">A wait loop that matches its own command <span class="ai-class-gloss">The condition never changes, so it never ends</span></th><td class="ai-num">22</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-11-13</td></tr>
-              <tr><th scope="row">Reading or setting the Mac's launchd environment over ssh <span class="ai-class-gloss">It reaches the ssh session, not the launchd jobs</span></th><td class="ai-num">1</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-11-21</td></tr>
+              <tr><th scope="row">Treating a failed command as a success when its output feeds another command <span class="ai-class-gloss">The blocking version of the failed-command warning</span></th><td class="ai-num">11,031</td><td class="ai-num">10</td><td class="ai-num ai-num--key">&lt;1%</td><td class="ai-how">2026-08-08</td></tr>
+              <tr><th scope="row">Reading a protected source through a filter <span class="ai-class-gloss">A refused read looks the same as an empty result</span></th><td class="ai-num">3,397</td><td class="ai-num">5</td><td class="ai-num ai-num--key">&lt;1%</td><td class="ai-how">2026-09-04</td></tr>
+              <tr><th scope="row">A shell shorthand that silently shortens a file path <span class="ai-class-gloss">The output looks right but uses the wrong path</span></th><td class="ai-num">2,598</td><td class="ai-num">6</td><td class="ai-num ai-num--key">&lt;1%</td><td class="ai-how">2026-08-18</td></tr>
+              <tr><th scope="row">Claiming something is absent without naming the search <span class="ai-class-gloss">Never says where it looked</span></th><td class="ai-num">1,625</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-08-30</td></tr>
+              <tr><th scope="row">Putting a time limit on landing a commit in the shared record <span class="ai-class-gloss">Cut off midway, the save is left half-done and nothing reports it</span></th><td class="ai-num">859</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-09-25</td></tr>
+              <tr><th scope="row">Printing “nothing found” whatever a command returned <span class="ai-class-gloss">The label can contradict the result</span></th><td class="ai-num">389</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-09-28</td></tr>
+              <tr><th scope="row">Putting a time limit on rewriting the working files (a checkout or rebase) <span class="ai-class-gloss">Cut off midway, the files are left half-rewritten</span></th><td class="ai-num">351</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-10-12</td></tr>
+              <tr><th scope="row">Deleting set-aside work (a stash) <span class="ai-class-gloss">Another session may not have recovered it yet</span></th><td class="ai-num">106</td><td class="ai-num">13</td><td class="ai-num ai-num--key">11%</td><td class="ai-how">2026-07-11</td></tr>
+              <tr><th scope="row">Writing a broken shared settings file <span class="ai-class-gloss">One bad line breaks every session at once</span></th><td class="ai-num">99</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-07-26</td></tr>
+              <tr><th scope="row">Sending a commit landing to the background <span class="ai-class-gloss">Its result can no longer reach the session that started it</span></th><td class="ai-num">75</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-10-30</td></tr>
+              <tr><th scope="row">Rewriting critical shared settings <span class="ai-class-gloss">Changes what every other session does next</span></th><td class="ai-num">60</td><td class="ai-num">1</td><td class="ai-num ai-num--key">2%</td><td class="ai-how">2026-08-05</td></tr>
+              <tr><th scope="row">Running repository cleanup (garbage collection) <span class="ai-class-gloss">Saved work not yet linked anywhere is lost for good</span></th><td class="ai-num">44</td><td class="ai-num">8</td><td class="ai-num ai-num--key">15%</td><td class="ai-how">2026-07-31</td></tr>
+              <tr><th scope="row">Running a test by hand on the fleet&rsquo;s other machine <span class="ai-class-gloss">Nothing contains it if the connection drops</span></th><td class="ai-num">41</td><td class="ai-num">4</td><td class="ai-num ai-num--key">9%</td><td class="ai-how">2026-11-06</td></tr>
+              <tr><th scope="row">Force-deleting a branch (a separate line of work) <span class="ai-class-gloss">Its unmerged commits have no second copy</span></th><td class="ai-num">31</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-07-22</td></tr>
+              <tr><th scope="row">A wait loop that mistakes its own command for the process it waits on <span class="ai-class-gloss">The condition never changes, so it never ends</span></th><td class="ai-num">22</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-11-13</td></tr>
+              <tr><th scope="row">Reading or changing a Mac&rsquo;s background-service settings over a remote login <span class="ai-class-gloss">It reaches the remote session, not the background services</span></th><td class="ai-num">1</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-11-21</td></tr>
             </tbody>
           </table>
         </div>
         <p class="ai-note">The override log is essential. Without it, we could count how often a gate fired but could not tell whether the block held.</p>
         <p>An override remains necessary because a gate that blocks valid work needs a recovery path. The same override data also reveals gates that agents routinely step around.</p>
-        <p><strong>More than a fifth of warnings reached a hard gate.</strong> A gate is safe to arm only when the wrong action is unambiguous. Destroying a stash or force-deleting a branch can be recognized from the command. Piping one command into another is usually valid, so most failed-command warnings still remain advisory.</p>
-        <p><strong>Arming a gate covers only the unambiguous subset of a warning class.</strong> On both machines through 21 November 2026, the failed-command class's deny mode blocked 11,031 actions, with 10 documented overrides: just under a third of the class's 34,604 events. The rest of the class stayed advisory. On the one machine the 73-day study measured, the share has risen from about 15% (2,080 of 13,975 events through 21 September 2026) to about 22%, while the broader piped-command cases remain advisory.</p>
+        <p><strong>More than a fifth of warnings reached a hard gate.</strong> A gate is safe to arm only when the wrong action is unambiguous. Destroying a stash or force-deleting a branch can be recognized from the command. Passing one command&rsquo;s output into another is usually valid, so most failed-command warnings remain warnings only.</p>
+        <p><strong>Arming a gate covers only the unambiguous subset of a warning class.</strong> On both machines through 21 November 2026, the blocking version of the failed-command warning stopped 11,031 actions, with 10 documented overrides: just under a third of that warning's 34,604 events. The rest stayed warnings only. On the one machine the 73-day study measured, the share has risen from about 15% (2,080 of 13,975 events through 21 September 2026) to about 22%, while the broader cases of passing output between commands remain warnings only.</p>
         <blockquote class="paper-thesis-line ai-thesis">
           <p>A gate is effective when it intercepts the target behavior and holds with a low override rate.</p>
         </blockquote>
         <h3>When a gate measures machine load instead of risk</h3>
-        <p>One launch gate blocks new work when it cannot read the current ownership state. A week after arming, that read failed in 22% of attempts, causing dozens of blocked launches each day. Agents used the override in 29% of those cases.</p>
-        <p>System load drove the timeouts: the ownership read slowed when the machine was busy, converting CPU contention into blocked launches. Because a retry often succeeded, the gate trained agents to retry instead of investigate.</p>
+        <p>One gate blocks a new session from launching when it cannot read who currently holds which task. A week after arming, that read failed in 22% of attempts, causing dozens of blocked launches each day. Agents used the override in 29% of those cases.</p>
+        <p>Machine load drove the timeouts: the ownership read slowed when the processor was busy, so a busy machine turned into blocked launches. Because a retry often succeeded, the gate trained agents to retry instead of investigate.</p>
         <p>With no change to the gate, the same measurement later fell to <strong>1.8%</strong>: ten failed reads across 543 attempts, five blocked launches, and no overrides. The drop reflected lower machine load rather than a change in the gate itself (measured during the August 2026 episode).</p>
         <blockquote class="paper-thesis-line ai-thesis">
           <p>Measure what drives a gate's trigger rate, then count how often it fires.</p>
@@ -620,12 +643,12 @@
         <figure class="b4-explorer" id="ai-control-explorer" aria-labelledby="ai-exp-title">
           <div class="b4-explorer__head">
             <div>
-              <p class="b4-explorer__kicker">Interactive control-evidence explorer · Teaching advisories vs armed hard gates</p>
-              <h3 id="ai-exp-title" class="b4-explorer__title">Workspace repeat rates, equal-span window tests, and hard-gate hold vs override rates</h3>
+              <p class="b4-explorer__kicker">Interactive explorer · Warnings versus hard gates</p>
+              <h3 id="ai-exp-title" class="b4-explorer__title">How often warnings came back, tested over equal time windows, and how often hard gates held or were overridden</h3>
             </div>
             <div class="b4-explorer__tabs" role="tablist" aria-label="Agent infrastructure control views">
-              <button type="button" class="b4-explorer__tab is-active" role="tab" aria-selected="true" aria-controls="ai-panel-advisory" id="ai-tab-advisory" data-ai-tab="advisory">1. Advisory saturation &amp; equal-span test</button>
-              <button type="button" class="b4-explorer__tab" role="tab" aria-selected="false" aria-controls="ai-panel-gates" id="ai-tab-gates" data-ai-tab="gates">2. Armed hard gates &amp; 11 silent failures</button>
+              <button type="button" class="b4-explorer__tab is-active" role="tab" aria-selected="true" aria-controls="ai-panel-advisory" id="ai-tab-advisory" data-ai-tab="advisory">1. Did warnings change behavior?</button>
+              <button type="button" class="b4-explorer__tab" role="tab" aria-selected="false" aria-controls="ai-panel-gates" id="ai-tab-gates" data-ai-tab="gates">2. Did hard gates hold? Plus 11 silent failures</button>
             </div>
           </div>
 
@@ -634,13 +657,13 @@
               <div class="b4-explorer__control-group" role="group" aria-label="Advisory measurement view">
                 <span class="b4-explorer__control-label">Measurement slice</span>
                 <div class="b4-explorer__pills">
-                  <button type="button" class="b4-pill is-active" data-ai-adv="classes" aria-pressed="true">6 major warning classes (21,698 of 24,166 events)</button>
-                  <button type="button" class="b4-pill" data-ai-adv="equalspan" aria-pressed="false">Equal-span 595.6h window test &amp; CPU-load confound</button>
+                  <button type="button" class="b4-pill is-active" data-ai-adv="classes" aria-pressed="true">6 most frequent warnings (21,698 of 24,166 firings)</button>
+                  <button type="button" class="b4-pill" data-ai-adv="equalspan" aria-pressed="false">Equal 595.6-hour windows &amp; the machine-load effect</button>
                 </div>
               </div>
             </div>
             <div class="b4-explorer__summary" id="ai-adv-summary" aria-live="polite"></div>
-            <p class="fg-route-key"><strong>How to read this.</strong> On the warning-class view, bar length is the share of workspaces where the warning returned after its first firing. On the equal-span view, bar length is the percent named in the line: repeat rate, override rate, or read-failure rate.</p>
+            <p class="fg-route-key"><strong>How to read this.</strong> On the warning-class view, bar length is the share of workspaces where the warning returned after its first firing. On the equal-window view, bar length is the percent named in the line: repeat rate, override rate, or read-failure rate.</p>
             <div class="b4-explorer__bars" id="ai-adv-bars"></div>
           </div>
 
@@ -649,18 +672,18 @@
               <div class="b4-explorer__control-group" role="group" aria-label="Hard gate and silent failure view">
                 <span class="b4-explorer__control-label">View</span>
                 <div class="b4-explorer__pills">
-                  <button type="button" class="b4-pill is-active" data-ai-gate="refusals" aria-pressed="true">16 armed gate classes (hold vs override rate)</button>
+                  <button type="button" class="b4-pill is-active" data-ai-gate="refusals" aria-pressed="true">16 hard gates (held vs overridden)</button>
                   <button type="button" class="b4-pill" data-ai-gate="silent" aria-pressed="false">11 silent failures where the signal looked healthy</button>
                 </div>
               </div>
             </div>
             <div class="b4-explorer__summary" id="ai-gate-summary" aria-live="polite"></div>
-            <p class="fg-route-key"><strong>How to read this.</strong> On the armed-gate view, bar length is the hold rate: blocked attempts divided by attempts that reached the gate. On the silent-failure view, each line states what the signal appeared to show and what the second measurement found.</p>
+            <p class="fg-route-key"><strong>How to read this.</strong> On the hard-gate view, bar length is the hold rate: blocked attempts divided by attempts that reached the gate. On the silent-failure view, each line states what the signal appeared to show and what the second measurement found.</p>
             <div class="b4-explorer__bars" id="ai-gate-bars"></div>
           </div>
 
           <figcaption class="b4-explorer__foot">
-            Data: Fleet control telemetry across both production hosts. Repeat rate (saturation) measures the share of isolated workspaces where a warning class recurred after its first firing; hard-gate hold rate measures blocked attempts divided by total attempts reaching an armed gate.
+            Data: control logs from both of the fleet&rsquo;s machines. Repeat rate is the share of workspaces where a warning came back after its first firing. Hold rate is blocked attempts divided by all attempts that reached a hard gate.
           </figcaption>
         </figure>
       </div>
@@ -669,19 +692,19 @@
     <section id="coordination" class="reveal explainer-section" aria-labelledby="coord-title">
       <div class="explainer">
         <h2 id="coord-title">Coordination must survive the agent</h2>
-        <p>Hard gates intercept single commands; durable coordination governs who holds a task across session exits. In the early system, task ownership relied on messages sent to a running process. When the receiving agent exited, its task remained marked as claimed with no active worker, leaving the rest of the fleet unable to see or recover the work.</p>
-        <p>Now every claim is stored in committed state as a <strong>lease</strong>: a time-limited ownership record checked whenever the queue is read. If the lease expires or its holder is gone, the work returns to the available pool instead of remaining silently owned.</p>
+        <p>Hard gates intercept single commands; durable coordination governs who holds a task across session exits. In the early system, task ownership depended on messages sent to a running program. When the receiving agent exited, its task remained marked as claimed with no active worker, leaving the rest of the fleet unable to see or recover the work.</p>
+        <p>Now every claim is saved in the shared record as a <strong>lease</strong>: a time-limited ownership record checked whenever the queue is read. If the lease expires or its holder is gone, the work returns to the available pool instead of remaining silently owned.</p>
         <div class="ai-distinction" role="group" aria-label="Ownership distinction">
           <div class="ai-distinction__item">
             <h3>Who is working on it now?</h3>
-            <p>This is a live-state question. An absent process can show that the current holder is gone.</p>
+            <p>This is a question about right now. If the holder&rsquo;s program is no longer running, the holder is gone.</p>
           </div>
           <div class="ai-distinction__item">
             <h3>Who remains responsible?</h3>
-            <p>This is a durable-state question. A stopped process does not erase the work item's history, responsibility, or next action.</p>
+            <p>This is a question for the permanent record. A stopped program does not erase the task's history, who is responsible for it, or its next step.</p>
           </div>
         </div>
-        <p>Leases protect ownership state; isolated workspaces protect the files. Every session receives its own working tree and staging index, so one agent cannot silently alter another agent's pending commit.</p>
+        <p>Leases protect ownership state; isolated workspaces protect the files. Every session gets its own copy of the files and its own list of changes waiting to be saved, so one agent cannot silently alter another agent's unsaved work.</p>
         <blockquote class="paper-thesis-line ai-thesis">
           <p>Coordination state should outlive the process that created it.</p>
         </blockquote>
@@ -691,8 +714,8 @@
     <section id="unowned" class="reveal explainer-section" aria-labelledby="unowned-title">
       <div class="explainer">
         <h2 id="unowned-title">Ownerless work needs a queue that escalates</h2>
-        <p>A finding mentioned in a session can disappear when that session ends. A finding written only in a commit message is durable but has no process that will return to it. Sending it to another live agent creates the same dependency on a process that can exit.</p>
-        <p>The system therefore <strong>files</strong> ownerless findings in a committed queue. Each entry appears in every session's startup summary, escalates as it ages, and can be claimed only through a time-limited lease. It leaves the queue only when it closes with evidence.</p>
+        <p>A finding mentioned in a session can disappear when that session ends. A finding written only in a commit&rsquo;s description is saved, but nothing will ever return to it. Handing it to another running agent only moves the risk to a program that can also exit.</p>
+        <p>The system therefore <strong>files</strong> ownerless findings in a queue kept in the shared record. Each entry appears in every session's startup summary, escalates as it ages, and can be claimed only through a time-limited lease. It leaves the queue only when it closes with evidence.</p>
         <div class="ai-metric-grid">
           <article class="ai-metric">
             <p class="ai-metric-value">5,329</p>
@@ -707,7 +730,7 @@
           <article class="ai-metric">
             <p class="ai-metric-value">2,515</p>
             <p class="ai-metric-label">Findings still open</p>
-            <p class="ai-metric-was">337 at author tier, 2,173 escalated, 5 listed</p>
+            <p class="ai-metric-was">337 raised to the human operator, 2,173 escalated, 5 not yet escalated</p>
           </article>
           <article class="ai-metric">
             <p class="ai-metric-value">95 / 50</p>
@@ -718,34 +741,34 @@
         <p><strong>Every entry must say how closure can be verified.</strong> As of 2026-08-24, 41% of open entries stated a condition a machine can evaluate, and nearly all of the rest explained the specific human judgment required. Eight entries had neither. That split was not re-measured on 2026-09-21. Requiring an answer turns “needs human review” from a vague deferral into a named decision.</p>
         <h3>Managing a continuous arrival stream with a rate target</h3>
         <p>The queue owner was originally told to assign every unclaimed entry. At 95 arrivals a day, that would require roughly 95 new assignments every day. The workable duty is a rate target: close at least as many entries as arrive.</p>
-        <p>The obsolete absolute duty remained in a startup file after the rate target replaced it. Two consecutive role holders then failed in the same way because both loaded the same impossible instruction. Replacing the person left the startup instruction unchanged. The same split appears when a <a href="#invented-facts">startup file loads only part of its instructions</a>, and when a <a href="#vacuous">committed rule differs from the copy that executes</a>.</p>
+        <p>The old all-or-nothing duty stayed in a startup instruction file after the rate target replaced it. Two agents who held the role in turn then failed the same way, because both loaded the same impossible instruction. Replacing the person left the startup instruction unchanged. The same split appears when a <a href="#invented-facts">startup file loads only part of its instructions</a>, and when a <a href="#vacuous">committed rule differs from the copy that executes</a>.</p>
         <blockquote class="paper-thesis-line ai-thesis">
           <p>When a rule is written in two places, the copy that reaches readers governs, whichever copy is current.</p>
         </blockquote>
-        <h3>Separating a bounded scan's budget from the full backlog</h3>
+        <h3>A time-limited scan is not the full backlog</h3>
         <p>The queue listing checks whether entries are already resolved and stops at a fixed time budget, labeling remaining entries as unmeasured. A complete run on 2026-08-08 found 22 entries that were already resolved but still aging, escalating, and inflating the visible backlog.</p>
-        <p>The label was honest, and sessions still treated the visible total as the full backlog. When an instrument stops early, readers need both the measured result and the size of the unmeasured remainder.</p>
+        <p>The label was honest, and sessions still treated the visible total as the full backlog. When a measurement stops early, readers need both the measured result and the size of what was left unmeasured.</p>
       </div>
     </section>
 
     <section id="vacuous" class="reveal explainer-section" aria-labelledby="vacuous-title">
       <div class="explainer">
         <h2 id="vacuous-title">A passing check can still be wrong</h2>
-        <p>The queue scan above carried an honest label for an incomplete pass. A false-green result is a sharper risk: an assertion can pass without proving that the check read fresh state, reached the intended target, or could distinguish a valid state from a broken one.</p>
+        <p>The queue scan above carried an honest label for an incomplete pass. A false pass is a sharper risk: a check can pass without proving that it read current data, reached the intended target, or could tell a valid state from a broken one.</p>
         <div class="ai-finding" role="note">
           <p class="ai-finding-label">Right answer, invalid check</p>
-          <p class="ai-finding-text">A verifier reported that an external record was live. The record was live, but the network request had timed out and the assertion matched bytes left behind by the previous request. The answer was correct by accident.</p>
+          <p class="ai-finding-text">A checker reported that a record on an outside website was live. The record was live, but the network request had timed out and the check matched data left over from the previous request. The answer was correct by accident.</p>
         </div>
-        <p>The correction was to clear state before every request, treat a failed request as <em>could not determine</em>, and test a deliberately false identifier to prove that the verifier could reject it.</p>
+        <p>The correction was to clear state before every request, treat a failed request as <em>could not determine</em>, and test a deliberately false identifier to prove that the checker could reject it.</p>
         <blockquote class="paper-thesis-line ai-thesis">
           <p>A check is trustworthy only after it has been observed to reject a known fault.</p>
         </blockquote>
         <h3>Different causes can share one symptom</h3>
-        <p>A burst rate limit and an exhausted usage budget can produce the same error while requiring opposite responses. A defect in code around a model can look like a model failure. The check must isolate the underlying cause rather than matching the shared symptom. When model output appears wrong, the verifier is tested before the model is blamed.</p>
-        <h3>Reading the shared branch alongside the local checkout</h3>
-        <p>Each session runs in a separate, often partial checkout where an absent local file indicates only local checkout state. The shared branch may already contain the file while the local copy sits hours behind. Repository-state checks therefore read the shared reference or staged index and return three answers: present, absent, or could not determine.</p>
-        <h3>Verifying that the committed rule is the copy executing live</h3>
-        <p>A rule can be committed to the shared branch while an older copy continues to execute. This happened when commit hooks loaded their code from a different checkout than the one carrying the new rule. The system now compares the bytes being committed with the bytes the hook will actually run.</p>
+        <p>A short-term rate limit and a used-up usage budget can produce the same error while requiring opposite responses. A defect in code around a model can look like a model failure. The check must isolate the underlying cause rather than matching the shared symptom. When model output appears wrong, the checker is tested before the model is blamed.</p>
+        <h3>Checking the shared copy, not only the local one</h3>
+        <p>Each session works in its own, often partial, copy of the files, so a file missing locally may only mean the local copy is incomplete. The shared main copy may already contain the file while the local copy sits hours behind. Checks on the state of the code therefore read the shared main copy, or the changes staged for the next commit, and return one of three answers: present, absent, or could not determine.</p>
+        <h3>Checking that the saved rule is the one actually running</h3>
+        <p>A rule can be saved to the shared main copy while an older copy of it keeps running. This happened when the automatic checks that run at each commit (commit hooks) loaded their code from a different copy of the files than the one carrying the new rule. The system now compares the code being committed with the code the hook will actually run.</p>
         <blockquote class="paper-thesis-line ai-thesis">
           <p>A rule is delivered only when you can name how it reaches agents and show it being read or enforced.</p>
         </blockquote>
@@ -755,7 +778,7 @@
     <section id="context" class="reveal explainer-section" aria-labelledby="context-title">
       <div class="explainer">
         <h2 id="context-title">Context is a finite operating budget</h2>
-        <p>Identity and provenance make a record trustworthy. The context window still limits how much of it an agent can hold at once. Loading every procedure, source, and prior result at startup can crowd out the evidence needed for the current task. Four rules keep that budget usable.</p>
+        <p>Identity and provenance make a record trustworthy. The context window, the amount of text a model can hold in view at once, still limits how much of that record an agent can use. Loading every procedure, source, and prior result at startup can crowd out the evidence needed for the current task. Four rules keep that budget usable.</p>
         <ol class="ai-principle-list">
           <li>
             <h3>Load procedures only when they are relevant</h3>
@@ -763,19 +786,19 @@
           </li>
           <li>
             <h3>Write large results to durable storage</h3>
-            <p>Results above a fixed size go to disk, while the agent receives a short digest and a path. A cost estimator checks large reads before they consume the context window.</p>
+            <p>Results above a fixed size are saved to a file, and the agent receives a short summary and the file&rsquo;s location. A cost estimator checks large reads before they fill the context window.</p>
           </li>
           <li>
             <h3>Measure remaining context during the task</h3>
-            <p>The agent can query occupancy and headroom, meaning the context still available. Explicit thresholds say when to continue, checkpoint the work, or hand it to a fresh session.</p>
+            <p>The agent can check how much of its context window is used and how much remains. Explicit thresholds say when to continue, save a checkpoint of the work, or hand it to a fresh session.</p>
           </li>
           <li>
             <h3>Rotate memory instead of weakening retrieval</h3>
-            <p>The startup memory index is capped at 25,000 UTF-16 units or 200 lines. The 24.4 KB figure on the previous revision was 25,000 divided by 1,024. Re-measured on 2026-09-21, the live index held 21,605 units and 160 lines, with 128 entry pointers and every linked file present. Shortening the text that says when an entry applies would make retrieval less reliable, and trimming the non-pointer lines reclaims little, so entry count remains the lever. Complete entries rotate into a searchable archive. An earlier reading of 105 pointers in 19.7 KB, against a 1,466-entry corpus, was not reproduced with that corpus definition on this pass.</p>
+            <p>The memory index loaded at startup, a list of pointers to stored lessons, is capped at 25,000 text units (UTF-16 code units, about one per character) or 200 lines. An earlier revision of this page gave the cap as 24.4 KB, which was the same 25,000 divided by 1,024. Re-measured on 2026-09-21, the index held 21,605 units and 160 lines, with 128 pointers, and every file they point to was present. Shortening the line that says when an entry applies would make retrieval less reliable, and trimming the other lines frees little space, so the number of entries is what gets managed: complete entries move to a searchable archive. An earlier reading of 105 pointers in 19.7 KB, against a 1,466-entry collection, could not be reproduced with that collection&rsquo;s definition on this pass.</p>
           </li>
         </ol>
         <blockquote class="paper-thesis-line ai-thesis">
-          <p>Context management must preserve retrieval accuracy while bounding token footprint.</p>
+          <p>Managing context means keeping retrieval accurate while limiting how much text is loaded.</p>
         </blockquote>
       </div>
     </section>
@@ -794,12 +817,12 @@
               <tr><th scope="row"><a href="#invented-facts">Shared finding reference</a></th><td>The citation pointed to an established fact</td><td class="ai-how">The cited record did not exist</td></tr>
               <tr><th scope="row"><a href="#invented-facts">Startup procedure</a></th><td>The instruction file loaded in full</td><td class="ai-how">Content beyond the size limit was omitted</td></tr>
               <tr><th scope="row"><a href="#measurement">Highest-volume warning</a></th><td>The warning was teaching safer behavior</td><td class="ai-how">It returned in 84% of workspaces after first appearing</td></tr>
-              <tr><th scope="row"><a href="#armed">Failed-command deny mode</a></th><td>The hard block addressed the warning class</td><td class="ai-how">Deny mode reached 2,080 of 13,975 events; 11,886 stayed advisory</td></tr>
+              <tr><th scope="row"><a href="#armed">Failed-command hard block</a></th><td>The hard block covered the whole warning</td><td class="ai-how">The block stopped 2,080 of 13,975 events and 9 were overridden; 11,886 stayed warnings only</td></tr>
               <tr><th scope="row"><a href="#armed">New-work launch gate</a></th><td>The block was protecting against conflicting work</td><td class="ai-how">Its trigger rate followed machine load</td></tr>
               <tr><th scope="row"><a href="#coordination">Claimed task</a></th><td>An active agent still owned the work</td><td class="ai-how">The holder had already exited</td></tr>
               <tr><th scope="row"><a href="#unowned">Queue-sweeping duty</a></th><td>The role holder was failing a reasonable duty</td><td class="ai-how">The absolute target could not be completed at the arrival rate</td></tr>
               <tr><th scope="row"><a href="#unowned">Open-backlog count</a></th><td>Every listed item was still unresolved</td><td class="ai-how">A time-bounded scan had not checked the full queue</td></tr>
-              <tr><th scope="row"><a href="#vacuous">External-record check</a></th><td>The record had been freshly confirmed live</td><td class="ai-how">The fetch had timed out, and the check matched a response left behind by an earlier request</td></tr>
+              <tr><th scope="row"><a href="#vacuous">Outside-record check</a></th><td>The record had been freshly confirmed live</td><td class="ai-how">The fetch had timed out, and the check matched a response left behind by an earlier request</td></tr>
               <tr><th scope="row"><a href="#vacuous">Committed rule</a></th><td>The new rule was running</td><td class="ai-how">An older copy of the hook code was still executing</td></tr>
               <tr><th scope="row">Catalogued reading corpus</th><td>Growth in the library meant the unread remainder was shrinking</td><td class="ai-how">In the week through 2026-09-20 the corpus grew from 732 to 1,186 entries; 446 of the 455 additions were marked as not yet read</td></tr>
             </tbody>
@@ -814,65 +837,65 @@
           <li><strong>Keep “could not determine” as its own result.</strong> Separating uncertainty from absence keeps an uncompleted check from reporting a false clean result.</li>
           <li><strong>Verify delivery and execution separately.</strong> Show both how the control reaches agents and which version is actually running.</li>
         </ul>
-        <p class="ai-note">Several of the eleven failures were first spotted when a human reader noticed that an output conflicted with reality. The instrument turns each discovery into a permanent check so catching a recurrence relies on automation rather than luck.</p>
+        <p class="ai-note">Several of the eleven failures were first spotted when a human reader noticed that an output conflicted with reality. The system turns each discovery into a permanent check, so catching a recurrence relies on automation rather than luck.</p>
       </div>
     </section>
 
     <section id="tokenization-bridge" class="reveal explainer-section" aria-labelledby="tokenization-bridge-title">
       <div class="explainer">
         <h2 id="tokenization-bridge-title">One control-layer thesis: from programmable money to AI agent fleets</h2>
-        <p>Why did a tokenization and market-structure research program build an operating layer for AI agent fleets? Because both systems fail at the exact same seam when an institution mistakes a surface claim for an enforced control. In programmable money, a token's label states its intended peg while the control layer governs how reserves, redemptions, and settlement behave under stress (<a href="/papers/routing-the-dollar/">Routing the Dollar</a>, <a href="/papers/mvep/">Minimum Viable Equivalence Pack</a>, <a href="/papers/control-layer-war/">The Control Layer War</a>). In multi-agent software and autonomous commerce, a prompt rule or advisory warning is the equivalent of a token label: it states intended behavior, whereas an armed gate enforces execution.</p>
+        <p>Why did a tokenization and market-structure research program build an operating layer for AI agent fleets? Because both systems fail at the exact same seam when an institution mistakes a surface claim for an enforced control. In programmable money, a token's label states its intended value (its peg), while the control layer, meaning the operators and rules that actually move, redeem, or freeze money, governs how reserves, redemptions, and settlement behave under stress (<a href="/papers/routing-the-dollar/">Routing the Dollar</a>, <a href="/papers/mvep/">Minimum Viable Equivalence Pack</a>, <a href="/papers/control-layer-war/">The Control Layer War</a>). In multi-agent software and autonomous commerce, a written rule or a warning is the equivalent of a token label: it states intended behavior, whereas an armed hard gate enforces it.</p>
         <div class="ai-table-wrap">
           <table class="ai-table ai-table--bridge">
-            <caption>How the same control-layer primitives govern tokenized financial infrastructure and AI agent fleets.</caption>
+            <caption>How the same building blocks of control govern tokenized financial infrastructure and AI agent fleets.</caption>
             <thead>
-              <tr><th scope="col">Control-layer primitive</th><th scope="col">Tokenized money &amp; securities</th><th scope="col">AI agent fleets &amp; agentic payments</th></tr>
+              <tr><th scope="col">Building block of control</th><th scope="col">Tokenized money &amp; securities</th><th scope="col">AI agent fleets &amp; agentic payments</th></tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Advisory claim vs. enforced gate</th>
-                <td data-label="Tokenized money &amp; securities">Marketing terms or statutory labels vs. gateway freeze authority, compliance screening, and non-compensatory entry gates (<a href="/frameworks/#clii">CLII</a>, <a href="/frameworks/#mvep">MVEP</a>)</td>
-                <td class="ai-how" data-label="AI agent fleets &amp; agentic payments">The highest-volume advisory warning, which returned in <a href="#measurement">84% of workspaces</a>, vs. armed hard gates that refused the prohibited action <a href="#armed">399 times in 400</a> (20,729 of 20,776 attempts across both machines through 21 November 2026)</td>
+                <th scope="row">Stated claim vs. enforced control</th>
+                <td data-label="Tokenized money &amp; securities">Marketing terms or legal labels vs. a stablecoin gateway&rsquo;s power to freeze funds, compliance screening, and pass-or-fail entry tests that a strong score elsewhere cannot offset (the program&rsquo;s <a href="/frameworks/#clii">Control Layer Intensity Index</a> and <a href="/frameworks/#mvep">Minimum Viable Equivalence Pack</a>)</td>
+                <td class="ai-how" data-label="AI agent fleets &amp; agentic payments">The most frequent warning, which came back in <a href="#measurement">84% of workspaces</a>, vs. armed hard gates that refused the prohibited action <a href="#armed">399 times in 400</a> (20,729 of 20,776 attempts across both machines through 21 November 2026)</td>
               </tr>
               <tr>
                 <th scope="row">System of record &amp; provenance</th>
-                <td data-label="Tokenized money &amp; securities">Transfer-agent master ownership ledger, reconciliation that closes timing discrepancies before valuation events, and auditable exception logs (<a href="/papers/mvep/">MVEP Categories 2 &amp; 3</a>, <a href="/papers/three-strategies/">Three Strategies</a>)</td>
-                <td class="ai-how" data-label="AI agent fleets &amp; agentic payments">Session-attributed commit provenance, verified finding identifiers, and startup delivery checks that prevent confabulated state (<a href="#invented-facts">Shared memory</a>, <a href="/frameworks/#mvep-ai">MVEP-AI</a>)</td>
+                <td data-label="Tokenized money &amp; securities">The transfer agent&rsquo;s master record of who owns each security, reconciliation that closes timing gaps before holdings are valued, and auditable logs of exceptions (<a href="/papers/mvep/">MVEP Categories 2 &amp; 3</a>, <a href="/papers/three-strategies/">Three Strategies</a>)</td>
+                <td class="ai-how" data-label="AI agent fleets &amp; agentic payments">Every commit records the session that made it, references to findings must point to real records, and startup checks confirm that instructions arrived in full, so agents do not build on invented facts (<a href="#invented-facts">Shared memory</a>, <a href="/frameworks/#mvep-ai">the equivalence pack for AI operators</a>)</td>
               </tr>
               <tr>
                 <th scope="row">Concurrent access &amp; ownership</th>
-                <td data-label="Tokenized money &amp; securities">Custody segregation, a custody agreement, and bankruptcy-remote customer property verified under stress (<a href="/papers/mvep/">MVEP Category 4</a>, <a href="/frameworks/#mgcpt">MGCPT</a>)</td>
-                <td class="ai-how" data-label="AI agent fleets &amp; agentic payments">Isolated per-session git worktrees and time-bounded task leases that recover automatically when a session exits (<a href="#coordination">Coordination</a>)</td>
+                <td data-label="Tokenized money &amp; securities">Customer assets held apart from the firm&rsquo;s own, a custody agreement, and customer property kept out of reach of the firm&rsquo;s creditors if it fails, verified under stress (<a href="/papers/mvep/">MVEP Category 4</a>, <a href="/frameworks/#mgcpt">MVEP-gated Conditional Pass-Through</a>)</td>
+                <td class="ai-how" data-label="AI agent fleets &amp; agentic payments">A separate copy of the files for each session (a git worktree) and time-limited task claims (leases) that free the task automatically when a session exits (<a href="#coordination">Coordination</a>)</td>
               </tr>
               <tr>
                 <th scope="row">Operator &amp; router concentration</th>
-                <td data-label="Tokenized money &amp; securities">Two Tier 1 stablecoin gateways routing 99.9% of regulated Ethereum dollar volume and one transfer agent anchoring all three U.S. securities strategies (<a href="/papers/routing-the-dollar/">Routing the Dollar</a>; <a href="/papers/three-strategies/">Three Strategies</a>)</td>
-                <td class="ai-how" data-label="AI agent fleets &amp; agentic payments">Facilitator concentration across x402 on Base, Solana, and Polygon clearing merger-guidelines thresholds on every chain, with separate count-layer and value-layer monopolists (<a href="/papers/who-controls-agentic-payments/">Who Controls Agentic Payments?</a>)</td>
+                <td data-label="Tokenized money &amp; securities">Two stablecoin gateways in the top compliance tier (Tier 1) routing 99.9% of regulated Ethereum dollar volume, and one transfer agent anchoring all three U.S. securities strategies (<a href="/papers/routing-the-dollar/">Routing the Dollar</a>; <a href="/papers/three-strategies/">Three Strategies</a>)</td>
+                <td class="ai-how" data-label="AI agent fleets &amp; agentic payments">Concentration among the facilitators that settle x402 machine-to-machine payments on Base, Solana, and Polygon, above the merger-guidelines threshold for a highly concentrated market on every chain, with one facilitator leading by number of payments and a different one by dollar value (<a href="/papers/who-controls-agentic-payments/">Who Controls Agentic Payments?</a>)</td>
               </tr>
               <tr>
-                <th scope="row">Stress &amp; vacuous-check testing</th>
-                <td data-label="Tokenized money &amp; securities">Weekend banking-hour redemption gaps and a 624-configuration operational failure battery (<a href="/papers/mvep/">MVEP</a>, <a href="/papers/operational-risk/">Operational Risk</a>)</td>
-                <td class="ai-how" data-label="AI agent fleets &amp; agentic payments">Known-false verifier testing, three-valued repository checks (<em>present</em>, <em>absent</em>, <em>could not determine</em>), and live hook-byte verification (<a href="#vacuous">Vacuous checks</a>)</td>
+                <th scope="row">Stress testing &amp; false-pass checks</th>
+                <td data-label="Tokenized money &amp; securities">Redemption gaps when banks are closed on weekends, and a battery of 624 simulated operational-failure configurations (<a href="/papers/mvep/">MVEP</a>, <a href="/papers/operational-risk/">Operational Risk</a>)</td>
+                <td class="ai-how" data-label="AI agent fleets &amp; agentic payments">Testing every checker on a case known to be false, checks with three possible answers (<em>present</em>, <em>absent</em>, <em>could not determine</em>), and confirming that the checking code actually running matches the saved version (<a href="#vacuous">False passes</a>)</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p>When AI agents begin initiating and settling machine-to-machine payments over stablecoin and tokenized-deposit rails, these two tracks merge into a single operating surface: the agent harness decides what action is proposed, and the payment facilitator and gateway decide whether value moves. That convergence is formalized across <a href="/frameworks/#ai-extension">CLII-AI and MVEP-AI</a>, measured on-chain in <a href="/papers/who-controls-agentic-payments/"><em>Who Controls Agentic Payments?</em></a> and <a href="/papers/agentic-payments-control-layer/"><em>The Agentic Payments Control Layer</em></a>, and translated into supervisory guidance in the <a href="/letters/fsb-ai-sound-practices/">Financial Stability Board AI Sound Practices comment</a>; the program has also filed <a href="/patents/">82 USPTO patent applications</a>.</p>
+        <p>When AI agents begin initiating and settling machine-to-machine payments over stablecoin and tokenized-deposit rails, these two tracks merge into a single operating surface: the agent harness (the software that runs the agent) decides what action is proposed, and the payment facilitator and gateway decide whether value moves. That convergence is formalized in the program&rsquo;s frameworks for AI operators (<a href="/frameworks/#ai-extension">CLII-AI and MVEP-AI</a>), measured on-chain in <a href="/papers/who-controls-agentic-payments/"><em>Who Controls Agentic Payments?</em></a> and <a href="/papers/agentic-payments-control-layer/"><em>The Agentic Payments Control Layer</em></a>, and translated into supervisory guidance in the <a href="/letters/fsb-ai-sound-practices/">Financial Stability Board AI Sound Practices comment</a>; the program has also filed <a href="/patents/">82 USPTO patent applications</a>.</p>
       </div>
     </section>
 
     <section id="not-claimed" class="reveal explainer-section" aria-labelledby="not-claimed-title">
       <div class="explainer">
         <h2 id="not-claimed-title">Scope and validation boundaries</h2>
-        <p>The operating layer runs daily in production on our fleet; cross-organization reliability requires second-environment measurement. Five boundaries define the scope of these results.</p>
+        <p>The operating layer runs daily in production on our fleet. Whether it works as reliably for other organizations can only be shown by measuring it in a second environment. Five boundaries define the scope of these results.</p>
         <ul class="ai-not-list">
           <li><strong>Current access.</strong> The layer runs every day for one research program, and a product is being built from it. Outside teams can apply for a design partnership; a public release, trial, and pricing are still in development.<span class="ai-not-cta"><a href="#work-with-us">The available ways to engage are below &rarr;</a></span></li>
           <li><strong>External validation.</strong> Every measurement comes from one operator's fleet, the only fleet the layer runs on today. Extending these findings to outside teams requires measuring transfer in a second operating environment.</li>
-          <li><strong>Technical scope.</strong> The layer coordinates agents, preserves attribution and shared-state integrity, and evaluates controls around existing foundation models.</li>
+          <li><strong>Technical scope.</strong> The layer coordinates agents, preserves attribution and shared-state integrity, and evaluates controls around the existing AI models the agents run on.</li>
           <li><strong>Security scope.</strong> Isolated sessions protect cooperating agents from corrupting one another's work; untrusted or hostile code still needs a dedicated sandbox and security product.</li>
           <li><strong>Generalization.</strong> The results describe this system's controls under its observed workload. Observation periods and counting rules remain attached so readers can judge how far each result should travel.</li>
         </ul>
-        <p class="ai-closing-creds"><strong>What exists today.</strong> The layer has run on our fleet since March 2026 and is measured continuously. Its architecture is covered by 76 of the program&rsquo;s 82 USPTO applications (Areas 1 to 7). The surrounding research program includes nine papers on SSRN, one peer-reviewed publication in <em>Frontiers in Blockchain</em>, and 32 federal regulatory comment letters.</p>
+        <p class="ai-closing-creds"><strong>What exists today.</strong> The layer has run on our fleet since March 2026 and is measured continuously. Its architecture is covered by 76 of the program&rsquo;s 82 USPTO applications (problem areas 1 to 7 on the <a href="/patents/">patents page</a>). The surrounding research program includes nine papers on SSRN, one peer-reviewed publication in <em>Frontiers in Blockchain</em>, and 32 federal regulatory comment letters.</p>
         <p class="ai-closing-creds"><strong>The product thesis.</strong> Measuring what agents do after a safeguard fires is what separates a configured rule from a verified control.</p>
       </div>
     </section>

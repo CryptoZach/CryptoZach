@@ -10024,18 +10024,18 @@
 
       if(curAdv === 'classes'){
         sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">Top-6 warning coverage</span><span class="b4-stat__val">21,698 of 24,166 (90%)</span><span class="b4-stat__sub">73-day study; fleet-wide total now 98,695 across 45 classes</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Highest-volume repeat rate</span><span class="b4-stat__val">84% saturation</span><span class="b4-stat__sub">Pipe-exit misread (13,975 firings across 2,260 workspaces)</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Warning alone not enough</span><span class="b4-stat__val">3 of 6 (&gt;60% repeat)</span><span class="b4-stat__sub">Pipe-exit (84%), edit-running-script (69%), recursive-delete (64%)</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Classes consistent with teaching</span><span class="b4-stat__val">2 of 6 (~30% repeat)</span><span class="b4-stat__sub">Ancestry-as-landedness (32%), destructive-probe check (29%)</span></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">Six most frequent warnings</span><span class="b4-stat__val">21,698 of 24,166 (90%)</span><span class="b4-stat__sub">73-day study; fleet-wide total now 98,695 across 45 classes</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Repeat rate of the most frequent warning</span><span class="b4-stat__val">84% of workspaces</span><span class="b4-stat__sub">A failed command treated as success (13,975 firings across 2,260 workspaces)</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Warning alone not enough</span><span class="b4-stat__val">3 of 6 (&gt;60% repeat)</span><span class="b4-stat__sub">Failed command treated as success (84%), running script edited (69%), broad delete (64%)</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Classes consistent with teaching</span><span class="b4-stat__val">2 of 6 (~30% repeat)</span><span class="b4-stat__sub">History used as proof of deployment (32%), delete safeguard tested unsafely (29%)</span></div>';
 
         var rows = [
-          { name: 'Pipe-exit misread (failed command treated as success)', rate: 84, badge: '84% repeat · 13,975 firings (2,260 workspaces)', note: 'Verdict: Warning alone not enough; unambiguous subset armed (2,080 blocked, <1% override)' },
-          { name: 'Edit running script (live script modified in place)', rate: 69, badge: '69% repeat · 1,674 firings (518 workspaces)', note: 'Verdict: Warning alone not enough; advisory warning alone does not stop recurrence' },
-          { name: 'Recursive delete (broad rm -rf or directory wipe path)', rate: 64, badge: '64% repeat · 2,143 firings (780 workspaces)', note: 'Verdict: Warning alone not enough; destructive signature intercepted at point of action' },
-          { name: 'Unscoped negative claim (absence claimed without scoped search)', rate: 50, badge: '50% repeat · 2,271 firings (1,128 workspaces)', note: 'Verdict: Borderline (returns in half of workspaces; dropped from 64% to 48% in equal-span test)' },
-          { name: 'Ancestry as landedness (history position used as deployment proof)', rate: 32, badge: '32% repeat · 994 firings (679 workspaces)', note: 'Verdict: Consistent with teaching; repeats in fewer than one-third of workspaces' },
-          { name: 'Destructive-probe check (delete-protection gate tested unsafely)', rate: 29, badge: '29% repeat · 641 firings (454 workspaces)', note: 'Verdict: Consistent with teaching; lowest saturation among the top six classes' }
+          { name: 'A failed command treated as success (internal label: pipe-exit misread)', rate: 84, badge: '84% repeat · 13,975 firings (2,260 workspaces)', note: 'Verdict: Warning alone not enough; the clear-cut cases now meet a hard gate (2,080 blocked, <1% override)' },
+          { name: 'A running script edited in place', rate: 69, badge: '69% repeat · 1,674 firings (518 workspaces)', note: 'Verdict: Warning alone not enough; the warning by itself does not stop the mistake recurring' },
+          { name: 'A recursive or broad delete command (such as rm -rf)', rate: 64, badge: '64% repeat · 2,143 firings (780 workspaces)', note: 'Verdict: Warning alone not enough; the destructive pattern is intercepted when the command runs' },
+          { name: 'Claiming something is absent without saying where it searched', rate: 50, badge: '50% repeat · 2,271 firings (1,128 workspaces)', note: 'Verdict: Borderline (returns in half of workspaces; fell from 64% to 48% over equal time windows)' },
+          { name: 'Treating a commit in the history as proof it is deployed', rate: 32, badge: '32% repeat · 994 firings (679 workspaces)', note: 'Verdict: Consistent with teaching; repeats in fewer than one-third of workspaces' },
+          { name: 'A delete-protection safeguard tested unsafely', rate: 29, badge: '29% repeat · 641 firings (454 workspaces)', note: 'Verdict: Consistent with teaching; lowest repeat rate of the six' }
         ];
         barsEl.innerHTML = rows.map(function(r){
           return '<div class="b4-bar-row">' +
@@ -10046,18 +10046,18 @@
         }).join('');
       } else {
         sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">Equal-span window length</span><span class="b4-stat__val">595.6 hours (24.8d)</span><span class="b4-stat__sub">Symmetric windows before and after 2026-08-04 control-maturity boundary</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Pipe-exit misread trajectory</span><span class="b4-stat__val">81% -> 87% (+6 pp)</span><span class="b4-stat__sub">2,683 firings pre-Aug 4 vs 7,767 post-Aug 4; confirmed need for deny gate</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Unscoped-absence trajectory</span><span class="b4-stat__val">64% -> 48% (-16 pp)</span><span class="b4-stat__sub">606 firings pre-Aug 4 vs 1,078 post-Aug 4; consistent with teaching</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">CPU-load launch-gate confound</span><span class="b4-stat__val">22.0% -> 1.8% failure</span><span class="b4-stat__sub">29% override rate during CPU contention fell to 0 overrides (10/543 reads)</span></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">Length of each window</span><span class="b4-stat__val">595.6 hours (24.8 days)</span><span class="b4-stat__sub">Equal windows either side of 2026-08-04</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Failed-command warning</span><span class="b4-stat__val">81% to 87% (up 6 points)</span><span class="b4-stat__sub">2,683 firings before Aug 4 vs 7,767 after; showed a hard gate was needed</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Unscoped-absence warning</span><span class="b4-stat__val">64% to 48% (down 16 points)</span><span class="b4-stat__sub">606 firings before Aug 4 vs 1,078 after; consistent with teaching</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Launch gate under machine load</span><span class="b4-stat__val">22.0% to 1.8% read failures</span><span class="b4-stat__sub">A 29% override rate on a busy machine fell to 0 overrides (10 of 543 reads failed)</span></div>';
 
         var eqRows = [
-          { name: 'Pipe-exit misread: Post-Aug 4 equal-span window (595.6h)', val: 87, badge: '87% repeat (7,767 firings)', note: 'Up from 81% (2,683 firings) in pre-Aug 4 window; high saturation persists across equal spans' },
-          { name: 'Pipe-exit misread: Pre-Aug 4 equal-span window (595.6h)', val: 81, badge: '81% repeat (2,683 firings)', note: 'Baseline window prior to deny-mode escalation on unambiguous pipe patterns' },
-          { name: 'Unscoped negative claim: Pre-Aug 4 equal-span window (595.6h)', val: 64, badge: '64% repeat (606 firings)', note: 'Initial high recurrence before companion retrieval-gating and prompt refinements' },
-          { name: 'Unscoped negative claim: Post-Aug 4 equal-span window (595.6h)', val: 48, badge: '48% repeat (1,078 firings)', note: '16 percentage point drop across identical observation span' },
-          { name: 'Ownership-read launch gate: High CPU contention week (Aug 2026)', val: 29, badge: '22% read timeout · 29% override rate', note: 'Slow state reads under machine load trained agents to bypass or retry' },
-          { name: 'Ownership-read launch gate: Normal machine load (543 attempts)', val: 1.8, badge: '1.8% read failure (10/543) · 0% overrides', note: '5 blocked launches and zero overrides with no code change to the gate itself' }
+          { name: 'Failed-command warning: window after Aug 4 (595.6 hours)', val: 87, badge: '87% repeat (7,767 firings)', note: 'Up from 81% (2,683 firings) in the window before Aug 4; the high repeat rate persists over equal spans' },
+          { name: 'Failed-command warning: window before Aug 4 (595.6 hours)', val: 81, badge: '81% repeat (2,683 firings)', note: 'Baseline before the clear-cut cases were moved to a hard gate' },
+          { name: 'Unscoped-absence warning: window before Aug 4 (595.6 hours)', val: 64, badge: '64% repeat (606 firings)', note: 'High recurrence before related search checks and instruction changes' },
+          { name: 'Unscoped-absence warning: window after Aug 4 (595.6 hours)', val: 48, badge: '48% repeat (1,078 firings)', note: 'A 16-point drop over an identical observation span' },
+          { name: 'Launch gate: busy-machine week (Aug 2026)', val: 29, badge: '22% read timeout · 29% override rate', note: 'Slow ownership reads on a busy machine trained agents to override or retry' },
+          { name: 'Launch gate: normal machine load (543 attempts)', val: 1.8, badge: '1.8% read failure (10/543) · 0% overrides', note: '5 blocked launches and zero overrides with no code change to the gate itself' }
         ];
         barsEl.innerHTML = eqRows.map(function(r){
           return '<div class="b4-bar-row">' +
@@ -10076,28 +10076,28 @@
 
       if(curGate === 'refusals'){
         sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">Fleet-wide hard-gate hold rate</span><span class="b4-stat__val">99.77%</span><span class="b4-stat__sub">20,729 stopped of 20,776 attempts through 2026-11-21; 47 documented overrides; test-harness rows excluded</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Armed gate classes</span><span class="b4-stat__val">16 on both machines</span><span class="b4-stat__sub">Every class with a hard gate, through 2026-11-21</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Largest armed gate class</span><span class="b4-stat__val">11,031 blocked (&lt;1% override)</span><span class="b4-stat__sub">Deny mode of pipe-exit misread (10 overrides; 99.9% hold rate)</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Largest zero-override gate class</span><span class="b4-stat__val">1,625 blocked / 0 overrides</span><span class="b4-stat__sub">Claiming an absence without naming the search (100% hold rate since 2026-08-30)</span></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">Fleet-wide hard-gate hold rate</span><span class="b4-stat__val">99.77%</span><span class="b4-stat__sub">20,729 stopped of 20,776 attempts through 2026-11-21; 47 documented overrides; rows written by automated tests excluded</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Kinds of hard gate</span><span class="b4-stat__val">16 on both machines</span><span class="b4-stat__sub">Every action type with an armed hard gate, through 2026-11-21</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Largest hard gate</span><span class="b4-stat__val">11,031 blocked (&lt;1% override)</span><span class="b4-stat__sub">Blocking version of the failed-command warning (10 overrides; 99.9% hold rate)</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Largest gate never overridden</span><span class="b4-stat__val">1,625 blocked / 0 overrides</span><span class="b4-stat__sub">Claiming an absence without naming the search (100% hold rate since 2026-08-30)</span></div>';
 
         var gRows = [
-          { name: 'Claiming an absence without naming the search (first seen 2026-08-30)', hold: 100.0, badge: '100.0% hold · 1,625 blocked, 0 overrides (0% override)', note: 'Stops an absence claim that never names where it searched' },
-          { name: 'Putting a commit landing under a timeout (first seen 2026-09-25)', hold: 100.0, badge: '100.0% hold · 859 blocked, 0 overrides (0% override)', note: 'Stops a timeout that would kill a commit landing part way' },
-          { name: 'An emptiness label printed whatever the output (first seen 2026-09-28)', hold: 100.0, badge: '100.0% hold · 389 blocked, 0 overrides (0% override)', note: 'Stops an emptiness label printed whether or not the command found anything' },
-          { name: 'Putting a checkout or rebase under a timeout (first seen 2026-10-12)', hold: 100.0, badge: '100.0% hold · 351 blocked, 0 overrides (0% override)', note: 'Stops a timeout that would kill a checkout or rebase mid-rewrite' },
-          { name: 'Writing a malformed shared config (first seen 2026-07-26)', hold: 100.0, badge: '100.0% hold · 99 blocked, 0 overrides (0% override)', note: 'Prevents a single broken configuration line from halting every concurrent session' },
-          { name: 'Backgrounding a landing from its own shell (first seen 2026-10-30)', hold: 100.0, badge: '100.0% hold · 75 blocked, 0 overrides (0% override)', note: 'Stops a landing backgrounded where its result cannot reach the session' },
-          { name: 'Force-deleting a branch (first seen 2026-07-22)', hold: 100.0, badge: '100.0% hold · 31 blocked, 0 overrides (0% override)', note: 'Blocks unmerged branch deletion where no second copy exists' },
-          { name: 'A wait loop that matches its own command (first seen 2026-11-13)', hold: 100.0, badge: '100.0% hold · 22 blocked, 0 overrides (0% override)', note: 'Stops a wait loop whose condition matches its own command line' },
-          { name: 'Reading or setting the Mac\'s launchd environment over ssh (first seen 2026-11-21)', hold: 100.0, badge: '100.0% hold · 1 blocked, 0 overrides (0% override)', note: 'Stops a launchd environment read or write over ssh that reaches the wrong domain' },
-          { name: 'Misreading a piped command\'s exit status (first seen 2026-08-08)', hold: 99.9, badge: '99.9% hold · 11,031 blocked, 10 overrides (<1% override)', note: 'Intercepts unambiguous pipe-exit misreads at point of execution' },
-          { name: 'Reading a permission-gated source through a filter (first seen 2026-09-04)', hold: 99.9, badge: '99.9% hold · 3,397 blocked, 5 overrides (<1% override)', note: 'Stops a gated read whose denial a filter would hide as an empty result' },
-          { name: 'A shell modifier that silently truncates (first seen 2026-08-18)', hold: 99.8, badge: '99.8% hold · 2,598 blocked, 6 overrides (<1% override)', note: 'Stops right-looking output generated from a truncated command path' },
-          { name: 'Rewriting critical shared config (first seen 2026-08-05)', hold: 98.4, badge: '98.4% hold · 60 blocked, 1 override (2% override)', note: 'Protects shared operating instructions across concurrent agents' },
-          { name: 'Running a test payload on another machine by hand (first seen 2026-11-06)', hold: 91.1, badge: '91.1% hold · 41 blocked, 4 overrides (9% override)', note: 'Stops a hand-built test run on another machine that has no containment' },
-          { name: 'Destroying a stash (first seen 2026-07-11)', hold: 89.1, badge: '89.1% hold · 106 blocked, 13 overrides (11% override)', note: 'Prevents dropping stashed work another session may still need' },
-          { name: 'Garbage-collecting the object store (first seen 2026-07-31)', hold: 84.6, badge: '84.6% hold · 44 blocked, 8 overrides (15% override)', note: 'Prevents pruning unreferenced objects during concurrent worktree activity' }
+          { name: 'Claiming something is absent without naming the search (first seen 2026-08-30)', hold: 100.0, badge: '100.0% hold · 1,625 blocked, 0 overrides (0% override)', note: 'Stops an absence claim that never names where it searched' },
+          { name: 'Putting a time limit on landing a commit (first seen 2026-09-25)', hold: 100.0, badge: '100.0% hold · 859 blocked, 0 overrides (0% override)', note: 'Stops a time limit that could cut off a commit landing partway' },
+          { name: 'Printing “nothing found” whatever a command returned (first seen 2026-09-28)', hold: 100.0, badge: '100.0% hold · 389 blocked, 0 overrides (0% override)', note: 'Stops a “nothing found” label printed whether or not the command found anything' },
+          { name: 'Putting a time limit on rewriting the working files (first seen 2026-10-12)', hold: 100.0, badge: '100.0% hold · 351 blocked, 0 overrides (0% override)', note: 'Stops a time limit that could cut off a checkout or rebase midway' },
+          { name: 'Writing a broken shared settings file (first seen 2026-07-26)', hold: 100.0, badge: '100.0% hold · 99 blocked, 0 overrides (0% override)', note: 'Prevents one broken settings line from halting every session at once' },
+          { name: 'Sending a commit landing to the background (first seen 2026-10-30)', hold: 100.0, badge: '100.0% hold · 75 blocked, 0 overrides (0% override)', note: 'Stops a landing whose result could no longer reach the session that started it' },
+          { name: 'Force-deleting a branch (first seen 2026-07-22)', hold: 100.0, badge: '100.0% hold · 31 blocked, 0 overrides (0% override)', note: 'Blocks deleting unmerged work that has no second copy' },
+          { name: 'A wait loop that mistakes its own command for its target (first seen 2026-11-13)', hold: 100.0, badge: '100.0% hold · 22 blocked, 0 overrides (0% override)', note: 'Stops a wait loop whose condition matches its own command, so it would never end' },
+          { name: 'Changing a Mac background-service setting over a remote login (first seen 2026-11-21)', hold: 100.0, badge: '100.0% hold · 1 blocked, 0 overrides (0% override)', note: 'Stops a change that would reach the remote session instead of the background services' },
+          { name: 'Treating a failed command as a success when its output feeds another (first seen 2026-08-08)', hold: 99.9, badge: '99.9% hold · 11,031 blocked, 10 overrides (<1% override)', note: 'Stops the clear-cut cases at the moment the command runs' },
+          { name: 'Reading a protected source through a filter (first seen 2026-09-04)', hold: 99.9, badge: '99.9% hold · 3,397 blocked, 5 overrides (<1% override)', note: 'Stops a read whose refusal a filter would hide as an empty result' },
+          { name: 'A shell shorthand that silently shortens a file path (first seen 2026-08-18)', hold: 99.8, badge: '99.8% hold · 2,598 blocked, 6 overrides (<1% override)', note: 'Stops right-looking output produced from a shortened path' },
+          { name: 'Rewriting critical shared settings (first seen 2026-08-05)', hold: 98.4, badge: '98.4% hold · 60 blocked, 1 override (2% override)', note: 'Protects the instructions every running agent shares' },
+          { name: 'Running a test by hand on the other machine (first seen 2026-11-06)', hold: 91.1, badge: '91.1% hold · 41 blocked, 4 overrides (9% override)', note: 'Stops a hand-built test run on another machine that has no containment' },
+          { name: 'Deleting set-aside work, a stash (first seen 2026-07-11)', hold: 89.1, badge: '89.1% hold · 106 blocked, 13 overrides (11% override)', note: 'Prevents deleting set-aside work another session may still need' },
+          { name: 'Running repository cleanup (first seen 2026-07-31)', hold: 84.6, badge: '84.6% hold · 44 blocked, 8 overrides (15% override)', note: 'Prevents deleting not-yet-linked saved work while other sessions are active' }
         ];
         barsEl.innerHTML = gRows.map(function(r){
           return '<div class="b4-bar-row">' +
@@ -10109,17 +10109,17 @@
       } else {
         sumEl.innerHTML =
           '<div class="b4-stat"><span class="b4-stat__label">Diagnostic pattern</span><span class="b4-stat__val">11 silent failures</span><span class="b4-stat__sub">Every signal looked healthy until a second measurement checked outcomes</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Provenance &amp; delivery</span><span class="b4-stat__val">3 failures</span><span class="b4-stat__sub">Confabulated finding IDs, truncated startup files, stale hook bytes</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Control &amp; gate semantics</span><span class="b4-stat__val">4 failures</span><span class="b4-stat__sub">84% warning repeat, partial deny coverage (15%), CPU-driven blocks, stale HTTP buffer</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Queue &amp; corpus accounting</span><span class="b4-stat__val">4 failures</span><span class="b4-stat__sub">Exited process lock, impossible 95/d absolute sweep, bounded scan cap, 446/455 unread additions</span></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">Provenance &amp; delivery</span><span class="b4-stat__val">3 failures</span><span class="b4-stat__sub">Invented finding references, startup files cut short, an old copy of a check still running</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Control &amp; gate semantics</span><span class="b4-stat__val">4 failures</span><span class="b4-stat__sub">84% warning repeat, a hard gate covering only 15% of a warning, blocks driven by machine load, a stale web response</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Queue &amp; corpus accounting</span><span class="b4-stat__val">4 failures</span><span class="b4-stat__sub">A claim held by an exited program, an impossible duty of 95 assignments a day, a time-limited scan, 446 of 455 new readings unread</span></div>';
 
         var sRows = [
-          { name: '1. Shared finding reference & 2. Startup procedure truncation', pct: 100, badge: 'Apparent: Valid citation & full load -> Measured: Missing record & size-limit cut', note: 'Fix: Require existing record resolution at save time; verify UTF-16/line caps on load' },
-          { name: '3. Highest-volume warning & 4. Failed-command deny coverage', pct: 84, badge: 'Apparent: Warning taught safety -> Measured: 84% workspace repeat; 11,886 of 13,975 stayed advisory', note: 'Fix: Grade warnings by workspace saturation; separate unambiguous deny subset (2,080) from advisory remainder' },
-          { name: '5. New-work launch gate & 6. Claimed task ownership', pct: 78, badge: 'Apparent: Conflict block & active owner -> Measured: 22% CPU timeout & exited holder', note: 'Fix: Measure machine-load confounds; replace PID ownership with time-bounded committed leases' },
-          { name: '7. Queue-sweeping duty & 8. Open-backlog bounded scan', pct: 70, badge: 'Apparent: Role failure & full backlog -> Measured: 95/d arrival impossibility & 22 resolved items un-scanned', note: 'Fix: Replace absolute sweep with arrival/closure rate target (95/50); report unmeasured remainder explicitly' },
-          { name: '9. External-record verifier & 10. Committed hook rule', pct: 62, badge: 'Apparent: Fresh live pass & active rule -> Measured: Timed-out stale buffer & old checkout hook bytes', note: 'Fix: Clear buffer + test known-false ID + emit could-not-determine; compare committed bytes vs live hook bytes' },
-          { name: '11. Catalogued reading corpus growth (732 to 1,186 entries)', pct: 55, badge: 'Apparent: Unread gap shrinking -> Measured: 446 of 455 weekly additions marked unread', note: 'Fix: Separate catalog ingestion count from verified-read completion count' }
+          { name: '1. Shared finding reference & 2. Startup procedure truncation', pct: 100, badge: 'Apparent: Valid citation & full load -> Measured: Missing record & size-limit cut', note: 'Fix: references must resolve to a real record when work is saved; check the size limits when files load' },
+          { name: '3. Highest-volume warning & 4. Failed-command deny coverage', pct: 84, badge: 'Apparent: Warning taught safety -> Measured: 84% workspace repeat; 11,886 of 13,975 stayed warnings only', note: 'Fix: grade warnings by repeat rate; give the clear-cut cases (2,080) a hard gate and leave the rest as warnings' },
+          { name: '5. New-work launch gate & 6. Claimed task ownership', pct: 78, badge: 'Apparent: Conflict block & active owner -> Measured: 22% timeouts on a busy machine & a holder that had exited', note: 'Fix: measure the effect of machine load; replace ownership by a running program with time-limited leases saved in the shared record' },
+          { name: '7. Queue-sweeping duty & 8. Open-backlog bounded scan', pct: 70, badge: 'Apparent: Role failure & full backlog -> Measured: 95 arrivals a day made the duty impossible & 22 resolved items went unscanned', note: 'Fix: replace the all-or-nothing duty with a rate target, closing at least as many as arrive (95 a day in, 50 out); report what was left unmeasured' },
+          { name: '9. External-record verifier & 10. Committed hook rule', pct: 62, badge: 'Apparent: Fresh live pass & active rule -> Measured: a timed-out request read stale data & an old copy of the check was running', note: 'Fix: clear old data before each request, test a known-false identifier, and report could not determine; compare the saved check with the running copy' },
+          { name: '11. Catalogued reading corpus growth (732 to 1,186 entries)', pct: 55, badge: 'Apparent: Unread gap shrinking -> Measured: 446 of 455 weekly additions marked unread', note: 'Fix: count items added to the catalog separately from items confirmed read' }
         ];
         barsEl.innerHTML = readingList(sRows.map(function(r){ return { name: r.name, val: r.badge, note: r.note }; }));
       }
@@ -11756,18 +11756,18 @@
         if(!sumEl || !barsEl) return;
         sumEl.innerHTML =
           '<div class="b4-stat"><span class="b4-stat__label">USPTO applications</span><span class="b4-stat__val">82 provisional filings</span><span class="b4-stat__sub">Filed in 2026 across 72 distinct patent families</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Largest problem area</span><span class="b4-stat__val">Fleet governance (20)</span><span class="b4-stat__sub">Includes 64/179,067 (operator-controlled perimeter and outward-act governance)</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Largest problem area</span><span class="b4-stat__val">Fleet governance (20)</span><span class="b4-stat__sub">Limits the operator sets on what agents may publish, send, spend, or run</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Production validation</span><span class="b4-stat__val">98,000+ fleet commits</span><span class="b4-stat__sub">18 typical / 57 peak concurrent sessions; 99.77% gate hold</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">On-chain &amp; DePIN families</span><span class="b4-stat__val">6 attribution filings</span><span class="b4-stat__sub">Reputation recovery threshold &amp; control-attribution interlock</span></div>';
         var arRows = [
-          { name: 'Area 5: Fleet governance (64/111,059 to 64/206,134)', pct: 100, val: '20 filings (24.4%)', note: 'Operator-controlled perimeter and outward-act governance, signing identity and decision cards, contained host operations, and budget and credit controls' },
-          { name: 'Area 4: Coordination (64/107,073 to 64/231,533)', pct: 60, val: '12 filings (14.6%)', note: 'Time-bounded task leases, off-branch compare-and-swap claim admission, commit-time gating, serialized landing, and cross-session collision controls' },
-          { name: 'Area 6: Session continuity (64/111,051 to 64/206,132)', pct: 60, val: '12 filings (14.6%)', note: 'Resource-triggered handoff with in-flight work transfer, session-identity liveness, and pickup, wake and recovery after a session ends' },
-          { name: 'Area 3: Provenance and artifact coherence (64/107,069 to 64/206,165)', pct: 55, val: '11 filings (13.4%)', note: 'Tamper-evident coordination-proof logging, count-in-artifact staleness detection, and seal-to-log provenance chains' },
-          { name: 'Area 7: Measurement and detector validity (64/135,000 to 64/174,920)', pct: 40, val: '8 filings (9.8%)', note: 'Instrument-absence controls, calibration-gated detector promotion, typed-judgment offload (Jev), and observer-first arming' },
-          { name: 'Area 1: Concurrent repository integrity (64/071,767 to 64/183,971)', pct: 40, val: '8 filings (9.8%)', note: 'Per-session staging isolation, push-time landing concurrency control, edit-intent collision gating, and false-vs-true contention' },
-          { name: 'Area 8: On-chain governance and control attribution (64/120,240 to 64/138,859)', pct: 30, val: '6 filings (7.3%)', note: 'Self-calibrating reputation-recovery threshold and deterministic multi-surface control-attribution interlock (PCA exclusion)' },
-          { name: 'Area 2: Evidence and retrieval quality (64/095,597 to 64/183,968)', pct: 25, val: '5 filings (6.1%)', note: 'Authority-aware context routing, evidence-grounding for cited values, and conjunctive detection of omitted/unsupported claims' }
+          { name: 'Area 5: Fleet governance', pct: 100, val: '20 filings (24.4%)', note: 'Operator-controlled perimeter and outward-act governance, signing identity and decision cards, contained host operations, and budget and credit controls' },
+          { name: 'Area 4: Coordination', pct: 60, val: '12 filings (14.6%)', note: 'Time-bounded task leases, off-branch compare-and-swap claim admission, commit-time gating, serialized landing, and cross-session collision controls' },
+          { name: 'Area 6: Session continuity', pct: 60, val: '12 filings (14.6%)', note: 'Resource-triggered handoff with in-flight work transfer, session-identity liveness, and pickup, wake and recovery after a session ends' },
+          { name: 'Area 3: Provenance and artifact coherence', pct: 55, val: '11 filings (13.4%)', note: 'Tamper-evident coordination-proof logging, count-in-artifact staleness detection, and seal-to-log provenance chains' },
+          { name: 'Area 7: Measurement and detector validity', pct: 40, val: '8 filings (9.8%)', note: 'Instrument-absence controls, calibration-gated detector promotion, typed-judgment offload, and observer-first arming' },
+          { name: 'Area 1: Concurrent repository integrity', pct: 40, val: '8 filings (9.8%)', note: 'Per-session staging isolation, push-time landing concurrency control, edit-intent collision gating, and false-vs-true contention' },
+          { name: 'Area 8: On-chain governance and control attribution', pct: 30, val: '6 filings (7.3%)', note: 'Self-calibrating reputation-recovery threshold and deterministic multi-surface control-attribution interlock' },
+          { name: 'Area 2: Evidence and retrieval quality', pct: 25, val: '5 filings (6.1%)', note: 'Authority-aware context routing, evidence-grounding for cited values, and conjunctive detection of omitted/unsupported claims' }
         ];
         barsEl.innerHTML = arRows.map(function(b){
           return '<div class="b4-bar-row"><div class="b4-bar-row__top"><span class="b4-bar-row__name">' + b.name + '</span><span class="b4-bar-row__val">' + b.val + '</span></div><div class="b4-bar-track"><div class="b4-bar-fill" style="width:' + b.pct + '%"></div></div><div class="b4-bar-row__meta">' + b.note + '</div></div>';
@@ -11780,14 +11780,14 @@
         if(!sumEl || !barsEl) return;
         sumEl.innerHTML =
           '<div class="b4-stat"><span class="b4-stat__label">Agent Infrastructure page</span><span class="b4-stat__val">76 filings (Areas 1 to 7)</span><span class="b4-stat__sub">Staging isolation, leases, provenance, and outcome-graded gates</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Governance Concentration (B2)</span><span class="b4-stat__val">64/130,737 &amp; 64/136,352</span><span class="b4-stat__sub">Multi-surface control-attribution interlock &amp; typed absence</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Operational Risk (B4)</span><span class="b4-stat__val">64/128,867 &amp; 64/135,014</span><span class="b4-stat__sub">Self-calibrating reputation-recovery threshold (95% vs 99%)</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">MVEP &amp; Comment Letters</span><span class="b4-stat__val">64/095,597 &amp; 64/128,862</span><span class="b4-stat__sub">Evidence-grounded assessments &amp; derived-artifact admission control</span></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">Auditing Governance Concentration</span><span class="b4-stat__val">3 filings (Area 8)</span><span class="b4-stat__sub">Multi-surface control-attribution interlock &amp; typed absence</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Operational Risk in Token Economies</span><span class="b4-stat__val">2 filings (Area 8)</span><span class="b4-stat__sub">Self-calibrating reputation-recovery threshold (95% vs 99%)</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">MVEP &amp; Comment Letters</span><span class="b4-stat__val">3 filings (Areas 2 &amp; 3)</span><span class="b4-stat__sub">Evidence grounding for assessments and cited values &amp; stale-count detection</span></div>';
         var ppRows = [
-          { name: 'Agent Infrastructure (/agent-infrastructure/) -> Areas 1 to 7', pct: 96, val: '64/071,767 · 64/180,865 · 64/174,920', note: 'Directly implements worktree staging isolation, time-bounded task leases, known-false verifier checks, and observer-first hard gates' },
-          { name: 'Auditing Governance Concentration (/papers/governance-concentration/) -> Area 8', pct: 90, val: '64/130,737 · 64/136,352 · 64/138,859', note: 'Formalizes the 5-class PCA exclusion typology and frontier-relative typed absence outcome when pseudonymous control is undetermined' },
-          { name: 'Operational Risk in Token Economies (/papers/operational-risk/) -> Area 8', pct: 88, val: '64/128,867 · 64/135,014', note: 'Formalizes the self-calibrating reputation-recovery threshold that prevents threshold-induced governance collapse under validator downtime' },
-          { name: 'MVEP & 32-Letter Regulatory Program (/papers/mvep/ & /letters/) -> Areas 2 & 3', pct: 85, val: '64/095,597 · 64/102,816 · 64/111,022', note: 'Governs evidence-grounding for cited statutory/empirical values and count-in-artifact staleness detection across 140+ letter mentions' }
+          { name: 'Agent Infrastructure page: problem Areas 1 to 7', pct: 96, val: '76 filings', note: 'Implements per-session staging isolation, time-bounded task leases, checkers tested on known-false cases, and hard gates observed before they are armed' },
+          { name: 'Auditing Governance Concentration (paper): Area 8', pct: 90, val: '3 filings', note: 'Formalizes the five-class rule for excluding protocol-controlled addresses and a typed outcome for when control of pseudonymous wallets cannot be determined' },
+          { name: 'Operational Risk in Token Economies (paper): Area 8', pct: 88, val: '2 filings', note: 'Formalizes the self-calibrating reputation-recovery threshold that keeps governance from collapsing when validators go offline' },
+          { name: 'MVEP & 32-Letter Regulatory Program: Areas 2 & 3', pct: 85, val: '3 filings', note: 'Grounds every cited legal or empirical value in its source and detects stale counts across 140+ letter mentions' }
         ];
         barsEl.innerHTML = readingList(ppRows);
       }
