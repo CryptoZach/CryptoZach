@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-QZ4811E5F6');
+    (function(){
+      var loaded = false;
+      function loadGTM(){
+        if (loaded) return; loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-QZ4811E5F6';
+        document.head.appendChild(s);
+      }
+      var evs = ['mousedown','touchstart','keydown','scroll'];
+      function trig(){ loadGTM(); evs.forEach(function(e){document.removeEventListener(e, trig, true);}); }
+      evs.forEach(function(e){document.addEventListener(e, trig, {capture:true, once:true, passive:true});});
+      if (window.requestIdleCallback) {
+        requestIdleCallback(function(){setTimeout(loadGTM, 3000);}, {timeout: 5000});
+      } else {
+        setTimeout(loadGTM, 3500);
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0a0c10" />
+  <title>Comment to the Federal Reserve on its application rule for stablecoin-issuing subsidiaries | Tokenization Systems</title>
+  <meta name="description" content="Comment to the Federal Reserve on how a state member bank applies for approval of a stablecoin-issuing subsidiary: write the preamble&#x27;s key-holder, minting and distribution disclosure into the rule as an activity-by-entity map, ask where reserves would sit and in what shares, make customer documents state the holder&#x27;s claim, and review each stablecoin separately. Six recommendations." />
+  <meta name="author" content="Zach Zukowski" />
+  <meta name="keywords" content="federal comment letter, Federal Reserve Board, Docket No. R-1900, RIN 7100-AH30, FR Doc 2026-19899, 91 Fed. Reg. 61346, 12 CFR 247.30, GENIUS Act, payment stablecoin, state member bank subsidiary, application procedures, private keys, mint authority, reserve custody, reserve concentration, customer disclosures, direct redemption, safety and soundness, consortium, primary federal payment stablecoin regulator" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Comment to the Federal Reserve on its application rule for stablecoin-issuing subsidiaries" />
+  <meta property="og:description" content="Comment to the Federal Reserve on how a state member bank applies for approval of a stablecoin-issuing subsidiary: write the preamble&#x27;s key-holder, minting and distribution disclosure into the rule as an activity-by-entity map, ask where reserves would sit and in what shares, make customer documents state the holder&#x27;s claim, and review each stablecoin separately. Six recommendations." />
+  <meta property="og:url" content="https://tokenization.systems/letters/fed-r1900-genius-subsidiary-applications/" />
+  <meta property="og:image" content="https://tokenization.systems/Publication-Images/Control_Layer.webp" />
+  <meta property="og:image:width" content="1401" />
+  <meta property="og:image:height" content="933" />
+  <meta property="og:site_name" content="Tokenization Systems" />
+  <meta property="og:image:alt" content="Control layer illustration: who holds a payment stablecoin&#x27;s keys, who can mint it and where its reserves sit, the facts this comment asks a subsidiary&#x27;s application to state" />
+  <link rel="canonical" href="https://tokenization.systems/letters/fed-r1900-genius-subsidiary-applications/" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@CryptoZach" />
+  <meta name="twitter:title" content="Comment to the Federal Reserve on its application rule for stablecoin-issuing subsidiaries" />
+  <meta name="twitter:description" content="Comment to the Federal Reserve on how a state member bank applies for approval of a stablecoin-issuing subsidiary: write the preamble&#x27;s key-holder, minting and distribution disclosure into the rule as an activity-by-entity map, ask where reserves would sit and in what shares, make customer documents state the holder&#x27;s claim, and review each stablecoin separately. Six recommendations." />
+  <meta name="twitter:image" content="https://tokenization.systems/Publication-Images/Control_Layer.webp" />
+  <meta name="twitter:image:alt" content="Control layer illustration: who holds a payment stablecoin&#x27;s keys, who can mint it and where its reserves sit, the facts this comment asks a subsidiary&#x27;s application to state" />
+  <meta name="twitter:creator" content="@CryptoZach" />
+  <link rel="icon" href="/Publication-Images/Zachcoin-32.png" type="image/png" sizes="32x32" />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="apple-touch-icon" href="/Publication-Images/Zachcoin-180.png" />
+  <script>
+    (function() {
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme !== 'dark' && savedTheme !== 'light') {
+          savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      } catch (error) {
+        document.documentElement.setAttribute('data-theme', (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+      }
+    })();
+  </script>
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/jetbrains-mono.woff2) format('woff2')}</style>
+  <link rel="stylesheet" href="/styles.css?v=782" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tokenization.systems/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Letters",
+          "item": "https://tokenization.systems/letters/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Federal Reserve stablecoin subsidiary applications",
+          "item": "https://tokenization.systems/letters/fed-r1900-genius-subsidiary-applications/"
+        }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Comment to the Federal Reserve on its application rule for stablecoin-issuing subsidiaries",
+      "author": {
+        "@id": "https://tokenization.systems/#person"
+      },
+      "dateCreated": "2026-11-29",
+      "inLanguage": "en",
+      "description": "An application is the Board's first look at a proposed issuer's control layer, but the rule text does not expressly ask who holds the keys, who can mint and redeem, or where the reserves would sit. Six recommendations ask the Board to codify the preamble's key-holder, minting and distribution disclosure as an activity-by-entity map, add reserve location and concentration to the financial information, require customer documents to state the holder's claim and who may redeem directly, adopt and define the applicant safety-and-soundness factor, review each stablecoin separately with prior notice of a new one, and coordinate consortium filings across agencies.",
+      "url": "https://tokenization.systems/letters/fed-r1900-genius-subsidiary-applications/",
+      "associatedMedia": {
+        "@type": "DigitalDocument",
+        "name": "The comment as filed (PDF)",
+        "encodingFormat": "application/pdf",
+        "url": "https://tokenization.systems/letters/fed-r1900-genius-subsidiary-applications/letter.pdf"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://tokenization.systems/letters/fed-r1900-genius-subsidiary-applications/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Tokenization Systems",
+        "url": "https://tokenization.systems"
+      },
+      "datePublished": "2026-11-29",
+      "about": {
+        "@type": "Legislation",
+        "name": "Federal Reserve Board: Application Procedures for Board-Supervised Insured Depository Institutions Seeking Approval for a Subsidiary To Issue Payment Stablecoins (proposed rule)",
+        "legislationIdentifier": "Docket No. R-1900; RIN 7100-AH30; 91 Fed. Reg. 61346",
+        "legislationType": "Proposed rule",
+        "legislationLegalForce": "https://schema.org/NotInForce",
+        "url": "https://www.federalregister.gov/d/2026-19899",
+        "publisher": {
+          "@type": "GovernmentOrganization",
+          "name": "Board of Governors of the Federal Reserve System"
+        }
+      },
+      "articleSection": "Regulatory commentary",
+      "audience": {
+        "@type": "GovernmentOrganization",
+        "name": "Board of Governors of the Federal Reserve System"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "#letter-title",
+          ".paper-thesis"
+        ]
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/vault.css?v=9" />
+  <script src="/vault.js?v=8" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+<!-- site-chrome:header START (generated from _partials/header.html; edit the partial, then: python3 scripts/render_chrome.py --write) -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <!-- site-brand:mark START (generated from _partials/brand.html; edit that file, then: python3 scripts/render_brand.py --write) -->
+        <a href="/">
+          <canvas class="vault-headdial" width="120" height="120" aria-hidden="true"></canvas>
+          <b>Tokenization Systems</b>
+          <span>Independent tokenization research</span>
+        </a>
+<!-- site-brand:mark END -->
+      </div>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-mobile" aria-label="Open menu" title="Menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <div class="nav-links nav-links--desktop">
+          <a class="navlink" href="/overview/">Field guide</a>
+          <a class="navlink" href="/frameworks/">Frameworks</a>
+          <a class="navlink" href="/research/">Research</a>
+          <a class="navlink" href="/letters/">Letters</a>
+          <span class="nav-sep" aria-hidden="true" style="display:inline-block;width:1px;height:1em;background:currentColor;opacity:.3;margin:0 .45rem;vertical-align:middle"></span>
+          <a class="navlink" href="/speaker-and-advisory/">Advisory &amp; Speaking</a>
+          <a class="navlink" href="/contact/">Contact</a>
+          <a class="navlink" href="/resume/">Roles</a>
+          <span class="nav-sep" aria-hidden="true" style="display:inline-block;width:1px;height:1em;background:currentColor;opacity:.3;margin:0 .45rem;vertical-align:middle"></span>
+          <a class="navlink" href="/agent-infrastructure/">Agent Infrastructure</a>
+        </div>
+        <div class="header-social" role="group" aria-label="Social links">
+          <a class="header-social-link" href="https://x.com/CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a class="header-social-link" href="https://www.linkedin.com/in/zachzukowski/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a class="header-social-link" href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10386216" target="_blank" rel="noopener noreferrer" aria-label="SSRN"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3.087 7.242c-1.704 0-2.878.996-2.878 2.395 0 .627.21 1.141.611 1.56.45.465.932.723 2.058 1.108 1.173.37 1.398.483 1.64.66.417.337.658.803.658 1.301 0 1.013-.964 1.833-2.154 1.833-.723 0-1.478-.29-1.945-.756-.353-.353-.594-.755-.803-1.366-.032-.08-.065-.128-.129-.128-.08 0-.145.08-.145.192 0 .129.065.499.177.852.097.338.161.563.161.595.097.482.113.498.241.611.338.257 1.334.498 2.074.498 1.848 0 3.166-1.173 3.166-2.813 0-1.205-.787-2.073-2.41-2.604-1.624-.53-1.705-.579-2.074-.98a1.476 1.476 0 0 1-.386-1.013c0-.868.707-1.495 1.688-1.495 1.173 0 2.266.691 2.572 1.64.08.257.112.305.209.305.064 0 .128-.08.128-.193 0-.048-.016-.16-.032-.29-.177-1.092-.193-1.14-.21-1.333 0-.225-.047-.322-.16-.322a.121.121 0 0 0-.064.032c-.16.129-.177.145-.257.145a.495.495 0 0 1-.129-.032c-.852-.354-.996-.402-1.607-.402zm5.256.032c-1.222 0-2.17.498-2.604 1.302l.096.659c.017.096.016.16.016.193 0 .257-.16.45-.369.498.048.499.257.933.61 1.286.45.466.933.724 2.058 1.11 1.158.385 1.399.482 1.64.658.418.322.659.804.659 1.302 0 1.013-.964 1.833-2.154 1.833-.723 0-1.48-.29-1.945-.755a2.82 2.82 0 0 1-.386-.483c-.096.225-.209.45-.338.643.097.45.113.483.242.579.337.257 1.334.498 2.073.498 1.833 0 3.167-1.173 3.167-2.813-.032-1.173-.836-2.025-2.46-2.572-1.64-.546-1.72-.578-2.073-.98a1.477 1.477 0 0 1-.386-1.013c0-.884.707-1.495 1.688-1.495 1.173 0 2.25.691 2.572 1.64.08.257.128.305.209.305.064 0 .129-.08.129-.193 0-.048-.017-.144-.033-.289-.177-1.093-.192-1.141-.209-1.334 0-.225-.048-.322-.16-.322-.032 0-.049.016-.065.032-.16.13-.176.145-.257.145-.032 0-.064-.016-.129-.032-.835-.37-.996-.402-1.591-.402zm4.662.177c-.306 0-.643.016-.98.032-.724.048-.724.048-1.062.048h-.128a.81.81 0 0 1 .048.306c.016.128.016.193.112.723l.113.707a1.1 1.1 0 0 1 .016.193.51.51 0 0 1-.145.37v2.524c.29.417.434.9.434 1.446 0 .627-.177 1.19-.482 1.656-.08.579-.29.723-.82.884-.128.032-.16.048-.16.129 0 .096.048.128.176.128.048 0 .21-.016.338-.032.225-.032.563-.048.884-.048.627 0 1.318.016 1.479.048.177.016.321.032.402.032.112 0 .209-.048.209-.128s-.08-.129-.241-.145c-.933-.096-1.238-.434-1.206-1.35v-2.38c.016-.224.048-.257.386-.24h.723c.29 0 .37.048.515.273.048.08.08.128.08.144l1.623 2.492c.66 1.013 1.238 1.399 2.042 1.399.482 0 .932-.129.932-.258 0-.048-.048-.096-.112-.096-.691.016-1.158-.37-1.977-1.624l-1.833-2.668c1.06-.547 1.64-1.318 1.64-2.299 0-.707-.29-1.334-.804-1.72-.514-.385-1.174-.546-2.202-.546zm10.802.112c-.08 0-.177.016-.322.033-.16.032-.321.048-.595.048-.385 0-1.028-.032-1.27-.048l-.289-.016c-.128 0-.193.048-.193.128 0 .096.049.145.193.177 1.254.177 1.367.466 1.334 3.536v3.15c0 .21-.016.258-.08.242-.032 0-.08-.048-.177-.16l-6.044-6.88c-.128-.145-.209-.193-.353-.193-.048 0-.129 0-.225.016h-.113c-.032 0-.321 0-.514-.016.08.048.16.112.24.16.58.434.933 1.174.933 1.977 0 .129-.016.258-.032.37v4.18l.16.24c.145.21.258.386.37.547v-4.71c0-.225.032-.289.129-.289.064 0 .08.016.16.096l5.546 6.366c.21.241.21.241.306.241.16 0 .209-.097.209-.386v-.128c.016-.386.016-.98.016-1.817v-4.276l.016-.417c-.016-1.592.048-1.753.659-1.913.096-.016.129-.049.129-.113 0-.08-.08-.145-.193-.145zm-11.156.338c.611 0 1.27.209 1.64.547.466.385.739 1.028.739 1.64 0 1.092-.691 1.767-1.849 1.767h-.739c-.434-.016-.466-.048-.466-.466V8.721c0-.45 0-.499.08-.611.097-.129.29-.209.595-.209z"/></svg></a>
+          <a class="header-social-link" href="https://medium.com/@CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="Medium"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42S14.2 15.54 14.2 12s1.52-6.42 3.38-6.42 3.38 2.88 3.38 6.42zM24 12c0 3.17-.53 5.75-1.19 5.75S21.62 15.17 21.62 12 22.15 6.25 22.81 6.25 24 8.83 24 12z"/></svg></a>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme" title="Switch to dark theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"></path></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <nav id="nav-mobile" class="nav-links nav-links--mobile nav-mobile" hidden inert aria-hidden="true" aria-label="Main navigation">
+    <div class="nav-directory">
+      <div class="nav-directory__col">
+        <p class="nav-directory__label">Evaluate</p>
+        <div class="mobile-nav-linkset">
+          <a class="navlink" href="/overview/">Field guide</a>
+          <a class="navlink" href="/frameworks/">Frameworks</a>
+          <a class="navlink" href="/research/">Research</a>
+          <a class="navlink" href="/letters/">Letters</a>
+        </div>
+      </div>
+      <div class="nav-directory__col">
+        <p class="nav-directory__label">Work with us</p>
+        <div class="mobile-nav-linkset">
+          <a class="navlink" href="/speaker-and-advisory/">Advisory &amp; Speaking</a>
+          <a class="navlink" href="/contact/">Contact</a>
+          <a class="navlink" href="/resume/">Roles</a>
+        </div>
+        <p class="nav-directory__label">Separate product</p>
+        <div class="nav-directory__links">
+          <a class="navlink" href="/agent-infrastructure/">Agent Infrastructure</a>
+        </div>
+      </div>
+      <div class="nav-directory__col nav-directory__col--connect">
+        <p class="nav-directory__label">Connect</p>
+        <div class="nav-mobile-social header-social" role="group" aria-label="Social links">
+          <a class="header-social-link" href="https://x.com/CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a class="header-social-link" href="https://www.linkedin.com/in/zachzukowski/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a class="header-social-link" href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10386216" target="_blank" rel="noopener noreferrer" aria-label="SSRN"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3.087 7.242c-1.704 0-2.878.996-2.878 2.395 0 .627.21 1.141.611 1.56.45.465.932.723 2.058 1.108 1.173.37 1.398.483 1.64.66.417.337.658.803.658 1.301 0 1.013-.964 1.833-2.154 1.833-.723 0-1.478-.29-1.945-.756-.353-.353-.594-.755-.803-1.366-.032-.08-.065-.128-.129-.128-.08 0-.145.08-.145.192 0 .129.065.499.177.852.097.338.161.563.161.595.097.482.113.498.241.611.338.257 1.334.498 2.074.498 1.848 0 3.166-1.173 3.166-2.813 0-1.205-.787-2.073-2.41-2.604-1.624-.53-1.705-.579-2.074-.98a1.476 1.476 0 0 1-.386-1.013c0-.868.707-1.495 1.688-1.495 1.173 0 2.266.691 2.572 1.64.08.257.112.305.209.305.064 0 .128-.08.128-.193 0-.048-.016-.16-.032-.29-.177-1.092-.193-1.14-.21-1.333 0-.225-.047-.322-.16-.322a.121.121 0 0 0-.064.032c-.16.129-.177.145-.257.145a.495.495 0 0 1-.129-.032c-.852-.354-.996-.402-1.607-.402zm5.256.032c-1.222 0-2.17.498-2.604 1.302l.096.659c.017.096.016.16.016.193 0 .257-.16.45-.369.498.048.499.257.933.61 1.286.45.466.933.724 2.058 1.11 1.158.385 1.399.482 1.64.658.418.322.659.804.659 1.302 0 1.013-.964 1.833-2.154 1.833-.723 0-1.48-.29-1.945-.755a2.82 2.82 0 0 1-.386-.483c-.096.225-.209.45-.338.643.097.45.113.483.242.579.337.257 1.334.498 2.073.498 1.833 0 3.167-1.173 3.167-2.813-.032-1.173-.836-2.025-2.46-2.572-1.64-.546-1.72-.578-2.073-.98a1.477 1.477 0 0 1-.386-1.013c0-.884.707-1.495 1.688-1.495 1.173 0 2.25.691 2.572 1.64.08.257.128.305.209.305.064 0 .129-.08.129-.193 0-.048-.017-.144-.033-.289-.177-1.093-.192-1.141-.209-1.334 0-.225-.048-.322-.16-.322-.032 0-.049.016-.065.032-.16.13-.176.145-.257.145-.032 0-.064-.016-.129-.032-.835-.37-.996-.402-1.591-.402zm4.662.177c-.306 0-.643.016-.98.032-.724.048-.724.048-1.062.048h-.128a.81.81 0 0 1 .048.306c.016.128.016.193.112.723l.113.707a1.1 1.1 0 0 1 .016.193.51.51 0 0 1-.145.37v2.524c.29.417.434.9.434 1.446 0 .627-.177 1.19-.482 1.656-.08.579-.29.723-.82.884-.128.032-.16.048-.16.129 0 .096.048.128.176.128.048 0 .21-.016.338-.032.225-.032.563-.048.884-.048.627 0 1.318.016 1.479.048.177.016.321.032.402.032.112 0 .209-.048.209-.128s-.08-.129-.241-.145c-.933-.096-1.238-.434-1.206-1.35v-2.38c.016-.224.048-.257.386-.24h.723c.29 0 .37.048.515.273.048.08.08.128.08.144l1.623 2.492c.66 1.013 1.238 1.399 2.042 1.399.482 0 .932-.129.932-.258 0-.048-.048-.096-.112-.096-.691.016-1.158-.37-1.977-1.624l-1.833-2.668c1.06-.547 1.64-1.318 1.64-2.299 0-.707-.29-1.334-.804-1.72-.514-.385-1.174-.546-2.202-.546zm10.802.112c-.08 0-.177.016-.322.033-.16.032-.321.048-.595.048-.385 0-1.028-.032-1.27-.048l-.289-.016c-.128 0-.193.048-.193.128 0 .096.049.145.193.177 1.254.177 1.367.466 1.334 3.536v3.15c0 .21-.016.258-.08.242-.032 0-.08-.048-.177-.16l-6.044-6.88c-.128-.145-.209-.193-.353-.193-.048 0-.129 0-.225.016h-.113c-.032 0-.321 0-.514-.016.08.048.16.112.24.16.58.434.933 1.174.933 1.977 0 .129-.016.258-.032.37v4.18l.16.24c.145.21.258.386.37.547v-4.71c0-.225.032-.289.129-.289.064 0 .08.016.16.096l5.546 6.366c.21.241.21.241.306.241.16 0 .209-.097.209-.386v-.128c.016-.386.016-.98.016-1.817v-4.276l.016-.417c-.016-1.592.048-1.753.659-1.913.096-.016.129-.049.129-.113 0-.08-.08-.145-.193-.145zm-11.156.338c.611 0 1.27.209 1.64.547.466.385.739 1.028.739 1.64 0 1.092-.691 1.767-1.849 1.767h-.739c-.434-.016-.466-.048-.466-.466V8.721c0-.45 0-.499.08-.611.097-.129.29-.209.595-.209z"/></svg></a>
+          <a class="header-social-link" href="https://medium.com/@CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="Medium"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42S14.2 15.54 14.2 12s1.52-6.42 3.38-6.42 3.38 2.88 3.38 6.42zM24 12c0 3.17-.53 5.75-1.19 5.75S21.62 15.17 21.62 12 22.15 6.25 22.81 6.25 24 8.83 24 12z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <!-- site-chrome:header END -->
+  <main id="main" class="paper-detail-page letter-page">
+    <article class="reveal paper-page paper-detail" aria-labelledby="letter-title">
+      <nav class="paper-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span class="paper-breadcrumb-sep" aria-hidden="true">&rsaquo;</span> <a href="/letters/">Letters</a> <span class="paper-breadcrumb-sep" aria-hidden="true">&rsaquo;</span> Federal Reserve stablecoin subsidiary applications
+      </nav>
+
+      <span class="paper-track-badge">Board of Governors &middot; Federal Comment Letter Program</span>
+      <div class="paper-badges paper-badges--chips">
+        <span class="badge">Filed November 29, 2026</span>
+        <span class="badge">6 recommendations</span>
+      </div>
+
+      <h1 id="letter-title">Comment to the Federal Reserve on its stablecoin application rule: put the preamble's control questions into the rule, and ask where the reserves would sit</h1>
+
+      <section class="letter-lead" aria-label="Docket summary and where this letter fits">
+        <h2 id="docket-summary">Docket summary</h2>
+        <p>The Board's proposal sets the procedures an insured state member bank follows to get the Board's approval for a subsidiary to issue payment stablecoins under the GENIUS Act. The application would include a business plan with six required items, financial information on projected reserve assets, their composition and reserve management, agreements with affiliates and third parties, and the customer agreements, terms of use and disclosures the subsidiary would use; the Board is not proposing a separate application form. The preamble adds that the business plan should explain how the stablecoin will keep a stable value, including third parties that would distribute it or make markets in it, and any third party that controls the issuer's private keys or can mint and redeem on its behalf. The Board published the proposal on September 29, 2026, with a companion proposal setting its standards for the issuers it supervises, and asked 23 numbered questions. Comments were due November 30, 2026.</p>
+
+        <h2 id="macro-context">Where this letter fits</h2>
+        <p>Filed the same day as the program's companion comment on the Board's <a href="/letters/fed-r1899-genius-implementation/" title="Docket No. R-1899">GENIUS Act rules for the issuers it supervises</a>, which asks the Board to require issuance controls and a per-institution reserve limit; this comment asks the application to show, before approval, who would operate those controls and where the reserves would sit. It applies to the Board the approach of the program's April 2026 <a href="/letters/fdic-ag20-ppsi-application/" title="RIN 3064-AG20">comment on the FDIC's application rule</a>, which recommended the same activity-by-entity map; the distribution and market-making row is new here because the Board's preamble names those relationships. It also carries forward the program's <a href="/letters/ncua-genius/" title="RIN 3133-AG10">comment to the NCUA</a> on settling the primary-regulator designation for consortium-owned issuers before the first application arrives.</p>
+      </section>
+
+      <p class="paper-thesis"><strong>An application is the Board's first look at the control layer of a proposed issuer: who holds the keys, who can create and destroy the stablecoin, who distributes it, and where its reserves sit. The preamble already expects much of this, but the rule text does not expressly ask for it, and no provision expressly asks where the reserves would be held or how much at each institution.</strong> What the Board collects at that stage becomes the baseline for every later examination. The six recommendations would put the preamble's expectations into the rule, collected as a map of each activity to the entity that performs it, add the location and concentration of reserves to the financial information, make customer documents state the holder's claim and who may redeem directly, define the safety-and-soundness factor the Board asks about, review each stablecoin separately, and settle consortium filings across agencies before the first one arrives.</p>
+
+      <div class="paper-audience-tags" aria-label="Framework and paper cross-references">
+        <span class="paper-audience-tag">Framework: Control-layer map (each activity set against the entity that performs it)</span>
+        <span class="paper-audience-tag">Paper: <a href="/papers/seven-dollars/">Seven Dollars</a></span>
+        <span class="paper-audience-tag">Paper: <a href="/papers/mvep/">MVEP</a></span>
+        <span class="paper-audience-tag">Evidence: the proposal and its companion, the OCC's final rule and application guidance, the FDIC's application proposal, Federal Reserve staff analyses of the March 2023 USDC run, a November 2026 forfeiture complaint, and seven comments on the docket</span>
+      </div>
+
+      <div class="paper-access-block access-block">
+        <div class="access-primary">
+          <a class="action primary cta-primary" href="/letters/fed-r1900-genius-subsidiary-applications/letter.pdf" target="_blank" rel="noopener noreferrer">View comment (PDF)</a>
+          <a class="action secondary" href="https://www.federalreserve.gov/apps/proposals/FR-2026-0034-01/comments" title="Docket No. R-1900" target="_blank" rel="noopener noreferrer">Comments on the Board&#x27;s site</a>
+        </div>
+        <div class="access-secondary">
+          <a class="access-link" href="https://www.federalregister.gov/d/2026-19899" title="91 Fed. Reg. 61346" target="_blank" rel="noopener noreferrer">The notice in the Federal Register</a>
+          <span class="access-sep" aria-hidden="true">&middot;</span>
+          <a class="access-link" href="/letters/">All thirty-eight filed letters</a>
+          <span class="access-sep" aria-hidden="true">&middot;</span>
+          <button type="button" class="access-link access-cite-btn" data-cite-format="text">Copy citation</button>
+          <span class="access-sep" aria-hidden="true">&middot;</span>
+          <button type="button" class="access-link access-cite-btn" data-cite-format="bibtex">Copy BibTeX</button>
+        </div>
+      </div>
+
+      <div class="paper-abstract">
+        <h2>Recommendations</h2>
+        <ol>
+          <li id="rec-1"><strong>Codify the key-holder, mint-authority and distribution disclosure the preamble expects, and collect it as a structured map</strong>. The preamble says the business plan should explain how the stablecoin will keep a stable value, including third parties that would distribute it or make markets in it and any third party that controls the issuer's private keys or can mint and redeem on its behalf, but the six business plan items in the rule text do not mention private keys, minting, market-making or price discovery. Add the preamble's sentence to the business plan as a seventh item, a request that stands on its own. Separately, collect it as a table rather than narrative: a row for each activity the Act and the proposal name, from issuance, redemption and reserve management to custody of reserves and of private keys, compliance, recordkeeping and reconciliation, and distribution and market-making, with a column naming the entity that performs it, whether the issuer, the parent bank, an affiliate or a third party. Include a row for carrying out a lawful order to seize, freeze, burn or prevent the transfer of a stablecoin, naming who would execute it and with what role, with a record of a test execution, and have an applicant that means to rely on its parent bank's risk management framework show there how that framework covers minting, smart contracts and private keys. On October 15, 2025, a minting address belonging to a highly regulated stablecoin issuer created 300 trillion tokens and burned them 22 minutes later, with no supply cap, transaction limit or multi-party authorization to stop it.</li>
+          <li id="rec-2"><strong>Add reserve custody location and concentration to the financial information</strong>. The financial information the rule requires covers projected reserve assets, their composition and reserve management plans, and the agreements it collects would identify custodians, but no provision expressly asks where the reserves would be held, in what shares, or what the failure of the largest holder would mean. Require (i) the depositories and custodians that would hold reserves, by name; (ii) the planned share at each, counting each institution together with its affiliates; (iii) an analysis of the failure of the largest single holder; and (iv) any planned use of the applicant bank or its affiliates as depository or custodian, with the share at each. These items do not depend on which diversification standard the companion rule adopts: until it is final, the Board can compare the plans with the 40 percent figure in the FDIC and NCUA proposals as a reference point, and the OCC's final rule still requires an issuer to measure and manage the risk of concentrating reserves at one or a few institutions. Composition and location are different risks: in March 2023 USDC broke its peg after the failure of the bank holding about 7.8 percent of its reserves, $3.3 billion of roughly $42.1 billion.</li>
+          <li id="rec-3"><strong>Require customer documents to state the holder's claim, the redemption criteria, and the expected direct-redemption population</strong>. The rule collects customer agreements, terms of use and other disclosures. Specify three things they must show: first, the legal nature of the holder's claim, a claim against the issuer that is not a deposit of the parent bank and is not insured, as the OCC's final rule already requires of the issuers it licenses; second, the criteria a holder must meet to redeem directly; and third, the expected number of persons eligible to redeem directly at launch, so the Board can judge the redemption policy against the channel it will actually serve. A stablecoin issued by a bank's subsidiary invites holders to assume the protections of a bank deposit, and direct redemption is narrow today: forthcoming legal scholarship records 882 verified customer accounts at Tether and 1,834 Circle Mint accounts as of March 2025. The documents should also state how the issuer treats a stablecoin acquired from a person who had no right to transfer it.</li>
+          <li id="rec-4"><strong>Adopt the applicant safety-and-soundness factor, and define it to cover the two-way channel with the parent</strong>. The Board asks whether to evaluate, as a separate factor, whether the proposed issuer's activities would harm the safety and soundness of the applicant bank. Adopt it, and state in the preamble to the final rule that it covers (i) the size of the reserve deposits the issuer would place with the applicant, relative to the applicant's deposits and liquid assets; (ii) any guarantee, support commitment or intercompany agreement under which the applicant would stand behind the issuer; and (iii) shared operations, systems and key personnel whose failure would affect both. Stress runs both ways: trouble at the bank holding an issuer's uninsured deposits could set off a stablecoin run, and the run would speed the outflow from the already-stressed bank. In March 2023 the cash Circle held as reserves in U.S. financial institutions fell from $11.5 billion on March 6 to $3.7 billion on March 31. Because the factor turns on the applicant's condition, which its state chartering authority also supervises, the Board should obtain that regulator's views, starting by requiring the applicant to file a copy of the application with it.</li>
+          <li id="rec-5"><strong>Review each stablecoin separately, and require prior notice before a new one is issued</strong>. Have the application describe each planned stablecoin by how it differs from a common baseline described once, in its reserves, redemption policy, mint authority and distribution partners, and require an approved issuer to give the Board prior notice of those differences before it issues another stablecoin; reserves should be identifiable and reported for each. One company's two stablecoins, issued under similar regulatory frameworks, have had divergent outcomes: the first stopped new issuance under a state regulatory order in February 2023 and entered a wind-down, while the second, launched that August, had grown to $3.9 billion at the end of March 2026, and the October 2025 overmint occurred on it. While an application is pending, a plan to issue another stablecoin, or a change in who holds mint authority or key control or in the institutions planned to hold reserves, should count as a material change; a routine software release should not. After approval, the rule should say what follows a material change.</li>
+          <li id="rec-6"><strong>Coordinate consortium filings and the primary-regulator designation across agencies before the first consortium application</strong>. Agree with the other primary federal payment stablecoin regulators, before the first consortium application, on a rule for designating the primary regulator, a lead-agency procedure with concurrent review, and a common information set, so that the same consortium faces the same application whichever member's regulator leads. An applicant that can choose its regulator by structuring may choose the most permissive divergence; the Financial Crisis Inquiry Commission recorded regulators' own account that the "patchwork quilt of regulators created opportunities for banks to shop for the most lenient regulator." Either filing route can serve, by the consortium-owned issuer or by each member bank, so long as both carry the common information set, since application files built on different templates at each agency cannot readily be compared.</li>
+        </ol>
+        <h2>The problem identified</h2>
+        <p>Measured over the notice, the terms private key, mint, market-making and price discovery each appear once in the preamble and not at all in the regulatory text, so an applicant could satisfy the business plan in general terms without ever stating which entity can mint. That matters because mint authority is a first-order control point, and a peer stablecoin supervisor already asks for the core of the map: the Hong Kong Monetary Authority expects a licensed issuer to "identify all seeds and/or private keys relevant to the management of the specified stablecoins it issues." The notice also makes the issuer's "technological capability to comply, and actually comply, with the terms of any lawful order" part of the Board's review, yet the phrase lawful order appears once in the notice and not at all in the proposed rule text. A forfeiture complaint filed November 23, 2026 records that Circle advised the government it "does not have the technical ability to transfer" USDC from blocklisted addresses to the United States, and agreed instead to voluntarily issue new USDC in an equivalent amount and transfer it on an order of forfeiture.</p>
+        <p>On reserves, the Board asks what would best demonstrate their composition, custody and valuation, but the words concentration and location do not appear anywhere in the notice. The Board's own staff record that Circle "was unable to access a portion of its dollar reserves held as (uninsured) deposits at SVB," and the program's study of the episode finds, in a within-unit event study, evidence that this direct exposure caused the depeg.</p>
+        <h2>A note on scope and evidence</h2>
+        <p>Where the comment draws on the program's own measurement, that work studies stablecoin issuers as they operate today, not the permitted payment stablecoin issuers the Act creates; the figures are offered to show mechanisms, not as claims about any future applicant or allegations about any named entity, and the program's working papers are cited as drafts. The comment answers 11 of the notice's 23 numbered questions, cites seven comments already on the docket, offers suggested rule text for four provisions as drafting starting points, and answers three anticipated objections: that the items add burden, which it answers by noting that an applicant ready to apply should already hold each of them; that naming custodians and key holders raises security concerns, which confidential treatment under the Board's rules addresses; and that the points belong in the prudential rule, when the application is where the Board first checks an applicant against it. It was filed through the Board's proposals portal on November 29, 2026, the day before the comment period closed; the portal issues no tracking number.</p>
+      </div>
+
+      <section class="letter-record" id="what-happened-next" aria-labelledby="docket-and-status">
+        <h2 id="docket-and-status">Docket and status</h2>
+        <p class="paper-metadata-strip" data-citation-docket="Docket No. R-1900, RIN 7100-AH30 (91 Fed. Reg. 61346, September 29, 2026; FR Doc 2026-19899)">The Board's proposed application process for insured state member banks seeking approval for a subsidiary to issue payment stablecoins, published September 29, 2026 &middot; Comment period: September 29, 2026 to November 30, 2026</p>
+        <div class="letter-record-status">
+          <!-- letters:status-badge START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) -->
+          <span class="badge badge-status-open">Comment period open</span>
+          <!-- letters:status-badge END -->
+        </div>
+        <!-- letters:outcome START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) -->
+        <p class="letter-status-line">as of November 29, 2026 &middot; 6 recommendations filed; no final action yet</p>
+        <p class="letter-status-links">Referenced by other letters: <a href="/letters/fed-r1899-genius-implementation/">No. 37</a>.</p>
+        <p class="letter-outcome-note">Released September 24, 2026 with the Board's companion proposal on reserve, capital and risk management requirements. Comments close November 30, 2026. Source: <a href="https://www.federalregister.gov/d/2026-19899" target="_blank" rel="noopener noreferrer" title="91 Fed. Reg. 61346; FR Doc 2026-19899">Federal Register notice of the proposal</a>; <a href="https://www.federalreserve.gov/newsevents/pressreleases/bcreg20260924a.htm" target="_blank" rel="noopener noreferrer">Federal Reserve Board press release, September 24, 2026</a>; <a href="https://www.willkie.com/publications/2026/10/final-pieces-to-the-stablecoin-puzzle-federal-reserve-and-treasury-propose-genius-act" target="_blank" rel="noopener noreferrer">Willkie Farr &amp; Gallagher, Final Pieces to the Stablecoin Puzzle? (October 5, 2026)</a>.</p>
+        <!-- letters:outcome END -->
+        <!-- letters:official-references START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) -->
+        <details class="letter-status-more letter-official-refs">
+          <summary>Official references</summary>
+          <ul>
+            <li><a href="https://www.federalregister.gov/d/2026-19899" target="_blank" rel="noopener noreferrer">Docket No. R-1900</a></li>
+            <li>RIN 7100-AH30</li>
+            <li>Federal Register: <a href="https://www.federalregister.gov/d/2026-19899" target="_blank" rel="noopener noreferrer">91 Fed. Reg. 61346 (FR Doc 2026-19899)</a></li>
+            <li>Code of Federal Regulations: 12 CFR parts 247 and 262</li>
+            <li>Board proposal FR-2026-0034-01</li>
+          </ul>
+        </details>
+        <!-- letters:official-references END -->
+      </section>
+
+      <!-- letters:related START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) -->
+      <section class="companions" aria-labelledby="companions-heading">
+        <h3 id="companions-heading">Related</h3>
+        <div class="companion-cards">
+          <a href="/letters/treasury-genius-scrc-certification/" class="companion-card">
+            <strong>Same cycle: Treasury State certification procedures &rarr;</strong>
+            <span>November 29, 2026 &middot; Treasury &middot; Comment period closes November 30, 2026</span>
+          </a>
+          <a href="/letters/ncua-call-report-schedule-j/" class="companion-card">
+            <strong>Same cycle: NCUA Call Report stablecoin schedule &rarr;</strong>
+            <span>November 29, 2026 &middot; NCUA &middot; Comment period closes December 8, 2026</span>
+          </a>
+          <a href="/papers/seven-dollars/" class="companion-card">
+            <strong>Paper: Seven Dollars &rarr;</strong>
+            <span>The research behind this letter.</span>
+          </a>
+          <a href="/papers/mvep/" class="companion-card">
+            <strong>Paper: MVEP &rarr;</strong>
+            <span>The research behind this letter.</span>
+          </a>
+        </div>
+      </section>
+      <!-- letters:related END -->
+
+      <p class="paper-contact-strip">Questions about this comment? <a href="mailto:Zach@Tokenization.Systems?subject=Comment%20on%20Docket%20No.%20R-1900%20%28RIN%207100-AH30%29">Zach@Tokenization.Systems</a></p>
+    </article>
+
+  </main>
+    <!-- site-chrome:footer START (generated from _partials/footer.html; edit the partial, then: python3 scripts/render_chrome.py --write) -->
+    <footer class="sf reveal" aria-labelledby="sf-title">
+      <h2 class="visually-hidden" id="sf-title">Site footer</h2>
+      <div class="sf__inner">
+        <div class="sf__main">
+          <section class="sf__brand" aria-labelledby="sf-name">
+            <p class="sf__name" id="sf-name"><a href="/">Tokenization Systems</a></p>
+            <p class="sf__mission">Independent, empirically backed research on the infrastructure, controls, and institutions behind programmable money.</p>
+            <ul class="sf__social" aria-label="Profiles">
+              <li><a class="sf__icon" href="https://x.com/CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="X (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></li>
+              <li><a class="sf__icon" href="https://www.linkedin.com/in/zachzukowski/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+              <li><a class="sf__icon sf__icon--wide" href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10386216" target="_blank" rel="noopener noreferrer" aria-label="SSRN (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3.087 7.242c-1.704 0-2.878.996-2.878 2.395 0 .627.21 1.141.611 1.56.45.465.932.723 2.058 1.108 1.173.37 1.398.483 1.64.66.417.337.658.803.658 1.301 0 1.013-.964 1.833-2.154 1.833-.723 0-1.478-.29-1.945-.756-.353-.353-.594-.755-.803-1.366-.032-.08-.065-.128-.129-.128-.08 0-.145.08-.145.192 0 .129.065.499.177.852.097.338.161.563.161.595.097.482.113.498.241.611.338.257 1.334.498 2.074.498 1.848 0 3.166-1.173 3.166-2.813 0-1.205-.787-2.073-2.41-2.604-1.624-.53-1.705-.579-2.074-.98a1.476 1.476 0 0 1-.386-1.013c0-.868.707-1.495 1.688-1.495 1.173 0 2.266.691 2.572 1.64.08.257.112.305.209.305.064 0 .128-.08.128-.193 0-.048-.016-.16-.032-.29-.177-1.092-.193-1.14-.21-1.333 0-.225-.047-.322-.16-.322a.121.121 0 0 0-.064.032c-.16.129-.177.145-.257.145a.495.495 0 0 1-.129-.032c-.852-.354-.996-.402-1.607-.402zm5.256.032c-1.222 0-2.17.498-2.604 1.302l.096.659c.017.096.016.16.016.193 0 .257-.16.45-.369.498.048.499.257.933.61 1.286.45.466.933.724 2.058 1.11 1.158.385 1.399.482 1.64.658.418.322.659.804.659 1.302 0 1.013-.964 1.833-2.154 1.833-.723 0-1.48-.29-1.945-.755a2.82 2.82 0 0 1-.386-.483c-.096.225-.209.45-.338.643.097.45.113.483.242.579.337.257 1.334.498 2.073.498 1.833 0 3.167-1.173 3.167-2.813-.032-1.173-.836-2.025-2.46-2.572-1.64-.546-1.72-.578-2.073-.98a1.477 1.477 0 0 1-.386-1.013c0-.884.707-1.495 1.688-1.495 1.173 0 2.25.691 2.572 1.64.08.257.128.305.209.305.064 0 .129-.08.129-.193 0-.048-.017-.144-.033-.289-.177-1.093-.192-1.141-.209-1.334 0-.225-.048-.322-.16-.322-.032 0-.049.016-.065.032-.16.13-.176.145-.257.145-.032 0-.064-.016-.129-.032-.835-.37-.996-.402-1.591-.402zm4.662.177c-.306 0-.643.016-.98.032-.724.048-.724.048-1.062.048h-.128a.81.81 0 0 1 .048.306c.016.128.016.193.112.723l.113.707a1.1 1.1 0 0 1 .016.193.51.51 0 0 1-.145.37v2.524c.29.417.434.9.434 1.446 0 .627-.177 1.19-.482 1.656-.08.579-.29.723-.82.884-.128.032-.16.048-.16.129 0 .096.048.128.176.128.048 0 .21-.016.338-.032.225-.032.563-.048.884-.048.627 0 1.318.016 1.479.048.177.016.321.032.402.032.112 0 .209-.048.209-.128s-.08-.129-.241-.145c-.933-.096-1.238-.434-1.206-1.35v-2.38c.016-.224.048-.257.386-.24h.723c.29 0 .37.048.515.273.048.08.08.128.08.144l1.623 2.492c.66 1.013 1.238 1.399 2.042 1.399.482 0 .932-.129.932-.258 0-.048-.048-.096-.112-.096-.691.016-1.158-.37-1.977-1.624l-1.833-2.668c1.06-.547 1.64-1.318 1.64-2.299 0-.707-.29-1.334-.804-1.72-.514-.385-1.174-.546-2.202-.546zm10.802.112c-.08 0-.177.016-.322.033-.16.032-.321.048-.595.048-.385 0-1.028-.032-1.27-.048l-.289-.016c-.128 0-.193.048-.193.128 0 .096.049.145.193.177 1.254.177 1.367.466 1.334 3.536v3.15c0 .21-.016.258-.08.242-.032 0-.08-.048-.177-.16l-6.044-6.88c-.128-.145-.209-.193-.353-.193-.048 0-.129 0-.225.016h-.113c-.032 0-.321 0-.514-.016.08.048.16.112.24.16.58.434.933 1.174.933 1.977 0 .129-.016.258-.032.37v4.18l.16.24c.145.21.258.386.37.547v-4.71c0-.225.032-.289.129-.289.064 0 .08.016.16.096l5.546 6.366c.21.241.21.241.306.241.16 0 .209-.097.209-.386v-.128c.016-.386.016-.98.016-1.817v-4.276l.016-.417c-.016-1.592.048-1.753.659-1.913.096-.016.129-.049.129-.113 0-.08-.08-.145-.193-.145zm-11.156.338c.611 0 1.27.209 1.64.547.466.385.739 1.028.739 1.64 0 1.092-.691 1.767-1.849 1.767h-.739c-.434-.016-.466-.048-.466-.466V8.721c0-.45 0-.499.08-.611.097-.129.29-.209.595-.209z"/></svg></a></li>
+              <li><a class="sf__icon" href="https://medium.com/@CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="Medium (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42S14.2 15.54 14.2 12s1.52-6.42 3.38-6.42 3.38 2.88 3.38 6.42zM24 12c0 3.17-.53 5.75-1.19 5.75S21.62 15.17 21.62 12 22.15 6.25 22.81 6.25 24 8.83 24 12z"/></svg></a></li>
+            </ul>
+          </section>
+          <nav class="sf__nav" aria-label="Footer">
+            <div class="sf__group">
+              <h3 class="sf__label" id="sf-evaluate">Evaluate</h3>
+              <ul aria-labelledby="sf-evaluate">
+                <li><a href="/overview/">Field guide</a></li>
+                <li><a href="/frameworks/">Frameworks</a></li>
+                <li><a href="/research/">Research</a></li>
+                <li><a href="/letters/">Letters</a></li>
+                <li><a href="/trackers/genius-act/">GENIUS tracker</a></li>
+                <li><a href="/notes/">Notes</a></li>
+              </ul>
+            </div>
+            <div class="sf__group">
+              <h3 class="sf__label" id="sf-work">Work with us</h3>
+              <ul aria-labelledby="sf-work">
+                <li><a href="/about/">About</a></li>
+                <li><a href="/speaker-and-advisory/">Advisory &amp; Speaking</a></li>
+                <li><a href="/resume/">Roles</a></li>
+                <li><a href="/contact/">Contact</a></li>
+              </ul>
+              <h3 class="sf__label sf__label--sub" id="sf-product">Separate product</h3>
+              <ul aria-labelledby="sf-product">
+                <li><a href="/agent-infrastructure/">Agent Infrastructure</a></li>
+              </ul>
+            </div>
+          </nav>
+          <section class="sf__digest" aria-labelledby="sf-digest-title">
+            <h3 class="sf__label" id="sf-digest-title">Monthly digest</h3>
+            <p class="sf__digest-pitch" id="footer-newsletter-pitch">New papers, frameworks and regulatory events, once a month.</p>
+            <form class="sf__form" action="https://buttondown.email/api/emails/embed-subscribe/tokenizationsystems" method="POST">
+              <label class="sf__field-label" for="footer-newsletter-email">Email address</label>
+              <div class="sf__field-row">
+                <input id="footer-newsletter-email" class="sf__input" type="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="sf-digest-privacy">
+                <button class="sf__button" type="submit">Subscribe</button>
+              </div>
+            </form>
+            <p class="sf__fine" id="sf-digest-privacy">No spam. Unsubscribe anytime. Read the <a href="/privacy/">privacy note</a>.</p>
+          </section>
+        </div>
+        <div class="sf__bar">
+          <p class="sf__copy">&copy; <span id="year">2026</span> Tokenization Systems</p>
+          <ul class="sf__util" aria-label="Site tools">
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><button class="sf__search" type="button" id="cz-cmdk-trigger-btn" aria-keyshortcuts="Control+K Meta+K">Search <kbd class="sf__kbd" data-cmdk-key>Ctrl K</kbd></button></li>
+            <li><a class="sf__top" href="#top">Back to top<span aria-hidden="true"> &uarr;</span></a></li>
+          </ul>
+          <fieldset class="sf__theme">
+            <legend class="sf__theme-legend">Theme</legend>
+            <div class="sf__segs">
+              <label class="sf__seg"><input type="radio" name="sf-theme" value="light" data-theme-choice><span>Light</span></label>
+              <label class="sf__seg"><input type="radio" name="sf-theme" value="dark" data-theme-choice><span>Dark</span></label>
+              <label class="sf__seg"><input type="radio" name="sf-theme" value="system" data-theme-choice><span>System</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </footer>
+    <!-- site-chrome:footer END -->
+
+  <script defer src="/script.js?v=236"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

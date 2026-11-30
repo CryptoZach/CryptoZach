@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-QZ4811E5F6');
+    (function(){
+      var loaded = false;
+      function loadGTM(){
+        if (loaded) return; loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-QZ4811E5F6';
+        document.head.appendChild(s);
+      }
+      var evs = ['mousedown','touchstart','keydown','scroll'];
+      function trig(){ loadGTM(); evs.forEach(function(e){document.removeEventListener(e, trig, true);}); }
+      evs.forEach(function(e){document.addEventListener(e, trig, {capture:true, once:true, passive:true});});
+      if (window.requestIdleCallback) {
+        requestIdleCallback(function(){setTimeout(loadGTM, 3000);}, {timeout: 5000});
+      } else {
+        setTimeout(loadGTM, 3500);
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0a0c10" />
+  <title>Comment to the Federal Reserve on its GENIUS Act rules for the stablecoin issuers it supervises | Tokenization Systems</title>
+  <meta name="description" content="Comment to the Federal Reserve on its GENIUS Act rules for the issuers it supervises: limit reserves at any one institution, counting custody and the parent bank; name reserve holders in the monthly report; write the obligation to redeem for any onboarded holder into the rule; cap stress-time redemption fees at cost; and require issuance controls that bind authorized minters. Ten recommendations." />
+  <meta name="author" content="Zach Zukowski" />
+  <meta name="keywords" content="federal comment letter, Federal Reserve Board, Docket No. R-1899, RIN 7100-AH29, FR Doc 2026-19860, 91 Fed. Reg. 61580, Regulation UU, 12 CFR part 247, GENIUS Act, payment stablecoin, permitted payment stablecoin issuer, reserve concentration, custody, redemption, issuance controls, overmint, capital, trading volume, tying prohibition, insolvency, USDC, March 2023" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Comment to the Federal Reserve on its GENIUS Act rules for the stablecoin issuers it supervises" />
+  <meta property="og:description" content="Comment to the Federal Reserve on its GENIUS Act rules for the issuers it supervises: limit reserves at any one institution, counting custody and the parent bank; name reserve holders in the monthly report; write the obligation to redeem for any onboarded holder into the rule; cap stress-time redemption fees at cost; and require issuance controls that bind authorized minters. Ten recommendations." />
+  <meta property="og:url" content="https://tokenization.systems/letters/fed-r1899-genius-implementation/" />
+  <meta property="og:image" content="https://tokenization.systems/Publication-Images/Control_Layer.webp" />
+  <meta property="og:image:width" content="1401" />
+  <meta property="og:image:height" content="933" />
+  <meta property="og:site_name" content="Tokenization Systems" />
+  <meta property="og:image:alt" content="Control layer illustration: the reserves, redemption and minting controls of a payment stablecoin issuer, which this comment asks the Federal Reserve&#x27;s GENIUS Act rules to govern" />
+  <link rel="canonical" href="https://tokenization.systems/letters/fed-r1899-genius-implementation/" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@CryptoZach" />
+  <meta name="twitter:title" content="Comment to the Federal Reserve on its GENIUS Act rules for the stablecoin issuers it supervises" />
+  <meta name="twitter:description" content="Comment to the Federal Reserve on its GENIUS Act rules for the issuers it supervises: limit reserves at any one institution, counting custody and the parent bank; name reserve holders in the monthly report; write the obligation to redeem for any onboarded holder into the rule; cap stress-time redemption fees at cost; and require issuance controls that bind authorized minters. Ten recommendations." />
+  <meta name="twitter:image" content="https://tokenization.systems/Publication-Images/Control_Layer.webp" />
+  <meta name="twitter:image:alt" content="Control layer illustration: the reserves, redemption and minting controls of a payment stablecoin issuer, which this comment asks the Federal Reserve&#x27;s GENIUS Act rules to govern" />
+  <meta name="twitter:creator" content="@CryptoZach" />
+  <link rel="icon" href="/Publication-Images/Zachcoin-32.png" type="image/png" sizes="32x32" />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="apple-touch-icon" href="/Publication-Images/Zachcoin-180.png" />
+  <script>
+    (function() {
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme !== 'dark' && savedTheme !== 'light') {
+          savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      } catch (error) {
+        document.documentElement.setAttribute('data-theme', (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+      }
+    })();
+  </script>
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/jetbrains-mono.woff2) format('woff2')}</style>
+  <link rel="stylesheet" href="/styles.css?v=782" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tokenization.systems/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Letters",
+          "item": "https://tokenization.systems/letters/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Federal Reserve stablecoin issuer standards",
+          "item": "https://tokenization.systems/letters/fed-r1899-genius-implementation/"
+        }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Comment to the Federal Reserve on its GENIUS Act rules for the stablecoin issuers it supervises",
+      "author": {
+        "@id": "https://tokenization.systems/#person"
+      },
+      "dateCreated": "2026-11-29",
+      "inLanguage": "en",
+      "description": "The Board's proposal leaves the two channels its own staff identified in the March 2023 run on USDC, reserve concentration at one institution and access to redemption, to principle and to a proviso. Ten recommendations ask the Board to set a per-institution reserve limit that counts custody and the parent bank, name reserve holders in the monthly report, codify redemption for any onboarded holder, cap stress-time redemption fees at cost, require issuance controls that bind authorized minters, keep its standardized capital design and seek a common calibration, state the measurement basis of trading volume, make custody support timely redemption, clarify the tying prohibition, and define the holder whose claim the rule protects.",
+      "url": "https://tokenization.systems/letters/fed-r1899-genius-implementation/",
+      "associatedMedia": {
+        "@type": "DigitalDocument",
+        "name": "The comment as filed (PDF)",
+        "encodingFormat": "application/pdf",
+        "url": "https://tokenization.systems/letters/fed-r1899-genius-implementation/letter.pdf"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://tokenization.systems/letters/fed-r1899-genius-implementation/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Tokenization Systems",
+        "url": "https://tokenization.systems"
+      },
+      "datePublished": "2026-11-29",
+      "about": {
+        "@type": "Legislation",
+        "name": "Federal Reserve Board: Implementing the Federal Reserve Board's Responsibilities Under the GENIUS Act (proposed rule)",
+        "legislationIdentifier": "Docket No. R-1899; RIN 7100-AH29; 91 Fed. Reg. 61580",
+        "legislationType": "Proposed rule",
+        "legislationLegalForce": "https://schema.org/NotInForce",
+        "url": "https://www.federalregister.gov/d/2026-19860",
+        "publisher": {
+          "@type": "GovernmentOrganization",
+          "name": "Board of Governors of the Federal Reserve System"
+        }
+      },
+      "articleSection": "Regulatory commentary",
+      "audience": {
+        "@type": "GovernmentOrganization",
+        "name": "Board of Governors of the Federal Reserve System"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "#letter-title",
+          ".paper-thesis"
+        ]
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/vault.css?v=9" />
+  <script src="/vault.js?v=8" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+<!-- site-chrome:header START (generated from _partials/header.html; edit the partial, then: python3 scripts/render_chrome.py --write) -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <!-- site-brand:mark START (generated from _partials/brand.html; edit that file, then: python3 scripts/render_brand.py --write) -->
+        <a href="/">
+          <canvas class="vault-headdial" width="120" height="120" aria-hidden="true"></canvas>
+          <b>Tokenization Systems</b>
+          <span>Independent tokenization research</span>
+        </a>
+<!-- site-brand:mark END -->
+      </div>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-mobile" aria-label="Open menu" title="Menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <div class="nav-links nav-links--desktop">
+          <a class="navlink" href="/overview/">Field guide</a>
+          <a class="navlink" href="/frameworks/">Frameworks</a>
+          <a class="navlink" href="/research/">Research</a>
+          <a class="navlink" href="/letters/">Letters</a>
+          <span class="nav-sep" aria-hidden="true" style="display:inline-block;width:1px;height:1em;background:currentColor;opacity:.3;margin:0 .45rem;vertical-align:middle"></span>
+          <a class="navlink" href="/speaker-and-advisory/">Advisory &amp; Speaking</a>
+          <a class="navlink" href="/contact/">Contact</a>
+          <a class="navlink" href="/resume/">Roles</a>
+          <span class="nav-sep" aria-hidden="true" style="display:inline-block;width:1px;height:1em;background:currentColor;opacity:.3;margin:0 .45rem;vertical-align:middle"></span>
+          <a class="navlink" href="/agent-infrastructure/">Agent Infrastructure</a>
+        </div>
+        <div class="header-social" role="group" aria-label="Social links">
+          <a class="header-social-link" href="https://x.com/CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a class="header-social-link" href="https://www.linkedin.com/in/zachzukowski/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a class="header-social-link" href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10386216" target="_blank" rel="noopener noreferrer" aria-label="SSRN"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3.087 7.242c-1.704 0-2.878.996-2.878 2.395 0 .627.21 1.141.611 1.56.45.465.932.723 2.058 1.108 1.173.37 1.398.483 1.64.66.417.337.658.803.658 1.301 0 1.013-.964 1.833-2.154 1.833-.723 0-1.478-.29-1.945-.756-.353-.353-.594-.755-.803-1.366-.032-.08-.065-.128-.129-.128-.08 0-.145.08-.145.192 0 .129.065.499.177.852.097.338.161.563.161.595.097.482.113.498.241.611.338.257 1.334.498 2.074.498 1.848 0 3.166-1.173 3.166-2.813 0-1.205-.787-2.073-2.41-2.604-1.624-.53-1.705-.579-2.074-.98a1.476 1.476 0 0 1-.386-1.013c0-.868.707-1.495 1.688-1.495 1.173 0 2.266.691 2.572 1.64.08.257.112.305.209.305.064 0 .128-.08.128-.193 0-.048-.016-.16-.032-.29-.177-1.092-.193-1.14-.21-1.333 0-.225-.047-.322-.16-.322a.121.121 0 0 0-.064.032c-.16.129-.177.145-.257.145a.495.495 0 0 1-.129-.032c-.852-.354-.996-.402-1.607-.402zm5.256.032c-1.222 0-2.17.498-2.604 1.302l.096.659c.017.096.016.16.016.193 0 .257-.16.45-.369.498.048.499.257.933.61 1.286.45.466.933.724 2.058 1.11 1.158.385 1.399.482 1.64.658.418.322.659.804.659 1.302 0 1.013-.964 1.833-2.154 1.833-.723 0-1.48-.29-1.945-.755a2.82 2.82 0 0 1-.386-.483c-.096.225-.209.45-.338.643.097.45.113.483.242.579.337.257 1.334.498 2.073.498 1.833 0 3.167-1.173 3.167-2.813-.032-1.173-.836-2.025-2.46-2.572-1.64-.546-1.72-.578-2.073-.98a1.477 1.477 0 0 1-.386-1.013c0-.884.707-1.495 1.688-1.495 1.173 0 2.25.691 2.572 1.64.08.257.128.305.209.305.064 0 .129-.08.129-.193 0-.048-.017-.144-.033-.289-.177-1.093-.192-1.141-.209-1.334 0-.225-.048-.322-.16-.322-.032 0-.049.016-.065.032-.16.13-.176.145-.257.145-.032 0-.064-.016-.129-.032-.835-.37-.996-.402-1.591-.402zm4.662.177c-.306 0-.643.016-.98.032-.724.048-.724.048-1.062.048h-.128a.81.81 0 0 1 .048.306c.016.128.016.193.112.723l.113.707a1.1 1.1 0 0 1 .016.193.51.51 0 0 1-.145.37v2.524c.29.417.434.9.434 1.446 0 .627-.177 1.19-.482 1.656-.08.579-.29.723-.82.884-.128.032-.16.048-.16.129 0 .096.048.128.176.128.048 0 .21-.016.338-.032.225-.032.563-.048.884-.048.627 0 1.318.016 1.479.048.177.016.321.032.402.032.112 0 .209-.048.209-.128s-.08-.129-.241-.145c-.933-.096-1.238-.434-1.206-1.35v-2.38c.016-.224.048-.257.386-.24h.723c.29 0 .37.048.515.273.048.08.08.128.08.144l1.623 2.492c.66 1.013 1.238 1.399 2.042 1.399.482 0 .932-.129.932-.258 0-.048-.048-.096-.112-.096-.691.016-1.158-.37-1.977-1.624l-1.833-2.668c1.06-.547 1.64-1.318 1.64-2.299 0-.707-.29-1.334-.804-1.72-.514-.385-1.174-.546-2.202-.546zm10.802.112c-.08 0-.177.016-.322.033-.16.032-.321.048-.595.048-.385 0-1.028-.032-1.27-.048l-.289-.016c-.128 0-.193.048-.193.128 0 .096.049.145.193.177 1.254.177 1.367.466 1.334 3.536v3.15c0 .21-.016.258-.08.242-.032 0-.08-.048-.177-.16l-6.044-6.88c-.128-.145-.209-.193-.353-.193-.048 0-.129 0-.225.016h-.113c-.032 0-.321 0-.514-.016.08.048.16.112.24.16.58.434.933 1.174.933 1.977 0 .129-.016.258-.032.37v4.18l.16.24c.145.21.258.386.37.547v-4.71c0-.225.032-.289.129-.289.064 0 .08.016.16.096l5.546 6.366c.21.241.21.241.306.241.16 0 .209-.097.209-.386v-.128c.016-.386.016-.98.016-1.817v-4.276l.016-.417c-.016-1.592.048-1.753.659-1.913.096-.016.129-.049.129-.113 0-.08-.08-.145-.193-.145zm-11.156.338c.611 0 1.27.209 1.64.547.466.385.739 1.028.739 1.64 0 1.092-.691 1.767-1.849 1.767h-.739c-.434-.016-.466-.048-.466-.466V8.721c0-.45 0-.499.08-.611.097-.129.29-.209.595-.209z"/></svg></a>
+          <a class="header-social-link" href="https://medium.com/@CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="Medium"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42S14.2 15.54 14.2 12s1.52-6.42 3.38-6.42 3.38 2.88 3.38 6.42zM24 12c0 3.17-.53 5.75-1.19 5.75S21.62 15.17 21.62 12 22.15 6.25 22.81 6.25 24 8.83 24 12z"/></svg></a>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme" title="Switch to dark theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"></path></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <nav id="nav-mobile" class="nav-links nav-links--mobile nav-mobile" hidden inert aria-hidden="true" aria-label="Main navigation">
+    <div class="nav-directory">
+      <div class="nav-directory__col">
+        <p class="nav-directory__label">Evaluate</p>
+        <div class="mobile-nav-linkset">
+          <a class="navlink" href="/overview/">Field guide</a>
+          <a class="navlink" href="/frameworks/">Frameworks</a>
+          <a class="navlink" href="/research/">Research</a>
+          <a class="navlink" href="/letters/">Letters</a>
+        </div>
+      </div>
+      <div class="nav-directory__col">
+        <p class="nav-directory__label">Work with us</p>
+        <div class="mobile-nav-linkset">
+          <a class="navlink" href="/speaker-and-advisory/">Advisory &amp; Speaking</a>
+          <a class="navlink" href="/contact/">Contact</a>
+          <a class="navlink" href="/resume/">Roles</a>
+        </div>
+        <p class="nav-directory__label">Separate product</p>
+        <div class="nav-directory__links">
+          <a class="navlink" href="/agent-infrastructure/">Agent Infrastructure</a>
+        </div>
+      </div>
+      <div class="nav-directory__col nav-directory__col--connect">
+        <p class="nav-directory__label">Connect</p>
+        <div class="nav-mobile-social header-social" role="group" aria-label="Social links">
+          <a class="header-social-link" href="https://x.com/CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a class="header-social-link" href="https://www.linkedin.com/in/zachzukowski/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a class="header-social-link" href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10386216" target="_blank" rel="noopener noreferrer" aria-label="SSRN"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3.087 7.242c-1.704 0-2.878.996-2.878 2.395 0 .627.21 1.141.611 1.56.45.465.932.723 2.058 1.108 1.173.37 1.398.483 1.64.66.417.337.658.803.658 1.301 0 1.013-.964 1.833-2.154 1.833-.723 0-1.478-.29-1.945-.756-.353-.353-.594-.755-.803-1.366-.032-.08-.065-.128-.129-.128-.08 0-.145.08-.145.192 0 .129.065.499.177.852.097.338.161.563.161.595.097.482.113.498.241.611.338.257 1.334.498 2.074.498 1.848 0 3.166-1.173 3.166-2.813 0-1.205-.787-2.073-2.41-2.604-1.624-.53-1.705-.579-2.074-.98a1.476 1.476 0 0 1-.386-1.013c0-.868.707-1.495 1.688-1.495 1.173 0 2.266.691 2.572 1.64.08.257.112.305.209.305.064 0 .128-.08.128-.193 0-.048-.016-.16-.032-.29-.177-1.092-.193-1.14-.21-1.333 0-.225-.047-.322-.16-.322a.121.121 0 0 0-.064.032c-.16.129-.177.145-.257.145a.495.495 0 0 1-.129-.032c-.852-.354-.996-.402-1.607-.402zm5.256.032c-1.222 0-2.17.498-2.604 1.302l.096.659c.017.096.016.16.016.193 0 .257-.16.45-.369.498.048.499.257.933.61 1.286.45.466.933.724 2.058 1.11 1.158.385 1.399.482 1.64.658.418.322.659.804.659 1.302 0 1.013-.964 1.833-2.154 1.833-.723 0-1.48-.29-1.945-.755a2.82 2.82 0 0 1-.386-.483c-.096.225-.209.45-.338.643.097.45.113.483.242.579.337.257 1.334.498 2.073.498 1.833 0 3.167-1.173 3.167-2.813-.032-1.173-.836-2.025-2.46-2.572-1.64-.546-1.72-.578-2.073-.98a1.477 1.477 0 0 1-.386-1.013c0-.884.707-1.495 1.688-1.495 1.173 0 2.25.691 2.572 1.64.08.257.128.305.209.305.064 0 .129-.08.129-.193 0-.048-.017-.144-.033-.289-.177-1.093-.192-1.141-.209-1.334 0-.225-.048-.322-.16-.322-.032 0-.049.016-.065.032-.16.13-.176.145-.257.145-.032 0-.064-.016-.129-.032-.835-.37-.996-.402-1.591-.402zm4.662.177c-.306 0-.643.016-.98.032-.724.048-.724.048-1.062.048h-.128a.81.81 0 0 1 .048.306c.016.128.016.193.112.723l.113.707a1.1 1.1 0 0 1 .016.193.51.51 0 0 1-.145.37v2.524c.29.417.434.9.434 1.446 0 .627-.177 1.19-.482 1.656-.08.579-.29.723-.82.884-.128.032-.16.048-.16.129 0 .096.048.128.176.128.048 0 .21-.016.338-.032.225-.032.563-.048.884-.048.627 0 1.318.016 1.479.048.177.016.321.032.402.032.112 0 .209-.048.209-.128s-.08-.129-.241-.145c-.933-.096-1.238-.434-1.206-1.35v-2.38c.016-.224.048-.257.386-.24h.723c.29 0 .37.048.515.273.048.08.08.128.08.144l1.623 2.492c.66 1.013 1.238 1.399 2.042 1.399.482 0 .932-.129.932-.258 0-.048-.048-.096-.112-.096-.691.016-1.158-.37-1.977-1.624l-1.833-2.668c1.06-.547 1.64-1.318 1.64-2.299 0-.707-.29-1.334-.804-1.72-.514-.385-1.174-.546-2.202-.546zm10.802.112c-.08 0-.177.016-.322.033-.16.032-.321.048-.595.048-.385 0-1.028-.032-1.27-.048l-.289-.016c-.128 0-.193.048-.193.128 0 .096.049.145.193.177 1.254.177 1.367.466 1.334 3.536v3.15c0 .21-.016.258-.08.242-.032 0-.08-.048-.177-.16l-6.044-6.88c-.128-.145-.209-.193-.353-.193-.048 0-.129 0-.225.016h-.113c-.032 0-.321 0-.514-.016.08.048.16.112.24.16.58.434.933 1.174.933 1.977 0 .129-.016.258-.032.37v4.18l.16.24c.145.21.258.386.37.547v-4.71c0-.225.032-.289.129-.289.064 0 .08.016.16.096l5.546 6.366c.21.241.21.241.306.241.16 0 .209-.097.209-.386v-.128c.016-.386.016-.98.016-1.817v-4.276l.016-.417c-.016-1.592.048-1.753.659-1.913.096-.016.129-.049.129-.113 0-.08-.08-.145-.193-.145zm-11.156.338c.611 0 1.27.209 1.64.547.466.385.739 1.028.739 1.64 0 1.092-.691 1.767-1.849 1.767h-.739c-.434-.016-.466-.048-.466-.466V8.721c0-.45 0-.499.08-.611.097-.129.29-.209.595-.209z"/></svg></a>
+          <a class="header-social-link" href="https://medium.com/@CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="Medium"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42S14.2 15.54 14.2 12s1.52-6.42 3.38-6.42 3.38 2.88 3.38 6.42zM24 12c0 3.17-.53 5.75-1.19 5.75S21.62 15.17 21.62 12 22.15 6.25 22.81 6.25 24 8.83 24 12z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <!-- site-chrome:header END -->
+  <main id="main" class="paper-detail-page letter-page">
+    <article class="reveal paper-page paper-detail" aria-labelledby="letter-title">
+      <nav class="paper-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span class="paper-breadcrumb-sep" aria-hidden="true">&rsaquo;</span> <a href="/letters/">Letters</a> <span class="paper-breadcrumb-sep" aria-hidden="true">&rsaquo;</span> Federal Reserve stablecoin issuer standards
+      </nav>
+
+      <span class="paper-track-badge">Board of Governors &middot; Federal Comment Letter Program</span>
+      <div class="paper-badges paper-badges--chips">
+        <span class="badge">Filed November 29, 2026</span>
+        <span class="badge">10 recommendations</span>
+      </div>
+
+      <h1 id="letter-title">Comment to the Federal Reserve on its GENIUS Act rules: limit reserves at any one institution, counting custody, and write into the rule who may redeem and how issuance is controlled</h1>
+
+      <section class="letter-lead" aria-label="Docket summary and where this letter fits">
+        <h2 id="docket-summary">Docket summary</h2>
+        <p>The Board's proposal would carry out its GENIUS Act responsibilities for the payment stablecoin issuers it supervises, including subsidiaries of state member banks: full backing with permissible reserve assets and a principle for diversifying them, a monthly reserve composition report and a confidential weekly report, rules on redemption, a standardized risk-based capital framework with a component that rises with issuance, risk management standards that a bank's subsidiary can meet through its parent's framework, rules for the custody of reserve assets, and the Act's tying prohibition. It was published on September 29, 2026 with a companion proposal on how a state member bank's subsidiary applies, asks 254 numbered questions, and invites comment on how it differs from the approaches of the OCC, the FDIC and the NCUA. Comments were due November 30, 2026.</p>
+
+        <h2 id="macro-context">Where this letter fits</h2>
+        <p>The program's first comment on the Board's own prudential rule for payment stablecoin issuers, after its comments on the GENIUS Act rules of the other primary federal regulators: the <a href="/letters/occ-mvep-v4/" title="RIN 1557-AF41">OCC's</a>, with a <a href="/letters/occ-supplemental/">supplement</a>, the <a href="/letters/fdic-ag19-ppsi-activities/" title="RIN 3064-AG19">FDIC's</a> and the <a href="/letters/ncua-genius/" title="RIN 3133-AG10">NCUA's</a>. The OCC has since published its final rule, the first issued, so where it settles a point the comment engages the final rule and its reasoning; the FDIC and NCUA rules were still proposals. Filed the same day as the program's companion comment on the Board's <a href="/letters/fed-r1900-genius-subsidiary-applications/" title="Docket No. R-1900">application process for stablecoin-issuing subsidiaries</a>, which asks the application to show the issuance controls and reserve placements this comment asks the rule to govern. It also returns to the undefined standard of the Board's anti-money-laundering protection, on which the program's <a href="/letters/fed-r1835-aml-cft-programs/" title="Docket No. R-1835">comment on the Board's anti-money-laundering program rule</a> asked for stated factors.</p>
+      </section>
+
+      <p class="paper-thesis"><strong>The proposal is careful, and in its capital design it is ahead of its siblings. Its two points of greatest exposure are the two channels the Board's own staff identified in the March 2023 run on USDC: the concentration of reserves at a single institution, which the proposal leaves to principle with no figure, and access to redemption, which its rule text states only as a proviso on minimum amounts.</strong> About 7.8 percent of USDC's reserves at one bank was enough, with redemption gated, to break the peg, and Board staff observe that USDC returned to its peg only once Circle began processing redemptions again. Recommendations 1 through 4 address those two channels; Recommendations 5 through 10 address issuance controls, capital, the measurement basis of supervisory data, custody, the tying prohibition and the holder's claim in insolvency. Where the OCC's final rule chose differently, on custody concentration and on when the redemption clock starts, the comment engages its reasons and asks the Board to decide differently.</p>
+
+      <div class="paper-audience-tags" aria-label="Framework and paper cross-references">
+        <span class="paper-audience-tag">Framework: Control-layer (reserve concentration, redemption access and issuance controls)</span>
+        <span class="paper-audience-tag">Paper: <a href="/papers/seven-dollars/">Seven Dollars</a></span>
+        <span class="paper-audience-tag">Paper: <a href="/papers/mvep/">MVEP</a></span>
+        <span class="paper-audience-tag">Evidence: the proposal, the OCC's final rule and the FDIC and NCUA proposals, Federal Reserve staff analyses of the March 2023 USDC run, the program's study of that run, and fourteen comments on the docket</span>
+      </div>
+
+      <div class="paper-access-block access-block">
+        <div class="access-primary">
+          <a class="action primary cta-primary" href="/letters/fed-r1899-genius-implementation/letter.pdf" target="_blank" rel="noopener noreferrer">View comment (PDF)</a>
+          <a class="action secondary" href="https://www.federalreserve.gov/apps/proposals/FR-2026-0033-01/comments" title="Docket No. R-1899" target="_blank" rel="noopener noreferrer">Comments on the Board&#x27;s site</a>
+        </div>
+        <div class="access-secondary">
+          <a class="access-link" href="https://www.federalregister.gov/d/2026-19860" title="91 Fed. Reg. 61580" target="_blank" rel="noopener noreferrer">The notice in the Federal Register</a>
+          <span class="access-sep" aria-hidden="true">&middot;</span>
+          <a class="access-link" href="/letters/">All thirty-eight filed letters</a>
+          <span class="access-sep" aria-hidden="true">&middot;</span>
+          <button type="button" class="access-link access-cite-btn" data-cite-format="text">Copy citation</button>
+          <span class="access-sep" aria-hidden="true">&middot;</span>
+          <button type="button" class="access-link access-cite-btn" data-cite-format="bibtex">Copy BibTeX</button>
+        </div>
+      </div>
+
+      <div class="paper-abstract">
+        <h2>Recommendations</h2>
+        <ol>
+          <li id="rec-1"><strong>Set a quantitative per-institution limit that counts custody, and count the parent bank as one institution</strong>. The proposal takes a principles-based approach: reserves must be sufficiently diverse, and the issuer manages concentration in uninsured deposits and reverse repurchase agreements, with no figure and no safe harbor. Adopt the 40 percent limit on any one institution that the Board itself asks about, counting deposits, reserves held in custody and bilateral reverse repurchase agreements, as a limit or, failing that, a safe harbor; add custody to the concentration risks the rule names; treat a subsidiary's parent bank and its affiliates as one institution; look through a government money market fund to its custodian; write the Board's allowance for temporary concentrations from redemption and issuance flows into the limit; and have the issuer monitor each institution holding its reserves. In March 2023 about 7.8 percent of USDC's roughly $42.1 billion of reserves sat at the failed bank, about one fifth of that limit, and it was enough, with redemption gated, to break the peg. In the program's assessment most of USDC's reserves now sit in one money market fund with one custodian bank, a concentration the OCC's final rule leaves outside its 40 percent limit by exempting reserves held in custody.</li>
+          <li id="rec-2"><strong>Name the depositories and custodians that hold reserves in the monthly report</strong>. The monthly composition report would give the average tenor and the geographic location of custody of each category of reserves, with insured and uninsured deposits split only in aggregate, and the Board expects the jurisdiction to be enough. Have it name each depository institution and custodian holding more than a threshold share of reserves, with the amount held and the insured and uninsured split at each, or, if the Board judges names too sensitive, give the share held at the largest one and largest three institutions in bands. In March 2023 the market moved most when the institution-level amount was disclosed: USDC fell 6.25 percentage points against USDT in the six hours after Circle's quantified disclosure of its Silicon Valley Bank exposure, the largest change among the 58 dates compared, while an earlier statement naming the bank without the amount was followed by a much smaller move. A monthly report published with a lag of about a month lets the market price concentration in ordinary times without becoming a real-time run signal.</li>
+          <li id="rec-3"><strong>Codify the obligation to redeem for any holder who clears published onboarding criteria, and keep onboarding from becoming the gate</strong>. The preamble describes redemption for any holder who completes onboarding as already proposed, but the rule text states it only as a proviso on minimum amounts inside a disclosure paragraph. State the obligation as a standalone requirement; require the issuer to publish its onboarding and screening criteria and apply them neutrally; require the redemption policy to state the number of persons eligible to redeem directly; and adopt the Board's option to require direct redemption when the issuer's customers are not adequately facilitating monetization. Keep the two-business-day clock running from the request, with the proposal's identification safe harbor for cases in which verification genuinely takes longer. The OCC's final rule starts its clock at completed onboarding instead; if the Board aligns with it, it should set an outer limit on onboarding a customer whose first request is a redemption, including in times of stress, and require the redemption policy to disclose it. The direct channel has been narrow: forthcoming legal scholarship records 882 verified customer accounts at Tether and 1,834 Circle Mint accounts as of March 2025, and in March 2023 the five largest of the 668 addresses that reached Circle's redemption queue carried 74.6 percent of the volume.</li>
+          <li id="rec-4"><strong>In stress, cap redemption fees at documented cost, and define any secondary-market price trigger by its measurement basis</strong>. The proposal reserves discretionary limits on timely redemption to the Board, but a fee raised during a run would achieve by price what the rule reserves to the Board by order, and the prospect of one is itself a reason to redeem early. While timely redemption is extended, or while redemption demand exceeds a stated threshold such as 10 percent in one day, cap redemption fees at the issuer's documented processing cost. The OCC's final rule declined a cost cap but bars fees in a liquidation and requires seven days' notice of a fee change; the cap asked for here covers the interval between the two. If the Board bars new issuance when a stablecoin trades below a set price for a sustained period, it should specify the venues, the price construction, the sampling frequency and the window: one event, the March 2023 USDC depeg, reads as a trough of about 9.7 percent on a clock-hour volume-weighted decentralized-exchange basis, about 11 percent on a minute-level basis and 13 percent at the centralized-exchange intraday extreme.</li>
+          <li id="rec-5"><strong>Require issuance controls that bind authorized minters, reconcile supply to reserves continuously, and condition deemed compliance on those controls</strong>. The preamble names the risk of minting new coins without new reserves, but the rule text contains no issuance control. Add one requiring per-transaction and per-period mint limits above which more authorization is needed, approval by more than one person above those limits, continuous reconciliation of the stablecoins outstanding on every blockchain against issuance and reserves with minting suspended on any unreconciled difference, and periodic independent testing of these controls by execution. On October 15, 2025, an authorized minting address of a highly regulated issuer created 300 trillion tokens and burned them 22 minutes later, with no supply cap, transaction limit or multi-party authorization to stop it, and a once-daily valuation can miss an excursion that short. Make the deemed compliance of a state member bank's subsidiary through its parent's risk management framework depend on that framework covering minting, smart contracts and private keys, which the bank standards it rests on do not address; support the report as of a day chosen at random each month; examine the capability to carry out a lawful order by execution and keep a demonstrated inability to do so outside the rule's shield from anti-money-laundering enforcement; and give the undefined term that shield turns on stated factors.</li>
+          <li id="rec-6"><strong>Keep the standardized capital framework, and seek a common calibration across the primary federal regulators</strong>. The Board proposes a simple, standardized risk-based capital framework and declined an issuer-proposed alternative because it could produce disparate outcomes for highly similar entities. Keep it, and seek a common calibration with the OCC, the FDIC and the NCUA, so that an issuer choosing among a state member bank subsidiary, a national charter, an FDIC-supervised subsidiary and a credit union subsidiary does not choose its capital regime by choosing its charter. With the OCC's rule final, that divergence is no longer hypothetical: an issuer's objective capital minimum is a fixed $5 million under the OCC's rule and would rise with its issuance under the Board's. Treat the charge on uninsured deposits as a complement to the per-institution limit, not a substitute: in 2023 the issuer's equity was about a tenth of its exposure to a single bank.</li>
+          <li id="rec-7"><strong>State the measurement basis of trading volume and of the weekly secondary-market data</strong>. The proposal defines trading volume as the stablecoins bought or sold on exchanges in a period, but exchange is undefined and the definition does not say whether a trade is counted once or on each side, though an issuer with monthly volume below $25 billion may qualify for a longer examination cycle. Define the venues counted, including decentralized venues; count each trade once; exclude transfers that are not trades, such as self-transfers and the intermediate legs of bridge and proxy transactions, and state how wash activity is treated; and for the confidential weekly report, require price data to state its venues, price construction and frequency, and add the number of accounts that redeemed during the week, the share of redemption volume from the largest five, and the share of supply held by the largest holders, publishing weekly aggregates with a lag. In the program's measurement of automated agent payments, validating each payment rather than summing token transfers cut one network's May 2026 volume by 36.6 percent.</li>
+          <li id="rec-8"><strong>Make custody arrangements support timely redemption, treat control of a lock contract as control of the locked stablecoins, and make priority waivers visible</strong>. Custody agreements covering reserves should state a release timeframe consistent with the issuer's two-business-day redemption standard, describe how release works outside banking hours, and be tested periodically; on March 11, 2023, Circle announced that issuance and redemption were constrained by the working hours of the U.S. banking system. A person who controls a lock contract for a wrapped or bridged stablecoin, for example through upgrade or withdrawal authority, should be treated as controlling the locked stablecoins, and issuers should disclose which network deployments they issue and redeem natively. A covered customer's waiver of the priority the Act gives its claims to stablecoins used as collateral should be in a separately executed provision, disclosed in plain language and reported to the Board, because standard terms in this market already disclaim holder protections. The OCC's final rule declined a prompt-release requirement and a waiver rule; the comment asks for neither a prescribed timeframe nor a ban.</li>
+          <li id="rec-9"><strong>Clarify that the tying prohibition reaches conditions on access to issuance and redemption, address bundling, and state how the Bank Holding Company Act's anti-tying provision applies to a parent bank's products</strong>. Direct issuance and redemption is the scarce service in this market, available to hundreds or low thousands of accounts per issuer, and onboarding is the gate to it. State that direct issuance and redemption, and the onboarding that gates them, are services the prohibition covers; that an issuer may not condition onboarding for direct redemption, or redemption itself, on the customer taking another paid product from the issuer or its subsidiaries; and that a fee or minimum under which redemption is available on economic terms only to customers who take another product effectively constrains its availability. Address the bundling of issuance and redemption with settlement, custody, wallet and distribution services, at least by stating when such a bundle conditions access. The products a customer would most plausibly be required to take sit at the parent bank, an affiliate the prohibition as the Board reads it does not reach, so state how the anti-tying provision of the Bank Holding Company Act Amendments of 1970 applies when an issuer conditions its services on a parent bank's product; the comment takes no position on how it should be read.</li>
+          <li id="rec-10"><strong>Define the holder whose claim the rule protects, and name three gaps for the insolvency study</strong>. The Act defines a payment stablecoin by the issuer's obligation to redeem but does not say whether that obligation runs to the person who owns a token or the person who controls it. Define the holder by beneficial ownership, as the OCC's final rule does, with an express rule for holdings through custodians and omnibus accounts, and address in the preamble the commercial-law argument that a good-faith buyer from a thief may not take the token free of competing claims. For the insolvency study the Act requires, report three gaps: administrative insolvency, since the holders' priority over administrative expenses can leave an estate unable to pay for its own proceeding; a two-track regime, since an issuer that is a bank resolved under a special regime may not benefit from the Act's bankruptcy protections, and the Bankruptcy Code's preference rules never apply to a failed insured bank, so the study should say whether a member bank's transfers to its issuing subsidiary before failure can be recovered; and traceability, since a liquidating agent who must reconstruct which reserves back which stablecoins pays holders more slowly than one reading a maintained record.</li>
+        </ol>
+        <h2>The problem identified</h2>
+        <p>Board staff record that Circle's stockholders' equity was "just over a tenth of the $3.3 billion reserves held at SVB." The program's study of the episode measures that exposure at about 7.8 percent of reserves and finds, in a within-unit event study, evidence that it caused the depeg; assigning zero recovery to the whole balance would still have implied a price near $0.92, yet USDC traded to roughly $0.89 on decentralized exchanges while banking-hours redemption was gated. The proposal names deposit and repurchase concentration among the risks an issuer must manage but not custody, where the program's assessment finds most of USDC's reserves now sit. The OCC's final rule makes 40 percent a mandatory limit on exposure to any one counterparty but exempts reserves held by a qualifying custodian, a parent bank among them, which makes the Board's choice on custody more consequential for its own population, much of which is likely to be subsidiaries of state member banks whose parents are the natural custodians of their reserves.</p>
+        <p>The direct redemption channel has been narrow, and stress did not widen it much. Board staff write that fiat-backed stablecoin issuers "tend to only mint and burn new stablecoins with institutional customers." From March 10 to 13, 2023, 668 addresses reached Circle's redemption queue, about twice the 328 of the week before, yet the five largest still carried 74.6 percent of the volume. None of the 50 largest buyers of discounted USDC on decentralized exchanges appeared directly in the queue through March 17; sixteen of them instead routed $2.19 billion through a decentralized protocol's fixed-rate conversion module. When issuer access is gated, code becomes the redemption window.</p>
+        <p>The issuance risk the preamble names has already occurred. The October 15, 2025 overmint ran through an authorized minter, and the peg held within 0.03 percent of par; the program's own Control Layer Intensity Index had rated the issuer highly on mint and freeze capability because the capability existed, without scoring the controls around it. In May 2026 StablR, an e-money token issuer authorized in Malta, reported irregularities consistent with unauthorized external access, suspended minting and redemption, and said its tokens were not fully backed; in November it reported a court application to wind the company up. On capital, the scale of the choice is large: under the state money-transmitter baseline from which many issuers are moving, the Money Transmission Modernization Act's net-worth schedule yields about $216 million for a $40 billion issuer, against roughly $4.8 billion of common equity tier 1 capital for a bank of the same size, a gap of roughly 22 to 1 on the program's illustrative computation.</p>
+        <h2>How the proposal compares with the OCC, FDIC and NCUA rules</h2>
+        <ul>
+          <li><strong>Reserve concentration at one institution.</strong> The proposal states a principle with no figure. The OCC's final rule makes 40 percent a mandatory limit per counterparty but exempts reserves held by a qualifying custodian; the FDIC proposes a binding 40 percent per institution regardless of instrument type, and the NCUA 40 percent counting custodied securities, as a safe harbor or a requirement. The comment asks for a figure that counts custody (Recommendation 1).</li>
+          <li><strong>Capital design.</strong> The proposal is standardized and risk-based, with a component that rises with issuance. The OCC's final rule keeps an individualized requirement above a $5 million floor for the issuer's life, and the NCUA proposes one above a $5 million floor for new issuers. The comment asks the Board to keep its design and coordinate calibration across charters (Recommendation 6).</li>
+          <li><strong>Redemption under stress.</strong> The proposal extends the two-business-day standard at the Board's discretion. The OCC's final rule dropped automatic extension in favor of notice within 24 hours when requests pass 10 percent of a brand's outstanding issuance in a day, with an extension only on request and at its discretion, and the NCUA triggers an extended timeframe at a stated threshold. Whichever design prevails, the comment asks that it be paired with a fee cap at cost (Recommendation 4).</li>
+          <li><strong>Who may redeem.</strong> The proposal states redemption for any onboarded holder in its preamble and only as a minimum-amount proviso in its rule text. The OCC's final rule reaches any holder through its definition of customer, with its clock starting at completed onboarding where onboarding is reasonably designed not to delay it. The comment asks the Board to codify the obligation and keep the clock running from the request (Recommendation 3).</li>
+        </ul>
+        <h2>A note on scope and evidence</h2>
+        <p>Where the comment draws on the program's own measurement, that work studies stablecoin issuers and protocols as they operate today, not the permitted payment stablecoin issuers the Act creates; the figures are offered to show mechanisms and measurement methods, not as claims about any future issuer or allegations about any named entity, and the program's working papers are cited as drafts. The comment answers 48 of the proposal's 254 numbered questions, compares the proposal with the OCC's final rule and the FDIC and NCUA proposals issue by issue, cites fourteen comments already on the docket, offers suggested rule text for five provisions as drafting starting points, and answers seven anticipated objections, among them that the Act authorizes neither a deposit-concentration limit nor a charge on uninsured deposits, which it answers from the Act's own direction to set standards for reserve diversification, including deposit concentration. It was filed through the Board's proposals portal on November 29, 2026, the day before the comment period closed; the portal issues no tracking number.</p>
+      </div>
+
+      <section class="letter-record" id="what-happened-next" aria-labelledby="docket-and-status">
+        <h2 id="docket-and-status">Docket and status</h2>
+        <p class="paper-metadata-strip" data-citation-docket="Docket No. R-1899, RIN 7100-AH29 (91 Fed. Reg. 61580, September 29, 2026; FR Doc 2026-19860)">The Board's proposed GENIUS Act rules for the payment stablecoin issuers it supervises, published September 29, 2026 &middot; Comment period: September 29, 2026 to November 30, 2026</p>
+        <div class="letter-record-status">
+          <!-- letters:status-badge START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) -->
+          <span class="badge badge-status-open">Comment period open</span>
+          <!-- letters:status-badge END -->
+        </div>
+        <!-- letters:outcome START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) -->
+        <p class="letter-status-line">as of November 29, 2026 &middot; 10 recommendations filed; no final action yet</p>
+        <p class="letter-status-links">Referenced by other letters: <a href="/letters/fed-r1900-genius-subsidiary-applications/">No. 38</a>.</p>
+        <p class="letter-outcome-note">Released September 24, 2026 with the Board's companion proposal on subsidiary applications. Requires full backing with permissible reserve assets, sets capital and risk management requirements, adds rules for safekeeping of reserve assets and addresses the Act's tying prohibition. Comments close November 30, 2026. Source: <a href="https://www.federalregister.gov/d/2026-19860" target="_blank" rel="noopener noreferrer" title="91 Fed. Reg. 61580; FR Doc 2026-19860">Federal Register notice of the proposal</a>; <a href="https://www.federalreserve.gov/apps/proposals/FR-2026-0033-01/details" target="_blank" rel="noopener noreferrer" title="FR-2026-0033">Federal Reserve Board proposal page</a>; <a href="https://www.willkie.com/publications/2026/10/final-pieces-to-the-stablecoin-puzzle-federal-reserve-and-treasury-propose-genius-act" target="_blank" rel="noopener noreferrer">Willkie Farr &amp; Gallagher, Final Pieces to the Stablecoin Puzzle? (October 5, 2026)</a>.</p>
+        <!-- letters:outcome END -->
+        <!-- letters:official-references START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) -->
+        <details class="letter-status-more letter-official-refs">
+          <summary>Official references</summary>
+          <ul>
+            <li><a href="https://www.federalregister.gov/d/2026-19860" target="_blank" rel="noopener noreferrer">Docket No. R-1899</a></li>
+            <li>RIN 7100-AH29</li>
+            <li>Federal Register: <a href="https://www.federalregister.gov/d/2026-19860" target="_blank" rel="noopener noreferrer">91 Fed. Reg. 61580 (FR Doc 2026-19860)</a></li>
+            <li>Code of Federal Regulations: 12 CFR parts 208, 211, 217, 225, 247 and 263</li>
+            <li>Board proposal FR-2026-0033-01</li>
+          </ul>
+        </details>
+        <!-- letters:official-references END -->
+      </section>
+
+      <!-- letters:related START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) -->
+      <section class="companions" aria-labelledby="companions-heading">
+        <h3 id="companions-heading">Related</h3>
+        <div class="companion-cards">
+          <a href="/letters/treasury-genius-scrc-certification/" class="companion-card">
+            <strong>Same cycle: Treasury State certification procedures &rarr;</strong>
+            <span>November 29, 2026 &middot; Treasury &middot; Comment period closes November 30, 2026</span>
+          </a>
+          <a href="/letters/ncua-call-report-schedule-j/" class="companion-card">
+            <strong>Same cycle: NCUA Call Report stablecoin schedule &rarr;</strong>
+            <span>November 29, 2026 &middot; NCUA &middot; Comment period closes December 8, 2026</span>
+          </a>
+          <a href="/papers/seven-dollars/" class="companion-card">
+            <strong>Paper: Seven Dollars &rarr;</strong>
+            <span>The research behind this letter.</span>
+          </a>
+          <a href="/papers/mvep/" class="companion-card">
+            <strong>Paper: MVEP &rarr;</strong>
+            <span>The research behind this letter.</span>
+          </a>
+        </div>
+      </section>
+      <!-- letters:related END -->
+
+      <p class="paper-contact-strip">Questions about this comment? <a href="mailto:Zach@Tokenization.Systems?subject=Comment%20on%20Docket%20No.%20R-1899%20%28RIN%207100-AH29%29">Zach@Tokenization.Systems</a></p>
+    </article>
+
+  </main>
+    <!-- site-chrome:footer START (generated from _partials/footer.html; edit the partial, then: python3 scripts/render_chrome.py --write) -->
+    <footer class="sf reveal" aria-labelledby="sf-title">
+      <h2 class="visually-hidden" id="sf-title">Site footer</h2>
+      <div class="sf__inner">
+        <div class="sf__main">
+          <section class="sf__brand" aria-labelledby="sf-name">
+            <p class="sf__name" id="sf-name"><a href="/">Tokenization Systems</a></p>
+            <p class="sf__mission">Independent, empirically backed research on the infrastructure, controls, and institutions behind programmable money.</p>
+            <ul class="sf__social" aria-label="Profiles">
+              <li><a class="sf__icon" href="https://x.com/CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="X (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></li>
+              <li><a class="sf__icon" href="https://www.linkedin.com/in/zachzukowski/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+              <li><a class="sf__icon sf__icon--wide" href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10386216" target="_blank" rel="noopener noreferrer" aria-label="SSRN (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3.087 7.242c-1.704 0-2.878.996-2.878 2.395 0 .627.21 1.141.611 1.56.45.465.932.723 2.058 1.108 1.173.37 1.398.483 1.64.66.417.337.658.803.658 1.301 0 1.013-.964 1.833-2.154 1.833-.723 0-1.478-.29-1.945-.756-.353-.353-.594-.755-.803-1.366-.032-.08-.065-.128-.129-.128-.08 0-.145.08-.145.192 0 .129.065.499.177.852.097.338.161.563.161.595.097.482.113.498.241.611.338.257 1.334.498 2.074.498 1.848 0 3.166-1.173 3.166-2.813 0-1.205-.787-2.073-2.41-2.604-1.624-.53-1.705-.579-2.074-.98a1.476 1.476 0 0 1-.386-1.013c0-.868.707-1.495 1.688-1.495 1.173 0 2.266.691 2.572 1.64.08.257.112.305.209.305.064 0 .128-.08.128-.193 0-.048-.016-.16-.032-.29-.177-1.092-.193-1.14-.21-1.333 0-.225-.047-.322-.16-.322a.121.121 0 0 0-.064.032c-.16.129-.177.145-.257.145a.495.495 0 0 1-.129-.032c-.852-.354-.996-.402-1.607-.402zm5.256.032c-1.222 0-2.17.498-2.604 1.302l.096.659c.017.096.016.16.016.193 0 .257-.16.45-.369.498.048.499.257.933.61 1.286.45.466.933.724 2.058 1.11 1.158.385 1.399.482 1.64.658.418.322.659.804.659 1.302 0 1.013-.964 1.833-2.154 1.833-.723 0-1.48-.29-1.945-.755a2.82 2.82 0 0 1-.386-.483c-.096.225-.209.45-.338.643.097.45.113.483.242.579.337.257 1.334.498 2.073.498 1.833 0 3.167-1.173 3.167-2.813-.032-1.173-.836-2.025-2.46-2.572-1.64-.546-1.72-.578-2.073-.98a1.477 1.477 0 0 1-.386-1.013c0-.884.707-1.495 1.688-1.495 1.173 0 2.25.691 2.572 1.64.08.257.128.305.209.305.064 0 .129-.08.129-.193 0-.048-.017-.144-.033-.289-.177-1.093-.192-1.141-.209-1.334 0-.225-.048-.322-.16-.322-.032 0-.049.016-.065.032-.16.13-.176.145-.257.145-.032 0-.064-.016-.129-.032-.835-.37-.996-.402-1.591-.402zm4.662.177c-.306 0-.643.016-.98.032-.724.048-.724.048-1.062.048h-.128a.81.81 0 0 1 .048.306c.016.128.016.193.112.723l.113.707a1.1 1.1 0 0 1 .016.193.51.51 0 0 1-.145.37v2.524c.29.417.434.9.434 1.446 0 .627-.177 1.19-.482 1.656-.08.579-.29.723-.82.884-.128.032-.16.048-.16.129 0 .096.048.128.176.128.048 0 .21-.016.338-.032.225-.032.563-.048.884-.048.627 0 1.318.016 1.479.048.177.016.321.032.402.032.112 0 .209-.048.209-.128s-.08-.129-.241-.145c-.933-.096-1.238-.434-1.206-1.35v-2.38c.016-.224.048-.257.386-.24h.723c.29 0 .37.048.515.273.048.08.08.128.08.144l1.623 2.492c.66 1.013 1.238 1.399 2.042 1.399.482 0 .932-.129.932-.258 0-.048-.048-.096-.112-.096-.691.016-1.158-.37-1.977-1.624l-1.833-2.668c1.06-.547 1.64-1.318 1.64-2.299 0-.707-.29-1.334-.804-1.72-.514-.385-1.174-.546-2.202-.546zm10.802.112c-.08 0-.177.016-.322.033-.16.032-.321.048-.595.048-.385 0-1.028-.032-1.27-.048l-.289-.016c-.128 0-.193.048-.193.128 0 .096.049.145.193.177 1.254.177 1.367.466 1.334 3.536v3.15c0 .21-.016.258-.08.242-.032 0-.08-.048-.177-.16l-6.044-6.88c-.128-.145-.209-.193-.353-.193-.048 0-.129 0-.225.016h-.113c-.032 0-.321 0-.514-.016.08.048.16.112.24.16.58.434.933 1.174.933 1.977 0 .129-.016.258-.032.37v4.18l.16.24c.145.21.258.386.37.547v-4.71c0-.225.032-.289.129-.289.064 0 .08.016.16.096l5.546 6.366c.21.241.21.241.306.241.16 0 .209-.097.209-.386v-.128c.016-.386.016-.98.016-1.817v-4.276l.016-.417c-.016-1.592.048-1.753.659-1.913.096-.016.129-.049.129-.113 0-.08-.08-.145-.193-.145zm-11.156.338c.611 0 1.27.209 1.64.547.466.385.739 1.028.739 1.64 0 1.092-.691 1.767-1.849 1.767h-.739c-.434-.016-.466-.048-.466-.466V8.721c0-.45 0-.499.08-.611.097-.129.29-.209.595-.209z"/></svg></a></li>
+              <li><a class="sf__icon" href="https://medium.com/@CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="Medium (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42S14.2 15.54 14.2 12s1.52-6.42 3.38-6.42 3.38 2.88 3.38 6.42zM24 12c0 3.17-.53 5.75-1.19 5.75S21.62 15.17 21.62 12 22.15 6.25 22.81 6.25 24 8.83 24 12z"/></svg></a></li>
+            </ul>
+          </section>
+          <nav class="sf__nav" aria-label="Footer">
+            <div class="sf__group">
+              <h3 class="sf__label" id="sf-evaluate">Evaluate</h3>
+              <ul aria-labelledby="sf-evaluate">
+                <li><a href="/overview/">Field guide</a></li>
+                <li><a href="/frameworks/">Frameworks</a></li>
+                <li><a href="/research/">Research</a></li>
+                <li><a href="/letters/">Letters</a></li>
+                <li><a href="/trackers/genius-act/">GENIUS tracker</a></li>
+                <li><a href="/notes/">Notes</a></li>
+              </ul>
+            </div>
+            <div class="sf__group">
+              <h3 class="sf__label" id="sf-work">Work with us</h3>
+              <ul aria-labelledby="sf-work">
+                <li><a href="/about/">About</a></li>
+                <li><a href="/speaker-and-advisory/">Advisory &amp; Speaking</a></li>
+                <li><a href="/resume/">Roles</a></li>
+                <li><a href="/contact/">Contact</a></li>
+              </ul>
+              <h3 class="sf__label sf__label--sub" id="sf-product">Separate product</h3>
+              <ul aria-labelledby="sf-product">
+                <li><a href="/agent-infrastructure/">Agent Infrastructure</a></li>
+              </ul>
+            </div>
+          </nav>
+          <section class="sf__digest" aria-labelledby="sf-digest-title">
+            <h3 class="sf__label" id="sf-digest-title">Monthly digest</h3>
+            <p class="sf__digest-pitch" id="footer-newsletter-pitch">New papers, frameworks and regulatory events, once a month.</p>
+            <form class="sf__form" action="https://buttondown.email/api/emails/embed-subscribe/tokenizationsystems" method="POST">
+              <label class="sf__field-label" for="footer-newsletter-email">Email address</label>
+              <div class="sf__field-row">
+                <input id="footer-newsletter-email" class="sf__input" type="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="sf-digest-privacy">
+                <button class="sf__button" type="submit">Subscribe</button>
+              </div>
+            </form>
+            <p class="sf__fine" id="sf-digest-privacy">No spam. Unsubscribe anytime. Read the <a href="/privacy/">privacy note</a>.</p>
+          </section>
+        </div>
+        <div class="sf__bar">
+          <p class="sf__copy">&copy; <span id="year">2026</span> Tokenization Systems</p>
+          <ul class="sf__util" aria-label="Site tools">
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><button class="sf__search" type="button" id="cz-cmdk-trigger-btn" aria-keyshortcuts="Control+K Meta+K">Search <kbd class="sf__kbd" data-cmdk-key>Ctrl K</kbd></button></li>
+            <li><a class="sf__top" href="#top">Back to top<span aria-hidden="true"> &uarr;</span></a></li>
+          </ul>
+          <fieldset class="sf__theme">
+            <legend class="sf__theme-legend">Theme</legend>
+            <div class="sf__segs">
+              <label class="sf__seg"><input type="radio" name="sf-theme" value="light" data-theme-choice><span>Light</span></label>
+              <label class="sf__seg"><input type="radio" name="sf-theme" value="dark" data-theme-choice><span>Dark</span></label>
+              <label class="sf__seg"><input type="radio" name="sf-theme" value="system" data-theme-choice><span>System</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </footer>
+    <!-- site-chrome:footer END -->
+
+  <script defer src="/script.js?v=236"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
