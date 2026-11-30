@@ -26,10 +26,13 @@ ROOT = HERE.parent
 TOOL = Path(os.environ.get("SJF_UNDER_TEST", str(HERE / "sync_script_js_figures.py")))
 FILES = ("script.js", "agent-infrastructure/index.html", "agent-infrastructure/commits-per-3-days.json")
 
-# Values no served page carries.
-NEW_STAMP = {"commits-floored": "123000", "concurrency-p75": "21", "concurrency-peak": "64", "advisory-firings": "98765",
-             "advisory-classes": "43", "hard-gate-deny": "31400", "hard-gate-bypass": "15"}
-NEW_CHART = {"bins": 91, "series_1d": 271, "commits_in_series": 120321, "commits_on_ref": 123456,
+# Values no served page carries, and none will for years: the live chart reached the old fixture's 91 bins on
+# 2026-11-30 (and its commits would have reached 123,000 within two weeks), which made a moved figure read as
+# unmoved. Keep every value far outside the live range, keep series_1d = 3 * bins - 2, and keep it under 1,000:
+# script.js writes 1,000 and up with a comma, which the feed card's plain-digit shape does not read.
+NEW_STAMP = {"commits-floored": "923000", "concurrency-p75": "121", "concurrency-peak": "164", "advisory-firings": "987654",
+             "advisory-classes": "143", "hard-gate-deny": "31400", "hard-gate-bypass": "15"}
+NEW_CHART = {"bins": 331, "series_1d": 991, "commits_in_series": 920321, "commits_on_ref": 923456,
              "start_date": "2026-03-02", "through": "27 November 2026"}
 
 
@@ -120,15 +123,15 @@ def main() -> int:
             a, b = original.count(was), new.count(now)
             check("every %r became %r (%d of %d)" % (was, now, b, a), a > 0 and a == b and new.count(was) == 0)
 
-        same_count(f"{old['commits']:,}+", "123,000+")
-        same_count(f"{old['firings']:,} advisory firings", "98,765 advisory firings")
-        same_count(f"{old['p75']} typical / {old['peak']} peak", "21 typical / 64 peak")
+        same_count(f"{old['commits']:,}+", "923,000+")
+        same_count(f"{old['firings']:,} advisory firings", "987,654 advisory firings")
+        same_count(f"{old['p75']} typical / {old['peak']} peak", "121 typical / 164 peak")
         same_count(f"{old['hold']}%", "99.95%")
-        for want in ("fleet 123000 commits 31400 hard gates 98765 advisories",
-                     "fleet-wide total now 98,765 across 43 classes",
-                     "(91 3-Day Bins, 123,000+ Commits)",
-                     "91 3d bins + 271 1d bins",
-                     "120,321 commits in series (123,456 on ref) from March 2 through November 27, 2026",
+        for want in ("fleet 923000 commits 31400 hard gates 987654 advisories",
+                     "fleet-wide total now 987,654 across 143 classes",
+                     "(331 3-Day Bins, 923,000+ Commits)",
+                     "331 3d bins + 991 1d bins",
+                     "920,321 commits in series (923,456 on ref) from March 2 through November 27, 2026",
                      "99.95%, 31,400 of 31,415 stopped",
                      "99.95% (31,400/31,415)",
                      "31,400 of 31,415 gate attempts refused",
