@@ -1563,14 +1563,20 @@
   } else {
     for (var s2 = 0; s2 < 26; s2++) spawnCluster(rnd(W*0.05, W*0.95), rnd(H*0.1, H*0.9), 0.2, performance.now() - rnd(0, 2000));
     fade = 0.46;
-    /* Start the hero animation immediately when the first-paint frame renders
+    /* Start the hero animation immediately when a steady-state frame renders
        within the 12 ms per-frame compute budget and the visitor does not have
-       Save-Data enabled. On throttled or low-compute devices, paint one still
-       frame now and wake the 60 Hz loop on the first interaction (or after 8s). */
+       Save-Data enabled. The first frame pays one-time costs (canvas setup,
+       glyph and icon rasterization at the device pixel ratio) that put most
+       phones over the budget even when every later frame fits, so the budget
+       is judged on the second frame. On throttled or low-compute devices,
+       paint a still frame now and wake the 60 Hz loop on the first
+       interaction, or after 8 s (2.5 s on a coarse pointer, where no pointer
+       movement comes to wake it). */
     var saveData = !!(navigator.connection && navigator.connection.saveData);
+    frame(performance.now());
     var t0 = performance.now();
     frame(t0);
-    var firstPaintMs = performance.now() - t0;
+    var steadyMs = performance.now() - t0;
     var wakeEvents = ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'];
     function wakeHero(){
       if (heroWoken) return;
@@ -1578,11 +1584,12 @@
       wakeEvents.forEach(function(ev){ document.removeEventListener(ev, wakeHero, true); });
       heroStart();
     }
-    if (!saveData && firstPaintMs <= 12){
+    if (!saveData && steadyMs <= 12){
       wakeHero();
     } else {
       wakeEvents.forEach(function(ev){ document.addEventListener(ev, wakeHero, { capture: true, passive: true }); });
-      setTimeout(wakeHero, 8000);
+      var coarsePointer = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      setTimeout(wakeHero, coarsePointer ? 2500 : 8000);
     }
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ buildColumns(); });
