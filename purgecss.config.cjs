@@ -38,6 +38,7 @@ module.exports = {
       'active',
       'visible',
       'is-visible',
+      'reveal-armed',
       'expanded',
       'open',
       'nav-mobile-open',

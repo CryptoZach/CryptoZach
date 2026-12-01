@@ -94,15 +94,22 @@
     updateScrollProgress();
   }
 
-  // Scroll reveal: add .visible when .reveal elements enter viewport
+  // Scroll reveal: sections start visible (styles.css). Arm only the ones below the fold,
+  // then add .visible as each enters the viewport. A section on screen now is never hidden.
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!prefersReducedMotion){
+  if(!prefersReducedMotion && 'IntersectionObserver' in window){
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if(entry.isIntersecting) entry.target.classList.add('visible');
+        if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); }
       });
     }, { rootMargin: '0px 0px -40px 0px', threshold: 0.01 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const fold = window.innerHeight || document.documentElement.clientHeight;
+    document.querySelectorAll('.reveal').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if(r.top < fold && r.bottom > 0){ el.classList.add('visible'); return; }
+      el.classList.add('reveal-armed');
+      observer.observe(el);
+    });
   } else {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
   }

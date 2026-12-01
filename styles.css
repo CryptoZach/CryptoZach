@@ -7451,15 +7451,28 @@ main footer.sf{
   .theme-toggle:active .icon{transform:none}
 }
 
-/* ── Scroll reveal (respects prefers-reduced-motion) ── */
+/* ── Scroll reveal (respects prefers-reduced-motion) ──
+   Sections are visible by default. script.js arms only the sections below the fold
+   (.reveal-armed) and reveals each as it enters the viewport, so a blocked or failed
+   script, scripts off, and print all show every section. */
 .reveal{
+  transition:opacity .5s var(--ease-standard), transform .5s var(--ease-standard);
+}
+.reveal.reveal-armed:not(.visible){
   opacity:0;
   transform:translateY(12px);
-  transition:opacity .5s var(--ease-standard), transform .5s var(--ease-standard);
 }
 .reveal.visible{
   opacity:1;
   transform:translateY(0);
+}
+@media print{
+  .reveal,
+  .reveal.reveal-armed:not(.visible){
+    opacity:1 !important;
+    transform:none !important;
+    transition:none !important;
+  }
 }
 /* With scripts off nothing adds .visible, so every revealed section would stay invisible. */
 @media (scripting: none){
