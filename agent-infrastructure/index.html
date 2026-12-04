@@ -102,7 +102,7 @@
     "author": { "@type": "Person", "name": "Zach Zukowski", "url": "https://tokenization.systems/" },
     "publisher": { "@type": "Organization", "name": "Tokenization Systems", "url": "https://tokenization.systems/" },
     "datePublished": "2026-08-04",
-    "dateModified": "2026-12-01",
+    "dateModified": "2026-12-04",
     "inLanguage": "en",
     "about": [
       { "@type": "Thing", "name": "AI agent infrastructure" },
@@ -216,7 +216,7 @@
         <h1 id="agent-infra-page-title">Run many AI agents on one codebase while keeping the work coordinated, attributable, and reproducible.</h1>
         <p class="ai-hero-lede">We built an operating layer: the software and rules that sit between AI agents and the code they share. It keeps each agent&rsquo;s work separate while many run at once, records which agent produced each shared result, in which session, and what it relied on, keeps references between records valid, and measures whether safeguards actually change what agents do. It has run on our own fleet of agents since March 2026.</p>
         <p class="ai-hero-support">The evidence is below: dated measurements from more than 108,000 commits (saved changes to the shared code), the controls that held, the warnings that repeated, and the failures that changed the design.</p>
-        <p class="ai-measured-as">Updated <time datetime="2026-11-30">2026-11-30</time>. Each figure carries the date it was last measured, and changes from prior measurements remain visible.</p>
+        <p class="ai-measured-as">Updated <time datetime="2026-12-04">2026-12-04</time>. Each figure carries the date it was last measured, and changes from prior measurements remain visible.</p>
     <div id="ai-scale-stamp" hidden
       data-scale-commits-floored="108000"
       data-scale-concurrency-p75="22"
@@ -236,8 +236,8 @@
       data-scale-unowned-open="2515"
       data-scale-unowned-filed="5329"
       data-scale-unowned-closed="2814"
-      data-scale-hard-gate-deny="20729"
-      data-scale-hard-gate-bypass="47"
+      data-scale-hard-gate-deny="24638"
+      data-scale-hard-gate-bypass="78"
       data-scale-as-of="2026-09-30"
       data-scale-carried-from-2026-09-21="coherence-gate-checks hard-fail-checks unsuppressable-checks unowned-filed unowned-closed unowned-open"></div>
 
@@ -246,7 +246,7 @@
         <div class="ai-proof-item" role="listitem"><strong>108,000+</strong><span>commits observed since March</span></div>
         <div class="ai-proof-item" role="listitem"><strong>22</strong><span>typical concurrent sessions; peak 61</span></div>
         <div class="ai-proof-item" role="listitem"><strong>107,011</strong><span>warning firings tracked for repeats</span></div>
-        <div class="ai-proof-item ai-proof-item--held" role="listitem"><strong>399 in 400</strong><span>attempts at a hard gate stopped</span></div>
+        <div class="ai-proof-item ai-proof-item--held" role="listitem"><strong>299 in 300</strong><span>attempts at a hard gate stopped</span></div>
       </div>
       <p class="ai-note ai-strip-gloss">A commit is one saved change. Concurrent sessions are agents working at the same time. A warning firing is one automatic warning shown to an agent, tracked for whether the same mistake came back. A hard gate blocks a risky action outright; the rare legitimate exception goes through a logged override. All figures come from one operator's fleet, and the <a href="#terms">key terms</a> are defined below.</p>
       <div class="primer-hero-ctas ai-hero-ctas" role="group" aria-label="Page actions">
@@ -375,7 +375,7 @@
       <div class="explainer">
         <h2 id="scale-title">System scale</h2>
         <p>The identity rules above, and the safeguards measured in the next sections, run inside one shared repository used for research, drafting, verification, and infrastructure work. Sessions run at the same time, and long tasks outlast any one context window (the text a model can hold in view at once), so coordination and evidence must survive any one agent.</p>
-        <p class="ai-note">Each figure below carries its own measurement date: commits, warnings and skills 2026-11-30, concurrency 2026-11-26, hard gates 2026-11-21, comment letters 2026-10-20, shared record files 2026-09-30, and pre-commit checks and the queue 2026-09-21. Values come from their producers and are never retyped.</p>
+        <p class="ai-note">Each figure below carries its own measurement date: commits, warnings and skills 2026-11-30, concurrency 2026-11-26, hard gates 2026-12-03, comment letters 2026-10-20, shared record files 2026-09-30, and pre-commit checks and the queue 2026-09-21. Values come from their producers and are never retyped.</p>
         <div class="ai-metric-grid">
           <article class="ai-metric">
             <p class="ai-metric-value">108,000+</p>
@@ -398,9 +398,9 @@
             <p class="ai-metric-was">45 classes across 144 days</p>
           </article>
           <article class="ai-metric">
-            <p class="ai-metric-value">20,776</p>
+            <p class="ai-metric-value">24,716</p>
             <p class="ai-metric-label">Actions reached a hard gate</p>
-            <p class="ai-metric-was">20,729 stopped; 47 overridden</p>
+            <p class="ai-metric-was">24,638 stopped; 78 overridden</p>
           </article>
           <article class="ai-metric">
             <p class="ai-metric-value">2,515</p>
@@ -512,7 +512,7 @@
           <summary>Definitions, counting rules, and prior values</summary>
           <div class="ai-table-wrap">
             <table class="ai-table ai-table--scale">
-              <caption>Measured 2026-09-30; the commits row was measured 2026-11-30, the advisory warnings row was measured 2026-11-30, the skill library row was measured 2026-11-30, the concurrency row was measured 2026-11-26, the hard-gate attempts row was measured 2026-11-21 over both machines, and the pre-commit gate and queue rows were measured 2026-09-21. These figures drift, so their producers are rerun and the values are never retyped. Bracketed values are what this page carried on 2026-08-24.</caption>
+              <caption>Measured 2026-09-30; the commits row was measured 2026-11-30, the advisory warnings row was measured 2026-11-30, the skill library row was measured 2026-11-30, the concurrency row was measured 2026-11-26, the hard-gate attempts row was measured 2026-12-03 over both machines, and the pre-commit gate and queue rows were measured 2026-09-21. These figures drift, so their producers are rerun and the values are never retyped. Bracketed values are what this page carried on 2026-08-24.</caption>
               <thead>
                 <tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">How it is counted</th></tr>
               </thead>
@@ -521,7 +521,7 @@
                 <tr><th scope="row">Concurrent sessions</th><td class="ai-val">22; peak 61</td><td class="ai-how">Sessions whose activity intervals overlap in clock time, over a 30-day window, with a 10-minute idle gap. Re-measured 2026-11-26 across both hosts: median 15, typical busy overlap 22 (75th percentile), 90th percentile 28, peak 61 on 2026-11-19. The claim of 12 to 36 concurrent agents, set 2026-11-03, is supported at both ends: the typical overlap of 22 is at least 12, and the peak of 61 exceeds 36. The claim of 12 to 55 before it, set 2026-09-26 on the 2026-09-28 reading (typical overlap 14, peak 61 on 2026-09-05), failed its high end at every weekly re-verify from 2026-10-11. The earlier claim of 16 to 43 was not supported by the 2026-09-21 reading, whose typical overlap of 12 was below 16. <span class="ai-class-gloss">[was 11 to 43 writing-hours in seven days]</span></td></tr>
                 <tr><th scope="row">Pre-commit gate</th><td class="ai-val">192 checks</td><td class="ai-how">175 top-level plus 17 sub-checks; 51 hard-fail, of which 2 cannot be suppressed at all <span class="ai-class-gloss">[was 132, 31 hard-fail]</span></td></tr>
                 <tr><th scope="row">Advisory warnings</th><td class="ai-val">107,011</td><td class="ai-how">Across 45 classes over 144 days of observation <span class="ai-class-gloss">[was 13,701 across 27 classes]</span></td></tr>
-                <tr><th scope="row">Attempts at a hard gate</th><td class="ai-val">20,776</td><td class="ai-how">Calls that reached an armed gate across the 16 classes that carry one, on both of the fleet's machines, through 2026-11-21. 20,729 refused, 47 overridden with the documented escape <span class="ai-class-gloss">[was 2,596 reached, 2,547 refused, on one machine through 2026-09-21]</span></td></tr>
+                <tr><th scope="row">Attempts at a hard gate</th><td class="ai-val">24,716</td><td class="ai-how">Calls that reached an armed gate across the 19 classes that carry one, on both of the fleet's machines, through 2026-12-03. 24,638 refused, 78 overridden with the documented escape <span class="ai-class-gloss">[was 2,596 reached, 2,547 refused, on one machine through 2026-09-21]</span></td></tr>
                 <tr><th scope="row">Unowned-work queue</th><td class="ai-val">2,515 open</td><td class="ai-how">Findings filed with no owner since the queue opened 2026-07-27: 5,329 filed, 2,814 closed <span class="ai-class-gloss">[was 1,140 open]</span></td></tr>
                 <tr><th scope="row">Skill library</th><td class="ai-val">80</td><td class="ai-how">Every skill directory under the program skill tree at origin/main. None load at session start <span class="ai-class-gloss">[was 72]</span></td></tr>
                 <tr><th scope="row">Canonical state</th><td class="ai-val">33 files</td><td class="ai-how">The durable record agents read at start and write at close. Unchanged since 2026-08-04</td></tr>
@@ -595,8 +595,8 @@
       <div class="explainer">
         <h2 id="armed-title">What hard gates actually stopped</h2>
         <div class="ai-callout" role="note">
-          <p class="ai-callout-stat">20,729 of 20,776</p>
-          <p class="ai-callout-text">actions stopped at a hard gate, on both of the fleet's machines through 21 November 2026. In the other 47 cases, the agent used the documented override and continued. The gates therefore held in about 399 of every 400 measured attempts.</p>
+          <p class="ai-callout-stat">24,638 of 24,716</p>
+          <p class="ai-callout-text">actions stopped at a hard gate, on both of the fleet's machines through 3 December 2026. In the other 78 cases, the agent used the documented override and continued. The gates therefore held in about 299 of every 300 measured attempts.</p>
         </div>
         <p>A hard gate refuses an action instead of only warning about it. The table shows every kind of action a hard gate is armed to stop, how often it blocked that action, and how often an agent used the override.</p>
         <div class="ai-table-wrap">
@@ -855,7 +855,7 @@
               <tr>
                 <th scope="row">Stated claim vs. enforced control</th>
                 <td data-label="Tokenized money &amp; securities">Marketing terms or legal labels vs. a stablecoin gateway&rsquo;s power to freeze funds, compliance screening, and pass-or-fail entry tests that a strong score elsewhere cannot offset (the program&rsquo;s <a href="/frameworks/#clii">Control Layer Intensity Index</a> and <a href="/frameworks/#mvep">Minimum Viable Equivalence Pack</a>)</td>
-                <td class="ai-how" data-label="AI agent fleets &amp; agentic payments">The most frequent warning, which came back in <a href="#measurement">84% of workspaces</a>, vs. armed hard gates that refused the prohibited action <a href="#armed">399 times in 400</a> (20,729 of 20,776 attempts across both machines through 21 November 2026)</td>
+                <td class="ai-how" data-label="AI agent fleets &amp; agentic payments">The most frequent warning, which came back in <a href="#measurement">84% of workspaces</a>, vs. armed hard gates that refused the prohibited action <a href="#armed">299 times in 300</a> (24,638 of 24,716 attempts across both machines through 3 December 2026)</td>
               </tr>
               <tr>
                 <th scope="row">System of record &amp; provenance</th>
