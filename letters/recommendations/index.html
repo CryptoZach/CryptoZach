@@ -101,15 +101,15 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Recommendation index",
-    "description": "All 220 recommendations from the Tokenization Systems Federal Comment Letter Program in one table, by letter, agency, topic and status.",
+    "description": "All 268 recommendations from the Tokenization Systems Federal Comment Letter Program in one table, by letter, agency, topic and status.",
     "url": "https://tokenization.systems/letters/recommendations/",
     "mainEntityOfPage": { "@type": "WebPage", "@id": "https://tokenization.systems/letters/recommendations/" },
     "publisher": { "@type": "Organization", "name": "Tokenization Systems", "url": "https://tokenization.systems" },
     "isPartOf": { "@type": "WebPage", "@id": "https://tokenization.systems/letters/" },
     "mainEntity": {
       "@type": "ItemList",
-      "name": "Recommendations by letter (220 in 34 letters)",
-      "numberOfItems": 34,
+      "name": "Recommendations by letter (268 in 48 letters)",
+      "numberOfItems": 48,
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "No. 1 OCC stablecoin issuer rule (MVEP anchor): 3 recommendations", "item": "https://tokenization.systems/letters/occ-mvep-v4/#rec-1" },
       { "@type": "ListItem", "position": 2, "name": "No. 2 OCC Supplemental (control-layer): 1 recommendation", "item": "https://tokenization.systems/letters/occ-supplemental/#rec-1" },
@@ -144,7 +144,21 @@
       { "@type": "ListItem", "position": 31, "name": "No. 35 NCUA Call Report stablecoin schedule: 6 recommendations", "item": "https://tokenization.systems/letters/ncua-call-report-schedule-j/#rec-1" },
       { "@type": "ListItem", "position": 32, "name": "No. 36 CFTC crypto asset transactions and markets: 9 recommendations", "item": "https://tokenization.systems/letters/cftc-3038-af80-crypto-asset-markets/#rec-1" },
       { "@type": "ListItem", "position": 33, "name": "No. 37 Federal Reserve stablecoin issuer standards: 10 recommendations", "item": "https://tokenization.systems/letters/fed-r1899-genius-implementation/#rec-1" },
-      { "@type": "ListItem", "position": 34, "name": "No. 38 Federal Reserve stablecoin subsidiary applications: 6 recommendations", "item": "https://tokenization.systems/letters/fed-r1900-genius-subsidiary-applications/#rec-1" }
+      { "@type": "ListItem", "position": 34, "name": "No. 38 Federal Reserve stablecoin subsidiary applications: 6 recommendations", "item": "https://tokenization.systems/letters/fed-r1900-genius-subsidiary-applications/#rec-1" },
+      { "@type": "ListItem", "position": 35, "name": "No. 39 CFTC clearing collection: correction and reply: 2 recommendations", "item": "https://tokenization.systems/letters/cftc-3038-0076-correction-and-reply/#rec-1" },
+      { "@type": "ListItem", "position": 36, "name": "No. 40 NYSE American binary return derivatives: 3 recommendations", "item": "https://tokenization.systems/letters/sec-sr-nyseamer-2026-96-byrds/#rec-1" },
+      { "@type": "ListItem", "position": 37, "name": "No. 41 KalshiEX perpetual futures on new stocks: 3 recommendations", "item": "https://tokenization.systems/letters/sec-sr-kalshiex-2026-03-perpetual-futures/#rec-1" },
+      { "@type": "ListItem", "position": 38, "name": "No. 42 SEC advisory committee: tokenized shares: 4 recommendations", "item": "https://tokenization.systems/letters/sec-265-28-iac-tokenized-shares/#rec-1" },
+      { "@type": "ListItem", "position": 39, "name": "No. 43 Coinbase Derivatives stablecoin margin: 4 recommendations", "item": "https://tokenization.systems/letters/sec-sr-coin-2026-003-stablecoin-margin/#rec-1" },
+      { "@type": "ListItem", "position": 40, "name": "No. 44 SEC binary option filings: 3 recommendations", "item": "https://tokenization.systems/letters/sec-binary-options-settlement/#rec-1" },
+      { "@type": "ListItem", "position": 41, "name": "No. 45 FinCEN customer due diligence: 5 recommendations", "item": "https://tokenization.systems/letters/fincen-ab78-customer-due-diligence/#rec-1" },
+      { "@type": "ListItem", "position": 42, "name": "No. 46 CFTC product and rule submissions: 2 recommendations", "item": "https://tokenization.systems/letters/cftc-3038-0093-product-filings/#rec-1" },
+      { "@type": "ListItem", "position": 43, "name": "No. 47 Call Report reciprocal deposits: 4 recommendations", "item": "https://tokenization.systems/letters/ffiec-call-report-reciprocal-deposits/#rec-1" },
+      { "@type": "ListItem", "position": 44, "name": "No. 48 CFTC security futures collection: 5 recommendations", "item": "https://tokenization.systems/letters/cftc-3038-0059-security-futures/#rec-1" },
+      { "@type": "ListItem", "position": 45, "name": "No. 49 CFPB electronic fund transfer collection: 3 recommendations", "item": "https://tokenization.systems/letters/cfpb-3170-0014-electronic-fund-transfers/#rec-1" },
+      { "@type": "ListItem", "position": 46, "name": "No. 50 DTC direct registration modernization: 3 recommendations", "item": "https://tokenization.systems/letters/sec-sr-dtc-2026-012-drs-modernization/#rec-1" },
+      { "@type": "ListItem", "position": 47, "name": "No. 51 SEC audit trail and tokenized securities: 3 recommendations", "item": "https://tokenization.systems/letters/sec-s7-2026-40-cat-tokenized-securities/#rec-1" },
+      { "@type": "ListItem", "position": 48, "name": "No. 52 SEC interval funds and ledger classes: 4 recommendations", "item": "https://tokenization.systems/letters/sec-s7-2026-34-interval-funds/#rec-1" }
       ]
     }
   }
@@ -256,35 +270,36 @@
               <button type="button" class="filter-btn active" data-axis="agency" data-value="all" aria-pressed="true">All</button>
               <button type="button" class="filter-btn" data-axis="agency" data-value="OCC" aria-pressed="false">OCC <span class="filter-n">24</span></button>
               <button type="button" class="filter-btn" data-axis="agency" data-value="FDIC" aria-pressed="false">FDIC <span class="filter-n">41</span></button>
-              <button type="button" class="filter-btn" data-axis="agency" data-value="FinCEN" aria-pressed="false">FinCEN <span class="filter-n">30</span></button>
+              <button type="button" class="filter-btn" data-axis="agency" data-value="FinCEN" aria-pressed="false">FinCEN <span class="filter-n">35</span></button>
               <button type="button" class="filter-btn" data-axis="agency" data-value="Treasury" aria-pressed="false">Treasury <span class="filter-n">21</span></button>
               <button type="button" class="filter-btn" data-axis="agency" data-value="IRS" aria-pressed="false">IRS <span class="filter-n">7</span></button>
               <button type="button" class="filter-btn" data-axis="agency" data-value="NCUA" aria-pressed="false">NCUA <span class="filter-n">17</span></button>
               <button type="button" class="filter-btn" data-axis="agency" data-value="Federal Reserve" aria-pressed="false">Federal Reserve <span class="filter-n">25</span></button>
-              <button type="button" class="filter-btn" data-axis="agency" data-value="SEC" aria-pressed="false">SEC <span class="filter-n">35</span></button>
-              <button type="button" class="filter-btn" data-axis="agency" data-value="CFTC" aria-pressed="false">CFTC <span class="filter-n">13</span></button>
-              <button type="button" class="filter-btn" data-axis="agency" data-value="Joint" aria-pressed="false">Joint <span class="filter-n">7</span></button>
+              <button type="button" class="filter-btn" data-axis="agency" data-value="SEC" aria-pressed="false">SEC <span class="filter-n">62</span></button>
+              <button type="button" class="filter-btn" data-axis="agency" data-value="CFTC" aria-pressed="false">CFTC <span class="filter-n">22</span></button>
+              <button type="button" class="filter-btn" data-axis="agency" data-value="CFPB" aria-pressed="false">CFPB <span class="filter-n">3</span></button>
+              <button type="button" class="filter-btn" data-axis="agency" data-value="Joint" aria-pressed="false">Joint <span class="filter-n">11</span></button>
             </div>
             <div class="filter-group" data-axis="topic"><span class="filter-label">Topic:</span>
               <button type="button" class="filter-btn active" data-axis="topic" data-value="all" aria-pressed="true">All</button>
-              <button type="button" class="filter-btn" data-axis="topic" data-value="measurement and data" aria-pressed="false">measurement and data <span class="filter-n">58</span></button>
-              <button type="button" class="filter-btn" data-axis="topic" data-value="disclosure and reporting" aria-pressed="false">disclosure and reporting <span class="filter-n">55</span></button>
-              <button type="button" class="filter-btn" data-axis="topic" data-value="supervision" aria-pressed="false">supervision <span class="filter-n">42</span></button>
+              <button type="button" class="filter-btn" data-axis="topic" data-value="disclosure and reporting" aria-pressed="false">disclosure and reporting <span class="filter-n">76</span></button>
+              <button type="button" class="filter-btn" data-axis="topic" data-value="measurement and data" aria-pressed="false">measurement and data <span class="filter-n">75</span></button>
+              <button type="button" class="filter-btn" data-axis="topic" data-value="custody and collateral" aria-pressed="false">custody and collateral <span class="filter-n">51</span></button>
+              <button type="button" class="filter-btn" data-axis="topic" data-value="supervision" aria-pressed="false">supervision <span class="filter-n">50</span></button>
               <button type="button" class="filter-btn" data-axis="topic" data-value="reserves" aria-pressed="false">reserves <span class="filter-n">41</span></button>
-              <button type="button" class="filter-btn" data-axis="topic" data-value="custody and collateral" aria-pressed="false">custody and collateral <span class="filter-n">40</span></button>
-              <button type="button" class="filter-btn" data-axis="topic" data-value="coordination" aria-pressed="false">coordination <span class="filter-n">29</span></button>
-              <button type="button" class="filter-btn" data-axis="topic" data-value="AML/CFT" aria-pressed="false">AML/CFT <span class="filter-n">25</span></button>
-              <button type="button" class="filter-btn" data-axis="topic" data-value="redemption" aria-pressed="false">redemption <span class="filter-n">25</span></button>
+              <button type="button" class="filter-btn" data-axis="topic" data-value="coordination" aria-pressed="false">coordination <span class="filter-n">32</span></button>
+              <button type="button" class="filter-btn" data-axis="topic" data-value="AML/CFT" aria-pressed="false">AML/CFT <span class="filter-n">30</span></button>
+              <button type="button" class="filter-btn" data-axis="topic" data-value="redemption" aria-pressed="false">redemption <span class="filter-n">27</span></button>
               <button type="button" class="filter-btn" data-axis="topic" data-value="sanctions" aria-pressed="false">sanctions <span class="filter-n">21</span></button>
+              <button type="button" class="filter-btn" data-axis="topic" data-value="other" aria-pressed="false">other <span class="filter-n">18</span></button>
               <button type="button" class="filter-btn" data-axis="topic" data-value="insolvency and resolution" aria-pressed="false">insolvency and resolution <span class="filter-n">16</span></button>
-              <button type="button" class="filter-btn" data-axis="topic" data-value="other" aria-pressed="false">other <span class="filter-n">15</span></button>
-              <button type="button" class="filter-btn" data-axis="topic" data-value="deposit insurance" aria-pressed="false">deposit insurance <span class="filter-n">10</span></button>
+              <button type="button" class="filter-btn" data-axis="topic" data-value="deposit insurance" aria-pressed="false">deposit insurance <span class="filter-n">13</span></button>
               <button type="button" class="filter-btn" data-axis="topic" data-value="capital" aria-pressed="false">capital <span class="filter-n">3</span></button>
             </div>
             <div class="filter-group" data-axis="status"><span class="filter-label">Status:</span>
               <button type="button" class="filter-btn active" data-axis="status" data-value="all" aria-pressed="true">All</button>
               <button type="button" class="filter-btn" data-axis="status" data-value="not-assessed" aria-pressed="false">Not yet assessed <span class="filter-n">8</span></button>
-              <button type="button" class="filter-btn" data-axis="status" data-value="pending" aria-pressed="false">Pending <span class="filter-n">212</span></button>
+              <button type="button" class="filter-btn" data-axis="status" data-value="pending" aria-pressed="false">Pending <span class="filter-n">260</span></button>
             </div>
           </div>
           <div class="letters-controls">
@@ -1043,28 +1058,28 @@
                 <td data-label="Topics">AML/CFT</td>
                 <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
               </tr>
-              <tr id="r-20-1" data-agency="CFTC" data-cycle="cftc-clearing" data-topic="redemption custody-and-collateral" data-status="pending" data-filed="2026-10-05" data-number="20" data-n="1" data-identifiers="Regulations 39.13(g) and 39.27(b); CFTC Staff Letter 25-39 | CFTC-2026-1685 | 91 Fed. Reg. 50816 | 91 FR 50816 | CFTC-2026-1685-0003 | muw-1hze-km0l | OMB Control No. 3038-0076 | Docket CFTC-2026-1685 | FR Doc 2026-16048 | 17 CFR 39.10 through 39.19, 39.21, 39.24 and 39.27 | 3038-0076 | 17 CFR part 39 | 17 CFR 39.13 | DCO">
+              <tr id="r-20-1" data-agency="CFTC" data-cycle="cftc-clearing" data-topic="redemption custody-and-collateral" data-status="pending" data-filed="2026-10-05" data-number="20" data-n="1" data-identifiers="Regulations 39.13(g) and 39.27(b); CFTC Staff Letter 25-39 | CFTC-2026-1685 | 91 Fed. Reg. 50816 | 91 FR 50816 | CFTC-2026-1685-0003 | muw-1hze-km0l | OMB Control No. 3038-0076 | Docket CFTC-2026-1685 | FR Doc 2026-16048 | 17 CFR 39.10 through 39.19, 39.21, 39.24 and 39.27 | 30-day notice: 91 Fed. Reg. 68117 (October 29, 2026; FR Doc 2026-22076) | Docket CFTC-2026-2312 | ICR Reference No. 202607-3038-012 | 3038-0076 | 17 CFR part 39 | 17 CFR 39.13 | DCO | CFTC-2026-2312 | 202607-3038-012 | 2026-22076">
                 <td data-label="No."><a href="#r-20-1" class="rec-anchor">20.1</a></td>
                 <td data-label="Letter"><a href="/letters/cftc-3038-0076-dco-requirements/">No. 20 CFTC clearing organization requirements</a><br><span class="letters-outcome-id">CFTC &middot; October 5, 2026</span></td>
                 <td data-label="Recommendation"><a href="/letters/cftc-3038-0076-dco-requirements/#rec-1">Define the evidentiary form of the equivalence determination</a></td>
                 <td data-label="Topics">redemption, custody and collateral</td>
                 <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
               </tr>
-              <tr id="r-20-2" data-agency="CFTC" data-cycle="cftc-clearing" data-topic="redemption custody-and-collateral" data-status="pending" data-filed="2026-10-05" data-number="20" data-n="2" data-identifiers="Regulation 39.13(g); Regulation 39.27(b)(4) | CFTC-2026-1685 | 91 Fed. Reg. 50816 | 91 FR 50816 | CFTC-2026-1685-0003 | muw-1hze-km0l | OMB Control No. 3038-0076 | Docket CFTC-2026-1685 | FR Doc 2026-16048 | 17 CFR 39.10 through 39.19, 39.21, 39.24 and 39.27 | 3038-0076 | 17 CFR part 39 | 17 CFR 39.13 | DCO">
+              <tr id="r-20-2" data-agency="CFTC" data-cycle="cftc-clearing" data-topic="redemption custody-and-collateral" data-status="pending" data-filed="2026-10-05" data-number="20" data-n="2" data-identifiers="Regulation 39.13(g); Regulation 39.27(b)(4) | CFTC-2026-1685 | 91 Fed. Reg. 50816 | 91 FR 50816 | CFTC-2026-1685-0003 | muw-1hze-km0l | OMB Control No. 3038-0076 | Docket CFTC-2026-1685 | FR Doc 2026-16048 | 17 CFR 39.10 through 39.19, 39.21, 39.24 and 39.27 | 30-day notice: 91 Fed. Reg. 68117 (October 29, 2026; FR Doc 2026-22076) | Docket CFTC-2026-2312 | ICR Reference No. 202607-3038-012 | 3038-0076 | 17 CFR part 39 | 17 CFR 39.13 | DCO | CFTC-2026-2312 | 202607-3038-012 | 2026-22076">
                 <td data-label="No."><a href="#r-20-2" class="rec-anchor">20.2</a></td>
                 <td data-label="Letter"><a href="/letters/cftc-3038-0076-dco-requirements/">No. 20 CFTC clearing organization requirements</a><br><span class="letters-outcome-id">CFTC &middot; October 5, 2026</span></td>
                 <td data-label="Recommendation"><a href="/letters/cftc-3038-0076-dco-requirements/#rec-2">Record the liquidation-path analysis behind the liquidity finding the CFTC's margin rule requires.</a></td>
                 <td data-label="Topics">redemption, custody and collateral</td>
                 <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
               </tr>
-              <tr id="r-20-3" data-agency="CFTC" data-cycle="cftc-clearing" data-topic="redemption measurement-and-data" data-status="pending" data-filed="2026-10-05" data-number="20" data-n="3" data-identifiers="Regulation 39.13(g) | CFTC-2026-1685 | 91 Fed. Reg. 50816 | 91 FR 50816 | CFTC-2026-1685-0003 | muw-1hze-km0l | OMB Control No. 3038-0076 | Docket CFTC-2026-1685 | FR Doc 2026-16048 | 17 CFR 39.10 through 39.19, 39.21, 39.24 and 39.27 | 3038-0076 | 17 CFR part 39 | 17 CFR 39.13 | DCO">
+              <tr id="r-20-3" data-agency="CFTC" data-cycle="cftc-clearing" data-topic="redemption measurement-and-data" data-status="pending" data-filed="2026-10-05" data-number="20" data-n="3" data-identifiers="Regulation 39.13(g) | CFTC-2026-1685 | 91 Fed. Reg. 50816 | 91 FR 50816 | CFTC-2026-1685-0003 | muw-1hze-km0l | OMB Control No. 3038-0076 | Docket CFTC-2026-1685 | FR Doc 2026-16048 | 17 CFR 39.10 through 39.19, 39.21, 39.24 and 39.27 | 30-day notice: 91 Fed. Reg. 68117 (October 29, 2026; FR Doc 2026-22076) | Docket CFTC-2026-2312 | ICR Reference No. 202607-3038-012 | 3038-0076 | 17 CFR part 39 | 17 CFR 39.13 | DCO | CFTC-2026-2312 | 202607-3038-012 | 2026-22076">
                 <td data-label="No."><a href="#r-20-3" class="rec-anchor">20.3</a></td>
                 <td data-label="Letter"><a href="/letters/cftc-3038-0076-dco-requirements/">No. 20 CFTC clearing organization requirements</a><br><span class="letters-outcome-id">CFTC &middot; October 5, 2026</span></td>
                 <td data-label="Recommendation"><a href="/letters/cftc-3038-0076-dco-requirements/#rec-3">Record whether concentration was assessed at the redemption path, not only at the asset</a></td>
                 <td data-label="Topics">redemption, measurement and data</td>
                 <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
               </tr>
-              <tr id="r-20-4" data-agency="CFTC" data-cycle="cftc-clearing" data-topic="custody-and-collateral" data-status="pending" data-filed="2026-10-05" data-number="20" data-n="4" data-identifiers="Regulation 39.13(g); Regulation 39.13(g)(12) and (13) | CFTC-2026-1685 | 91 Fed. Reg. 50816 | 91 FR 50816 | CFTC-2026-1685-0003 | muw-1hze-km0l | OMB Control No. 3038-0076 | Docket CFTC-2026-1685 | FR Doc 2026-16048 | 17 CFR 39.10 through 39.19, 39.21, 39.24 and 39.27 | 3038-0076 | 17 CFR part 39 | 17 CFR 39.13 | DCO">
+              <tr id="r-20-4" data-agency="CFTC" data-cycle="cftc-clearing" data-topic="custody-and-collateral" data-status="pending" data-filed="2026-10-05" data-number="20" data-n="4" data-identifiers="Regulation 39.13(g); Regulation 39.13(g)(12) and (13) | CFTC-2026-1685 | 91 Fed. Reg. 50816 | 91 FR 50816 | CFTC-2026-1685-0003 | muw-1hze-km0l | OMB Control No. 3038-0076 | Docket CFTC-2026-1685 | FR Doc 2026-16048 | 17 CFR 39.10 through 39.19, 39.21, 39.24 and 39.27 | 30-day notice: 91 Fed. Reg. 68117 (October 29, 2026; FR Doc 2026-22076) | Docket CFTC-2026-2312 | ICR Reference No. 202607-3038-012 | 3038-0076 | 17 CFR part 39 | 17 CFR 39.13 | DCO | CFTC-2026-2312 | 202607-3038-012 | 2026-22076">
                 <td data-label="No."><a href="#r-20-4" class="rec-anchor">20.4</a></td>
                 <td data-label="Letter"><a href="/letters/cftc-3038-0076-dco-requirements/">No. 20 CFTC clearing organization requirements</a><br><span class="letters-outcome-id">CFTC &middot; October 5, 2026</span></td>
                 <td data-label="Recommendation"><a href="/letters/cftc-3038-0076-dco-requirements/#rec-4">Record when the equivalence determination was last revisited</a></td>
@@ -1841,21 +1856,357 @@
                 <td data-label="Topics">coordination</td>
                 <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
               </tr>
+              <tr id="r-39-1" data-agency="CFTC" data-cycle="cftc-clearing" data-topic="measurement-and-data custody-and-collateral" data-status="pending" data-filed="2026-11-30" data-number="39" data-n="1" data-identifiers="CFTC-2026-2312 | 91 Fed. Reg. 68117 | 91 FR 68117 | mx3-id3j-61da | OMB Control No. 3038-0076 | Docket CFTC-2026-1685 | 91 Fed. Reg. 50816 | 91 FR 50816 | FR Doc 2026-16048 | 17 CFR 39.10 through 39.19, 39.21, 39.24 and 39.27 | 30-day notice: 91 Fed. Reg. 68117 (October 29, 2026; FR Doc 2026-22076) | Docket CFTC-2026-2312 | ICR Reference No. 202607-3038-012 | 3038-0076 | 17 CFR part 39 | 17 CFR 39.13 | DCO | 202607-3038-012 | 2026-22076">
+                <td data-label="No."><a href="#r-39-1" class="rec-anchor">39.1</a></td>
+                <td data-label="Letter"><a href="/letters/cftc-3038-0076-correction-and-reply/">No. 39 CFTC clearing collection: correction and reply</a><br><span class="letters-outcome-id">CFTC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/cftc-3038-0076-correction-and-reply/#rec-1">State whether the collection identifies tokenized collateral</a></td>
+                <td data-label="Topics">measurement and data, custody and collateral</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-39-2" data-agency="CFTC" data-cycle="cftc-clearing" data-topic="disclosure-and-reporting custody-and-collateral" data-status="pending" data-filed="2026-11-30" data-number="39" data-n="2" data-identifiers="Regulation 39.19(c)(1)(iii); 5 CFR 1320.3(c) | CFTC-2026-2312 | 91 Fed. Reg. 68117 | 91 FR 68117 | mx3-id3j-61da | OMB Control No. 3038-0076 | Docket CFTC-2026-1685 | 91 Fed. Reg. 50816 | 91 FR 50816 | FR Doc 2026-16048 | 17 CFR 39.10 through 39.19, 39.21, 39.24 and 39.27 | 30-day notice: 91 Fed. Reg. 68117 (October 29, 2026; FR Doc 2026-22076) | Docket CFTC-2026-2312 | ICR Reference No. 202607-3038-012 | 3038-0076 | 17 CFR part 39 | 17 CFR 39.13 | DCO | 202607-3038-012 | 2026-22076">
+                <td data-label="No."><a href="#r-39-2" class="rec-anchor">39.2</a></td>
+                <td data-label="Letter"><a href="/letters/cftc-3038-0076-correction-and-reply/">No. 39 CFTC clearing collection: correction and reply</a><br><span class="letters-outcome-id">CFTC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/cftc-3038-0076-correction-and-reply/#rec-2">Note the rule's option for an additional field</a></td>
+                <td data-label="Topics">disclosure and reporting, custody and collateral</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-40-1" data-agency="SEC" data-cycle="sec-sro" data-topic="supervision" data-status="pending" data-filed="2026-11-30" data-number="40" data-n="1" data-identifiers="91 Fed. Reg. at 68567; Rule 904ByRDs(b); 91 Fed. Reg. 77242 | File No. SR-NYSEAMER-2026-96 | 91 Fed. Reg. 68563 | 91 FR 68563 | Release No. 34-106743 | FR Doc 2026-22132 | SR-NYSEAMER-2026-96 | 34-106743 | 2026-22132 | ByRDs | Binary Return Derivatives | Rule 904ByRDs | Rule 910ByRDs">
+                <td data-label="No."><a href="#r-40-1" class="rec-anchor">40.1</a></td>
+                <td data-label="Letter"><a href="/letters/sec-sr-nyseamer-2026-96-byrds/">No. 40 NYSE American binary return derivatives</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-sr-nyseamer-2026-96-byrds/#rec-1">State how the position limit applies when another exchange lists the same contract</a></td>
+                <td data-label="Topics">supervision</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-40-2" data-agency="SEC" data-cycle="sec-sro" data-topic="disclosure-and-reporting" data-status="pending" data-filed="2026-11-30" data-number="40" data-n="2" data-identifiers="Rule 910ByRDs; 91 Fed. Reg. at 68564 | File No. SR-NYSEAMER-2026-96 | 91 Fed. Reg. 68563 | 91 FR 68563 | Release No. 34-106743 | FR Doc 2026-22132 | SR-NYSEAMER-2026-96 | 34-106743 | 2026-22132 | ByRDs | Binary Return Derivatives | Rule 904ByRDs | Rule 910ByRDs">
+                <td data-label="No."><a href="#r-40-2" class="rec-anchor">40.2</a></td>
+                <td data-label="Letter"><a href="/letters/sec-sr-nyseamer-2026-96-byrds/">No. 40 NYSE American binary return derivatives</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-sr-nyseamer-2026-96-byrds/#rec-2">State how the fallback price applies to the closing auction</a></td>
+                <td data-label="Topics">disclosure and reporting</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-40-3" data-agency="SEC" data-cycle="sec-sro" data-topic="measurement-and-data" data-status="pending" data-filed="2026-11-30" data-number="40" data-n="3" data-identifiers="91 Fed. Reg. at 68566; 91 Fed. Reg. at 68567; 91 Fed. Reg. at 77247 | File No. SR-NYSEAMER-2026-96 | 91 Fed. Reg. 68563 | 91 FR 68563 | Release No. 34-106743 | FR Doc 2026-22132 | SR-NYSEAMER-2026-96 | 34-106743 | 2026-22132 | ByRDs | Binary Return Derivatives | Rule 904ByRDs | Rule 910ByRDs">
+                <td data-label="No."><a href="#r-40-3" class="rec-anchor">40.3</a></td>
+                <td data-label="Letter"><a href="/letters/sec-sr-nyseamer-2026-96-byrds/">No. 40 NYSE American binary return derivatives</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-sr-nyseamer-2026-96-byrds/#rec-3">Report the price impact of the closing auction near the eligibility threshold</a></td>
+                <td data-label="Topics">measurement and data</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-41-1" data-agency="SEC" data-cycle="sec-sro" data-topic="supervision" data-status="pending" data-filed="2026-11-30" data-number="41" data-n="1" data-identifiers="91 Fed. Reg. at 72937 n.14; 91 Fed. Reg. at 33005; 91 Fed. Reg. at 40063; Rule 14.11; Rules 14.2(d); Rule 14.2(zz); Rule 14.3(c); Rule 14.4(b); 82 Fed. Reg. at 60429 | File No. SR-KALSHIEX-2026-03 | 91 Fed. Reg. 72935 | 91 FR 72935 | Release No. 34-106841 | FR Doc 2026-22958 | SR-KALSHIEX-2026-03 | 34-106841 | 2026-22958 | perpetual security futures | Rule 14.3 | IPO">
+                <td data-label="No."><a href="#r-41-1" class="rec-anchor">41.1</a></td>
+                <td data-label="Letter"><a href="/letters/sec-sr-kalshiex-2026-03-perpetual-futures/">No. 41 KalshiEX perpetual futures on new stocks</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-sr-kalshiex-2026-03-perpetual-futures/#rec-1">Hold an IPO contract to the stock's regular session at first</a></td>
+                <td data-label="Topics">supervision</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-41-2" data-agency="SEC" data-cycle="sec-sro" data-topic="measurement-and-data supervision" data-status="pending" data-filed="2026-11-30" data-number="41" data-n="2" data-identifiers="91 Fed. Reg. at 60470; Rule 14.23(b); 91 Fed. Reg. at 72937; 69 Fed. Reg. at 56470; Rule 14.6(a)(ii); 91 Fed. Reg. at 72936 | File No. SR-KALSHIEX-2026-03 | 91 Fed. Reg. 72935 | 91 FR 72935 | Release No. 34-106841 | FR Doc 2026-22958 | SR-KALSHIEX-2026-03 | 34-106841 | 2026-22958 | perpetual security futures | Rule 14.3 | IPO">
+                <td data-label="No."><a href="#r-41-2" class="rec-anchor">41.2</a></td>
+                <td data-label="Letter"><a href="/letters/sec-sr-kalshiex-2026-03-perpetual-futures/">No. 41 KalshiEX perpetual futures on new stocks</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-sr-kalshiex-2026-03-perpetual-futures/#rec-2">Use the exchange's own short-history volume test, or show how the share count guards against manipulation</a></td>
+                <td data-label="Topics">measurement and data, supervision</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-41-3" data-agency="SEC" data-cycle="sec-sro" data-topic="disclosure-and-reporting measurement-and-data" data-status="pending" data-filed="2026-11-30" data-number="41" data-n="3" data-identifiers="Rule 14.2(b); 91 Fed. Reg. at 60174; Rule 14.2(ccc); 91 Fed. Reg. at 60176 n.83; File No. 4-927 | File No. SR-KALSHIEX-2026-03 | 91 Fed. Reg. 72935 | 91 FR 72935 | Release No. 34-106841 | FR Doc 2026-22958 | SR-KALSHIEX-2026-03 | 34-106841 | 2026-22958 | perpetual security futures | Rule 14.3 | IPO">
+                <td data-label="No."><a href="#r-41-3" class="rec-anchor">41.3</a></td>
+                <td data-label="Letter"><a href="/letters/sec-sr-kalshiex-2026-03-perpetual-futures/">No. 41 KalshiEX perpetual futures on new stocks</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-sr-kalshiex-2026-03-perpetual-futures/#rec-3">Name the tape, and say where tokenized trades stand</a></td>
+                <td data-label="Topics">disclosure and reporting, measurement and data</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-42-1" data-agency="SEC" data-cycle="sec-crypto" data-topic="disclosure-and-reporting custody-and-collateral" data-status="pending" data-filed="2026-11-30" data-number="42" data-n="1" data-identifiers="File No. 265-28 | 91 Fed. Reg. 76811 | 91 FR 76811 | FR Doc 2026-24202 | Subject: Innovation Exemption, Release No. 34-106402, File No. 4-927, 91 Fed. Reg. 60168 (September 22, 2026) | 265-28 | Investor Advisory Committee | 2026-24202 | Tokenized Securities Venue | TSV | Innovation Exemption | 4-927">
+                <td data-label="No."><a href="#r-42-1" class="rec-anchor">42.1</a></td>
+                <td data-label="Letter"><a href="/letters/sec-265-28-iac-tokenized-shares/">No. 42 SEC advisory committee: tokenized shares</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-265-28-iac-tokenized-shares/#rec-1">State what the holder of each stock token owns (items (h) and (i))</a></td>
+                <td data-label="Topics">disclosure and reporting, custody and collateral</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-42-2" data-agency="SEC" data-cycle="sec-crypto" data-topic="disclosure-and-reporting" data-status="pending" data-filed="2026-11-30" data-number="42" data-n="2" data-identifiers="File No. 265-28 | 91 Fed. Reg. 76811 | 91 FR 76811 | FR Doc 2026-24202 | Subject: Innovation Exemption, Release No. 34-106402, File No. 4-927, 91 Fed. Reg. 60168 (September 22, 2026) | 265-28 | Investor Advisory Committee | 2026-24202 | Tokenized Securities Venue | TSV | Innovation Exemption | 4-927">
+                <td data-label="No."><a href="#r-42-2" class="rec-anchor">42.2</a></td>
+                <td data-label="Letter"><a href="/letters/sec-265-28-iac-tokenized-shares/">No. 42 SEC advisory committee: tokenized shares</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-265-28-iac-tokenized-shares/#rec-2">State who can change each listed asset (item (n), extended to assets)</a></td>
+                <td data-label="Topics">disclosure and reporting</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-42-3" data-agency="SEC" data-cycle="sec-crypto" data-topic="disclosure-and-reporting" data-status="pending" data-filed="2026-11-30" data-number="42" data-n="3" data-identifiers="File No. 265-28 | 91 Fed. Reg. 76811 | 91 FR 76811 | FR Doc 2026-24202 | Subject: Innovation Exemption, Release No. 34-106402, File No. 4-927, 91 Fed. Reg. 60168 (September 22, 2026) | 265-28 | Investor Advisory Committee | 2026-24202 | Tokenized Securities Venue | TSV | Innovation Exemption | 4-927">
+                <td data-label="No."><a href="#r-42-3" class="rec-anchor">42.3</a></td>
+                <td data-label="Letter"><a href="/letters/sec-265-28-iac-tokenized-shares/">No. 42 SEC advisory committee: tokenized shares</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-265-28-iac-tokenized-shares/#rec-3">State when each side of a trade is final, and who bears the loss if it is not (item (y))</a></td>
+                <td data-label="Topics">disclosure and reporting</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-42-4" data-agency="SEC" data-cycle="sec-crypto" data-topic="disclosure-and-reporting measurement-and-data" data-status="pending" data-filed="2026-11-30" data-number="42" data-n="4" data-identifiers="File No. 265-28 | 91 Fed. Reg. 76811 | 91 FR 76811 | FR Doc 2026-24202 | Subject: Innovation Exemption, Release No. 34-106402, File No. 4-927, 91 Fed. Reg. 60168 (September 22, 2026) | 265-28 | Investor Advisory Committee | 2026-24202 | Tokenized Securities Venue | TSV | Innovation Exemption | 4-927">
+                <td data-label="No."><a href="#r-42-4" class="rec-anchor">42.4</a></td>
+                <td data-label="Letter"><a href="/letters/sec-265-28-iac-tokenized-shares/">No. 42 SEC advisory committee: tokenized shares</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-265-28-iac-tokenized-shares/#rec-4">State the source of the dollar price (item (s) and Section II.G)</a></td>
+                <td data-label="Topics">disclosure and reporting, measurement and data</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-43-1" data-agency="SEC" data-cycle="sec-sro" data-topic="supervision custody-and-collateral" data-status="pending" data-filed="2026-11-30" data-number="43" data-n="1" data-identifiers="Rule 1215(c); 17 CFR 242.400(b); 67 Fed. Reg. at 53162; 15 U.S.C. 78c(a)(57)(A); 15 U.S.C. 78f(g)(4)(B)(ii); section 19(b)(7); 91 Fed. Reg. at 75422 n.7; 91 Fed. Reg. at 43700; 17 CFR 240.19b-4(c); Rule 1215(c)(5); Regulation 41.46; Rule 242.404; 15 U.S.C. 78s(b)(2)(A) | File No. SR-COIN-2026-003 | 91 Fed. Reg. 75421 | 91 FR 75421 | Release No. 34-106923 | FR Doc 2026-23653 | SR-COIN-2026-003 | 34-106923 | 2026-23653 | Rule 1215 | Coinbase Derivatives | stablecoin margin | Regulation T | 41.46 | 242.404">
+                <td data-label="No."><a href="#r-43-1" class="rec-anchor">43.1</a></td>
+                <td data-label="Letter"><a href="/letters/sec-sr-coin-2026-003-stablecoin-margin/">No. 43 Coinbase Derivatives stablecoin margin</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-sr-coin-2026-003-stablecoin-margin/#rec-1">File before the first payment stablecoin is accepted</a></td>
+                <td data-label="Topics">supervision, custody and collateral</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-43-2" data-agency="SEC" data-cycle="sec-sro" data-topic="custody-and-collateral redemption" data-status="pending" data-filed="2026-11-30" data-number="43" data-n="2" data-identifiers="17 CFR 242.404(c)(1); 12 CFR 220.2; 17 CFR 242.404(b)(2)(ii); 91 Fed. Reg. at 67181; 91 Fed. Reg. at 67065; 139 Stat. at 421; Rule 1215(c)(4) | File No. SR-COIN-2026-003 | 91 Fed. Reg. 75421 | 91 FR 75421 | Release No. 34-106923 | FR Doc 2026-23653 | SR-COIN-2026-003 | 34-106923 | 2026-23653 | Rule 1215 | Coinbase Derivatives | stablecoin margin | Regulation T | 41.46 | 242.404">
+                <td data-label="No."><a href="#r-43-2" class="rec-anchor">43.2</a></td>
+                <td data-label="Letter"><a href="/letters/sec-sr-coin-2026-003-stablecoin-margin/">No. 43 Coinbase Derivatives stablecoin margin</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-sr-coin-2026-003-stablecoin-margin/#rec-2">State value, redemption, the effect of a freeze, and finality</a></td>
+                <td data-label="Topics">custody and collateral, redemption</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-43-3" data-agency="SEC" data-cycle="sec-sro" data-topic="custody-and-collateral coordination" data-status="pending" data-filed="2026-11-30" data-number="43" data-n="3" data-identifiers="section 3(g)(2); 139 Stat. at 424; 91 Fed. Reg. at 67153; section 3(b)(1); 139 Stat. at 423 | File No. SR-COIN-2026-003 | 91 Fed. Reg. 75421 | 91 FR 75421 | Release No. 34-106923 | FR Doc 2026-23653 | SR-COIN-2026-003 | 34-106923 | 2026-23653 | Rule 1215 | Coinbase Derivatives | stablecoin margin | Regulation T | 41.46 | 242.404">
+                <td data-label="No."><a href="#r-43-3" class="rec-anchor">43.3</a></td>
+                <td data-label="Letter"><a href="/letters/sec-sr-coin-2026-003-stablecoin-margin/">No. 43 Coinbase Derivatives stablecoin margin</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-sr-coin-2026-003-stablecoin-margin/#rec-3">Name the eligible issuers and the GENIUS Act dates</a></td>
+                <td data-label="Topics">custody and collateral, coordination</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-43-4" data-agency="SEC" data-cycle="sec-sro" data-topic="custody-and-collateral disclosure-and-reporting" data-status="pending" data-filed="2026-11-30" data-number="43" data-n="4" data-identifiers="Rule 1215(c)(3); Section 17(d); 139 Stat. at 463; Form 10-K; Form 10-Q | File No. SR-COIN-2026-003 | 91 Fed. Reg. 75421 | 91 FR 75421 | Release No. 34-106923 | FR Doc 2026-23653 | SR-COIN-2026-003 | 34-106923 | 2026-23653 | Rule 1215 | Coinbase Derivatives | stablecoin margin | Regulation T | 41.46 | 242.404">
+                <td data-label="No."><a href="#r-43-4" class="rec-anchor">43.4</a></td>
+                <td data-label="Letter"><a href="/letters/sec-sr-coin-2026-003-stablecoin-margin/">No. 43 Coinbase Derivatives stablecoin margin</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-sr-coin-2026-003-stablecoin-margin/#rec-4">Reach own-issued stablecoins and state affiliate interests</a></td>
+                <td data-label="Topics">custody and collateral, disclosure and reporting</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-44-1" data-agency="SEC" data-cycle="sec-sro" data-topic="disclosure-and-reporting measurement-and-data" data-status="pending" data-filed="2026-11-30" data-number="44" data-n="1" data-identifiers="91 Fed. Reg. at 74235; 91 Fed. Reg. at 74231; 91 Fed. Reg. at 77244; 91 Fed. Reg. at 75904-05; 91 Fed. Reg. at 74226; Rule 1.16; 91 Fed. Reg. at 77246; 91 Fed. Reg. at 65880; 17 CFR 16.03(b)(2); 91 Fed. Reg. at 77337; 91 Fed. Reg. at 74240; 91 Fed. Reg. at 74228 n.15; 91 Fed. Reg. at 75396 | File No. SR-NYSEARCA-2026-107 and five related files | 91 Fed. Reg. 74225 | 91 FR 74225 | File Nos. SR-NYSEARCA-2026-107, SR-NYSEAMER-2026-97, SR-MEMX-2026-35, SR-MIAX-2026-45, SR-MIAX-2026-44 and SR-CBOE-2026-087 | SR-NYSEARCA-2026-107: Release No. 34-106899, 91 Fed. Reg. 74225 (November 18, 2026) | SR-NYSEAMER-2026-97: Release No. 34-106898, 91 Fed. Reg. 74244 (November 18, 2026) | SR-MEMX-2026-35: Release No. 34-106919, 91 Fed. Reg. 75386 (November 20, 2026) | SR-MIAX-2026-45: Release No. 34-106918, 91 Fed. Reg. 75361 (November 20, 2026) | SR-MIAX-2026-44: Release No. 34-106944, 91 Fed. Reg. 75903 (November 24, 2026) | SR-CBOE-2026-087: Release No. 34-106980, 91 Fed. Reg. 77242 (November 30, 2026) | SR-NYSEARCA-2026-107 | SR-NYSEAMER-2026-97 | SR-MEMX-2026-35 | SR-MIAX-2026-45 | SR-MIAX-2026-44 | SR-CBOE-2026-087 | 34-106899 | 34-106898 | 34-106919 | 34-106918 | 34-106944 | 34-106980 | binary options | KPI options | key performance indicator">
+                <td data-label="No."><a href="#r-44-1" class="rec-anchor">44.1</a></td>
+                <td data-label="Letter"><a href="/letters/sec-binary-options-settlement/">No. 44 SEC binary option filings</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-binary-options-settlement/#rec-1">Publish the settlement value and its source</a></td>
+                <td data-label="Topics">disclosure and reporting, measurement and data</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-44-2" data-agency="SEC" data-cycle="sec-sro" data-topic="disclosure-and-reporting" data-status="pending" data-filed="2026-11-30" data-number="44" data-n="2" data-identifiers="91 Fed. Reg. at 74237; Form 8-K; 91 Fed. Reg. at 74226; Form 10-Q; 91 Fed. Reg. at 74229; 91 Fed. Reg. at 74231; Rule 802; 91 Fed. Reg. at 75399; 91 Fed. Reg. at 74232; 91 Fed. Reg. at 74235 | File No. SR-NYSEARCA-2026-107 and five related files | 91 Fed. Reg. 74225 | 91 FR 74225 | File Nos. SR-NYSEARCA-2026-107, SR-NYSEAMER-2026-97, SR-MEMX-2026-35, SR-MIAX-2026-45, SR-MIAX-2026-44 and SR-CBOE-2026-087 | SR-NYSEARCA-2026-107: Release No. 34-106899, 91 Fed. Reg. 74225 (November 18, 2026) | SR-NYSEAMER-2026-97: Release No. 34-106898, 91 Fed. Reg. 74244 (November 18, 2026) | SR-MEMX-2026-35: Release No. 34-106919, 91 Fed. Reg. 75386 (November 20, 2026) | SR-MIAX-2026-45: Release No. 34-106918, 91 Fed. Reg. 75361 (November 20, 2026) | SR-MIAX-2026-44: Release No. 34-106944, 91 Fed. Reg. 75903 (November 24, 2026) | SR-CBOE-2026-087: Release No. 34-106980, 91 Fed. Reg. 77242 (November 30, 2026) | SR-NYSEARCA-2026-107 | SR-NYSEAMER-2026-97 | SR-MEMX-2026-35 | SR-MIAX-2026-45 | SR-MIAX-2026-44 | SR-CBOE-2026-087 | 34-106899 | 34-106898 | 34-106919 | 34-106918 | 34-106944 | 34-106980 | binary options | KPI options | key performance indicator">
+                <td data-label="No."><a href="#r-44-2" class="rec-anchor">44.2</a></td>
+                <td data-label="Letter"><a href="/letters/sec-binary-options-settlement/">No. 44 SEC binary option filings</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-binary-options-settlement/#rec-2">State which number settles a KPI contract</a></td>
+                <td data-label="Topics">disclosure and reporting</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-44-3" data-agency="SEC" data-cycle="sec-sro" data-topic="disclosure-and-reporting" data-status="pending" data-filed="2026-11-30" data-number="44" data-n="3" data-identifiers="91 Fed. Reg. at 65872; 91 Fed. Reg. at 74237-38; 91 Fed. Reg. at 75407; Form 8-K; 91 Fed. Reg. at 74231; 17 CFR 240.13a-14(a); Form 10-Q; 17 CFR 210.10-01(d); 91 Fed. Reg. at 74235 | File No. SR-NYSEARCA-2026-107 and five related files | 91 Fed. Reg. 74225 | 91 FR 74225 | File Nos. SR-NYSEARCA-2026-107, SR-NYSEAMER-2026-97, SR-MEMX-2026-35, SR-MIAX-2026-45, SR-MIAX-2026-44 and SR-CBOE-2026-087 | SR-NYSEARCA-2026-107: Release No. 34-106899, 91 Fed. Reg. 74225 (November 18, 2026) | SR-NYSEAMER-2026-97: Release No. 34-106898, 91 Fed. Reg. 74244 (November 18, 2026) | SR-MEMX-2026-35: Release No. 34-106919, 91 Fed. Reg. 75386 (November 20, 2026) | SR-MIAX-2026-45: Release No. 34-106918, 91 Fed. Reg. 75361 (November 20, 2026) | SR-MIAX-2026-44: Release No. 34-106944, 91 Fed. Reg. 75903 (November 24, 2026) | SR-CBOE-2026-087: Release No. 34-106980, 91 Fed. Reg. 77242 (November 30, 2026) | SR-NYSEARCA-2026-107 | SR-NYSEAMER-2026-97 | SR-MEMX-2026-35 | SR-MIAX-2026-45 | SR-MIAX-2026-44 | SR-CBOE-2026-087 | 34-106899 | 34-106898 | 34-106919 | 34-106918 | 34-106944 | 34-106980 | binary options | KPI options | key performance indicator">
+                <td data-label="No."><a href="#r-44-3" class="rec-anchor">44.3</a></td>
+                <td data-label="Letter"><a href="/letters/sec-binary-options-settlement/">No. 44 SEC binary option filings</a><br><span class="letters-outcome-id">SEC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-binary-options-settlement/#rec-3">Describe the assurance behind a KPI on the day it settles</a></td>
+                <td data-label="Topics">disclosure and reporting</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-45-1" data-agency="FinCEN" data-cycle="aml-reform" data-topic="aml-cft" data-status="pending" data-filed="2026-11-30" data-number="45" data-n="1" data-identifiers="§ 1010.230(b)(1); 91 Fed. Reg. at 74520 | FINCEN-2026-0298 | RIN 1506-AB78 | 91 Fed. Reg. 74514 | 91 FR 74514 | mx4-86a0-zit9 | Docket FINCEN-2026-0298 | FR Doc 2026-23614 | 31 CFR 1010.230 | 1506-AB78 | AB78 | 2026-23614 | customer due diligence | beneficial ownership | FIN-2026-R001 | PPSI">
+                <td data-label="No."><a href="#r-45-1" class="rec-anchor">45.1</a></td>
+                <td data-label="Letter"><a href="/letters/fincen-ab78-customer-due-diligence/">No. 45 FinCEN customer due diligence</a><br><span class="letters-outcome-id">FinCEN &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/fincen-ab78-customer-due-diligence/#rec-1">Make the certification match the three triggers</a></td>
+                <td data-label="Topics">AML/CFT</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-45-2" data-agency="FinCEN" data-cycle="aml-reform" data-topic="aml-cft" data-status="pending" data-filed="2026-11-30" data-number="45" data-n="2" data-identifiers="§ 1010.230(b)(1) | FINCEN-2026-0298 | RIN 1506-AB78 | 91 Fed. Reg. 74514 | 91 FR 74514 | mx4-86a0-zit9 | Docket FINCEN-2026-0298 | FR Doc 2026-23614 | 31 CFR 1010.230 | 1506-AB78 | AB78 | 2026-23614 | customer due diligence | beneficial ownership | FIN-2026-R001 | PPSI">
+                <td data-label="No."><a href="#r-45-2" class="rec-anchor">45.2</a></td>
+                <td data-label="Letter"><a href="/letters/fincen-ab78-customer-due-diligence/">No. 45 FinCEN customer due diligence</a><br><span class="letters-outcome-id">FinCEN &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/fincen-ab78-customer-due-diligence/#rec-2">Cover a customer that opened its first account before the rule applied</a></td>
+                <td data-label="Topics">AML/CFT</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-45-3" data-agency="FinCEN" data-cycle="aml-reform" data-topic="aml-cft coordination" data-status="pending" data-filed="2026-11-30" data-number="45" data-n="3" data-identifiers="§ 1010.230; 91 Fed. Reg. at 18662; 91 Fed. Reg. at 74530; § 1033.220(a)(2); 91 Fed. Reg. at 37270; § 1033.100(a)(2); 91 Fed. Reg. at 18604; § 1033.100(a); 91 Fed. Reg. at 74521; § 1020.220(a)(2) | FINCEN-2026-0298 | RIN 1506-AB78 | 91 Fed. Reg. 74514 | 91 FR 74514 | mx4-86a0-zit9 | Docket FINCEN-2026-0298 | FR Doc 2026-23614 | 31 CFR 1010.230 | 1506-AB78 | AB78 | 2026-23614 | customer due diligence | beneficial ownership | FIN-2026-R001 | PPSI">
+                <td data-label="No."><a href="#r-45-3" class="rec-anchor">45.3</a></td>
+                <td data-label="Letter"><a href="/letters/fincen-ab78-customer-due-diligence/">No. 45 FinCEN customer due diligence</a><br><span class="letters-outcome-id">FinCEN &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/fincen-ab78-customer-due-diligence/#rec-3">Keep the PPSI provisions when both rules are final</a></td>
+                <td data-label="Topics">AML/CFT, coordination</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-45-4" data-agency="FinCEN" data-cycle="aml-reform" data-topic="aml-cft disclosure-and-reporting" data-status="pending" data-filed="2026-11-30" data-number="45" data-n="4" data-identifiers="Question 4; Question 10; 91 Fed. Reg. at 74520 | FINCEN-2026-0298 | RIN 1506-AB78 | 91 Fed. Reg. 74514 | 91 FR 74514 | mx4-86a0-zit9 | Docket FINCEN-2026-0298 | FR Doc 2026-23614 | 31 CFR 1010.230 | 1506-AB78 | AB78 | 2026-23614 | customer due diligence | beneficial ownership | FIN-2026-R001 | PPSI">
+                <td data-label="No."><a href="#r-45-4" class="rec-anchor">45.4</a></td>
+                <td data-label="Letter"><a href="/letters/fincen-ab78-customer-due-diligence/">No. 45 FinCEN customer due diligence</a><br><span class="letters-outcome-id">FinCEN &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/fincen-ab78-customer-due-diligence/#rec-4">Add "continuing accuracy," and name confirmations in the record</a></td>
+                <td data-label="Topics">AML/CFT, disclosure and reporting</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-45-5" data-agency="FinCEN" data-cycle="aml-reform" data-topic="aml-cft custody-and-collateral" data-status="pending" data-filed="2026-11-30" data-number="45" data-n="5" data-identifiers="Question 11 | FINCEN-2026-0298 | RIN 1506-AB78 | 91 Fed. Reg. 74514 | 91 FR 74514 | mx4-86a0-zit9 | Docket FINCEN-2026-0298 | FR Doc 2026-23614 | 31 CFR 1010.230 | 1506-AB78 | AB78 | 2026-23614 | customer due diligence | beneficial ownership | FIN-2026-R001 | PPSI">
+                <td data-label="No."><a href="#r-45-5" class="rec-anchor">45.5</a></td>
+                <td data-label="Letter"><a href="/letters/fincen-ab78-customer-due-diligence/">No. 45 FinCEN customer due diligence</a><br><span class="letters-outcome-id">FinCEN &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/fincen-ab78-customer-due-diligence/#rec-5">Add the holder of control keys to the form's examples</a></td>
+                <td data-label="Topics">AML/CFT, custody and collateral</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-46-1" data-agency="CFTC" data-cycle="paperwork" data-topic="measurement-and-data" data-status="pending" data-filed="2026-11-30" data-number="46" data-n="1" data-identifiers="Staff Letter 26-08; 88 Fed. Reg. at 68113 n.4; § 40.2(a); Staff Letter 26-22; Regulation 40.2(d); 5 CFR 1320.8(a)(4) | CFTC-2026-2212 | 91 Fed. Reg. 66110 | 91 FR 66110 | mx4-88yc-qw8f | OMB Control No. 3038-0093 | Docket CFTC-2026-2212 | FR Doc 2026-21275 | 17 CFR part 40 | 3038-0093 | 2026-21275 | part 40 | product certification | event contracts">
+                <td data-label="No."><a href="#r-46-1" class="rec-anchor">46.1</a></td>
+                <td data-label="Letter"><a href="/letters/cftc-3038-0093-product-filings/">No. 46 CFTC product and rule submissions</a><br><span class="letters-outcome-id">CFTC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/cftc-3038-0093-product-filings/#rec-1">Show the basis of the product estimate</a></td>
+                <td data-label="Topics">measurement and data</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-46-2" data-agency="CFTC" data-cycle="paperwork" data-topic="disclosure-and-reporting" data-status="pending" data-filed="2026-11-30" data-number="46" data-n="2" data-identifiers="Regulation 40.2(a); Regulation 40.2(a)(3)(ii); Regulation 40.1; Staff Letter 26-22; Regulation 40.2(a)(1); Regulation 40.2(d); 89 Fed. Reg. at 88615; Regulation 40.8(d) | CFTC-2026-2212 | 91 Fed. Reg. 66110 | 91 FR 66110 | mx4-88yc-qw8f | OMB Control No. 3038-0093 | Docket CFTC-2026-2212 | FR Doc 2026-21275 | 17 CFR part 40 | 3038-0093 | 2026-21275 | part 40 | product certification | event contracts">
+                <td data-label="No."><a href="#r-46-2" class="rec-anchor">46.2</a></td>
+                <td data-label="Letter"><a href="/letters/cftc-3038-0093-product-filings/">No. 46 CFTC product and rule submissions</a><br><span class="letters-outcome-id">CFTC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/cftc-3038-0093-product-filings/#rec-2">Label the settlement facts</a></td>
+                <td data-label="Topics">disclosure and reporting</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-47-1" data-agency="Joint" data-cycle="paperwork" data-topic="disclosure-and-reporting deposit-insurance" data-status="pending" data-filed="2026-11-30" data-number="47" data-n="1" data-identifiers="91 Fed. Reg. at 67652; 91 Fed. Reg. at 56026 | FFIEC 031, 041 and 051 (OMB Control No. 7100-0036) | 91 Fed. Reg. 67650 | 91 FR 67650 | FFIEC 031, FFIEC 041 and FFIEC 051 | OMB Control Nos. 1557-0081, 7100-0036 and 3064-0052 | FR Doc 2026-21841 | Federal Reserve Board proposal FR-2026-0039-01 | FFIEC 031 | FFIEC 041 | FFIEC 051 | 7100-0036 | 1557-0081 | 3064-0052 | 2026-21841 | FR-2026-0039-01 | reciprocal deposits | brokered deposits | Call Report | section 902 | ROAD to Housing Act">
+                <td data-label="No."><a href="#r-47-1" class="rec-anchor">47.1</a></td>
+                <td data-label="Letter"><a href="/letters/ffiec-call-report-reciprocal-deposits/">No. 47 Call Report reciprocal deposits</a><br><span class="letters-outcome-id">Joint OCC + Board + FDIC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/ffiec-call-report-reciprocal-deposits/#rec-1">Close the comparison that item 1.b leaves open</a></td>
+                <td data-label="Topics">disclosure and reporting, deposit insurance</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-47-2" data-agency="Joint" data-cycle="paperwork" data-topic="measurement-and-data deposit-insurance" data-status="pending" data-filed="2026-11-30" data-number="47" data-n="2" data-identifiers="91 Fed. Reg. at 56024; section 20; section 5; 139 Stat. at 421 to 422; Section 902 | FFIEC 031, 041 and 051 (OMB Control No. 7100-0036) | 91 Fed. Reg. 67650 | 91 FR 67650 | FFIEC 031, FFIEC 041 and FFIEC 051 | OMB Control Nos. 1557-0081, 7100-0036 and 3064-0052 | FR Doc 2026-21841 | Federal Reserve Board proposal FR-2026-0039-01 | FFIEC 031 | FFIEC 041 | FFIEC 051 | 7100-0036 | 1557-0081 | 3064-0052 | 2026-21841 | FR-2026-0039-01 | reciprocal deposits | brokered deposits | Call Report | section 902 | ROAD to Housing Act">
+                <td data-label="No."><a href="#r-47-2" class="rec-anchor">47.2</a></td>
+                <td data-label="Letter"><a href="/letters/ffiec-call-report-reciprocal-deposits/">No. 47 Call Report reciprocal deposits</a><br><span class="letters-outcome-id">Joint OCC + Board + FDIC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/ffiec-call-report-reciprocal-deposits/#rec-2">Name the "total liabilities" behind the general cap</a></td>
+                <td data-label="Topics">measurement and data, deposit insurance</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-47-3" data-agency="Joint" data-cycle="paperwork" data-topic="supervision deposit-insurance" data-status="pending" data-filed="2026-11-30" data-number="47" data-n="3" data-identifiers="91 Fed. Reg. at 56025; Section 337.6(c); Section 902; 91 Fed. Reg. at 56024 n.15 | FFIEC 031, 041 and 051 (OMB Control No. 7100-0036) | 91 Fed. Reg. 67650 | 91 FR 67650 | FFIEC 031, FFIEC 041 and FFIEC 051 | OMB Control Nos. 1557-0081, 7100-0036 and 3064-0052 | FR Doc 2026-21841 | Federal Reserve Board proposal FR-2026-0039-01 | FFIEC 031 | FFIEC 041 | FFIEC 051 | 7100-0036 | 1557-0081 | 3064-0052 | 2026-21841 | FR-2026-0039-01 | reciprocal deposits | brokered deposits | Call Report | section 902 | ROAD to Housing Act">
+                <td data-label="No."><a href="#r-47-3" class="rec-anchor">47.3</a></td>
+                <td data-label="Letter"><a href="/letters/ffiec-call-report-reciprocal-deposits/">No. 47 Call Report reciprocal deposits</a><br><span class="letters-outcome-id">Joint OCC + Board + FDIC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/ffiec-call-report-reciprocal-deposits/#rec-3">Carry two FDIC statements into the special cap</a></td>
+                <td data-label="Topics">supervision, deposit insurance</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-47-4" data-agency="Joint" data-cycle="paperwork" data-topic="other" data-status="pending" data-filed="2026-11-30" data-number="47" data-n="4" data-identifiers="Section 337.6(b)(2)(ii)(e)(2)(ii); 12 CFR 337.6(e)(2)(ii); Section 337.6(b)(2)(ii)(e)(1); 12 CFR 337.6(e)(3)(ii) | FFIEC 031, 041 and 051 (OMB Control No. 7100-0036) | 91 Fed. Reg. 67650 | 91 FR 67650 | FFIEC 031, FFIEC 041 and FFIEC 051 | OMB Control Nos. 1557-0081, 7100-0036 and 3064-0052 | FR Doc 2026-21841 | Federal Reserve Board proposal FR-2026-0039-01 | FFIEC 031 | FFIEC 041 | FFIEC 051 | 7100-0036 | 1557-0081 | 3064-0052 | 2026-21841 | FR-2026-0039-01 | reciprocal deposits | brokered deposits | Call Report | section 902 | ROAD to Housing Act">
+                <td data-label="No."><a href="#r-47-4" class="rec-anchor">47.4</a></td>
+                <td data-label="Letter"><a href="/letters/ffiec-call-report-reciprocal-deposits/">No. 47 Call Report reciprocal deposits</a><br><span class="letters-outcome-id">Joint OCC + Board + FDIC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/ffiec-call-report-reciprocal-deposits/#rec-4">Correct the text</a></td>
+                <td data-label="Topics">other</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-48-1" data-agency="CFTC" data-cycle="paperwork" data-topic="measurement-and-data" data-status="pending" data-filed="2026-11-30" data-number="48" data-n="1" data-identifiers="91 Fed. Reg. at 75504; 91 Fed. Reg. at 55373 n.3; Form 1-N; 91 Fed. Reg. at 57944 | OMB Control No. 3038-0059 (ICR 202607-3038-006) | 91 Fed. Reg. 75503 | 91 FR 75503 | OMB Control No. 3038-0059 | ICR Reference No. 202607-3038-006 | Docket CFTC-2026-2411 | FR Doc 2026-23800 | 17 CFR part 41 | 60-day notice: 91 Fed. Reg. 53610 (August 19, 2026) | 3038-0059 | 202607-3038-006 | CFTC-2026-2411 | 2026-23800 | part 41 | security futures products | Form 1-N">
+                <td data-label="No."><a href="#r-48-1" class="rec-anchor">48.1</a></td>
+                <td data-label="Letter"><a href="/letters/cftc-3038-0059-security-futures/">No. 48 CFTC security futures collection</a><br><span class="letters-outcome-id">CFTC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/cftc-3038-0059-security-futures/#rec-1">Count the markets and filings of record</a></td>
+                <td data-label="Topics">measurement and data</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-48-2" data-agency="CFTC" data-cycle="paperwork" data-topic="measurement-and-data" data-status="pending" data-filed="2026-11-30" data-number="48" data-n="2" data-identifiers="section 5f; 7 U.S.C. 7b-1(a)(1) | OMB Control No. 3038-0059 (ICR 202607-3038-006) | 91 Fed. Reg. 75503 | 91 FR 75503 | OMB Control No. 3038-0059 | ICR Reference No. 202607-3038-006 | Docket CFTC-2026-2411 | FR Doc 2026-23800 | 17 CFR part 41 | 60-day notice: 91 Fed. Reg. 53610 (August 19, 2026) | 3038-0059 | 202607-3038-006 | CFTC-2026-2411 | 2026-23800 | part 41 | security futures products | Form 1-N">
+                <td data-label="No."><a href="#r-48-2" class="rec-anchor">48.2</a></td>
+                <td data-label="Letter"><a href="/letters/cftc-3038-0059-security-futures/">No. 48 CFTC security futures collection</a><br><span class="letters-outcome-id">CFTC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/cftc-3038-0059-security-futures/#rec-2">Say who uses Regulations 41.31 to 41.33</a></td>
+                <td data-label="Topics">measurement and data</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-48-3" data-agency="CFTC" data-cycle="paperwork" data-topic="measurement-and-data" data-status="pending" data-filed="2026-11-30" data-number="48" data-n="3" data-identifiers="Regulation 41.41(b); Regulation 41.41 | OMB Control No. 3038-0059 (ICR 202607-3038-006) | 91 Fed. Reg. 75503 | 91 FR 75503 | OMB Control No. 3038-0059 | ICR Reference No. 202607-3038-006 | Docket CFTC-2026-2411 | FR Doc 2026-23800 | 17 CFR part 41 | 60-day notice: 91 Fed. Reg. 53610 (August 19, 2026) | 3038-0059 | 202607-3038-006 | CFTC-2026-2411 | 2026-23800 | part 41 | security futures products | Form 1-N">
+                <td data-label="No."><a href="#r-48-3" class="rec-anchor">48.3</a></td>
+                <td data-label="Letter"><a href="/letters/cftc-3038-0059-security-futures/">No. 48 CFTC security futures collection</a><br><span class="letters-outcome-id">CFTC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/cftc-3038-0059-security-futures/#rec-3">Give the basis for 320 customer disclosures</a></td>
+                <td data-label="Topics">measurement and data</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-48-4" data-agency="CFTC" data-cycle="paperwork" data-topic="coordination" data-status="pending" data-filed="2026-11-30" data-number="48" data-n="4" data-identifiers="Regulation 41.24(a)(3); Form 19b-7; 17 CFR 240.19b-7(b)(2)(i); Regulation 41.49(b)(2); 5 CFR 1320.9(b); Regulation 41.24 | OMB Control No. 3038-0059 (ICR 202607-3038-006) | 91 Fed. Reg. 75503 | 91 FR 75503 | OMB Control No. 3038-0059 | ICR Reference No. 202607-3038-006 | Docket CFTC-2026-2411 | FR Doc 2026-23800 | 17 CFR part 41 | 60-day notice: 91 Fed. Reg. 53610 (August 19, 2026) | 3038-0059 | 202607-3038-006 | CFTC-2026-2411 | 2026-23800 | part 41 | security futures products | Form 1-N">
+                <td data-label="No."><a href="#r-48-4" class="rec-anchor">48.4</a></td>
+                <td data-label="Letter"><a href="/letters/cftc-3038-0059-security-futures/">No. 48 CFTC security futures collection</a><br><span class="letters-outcome-id">CFTC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/cftc-3038-0059-security-futures/#rec-4">Address the copy filed with the SEC</a></td>
+                <td data-label="Topics">coordination</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-48-5" data-agency="CFTC" data-cycle="paperwork" data-topic="supervision disclosure-and-reporting" data-status="pending" data-filed="2026-11-30" data-number="48" data-n="5" data-identifiers="Regulation 41.22(g); 91 Fed. Reg. at 60168 | OMB Control No. 3038-0059 (ICR 202607-3038-006) | 91 Fed. Reg. 75503 | 91 FR 75503 | OMB Control No. 3038-0059 | ICR Reference No. 202607-3038-006 | Docket CFTC-2026-2411 | FR Doc 2026-23800 | 17 CFR part 41 | 60-day notice: 91 Fed. Reg. 53610 (August 19, 2026) | 3038-0059 | 202607-3038-006 | CFTC-2026-2411 | 2026-23800 | part 41 | security futures products | Form 1-N">
+                <td data-label="No."><a href="#r-48-5" class="rec-anchor">48.5</a></td>
+                <td data-label="Letter"><a href="/letters/cftc-3038-0059-security-futures/">No. 48 CFTC security futures collection</a><br><span class="letters-outcome-id">CFTC &middot; November 30, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/cftc-3038-0059-security-futures/#rec-5">Name the markets behind the surveillance certifications</a></td>
+                <td data-label="Topics">supervision, disclosure and reporting</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-49-1" data-agency="CFPB" data-cycle="paperwork" data-topic="measurement-and-data" data-status="pending" data-filed="2026-12-01" data-number="49" data-n="1" data-identifiers="Section 1005.11; § 1005.11; 12 CFR 1005.18(e)(2)(i); 5 CFR 1320.3(b)(2) | CFPB-2026-0025 | 91 Fed. Reg. 68496 | 91 FR 68496 | mx5-lma9-zg33 | OMB Control No. 3170-0014 | Docket CFPB-2026-0025 | FR Doc 2026-22227 | 12 CFR part 1005 | 3170-0014 | 2026-22227 | Regulation E | Electronic Fund Transfer Act | EFTA | stablecoin">
+                <td data-label="No."><a href="#r-49-1" class="rec-anchor">49.1</a></td>
+                <td data-label="Letter"><a href="/letters/cfpb-3170-0014-electronic-fund-transfers/">No. 49 CFPB electronic fund transfer collection</a><br><span class="letters-outcome-id">CFPB &middot; December 1, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/cfpb-3170-0014-electronic-fund-transfers/#rec-1">Reconcile the error resolution times</a></td>
+                <td data-label="Topics">measurement and data</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-49-2" data-agency="CFPB" data-cycle="paperwork" data-topic="measurement-and-data" data-status="pending" data-filed="2026-12-01" data-number="49" data-n="2" data-identifiers="§ 1005.7; § 1005.8; § 1005.9(a); § 1005.9(b); § 1005.10; § 1005.11; § 1005.31; Form Additional | CFPB-2026-0025 | 91 Fed. Reg. 68496 | 91 FR 68496 | mx5-lma9-zg33 | OMB Control No. 3170-0014 | Docket CFPB-2026-0025 | FR Doc 2026-22227 | 12 CFR part 1005 | 3170-0014 | 2026-22227 | Regulation E | Electronic Fund Transfer Act | EFTA | stablecoin">
+                <td data-label="No."><a href="#r-49-2" class="rec-anchor">49.2</a></td>
+                <td data-label="Letter"><a href="/letters/cfpb-3170-0014-electronic-fund-transfers/">No. 49 CFPB electronic fund transfer collection</a><br><span class="letters-outcome-id">CFPB &middot; December 1, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/cfpb-3170-0014-electronic-fund-transfers/#rec-2">Account for the missing and the doubled rows</a></td>
+                <td data-label="Topics">measurement and data</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-49-3" data-agency="CFPB" data-cycle="paperwork" data-topic="measurement-and-data disclosure-and-reporting" data-status="pending" data-filed="2026-12-01" data-number="49" data-n="3" data-identifiers="91 Fed. Reg. at 56026; 91 Fed. Reg. at 64700; 90 Fed. Reg. at 3726; 90 Fed. Reg. at 20568; Pub. L. 119-27; section 20 | CFPB-2026-0025 | 91 Fed. Reg. 68496 | 91 FR 68496 | mx5-lma9-zg33 | OMB Control No. 3170-0014 | Docket CFPB-2026-0025 | FR Doc 2026-22227 | 12 CFR part 1005 | 3170-0014 | 2026-22227 | Regulation E | Electronic Fund Transfer Act | EFTA | stablecoin">
+                <td data-label="No."><a href="#r-49-3" class="rec-anchor">49.3</a></td>
+                <td data-label="Letter"><a href="/letters/cfpb-3170-0014-electronic-fund-transfers/">No. 49 CFPB electronic fund transfer collection</a><br><span class="letters-outcome-id">CFPB &middot; December 1, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/cfpb-3170-0014-electronic-fund-transfers/#rec-3">Say who the respondents are, and whether stablecoin accounts are among them</a></td>
+                <td data-label="Topics">measurement and data, disclosure and reporting</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-50-1" data-agency="SEC" data-cycle="sec-sro" data-topic="disclosure-and-reporting" data-status="pending" data-filed="2026-12-01" data-number="50" data-n="1" data-identifiers="65 Fed. Reg. at 24244 | File No. SR-DTC-2026-012 | 91 Fed. Reg. 75574 | 91 FR 75574 | Release No. 34-106927 | FR Doc 2026-23743 | SR-DTC-2026-012 | 34-106927 | 2026-23743 | DRS | Direct Registration System | Deposits Service Guide | DTCC Tokenization Service">
+                <td data-label="No."><a href="#r-50-1" class="rec-anchor">50.1</a></td>
+                <td data-label="Letter"><a href="/letters/sec-sr-dtc-2026-012-drs-modernization/">No. 50 DTC direct registration modernization</a><br><span class="letters-outcome-id">SEC &middot; December 1, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-sr-dtc-2026-012-drs-modernization/#rec-1">Post the cutover terms early, and cover instructions still open</a></td>
+                <td data-label="Topics">disclosure and reporting</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-50-2" data-agency="SEC" data-cycle="sec-sro" data-topic="disclosure-and-reporting custody-and-collateral" data-status="pending" data-filed="2026-12-01" data-number="50" data-n="2" data-identifiers="91 Fed. Reg. at 75578; 91 Fed. Reg. at 63328; Rule 1; Rule 27; Rule 32(A); 65 Fed. Reg. at 24244; 74 Fed. Reg. at 46285; 74 Fed. Reg. at 33499 | File No. SR-DTC-2026-012 | 91 Fed. Reg. 75574 | 91 FR 75574 | Release No. 34-106927 | FR Doc 2026-23743 | SR-DTC-2026-012 | 34-106927 | 2026-23743 | DRS | Direct Registration System | Deposits Service Guide | DTCC Tokenization Service">
+                <td data-label="No."><a href="#r-50-2" class="rec-anchor">50.2</a></td>
+                <td data-label="Letter"><a href="/letters/sec-sr-dtc-2026-012-drs-modernization/">No. 50 DTC direct registration modernization</a><br><span class="letters-outcome-id">SEC &middot; December 1, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-sr-dtc-2026-012-drs-modernization/#rec-2">Put the missing states, the periods, and the way back in the Guide</a></td>
+                <td data-label="Topics">disclosure and reporting, custody and collateral</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-50-3" data-agency="SEC" data-cycle="sec-sro" data-topic="custody-and-collateral disclosure-and-reporting" data-status="pending" data-filed="2026-12-01" data-number="50" data-n="3" data-identifiers="91 Fed. Reg. at 75575; Rule 6; Rule 17Ad-10(a)(2)(iii); Rule 17Ad-10(b); File No. S7-2026-30; 91 Fed. Reg. at 75579 | File No. SR-DTC-2026-012 | 91 Fed. Reg. 75574 | 91 FR 75574 | Release No. 34-106927 | FR Doc 2026-23743 | SR-DTC-2026-012 | 34-106927 | 2026-23743 | DRS | Direct Registration System | Deposits Service Guide | DTCC Tokenization Service">
+                <td data-label="No."><a href="#r-50-3" class="rec-anchor">50.3</a></td>
+                <td data-label="Letter"><a href="/letters/sec-sr-dtc-2026-012-drs-modernization/">No. 50 DTC direct registration modernization</a><br><span class="letters-outcome-id">SEC &middot; December 1, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-sr-dtc-2026-012-drs-modernization/#rec-3">Say what an approval confirms, and carry the order's token statement</a></td>
+                <td data-label="Topics">custody and collateral, disclosure and reporting</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-51-1" data-agency="SEC" data-cycle="sec-crypto" data-topic="other" data-status="pending" data-filed="2026-12-03" data-number="51" data-n="1" data-identifiers="Rule 613(c)(5); 91 Fed. Reg. at 76058 | File No. S7-2026-40 | RIN 3235-AN54 | 91 Fed. Reg. 76034 | 91 FR 76034 | Release No. 34-106950 | FR Doc 2026-23951 | S7-2026-40 | 3235-AN54 | 34-106950 | 2026-23951 | CAT | consolidated audit trail | Rule 613 | Rule 17a-26 | TSV">
+                <td data-label="No."><a href="#r-51-1" class="rec-anchor">51.1</a></td>
+                <td data-label="Letter"><a href="/letters/sec-s7-2026-40-cat-tokenized-securities/">No. 51 SEC audit trail and tokenized securities</a><br><span class="letters-outcome-id">SEC &middot; December 3, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-s7-2026-40-cat-tokenized-securities/#rec-1">Give "such exchange" something to refer to</a></td>
+                <td data-label="Topics">other</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-51-2" data-agency="SEC" data-cycle="sec-crypto" data-topic="measurement-and-data supervision" data-status="pending" data-filed="2026-12-03" data-number="51" data-n="2" data-identifiers="91 Fed. Reg. at 60172; 91 Fed. Reg. at 60176 n.83; 91 Fed. Reg. at 76036; 91 Fed. Reg. at 60173; 91 Fed. Reg. at 60174 | File No. S7-2026-40 | RIN 3235-AN54 | 91 Fed. Reg. 76034 | 91 FR 76034 | Release No. 34-106950 | FR Doc 2026-23951 | S7-2026-40 | 3235-AN54 | 34-106950 | 2026-23951 | CAT | consolidated audit trail | Rule 613 | Rule 17a-26 | TSV">
+                <td data-label="No."><a href="#r-51-2" class="rec-anchor">51.2</a></td>
+                <td data-label="Letter"><a href="/letters/sec-s7-2026-40-cat-tokenized-securities/">No. 51 SEC audit trail and tokenized securities</a><br><span class="letters-outcome-id">SEC &middot; December 3, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-s7-2026-40-cat-tokenized-securities/#rec-2">Give a TSV trade a destination and a key</a></td>
+                <td data-label="Topics">measurement and data, supervision</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-51-3" data-agency="SEC" data-cycle="sec-crypto" data-topic="measurement-and-data disclosure-and-reporting" data-status="pending" data-filed="2026-12-03" data-number="51" data-n="3" data-identifiers="91 Fed. Reg. at 60169; 91 Fed. Reg. at 76058; File No. 4-927; 91 Fed. Reg. at 60177 | File No. S7-2026-40 | RIN 3235-AN54 | 91 Fed. Reg. 76034 | 91 FR 76034 | Release No. 34-106950 | FR Doc 2026-23951 | S7-2026-40 | 3235-AN54 | 34-106950 | 2026-23951 | CAT | consolidated audit trail | Rule 613 | Rule 17a-26 | TSV">
+                <td data-label="No."><a href="#r-51-3" class="rec-anchor">51.3</a></td>
+                <td data-label="Letter"><a href="/letters/sec-s7-2026-40-cat-tokenized-securities/">No. 51 SEC audit trail and tokenized securities</a><br><span class="letters-outcome-id">SEC &middot; December 3, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-s7-2026-40-cat-tokenized-securities/#rec-3">Publish the matched share of TSV volume</a></td>
+                <td data-label="Topics">measurement and data, disclosure and reporting</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-52-1" data-agency="SEC" data-cycle="sec-crypto" data-topic="supervision" data-status="pending" data-filed="2026-12-03" data-number="52" data-n="1" data-identifiers="91 Fed. Reg. at 63413; 91 Fed. Reg. at 55150; 91 Fed. Reg. at 55151; Question 59; 91 Fed. Reg. at 63414; 91 Fed. Reg. at 55151 to 55152 | File No. S7-2026-34 | RIN 3235-AN83 | 91 Fed. Reg. 63388 | 91 FR 63388 | Release Nos. 33-11444, 34-106534 and IC-36351 | FR Doc 2026-20360 | Correction: 91 Fed. Reg. 66293 (October 20, 2026) | S7-2026-34 | 3235-AN83 | 33-11444 | 34-106534 | IC-36351 | 2026-20360 | interval fund | rule 18f-3 | rule 23c-3 | tokenized class | OnChain Shares">
+                <td data-label="No."><a href="#r-52-1" class="rec-anchor">52.1</a></td>
+                <td data-label="Letter"><a href="/letters/sec-s7-2026-34-interval-funds/">No. 52 SEC interval funds and ledger classes</a><br><span class="letters-outcome-id">SEC &middot; December 3, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-s7-2026-34-interval-funds/#rec-1">Say whether transfers between approved ledger addresses are trading on a secondary market</a></td>
+                <td data-label="Topics">supervision</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-52-2" data-agency="SEC" data-cycle="sec-crypto" data-topic="other" data-status="pending" data-filed="2026-12-03" data-number="52" data-n="2" data-identifiers="91 Fed. Reg. at 55150; 91 Fed. Reg. at 55151; 91 Fed. Reg. at 63412 | File No. S7-2026-34 | RIN 3235-AN83 | 91 Fed. Reg. 63388 | 91 FR 63388 | Release Nos. 33-11444, 34-106534 and IC-36351 | FR Doc 2026-20360 | Correction: 91 Fed. Reg. 66293 (October 20, 2026) | S7-2026-34 | 3235-AN83 | 33-11444 | 34-106534 | IC-36351 | 2026-20360 | interval fund | rule 18f-3 | rule 23c-3 | tokenized class | OnChain Shares">
+                <td data-label="No."><a href="#r-52-2" class="rec-anchor">52.2</a></td>
+                <td data-label="Letter"><a href="/letters/sec-s7-2026-34-interval-funds/">No. 52 SEC interval funds and ledger classes</a><br><span class="letters-outcome-id">SEC &middot; December 3, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-s7-2026-34-interval-funds/#rec-2">Make a ledger class bear the costs of its ledger</a></td>
+                <td data-label="Topics">other</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-52-3" data-agency="SEC" data-cycle="sec-crypto" data-topic="redemption custody-and-collateral" data-status="pending" data-filed="2026-12-03" data-number="52" data-n="3" data-identifiers="Rule 23c-3; 91 Fed. Reg. at 63457 to 63459; Questions 17 and 35; 91 Fed. Reg. at 63413 | File No. S7-2026-34 | RIN 3235-AN83 | 91 Fed. Reg. 63388 | 91 FR 63388 | Release Nos. 33-11444, 34-106534 and IC-36351 | FR Doc 2026-20360 | Correction: 91 Fed. Reg. 66293 (October 20, 2026) | S7-2026-34 | 3235-AN83 | 33-11444 | 34-106534 | IC-36351 | 2026-20360 | interval fund | rule 18f-3 | rule 23c-3 | tokenized class | OnChain Shares">
+                <td data-label="No."><a href="#r-52-3" class="rec-anchor">52.3</a></td>
+                <td data-label="Letter"><a href="/letters/sec-s7-2026-34-interval-funds/">No. 52 SEC interval funds and ledger classes</a><br><span class="letters-outcome-id">SEC &middot; December 3, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-s7-2026-34-interval-funds/#rec-3">Repurchase a ledger class from the record that governs, and keep tendered shares still</a></td>
+                <td data-label="Topics">redemption, custody and collateral</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
+              <tr id="r-52-4" data-agency="SEC" data-cycle="sec-crypto" data-topic="disclosure-and-reporting measurement-and-data" data-status="pending" data-filed="2026-12-03" data-number="52" data-n="4" data-identifiers="Form N-CEN; 91 Fed. Reg. at 63420; 91 Fed. Reg. at 63421; File No. S7-2026-30; Form TA-2; Question 70; Form N-2 | File No. S7-2026-34 | RIN 3235-AN83 | 91 Fed. Reg. 63388 | 91 FR 63388 | Release Nos. 33-11444, 34-106534 and IC-36351 | FR Doc 2026-20360 | Correction: 91 Fed. Reg. 66293 (October 20, 2026) | S7-2026-34 | 3235-AN83 | 33-11444 | 34-106534 | IC-36351 | 2026-20360 | interval fund | rule 18f-3 | rule 23c-3 | tokenized class | OnChain Shares">
+                <td data-label="No."><a href="#r-52-4" class="rec-anchor">52.4</a></td>
+                <td data-label="Letter"><a href="/letters/sec-s7-2026-34-interval-funds/">No. 52 SEC interval funds and ledger classes</a><br><span class="letters-outcome-id">SEC &middot; December 3, 2026</span></td>
+                <td data-label="Recommendation"><a href="/letters/sec-s7-2026-34-interval-funds/#rec-4">Count ledger classes, and disclose who controls them</a></td>
+                <td data-label="Topics">disclosure and reporting, measurement and data</td>
+                <td data-label="Status"><span class="rec-status rec-status--pending">Pending</span></td>
+              </tr>
             </tbody>
           </table>
         </div>
-        <p class="letters-asof">220 recommendations across 34 letters. Status as of November 5, 2026; topics are editorial tags for filtering, not the letters' own headings.</p>
+        <p class="letters-asof">268 recommendations across 48 letters. Status as of November 5, 2026; topics are editorial tags for filtering, not the letters' own headings.</p>
         <!-- letters:recommendations END -->
 
         <figure class="b4-explorer" id="recs-breakdown-explorer" aria-labelledby="recs-exp-title">
           <div class="b4-explorer__head">
             <div>
-              <p class="b4-explorer__kicker">Interactive recommendation analytics · 220 numbered asks across 13 topics &amp; 10 agencies</p>
-              <h3 id="recs-exp-title" class="b4-explorer__title">Inspect the 220 recommendations by subject-matter topic or recipient agency</h3>
+              <p class="b4-explorer__kicker">Interactive recommendation analytics · 268 numbered asks across 13 topics &amp; 11 agencies</p>
+              <h3 id="recs-exp-title" class="b4-explorer__title">Inspect the 268 recommendations by subject-matter topic or recipient agency</h3>
             </div>
             <div class="b4-explorer__tabs" role="tablist" aria-label="Recommendation breakdown views">
               <button type="button" class="b4-explorer__tab is-active" role="tab" aria-selected="true" aria-controls="recs-panel-topics" id="recs-tab-topics" data-recs-tab="topics">1. By subject-matter topic (13 topics)</button>
-              <button type="button" class="b4-explorer__tab" role="tab" aria-selected="false" aria-controls="recs-panel-agencies" id="recs-tab-agencies" data-recs-tab="agencies">2. By recipient agency (10 agencies)</button>
+              <button type="button" class="b4-explorer__tab" role="tab" aria-selected="false" aria-controls="recs-panel-agencies" id="recs-tab-agencies" data-recs-tab="agencies">2. By recipient agency (11 agencies)</button>
             </div>
           </div>
 
@@ -1872,7 +2223,7 @@
           </div>
 
           <figcaption class="b4-explorer__foot">
-            Tip: Click any topic or agency chip in the filter toolbar above to narrow the 220-row table, or download the full flat file as <a href="/letters/recommendations.csv" download="tokenization-systems-recommendations.csv">recommendations.csv</a>.
+            Tip: Click any topic or agency chip in the filter toolbar above to narrow the 268-row table, or download the full flat file as <a href="/letters/recommendations.csv" download="tokenization-systems-recommendations.csv">recommendations.csv</a>.
           </figcaption>
         </figure>
       </div>
