@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-QZ4811E5F6');
+    (function(){
+      var loaded = false;
+      function loadGTM(){
+        if (loaded) return; loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-QZ4811E5F6';
+        document.head.appendChild(s);
+      }
+      var evs = ['mousedown','touchstart','keydown','scroll'];
+      function trig(){ loadGTM(); evs.forEach(function(e){document.removeEventListener(e, trig, true);}); }
+      evs.forEach(function(e){document.addEventListener(e, trig, {capture:true, once:true, passive:true});});
+      if (window.requestIdleCallback) {
+        requestIdleCallback(function(){setTimeout(loadGTM, 3000);}, {timeout: 5000});
+      } else {
+        setTimeout(loadGTM, 3500);
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0a0c10" />
+  <title>Comment on the SEC's interval fund and multiple class proposal, for classes recorded on a blockchain | Tokenization Systems</title>
+  <meta name="description" content="Comment to the SEC on its proposal to modernize interval funds and let closed-end funds issue multiple share classes without an order, for classes whose ownership is recorded on a blockchain: say whether transfers between approved addresses are secondary-market trading, allocate ledger costs to the ledger class, repurchase from the governing record, and count and disclose ledger classes. Four recommendations." />
+  <meta name="author" content="Zach Zukowski" />
+  <meta name="keywords" content="federal comment letter, SEC, File No. S7-2026-34, Release Nos. 33-11444, 34-106534, IC-36351, RIN 3235-AN83, FR Doc 2026-20360, 91 Fed. Reg. 63388, interval funds, closed-end funds, business development companies, multiple share classes, rule 18f-3, rule 23c-3, tokenized share class, distributed ledger, OnChain Shares, Form N-CEN, Form N-2" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Comment on the SEC&#x27;s interval fund and multiple class proposal, for classes recorded on a blockchain" />
+  <meta property="og:description" content="Comment to the SEC on its proposal to modernize interval funds and let closed-end funds issue multiple share classes without an order, for classes whose ownership is recorded on a blockchain: say whether transfers between approved addresses are secondary-market trading, allocate ledger costs to the ledger class, repurchase from the governing record, and count and disclose ledger classes. Four recommendations." />
+  <meta property="og:url" content="https://tokenization.systems/letters/sec-s7-2026-34-interval-funds/" />
+  <meta property="og:image" content="https://tokenization.systems/Publication-Images/Control_Layer.webp" />
+  <meta property="og:image:width" content="1401" />
+  <meta property="og:image:height" content="933" />
+  <meta property="og:site_name" content="Tokenization Systems" />
+  <meta property="og:image:alt" content="Control layer illustration: which record governs a fund share class recorded on a blockchain, and who can freeze or reissue it" />
+  <link rel="canonical" href="https://tokenization.systems/letters/sec-s7-2026-34-interval-funds/" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@CryptoZach" />
+  <meta name="twitter:title" content="Comment on the SEC&#x27;s interval fund and multiple class proposal, for classes recorded on a blockchain" />
+  <meta name="twitter:description" content="Comment to the SEC on its proposal to modernize interval funds and let closed-end funds issue multiple share classes without an order, for classes whose ownership is recorded on a blockchain: say whether transfers between approved addresses are secondary-market trading, allocate ledger costs to the ledger class, repurchase from the governing record, and count and disclose ledger classes. Four recommendations." />
+  <meta name="twitter:image" content="https://tokenization.systems/Publication-Images/Control_Layer.webp" />
+  <meta name="twitter:image:alt" content="Control layer illustration: which record governs a fund share class recorded on a blockchain, and who can freeze or reissue it" />
+  <meta name="twitter:creator" content="@CryptoZach" />
+  <link rel="icon" href="/Publication-Images/Zachcoin-32.png" type="image/png" sizes="32x32" />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="apple-touch-icon" href="/Publication-Images/Zachcoin-180.png" />
+  <script>
+    (function() {
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme !== 'dark' && savedTheme !== 'light') {
+          savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      } catch (error) {
+        document.documentElement.setAttribute('data-theme', (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+      }
+    })();
+  </script>
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/jetbrains-mono.woff2) format('woff2')}</style>
+  <link rel="stylesheet" href="/styles.css?v=782" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tokenization.systems/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Letters",
+          "item": "https://tokenization.systems/letters/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SEC interval funds: classes on a blockchain",
+          "item": "https://tokenization.systems/letters/sec-s7-2026-34-interval-funds/"
+        }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Comment on the SEC's interval fund and multiple class proposal, for classes recorded on a blockchain",
+      "author": {
+        "@id": "https://tokenization.systems/#person"
+      },
+      "dateCreated": "2026-12-03",
+      "inLanguage": "en",
+      "description": "The SEC's proposal would let closed-end funds issue multiple share classes without an order if the common stock is not traded on a secondary market, but does not say whether a class whose holders move shares between approved ledger addresses is so traded. The comment asks the Commission to say where the line falls, to make a ledger class bear its ledger's costs, to repurchase it from the governing record, and to count ledger classes and disclose who controls them.",
+      "url": "https://tokenization.systems/letters/sec-s7-2026-34-interval-funds/",
+      "associatedMedia": {
+        "@type": "DigitalDocument",
+        "name": "The comment as filed (PDF)",
+        "encodingFormat": "application/pdf",
+        "url": "https://tokenization.systems/letters/sec-s7-2026-34-interval-funds/letter.pdf"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://tokenization.systems/letters/sec-s7-2026-34-interval-funds/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Tokenization Systems",
+        "url": "https://tokenization.systems"
+      },
+      "datePublished": "2026-12-03",
+      "about": {
+        "@type": "Legislation",
+        "name": "SEC: Interval Fund Modernization; Expansion of Multiple Share Class to Registered Closed-End Management Investment Companies and Business Development Companies, proposed rule",
+        "legislationIdentifier": "File No. S7-2026-34; RIN 3235-AN83; Release Nos. 33-11444, 34-106534 and IC-36351; 91 Fed. Reg. 63388",
+        "legislationType": "Proposed rule",
+        "legislationLegalForce": "https://schema.org/NotInForce",
+        "url": "https://www.federalregister.gov/d/2026-20360",
+        "publisher": {
+          "@type": "GovernmentOrganization",
+          "name": "U.S. Securities and Exchange Commission"
+        }
+      },
+      "articleSection": "Regulatory commentary",
+      "audience": {
+        "@type": "GovernmentOrganization",
+        "name": "U.S. Securities and Exchange Commission"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "#letter-title",
+          ".paper-thesis"
+        ]
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/vault.css?v=9" />
+  <script src="/vault.js?v=8" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+<!-- site-chrome:header START (generated from _partials/header.html; edit the partial, then: python3 scripts/render_chrome.py --write) -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <!-- site-brand:mark START (generated from _partials/brand.html; edit that file, then: python3 scripts/render_brand.py --write) -->
+        <a href="/">
+          <canvas class="vault-headdial" width="120" height="120" aria-hidden="true"></canvas>
+          <b>Tokenization Systems</b>
+          <span>Independent tokenization research</span>
+        </a>
+<!-- site-brand:mark END -->
+      </div>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-mobile" aria-label="Open menu" title="Menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <div class="nav-links nav-links--desktop">
+          <a class="navlink" href="/overview/">Field guide</a>
+          <a class="navlink" href="/frameworks/">Frameworks</a>
+          <a class="navlink" href="/research/">Research</a>
+          <a class="navlink" href="/letters/">Letters</a>
+          <span class="nav-sep" aria-hidden="true" style="display:inline-block;width:1px;height:1em;background:currentColor;opacity:.3;margin:0 .45rem;vertical-align:middle"></span>
+          <a class="navlink" href="/speaker-and-advisory/">Advisory &amp; Speaking</a>
+          <a class="navlink" href="/contact/">Contact</a>
+          <a class="navlink" href="/resume/">Roles</a>
+          <span class="nav-sep" aria-hidden="true" style="display:inline-block;width:1px;height:1em;background:currentColor;opacity:.3;margin:0 .45rem;vertical-align:middle"></span>
+          <a class="navlink" href="/agent-infrastructure/">Agent Infrastructure</a>
+        </div>
+        <div class="header-social" role="group" aria-label="Social links">
+          <a class="header-social-link" href="https://x.com/CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a class="header-social-link" href="https://www.linkedin.com/in/zachzukowski/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a class="header-social-link" href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10386216" target="_blank" rel="noopener noreferrer" aria-label="SSRN"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3.087 7.242c-1.704 0-2.878.996-2.878 2.395 0 .627.21 1.141.611 1.56.45.465.932.723 2.058 1.108 1.173.37 1.398.483 1.64.66.417.337.658.803.658 1.301 0 1.013-.964 1.833-2.154 1.833-.723 0-1.478-.29-1.945-.756-.353-.353-.594-.755-.803-1.366-.032-.08-.065-.128-.129-.128-.08 0-.145.08-.145.192 0 .129.065.499.177.852.097.338.161.563.161.595.097.482.113.498.241.611.338.257 1.334.498 2.074.498 1.848 0 3.166-1.173 3.166-2.813 0-1.205-.787-2.073-2.41-2.604-1.624-.53-1.705-.579-2.074-.98a1.476 1.476 0 0 1-.386-1.013c0-.868.707-1.495 1.688-1.495 1.173 0 2.266.691 2.572 1.64.08.257.112.305.209.305.064 0 .128-.08.128-.193 0-.048-.016-.16-.032-.29-.177-1.092-.193-1.14-.21-1.333 0-.225-.047-.322-.16-.322a.121.121 0 0 0-.064.032c-.16.129-.177.145-.257.145a.495.495 0 0 1-.129-.032c-.852-.354-.996-.402-1.607-.402zm5.256.032c-1.222 0-2.17.498-2.604 1.302l.096.659c.017.096.016.16.016.193 0 .257-.16.45-.369.498.048.499.257.933.61 1.286.45.466.933.724 2.058 1.11 1.158.385 1.399.482 1.64.658.418.322.659.804.659 1.302 0 1.013-.964 1.833-2.154 1.833-.723 0-1.48-.29-1.945-.755a2.82 2.82 0 0 1-.386-.483c-.096.225-.209.45-.338.643.097.45.113.483.242.579.337.257 1.334.498 2.073.498 1.833 0 3.167-1.173 3.167-2.813-.032-1.173-.836-2.025-2.46-2.572-1.64-.546-1.72-.578-2.073-.98a1.477 1.477 0 0 1-.386-1.013c0-.884.707-1.495 1.688-1.495 1.173 0 2.25.691 2.572 1.64.08.257.128.305.209.305.064 0 .129-.08.129-.193 0-.048-.017-.144-.033-.289-.177-1.093-.192-1.141-.209-1.334 0-.225-.048-.322-.16-.322-.032 0-.049.016-.065.032-.16.13-.176.145-.257.145-.032 0-.064-.016-.129-.032-.835-.37-.996-.402-1.591-.402zm4.662.177c-.306 0-.643.016-.98.032-.724.048-.724.048-1.062.048h-.128a.81.81 0 0 1 .048.306c.016.128.016.193.112.723l.113.707a1.1 1.1 0 0 1 .016.193.51.51 0 0 1-.145.37v2.524c.29.417.434.9.434 1.446 0 .627-.177 1.19-.482 1.656-.08.579-.29.723-.82.884-.128.032-.16.048-.16.129 0 .096.048.128.176.128.048 0 .21-.016.338-.032.225-.032.563-.048.884-.048.627 0 1.318.016 1.479.048.177.016.321.032.402.032.112 0 .209-.048.209-.128s-.08-.129-.241-.145c-.933-.096-1.238-.434-1.206-1.35v-2.38c.016-.224.048-.257.386-.24h.723c.29 0 .37.048.515.273.048.08.08.128.08.144l1.623 2.492c.66 1.013 1.238 1.399 2.042 1.399.482 0 .932-.129.932-.258 0-.048-.048-.096-.112-.096-.691.016-1.158-.37-1.977-1.624l-1.833-2.668c1.06-.547 1.64-1.318 1.64-2.299 0-.707-.29-1.334-.804-1.72-.514-.385-1.174-.546-2.202-.546zm10.802.112c-.08 0-.177.016-.322.033-.16.032-.321.048-.595.048-.385 0-1.028-.032-1.27-.048l-.289-.016c-.128 0-.193.048-.193.128 0 .096.049.145.193.177 1.254.177 1.367.466 1.334 3.536v3.15c0 .21-.016.258-.08.242-.032 0-.08-.048-.177-.16l-6.044-6.88c-.128-.145-.209-.193-.353-.193-.048 0-.129 0-.225.016h-.113c-.032 0-.321 0-.514-.016.08.048.16.112.24.16.58.434.933 1.174.933 1.977 0 .129-.016.258-.032.37v4.18l.16.24c.145.21.258.386.37.547v-4.71c0-.225.032-.289.129-.289.064 0 .08.016.16.096l5.546 6.366c.21.241.21.241.306.241.16 0 .209-.097.209-.386v-.128c.016-.386.016-.98.016-1.817v-4.276l.016-.417c-.016-1.592.048-1.753.659-1.913.096-.016.129-.049.129-.113 0-.08-.08-.145-.193-.145zm-11.156.338c.611 0 1.27.209 1.64.547.466.385.739 1.028.739 1.64 0 1.092-.691 1.767-1.849 1.767h-.739c-.434-.016-.466-.048-.466-.466V8.721c0-.45 0-.499.08-.611.097-.129.29-.209.595-.209z"/></svg></a>
+          <a class="header-social-link" href="https://medium.com/@CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="Medium"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42S14.2 15.54 14.2 12s1.52-6.42 3.38-6.42 3.38 2.88 3.38 6.42zM24 12c0 3.17-.53 5.75-1.19 5.75S21.62 15.17 21.62 12 22.15 6.25 22.81 6.25 24 8.83 24 12z"/></svg></a>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme" title="Switch to dark theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"></path></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <nav id="nav-mobile" class="nav-links nav-links--mobile nav-mobile" hidden inert aria-hidden="true" aria-label="Main navigation">
+    <div class="nav-directory">
+      <div class="nav-directory__col">
+        <p class="nav-directory__label">Evaluate</p>
+        <div class="mobile-nav-linkset">
+          <a class="navlink" href="/overview/">Field guide</a>
+          <a class="navlink" href="/frameworks/">Frameworks</a>
+          <a class="navlink" href="/research/">Research</a>
+          <a class="navlink" href="/letters/">Letters</a>
+        </div>
+      </div>
+      <div class="nav-directory__col">
+        <p class="nav-directory__label">Work with us</p>
+        <div class="mobile-nav-linkset">
+          <a class="navlink" href="/speaker-and-advisory/">Advisory &amp; Speaking</a>
+          <a class="navlink" href="/contact/">Contact</a>
+          <a class="navlink" href="/resume/">Roles</a>
+        </div>
+        <p class="nav-directory__label">Separate product</p>
+        <div class="nav-directory__links">
+          <a class="navlink" href="/agent-infrastructure/">Agent Infrastructure</a>
+        </div>
+      </div>
+      <div class="nav-directory__col nav-directory__col--connect">
+        <p class="nav-directory__label">Connect</p>
+        <div class="nav-mobile-social header-social" role="group" aria-label="Social links">
+          <a class="header-social-link" href="https://x.com/CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a class="header-social-link" href="https://www.linkedin.com/in/zachzukowski/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a class="header-social-link" href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10386216" target="_blank" rel="noopener noreferrer" aria-label="SSRN"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3.087 7.242c-1.704 0-2.878.996-2.878 2.395 0 .627.21 1.141.611 1.56.45.465.932.723 2.058 1.108 1.173.37 1.398.483 1.64.66.417.337.658.803.658 1.301 0 1.013-.964 1.833-2.154 1.833-.723 0-1.478-.29-1.945-.756-.353-.353-.594-.755-.803-1.366-.032-.08-.065-.128-.129-.128-.08 0-.145.08-.145.192 0 .129.065.499.177.852.097.338.161.563.161.595.097.482.113.498.241.611.338.257 1.334.498 2.074.498 1.848 0 3.166-1.173 3.166-2.813 0-1.205-.787-2.073-2.41-2.604-1.624-.53-1.705-.579-2.074-.98a1.476 1.476 0 0 1-.386-1.013c0-.868.707-1.495 1.688-1.495 1.173 0 2.266.691 2.572 1.64.08.257.112.305.209.305.064 0 .128-.08.128-.193 0-.048-.016-.16-.032-.29-.177-1.092-.193-1.14-.21-1.333 0-.225-.047-.322-.16-.322a.121.121 0 0 0-.064.032c-.16.129-.177.145-.257.145a.495.495 0 0 1-.129-.032c-.852-.354-.996-.402-1.607-.402zm5.256.032c-1.222 0-2.17.498-2.604 1.302l.096.659c.017.096.016.16.016.193 0 .257-.16.45-.369.498.048.499.257.933.61 1.286.45.466.933.724 2.058 1.11 1.158.385 1.399.482 1.64.658.418.322.659.804.659 1.302 0 1.013-.964 1.833-2.154 1.833-.723 0-1.48-.29-1.945-.755a2.82 2.82 0 0 1-.386-.483c-.096.225-.209.45-.338.643.097.45.113.483.242.579.337.257 1.334.498 2.073.498 1.833 0 3.167-1.173 3.167-2.813-.032-1.173-.836-2.025-2.46-2.572-1.64-.546-1.72-.578-2.073-.98a1.477 1.477 0 0 1-.386-1.013c0-.884.707-1.495 1.688-1.495 1.173 0 2.25.691 2.572 1.64.08.257.128.305.209.305.064 0 .129-.08.129-.193 0-.048-.017-.144-.033-.289-.177-1.093-.192-1.141-.209-1.334 0-.225-.048-.322-.16-.322-.032 0-.049.016-.065.032-.16.13-.176.145-.257.145-.032 0-.064-.016-.129-.032-.835-.37-.996-.402-1.591-.402zm4.662.177c-.306 0-.643.016-.98.032-.724.048-.724.048-1.062.048h-.128a.81.81 0 0 1 .048.306c.016.128.016.193.112.723l.113.707a1.1 1.1 0 0 1 .016.193.51.51 0 0 1-.145.37v2.524c.29.417.434.9.434 1.446 0 .627-.177 1.19-.482 1.656-.08.579-.29.723-.82.884-.128.032-.16.048-.16.129 0 .096.048.128.176.128.048 0 .21-.016.338-.032.225-.032.563-.048.884-.048.627 0 1.318.016 1.479.048.177.016.321.032.402.032.112 0 .209-.048.209-.128s-.08-.129-.241-.145c-.933-.096-1.238-.434-1.206-1.35v-2.38c.016-.224.048-.257.386-.24h.723c.29 0 .37.048.515.273.048.08.08.128.08.144l1.623 2.492c.66 1.013 1.238 1.399 2.042 1.399.482 0 .932-.129.932-.258 0-.048-.048-.096-.112-.096-.691.016-1.158-.37-1.977-1.624l-1.833-2.668c1.06-.547 1.64-1.318 1.64-2.299 0-.707-.29-1.334-.804-1.72-.514-.385-1.174-.546-2.202-.546zm10.802.112c-.08 0-.177.016-.322.033-.16.032-.321.048-.595.048-.385 0-1.028-.032-1.27-.048l-.289-.016c-.128 0-.193.048-.193.128 0 .096.049.145.193.177 1.254.177 1.367.466 1.334 3.536v3.15c0 .21-.016.258-.08.242-.032 0-.08-.048-.177-.16l-6.044-6.88c-.128-.145-.209-.193-.353-.193-.048 0-.129 0-.225.016h-.113c-.032 0-.321 0-.514-.016.08.048.16.112.24.16.58.434.933 1.174.933 1.977 0 .129-.016.258-.032.37v4.18l.16.24c.145.21.258.386.37.547v-4.71c0-.225.032-.289.129-.289.064 0 .08.016.16.096l5.546 6.366c.21.241.21.241.306.241.16 0 .209-.097.209-.386v-.128c.016-.386.016-.98.016-1.817v-4.276l.016-.417c-.016-1.592.048-1.753.659-1.913.096-.016.129-.049.129-.113 0-.08-.08-.145-.193-.145zm-11.156.338c.611 0 1.27.209 1.64.547.466.385.739 1.028.739 1.64 0 1.092-.691 1.767-1.849 1.767h-.739c-.434-.016-.466-.048-.466-.466V8.721c0-.45 0-.499.08-.611.097-.129.29-.209.595-.209z"/></svg></a>
+          <a class="header-social-link" href="https://medium.com/@CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="Medium"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42S14.2 15.54 14.2 12s1.52-6.42 3.38-6.42 3.38 2.88 3.38 6.42zM24 12c0 3.17-.53 5.75-1.19 5.75S21.62 15.17 21.62 12 22.15 6.25 22.81 6.25 24 8.83 24 12z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <!-- site-chrome:header END -->
+  <main id="main" class="paper-detail-page letter-page">
+    <article class="reveal paper-page paper-detail" aria-labelledby="letter-title">
+      <nav class="paper-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span class="paper-breadcrumb-sep" aria-hidden="true">&rsaquo;</span> <a href="/letters/">Letters</a> <span class="paper-breadcrumb-sep" aria-hidden="true">&rsaquo;</span> SEC interval funds: classes on a blockchain
+      </nav>
+
+      <span class="paper-track-badge">SEC &middot; Federal Comment Letter Program</span>
+      <div class="paper-badges paper-badges--chips">
+        <span class="badge">Filed December 3, 2026</span>
+        <span class="badge">4 recommendations</span>
+      </div>
+
+      <h1 id="letter-title">Comment on the SEC's interval fund and multiple share class proposal: say where a class recorded on a blockchain stands, make it bear its ledger's costs, repurchase it from the governing record, and count it</h1>
+
+      <section class="letter-lead" aria-label="Docket summary and where this letter fits">
+        <h2 id="docket-summary">Docket summary</h2>
+        <p>The Commission's proposal of October 5, 2026, corrected October 20, would modernize the rule for interval funds and let a registered closed-end fund or business development company issue multiple share classes without an exemptive order, on conditions that include that its common stock "must not be listed, offered, or traded on a secondary market." It would leave in place the order that permits ARK Venture Fund's tokenized class, and says funds seeking such structures may continue to request exemptive relief. Comments are due December 4, 2026.</p>
+
+        <h2 id="macro-context">Where this letter fits</h2>
+        <p>Funds that record share ownership on a blockchain already exist: ARK Venture Fund's tokenized class, BlackRock's OnChain Shares and the Franklin OnChain U.S. Government Money Fund. The comment's fourth request carries to fund reporting what the program asked of transfer agents in its <a href="/letters/sec-s7-2026-30-transfer-agent-rules/">November comment on the transfer agent rules</a>: each tokenized issue's network and contract address, by issue and publicly.</p>
+      </section>
+
+      <p class="paper-thesis"><strong>The proposal does not say whether a class whose holders can move shares to one another between approved ledger addresses is traded on a secondary market, and the funds that already permit such transfers describe them differently.</strong> The comment asks the Commission to say where the line falls, to carry the first tokenized-class order's cost condition into the rule, to have the repurchase rule read holders, counts and tenders from the record the fund designates as governing and keep tendered shares still, and to count ledger classes and require disclosure of who controls them. It takes no position on whether exchange-listed classes are ripe for a rule.</p>
+
+      <div class="paper-audience-tags" aria-label="Framework and paper cross-references">
+        <span class="paper-audience-tag">Method: record of control (which record governs a share class recorded on a blockchain, and who can change it)</span>
+        <span class="paper-audience-tag">Evidence: the proposal and its correction, the notice and order for ARK Venture Fund's tokenized class, the BlackRock and Franklin prospectuses, and the existing multiple class and repurchase rules</span>
+      </div>
+
+      <div class="paper-access-block access-block">
+        <div class="access-primary">
+          <a class="action primary cta-primary" href="/letters/sec-s7-2026-34-interval-funds/letter.pdf" target="_blank" rel="noopener noreferrer">View comment (PDF)</a>
+          <a class="action secondary" href="https://www.federalregister.gov/d/2026-20360" title="91 Fed. Reg. 63388" target="_blank" rel="noopener noreferrer">The proposal in the Federal Register</a>
+        </div>
+        <div class="access-secondary">
+          <a class="access-link" href="/letters/">All fifty-two filed letters</a>
+          <span class="access-sep" aria-hidden="true">&middot;</span>
+          <button type="button" class="access-link access-cite-btn" data-cite-format="text">Copy citation</button>
+          <span class="access-sep" aria-hidden="true">&middot;</span>
+          <button type="button" class="access-link access-cite-btn" data-cite-format="bibtex">Copy BibTeX</button>
+        </div>
+      </div>
+
+      <div class="paper-abstract">
+        <h2>Recommendations</h2>
+        <ol>
+          <li id="rec-1"><strong>Say whether transfers between approved ledger addresses are trading on a secondary market</strong>. The release's reason for paragraph (g)(4) is that such classes "may raise novel issues, such as, for example, shareholders of the different classes being provided different pricing and liquidity opportunities" (91 Fed. Reg. at 63413). The text does not say whether a class whose holders can move shares to one another between approved ledger addresses is "traded on a secondary market," and the funds that permit such transfers describe them differently. The notice of ARK's application says its class may "be traded through peer-to-peer transactions between wallets that are approved" (91 Fed. Reg. at 55150) and requires disclosure that "purchases and sales on an Exchange, an ATS, or in peer-to-peer transactions may be at prices other than NAV" (91 Fed. Reg. at 55151). The Franklin and BlackRock funds permit transfers between approved wallets and state that "[p]eer-to-peer transfers do not constitute a public trading market," although the Franklin fund "does not require that peer-to-peer transfers occur at NAV" and the BlackRock fund "has no ability to control or monitor the price at which peer-to-peer transfers of OnChain Shares occur." A closed-end fund could read (g)(4) either way. Read as outside (g)(4), such a class gives one group of holders a way out at prices the fund does not set while the other classes wait for the next repurchase offer, which is the difference the release names. If the Commission follows its own reason, a possible text:
+            <blockquote><p>(4) The company's common stock must not be listed, offered, or traded on a secondary market. Recording the ownership of a class on a distributed ledger does not by itself cause the class to be listed, offered, or traded on a secondary market, but a class whose holders may transfer its shares to one another between addresses on a distributed ledger, at prices the company does not set, is traded on a secondary market.</p></blockquote>
+            <p>If the Commission instead reads transfers between approved addresses as outside paragraph (g)(4), the rule should say that, so that a fund knows before it builds such a class whether it needs an order.</p>
+            <p>Question 59 describes a class listed on an exchange and traded on a secondary market, asks whether conditions could permit such a class "in a manner that avoids unfair treatment among the fund's shareholders," and asks whether such classes are ripe for a rule or should stay in the exemptive process (91 Fed. Reg. at 63414). We take no position on whether they are ripe for a rule. If the Commission writes conditions for them, ARK's are a starting point: net asset value posted each business day, disclosure that trades away from the fund may be at prices other than net asset value, and approval of every wallet that may hold the class (91 Fed. Reg. at 55151 to 55152).</p>
+          </li>
+          <li id="rec-2"><strong>Make a ledger class bear the costs of its ledger</strong>. A ledger class has costs the other classes do not. The notice of ARK's application lists, among that class's expenses, "costs payable to transfer agents, tokenization agents and other service providers that provide class specific services; and, for the Tokenized Class shares, transaction (gas) fees associated with the sale and repurchase of shares or the distribution of dividends" (91 Fed. Reg. at 55150). Its first condition requires that "any costs attributable specifically to a class will be allocated exclusively to that class" (91 Fed. Reg. at 55151). The proposed paragraph (g) does not carry that condition, and rule 18f-3 does not settle the point. A class "shall pay all of the expenses" of its own "arrangement for shareholder services or the distribution of securities," but it only "[m]ay pay a different share of other expenses," and expenses not allocated to a class are Fundwide Expenses borne by all classes (rule 18f-3(a)(1) and (c)). A fund could place a ledger's costs in either category, and spread them over holders who never use the ledger. The release describes the bar on one class bearing another's distribution or service fees as "designed to prevent cross-subsidization among classes at the expense of shareholders who do not benefit from the relevant distribution or servicing arrangements" (91 Fed. Reg. at 63412). The BlackRock prospectus assigns gas on redemptions and peer-to-peer transfers to the shareholder, while gas on purchases and dividend distributions is BlackRock's, so not every ledger fee is a fund expense. It also says OnChain Shares "have the same expenses as Institutional Shares," which leaves open whether a ledger cost the fund bears is waived by the adviser or shared by all classes. A condition would still leave an adviser free to waive or reimburse these costs (rule 18f-3(b)). A possible new paragraph (g)(7):
+            <blockquote><p>(7) If the ownership of a class is recorded on a distributed ledger, any cost of that recording that the company bears, including fees of a tokenization agent and ledger transaction fees to issue, repurchase, or pay distributions on the class's shares, must be allocated exclusively to that class.</p></blockquote>
+          </li>
+          <li id="rec-3"><strong>Repurchase a ledger class from the record that governs, and keep tendered shares still</strong>. Rule 23c-3 fixes its counts and notices to dates. The repurchase offer amount is a percentage of stock "outstanding on the repurchase request deadline," the notice goes "to each holder of record and to each beneficial owner," an oversubscribed offer is prorated, and tenders may not be "withdrawn or modified" after the deadline (proposed rule 23c-3(a)(3), (b)(4)(i), (b)(5) and (b)(6), 91 Fed. Reg. at 63457 to 63459). A ledger class changes hands on a different clock. In the BlackRock fund, "[a] transferee will become a registered owner of OnChain Shares at the time such OnChain Shares are transferred to their wallet, which may occur intra-day or on days or at times when the Fund is closed for business." If a tendered share can still move on the ledger after the deadline, the tender is withdrawn by another route, and the proration may rest on a holder who no longer holds. The BlackRock fund already takes redeemed shares out of the holder's hands: orders are submitted "by a shareholder moving the OnChain Shares to be redeemed to the Fund's administrative redemption wallet." In answer to Questions 17 and 35, we ask that, for a ledger class, the rule or the adopting release:
+            <p>1. say that the holders who receive the notice under paragraph (b)(4)(i), and the stock outstanding and the tenders counted under paragraphs (a)(3) and (b)(5), are read from the record the fund designates as governing, at stated times: when the notice is sent, and for the count and any proration, on the repurchase request deadline;</p>
+            <p>2. require that tendered shares be held, for example by a lock on the tendering holder's address or at an address the fund keeps for that holder's account while the governing record still shows that holder as the owner, so that they cannot be transferred until they are paid for or returned; and</p>
+            <p>3. say whether paying a ledger class in a payment stablecoin while other classes are paid in dollars is a repurchase "for cash" (rule 23c-3(b)(1)) offered "equally" to all classes (proposed rule 18f-3(g)(5)). The release already treats "repurchases in kind to one common class and repurchases in cash to another" as unequal (91 Fed. Reg. at 63413). A stablecoin is a third case it does not address.</p>
+          </li>
+          <li id="rec-4"><strong>Count ledger classes, and disclose who controls them</strong>. Item C.2 of Form N-CEN would collect each closed-end fund's classes and their changes because "[t]his information would help the Commission and staff better understand the utilization of multiple share classes by registered closed-end funds and how they change over time" (91 Fed. Reg. at 63420). Today a closed-end fund needs an order to offer more than one class, so the Commission can say "there are no other funds with multiple share class orders that trade on an exchange and in a tokenized format" (91 Fed. Reg. at 63421). Under the rule, a ledger class that does not trade on a secondary market will need no order, and only a report will show how many there are. We ask that Item C.2 add, for each class whose ownership is recorded in whole or in part on a distributed ledger, that fact, each network, and the address of the class's token contract on each network. Business development companies do not file Form N-CEN, so a full count would need the same facts from them in another report. Every network matters: a fund may record shares on several networks and move them between networks by "burning" on one and "minting" on another, as the Franklin fund's prospectus describes. Contract addresses are already public on the ledger, and listing them discloses no holder. In our comment of November 3, 2026 in File No. S7-2026-30, we asked for each tokenized issue's network and contract address, by issue and publicly, on Form TA-2 (Recommendation 6).
+            <p>Question 70 asks what other disclosures would help investors. For a ledger class, Form N-2 should require two statements: which record governs if the ledger and the transfer agent's record disagree, and who can freeze, claw back, burn, or reissue the class's tokens. The BlackRock prospectus comes close to both. It says the blockchain records and an off-chain register "will constitute the official shareholder register of the Fund and, in the absence of a technical failure of either of those systems, conclusively govern the record ownership of the OnChain Shares." It adds that smart contracts "designed, deployed, and maintained by the Transfer Agent" carry the "ability to claw back Tokens under certain circumstances." The first statement does not say which record governs after a technical failure, which is when a holder needs the answer. (We asked transfer agents to make that designation for each tokenized issue in File No. S7-2026-30, Recommendation 1.)</p>
+          </li>
+        </ol>
+        <h2>A note on scope and evidence</h2>
+        <p>The comment takes no position on the proposed changes to repurchase intervals, liquidity or fees, or on the rescission of the existing multiple class orders, and does not ask the Commission to change its choice to leave tokenized classes to the exemptive process. It was filed through the Commission's comment form on December 3, 2026, the day before comments are due.</p>
+      </div>
+
+      <section class="letter-record" id="what-happened-next" aria-labelledby="docket-and-status">
+        <h2 id="docket-and-status">Docket and status</h2>
+        <p class="paper-metadata-strip" data-citation-docket="File No. S7-2026-34; Release Nos. 33-11444, 34-106534 and IC-36351; RIN 3235-AN83 (91 Fed. Reg. 63388, October 5, 2026; FR Doc 2026-20360; correction 91 Fed. Reg. 66293, October 20, 2026)">The SEC's proposed interval fund modernization and expansion of multiple share classes to closed-end funds, published October 5, 2026 &middot; Comment period: October 5, 2026 to December 4, 2026</p>
+        <div class="letter-record-status">
+          <!-- letters:status-badge START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) -->
+          <span class="badge badge-status-open">Comment period closes December 4, 2026</span>
+          <!-- letters:status-badge END -->
+        </div>
+        <!-- letters:outcome START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) -->
+        <p class="letter-status-line">as of December 3, 2026 &middot; 4 recommendations filed; no final action yet</p>
+        <p class="letter-outcome-note">A proposed rule that would let registered closed-end funds and business development companies issue multiple share classes without an order, and leave tokenized classes to the exemptive process. Source: <a href="https://www.federalregister.gov/d/2026-20360" target="_blank" rel="noopener noreferrer" title="91 Fed. Reg. 63388; FR Doc 2026-20360">Federal Register notice of the proposed rule</a>.</p>
+        <!-- letters:outcome END -->
+        <!-- letters:official-references START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) -->
+        <details class="letter-status-more letter-official-refs">
+          <summary>Official references</summary>
+          <ul>
+            <li><a href="https://www.federalregister.gov/d/2026-20360" target="_blank" rel="noopener noreferrer">File No. S7-2026-34</a></li>
+            <li>RIN 3235-AN83</li>
+            <li>Release Nos. 33-11444, 34-106534 and IC-36351</li>
+            <li>Federal Register: <a href="https://www.federalregister.gov/d/2026-20360" target="_blank" rel="noopener noreferrer">91 Fed. Reg. 63388 (FR Doc 2026-20360)</a></li>
+            <li>Correction: 91 Fed. Reg. 66293 (October 20, 2026)</li>
+          </ul>
+        </details>
+        <!-- letters:official-references END -->
+      </section>
+
+      <!-- letters:related START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) -->
+      <section class="companions" aria-labelledby="companions-heading">
+        <h3 id="companions-heading">Related</h3>
+        <div class="companion-cards">
+          <a href="/letters/sec-s7-2026-40-cat-tokenized-securities/" class="companion-card">
+            <strong>Same cycle: SEC audit trail and tokenized securities &rarr;</strong>
+            <span>December 3, 2026 &middot; SEC &middot; Comment period closes January 25, 2027</span>
+          </a>
+          <a href="/letters/sec-265-28-iac-tokenized-shares/" class="companion-card">
+            <strong>Same cycle: SEC advisory committee: tokenized shares &rarr;</strong>
+            <span>November 30, 2026 &middot; SEC &middot; Statements due December 2, 2026</span>
+          </a>
+        </div>
+      </section>
+      <!-- letters:related END -->
+
+      <p class="paper-contact-strip">Questions about this comment? <a href="mailto:Zach@Tokenization.Systems?subject=Comment%20on%20SEC%20File%20No.%20S7-2026-34%20%28interval%20funds%20and%20multiple%20share%20classes%29">Zach@Tokenization.Systems</a></p>
+    </article>
+
+  </main>
+    <!-- site-chrome:footer START (generated from _partials/footer.html; edit the partial, then: python3 scripts/render_chrome.py --write) -->
+    <footer class="sf reveal" aria-labelledby="sf-title">
+      <h2 class="visually-hidden" id="sf-title">Site footer</h2>
+      <div class="sf__inner">
+        <div class="sf__main">
+          <section class="sf__brand" aria-labelledby="sf-name">
+            <p class="sf__name" id="sf-name"><a href="/">Tokenization Systems</a></p>
+            <p class="sf__mission">Independent, empirically backed research on the infrastructure, controls, and institutions behind programmable money.</p>
+            <ul class="sf__social" aria-label="Profiles">
+              <li><a class="sf__icon" href="https://x.com/CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="X (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></li>
+              <li><a class="sf__icon" href="https://www.linkedin.com/in/zachzukowski/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+              <li><a class="sf__icon sf__icon--wide" href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10386216" target="_blank" rel="noopener noreferrer" aria-label="SSRN (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3.087 7.242c-1.704 0-2.878.996-2.878 2.395 0 .627.21 1.141.611 1.56.45.465.932.723 2.058 1.108 1.173.37 1.398.483 1.64.66.417.337.658.803.658 1.301 0 1.013-.964 1.833-2.154 1.833-.723 0-1.478-.29-1.945-.756-.353-.353-.594-.755-.803-1.366-.032-.08-.065-.128-.129-.128-.08 0-.145.08-.145.192 0 .129.065.499.177.852.097.338.161.563.161.595.097.482.113.498.241.611.338.257 1.334.498 2.074.498 1.848 0 3.166-1.173 3.166-2.813 0-1.205-.787-2.073-2.41-2.604-1.624-.53-1.705-.579-2.074-.98a1.476 1.476 0 0 1-.386-1.013c0-.868.707-1.495 1.688-1.495 1.173 0 2.266.691 2.572 1.64.08.257.112.305.209.305.064 0 .128-.08.128-.193 0-.048-.016-.16-.032-.29-.177-1.092-.193-1.14-.21-1.333 0-.225-.047-.322-.16-.322a.121.121 0 0 0-.064.032c-.16.129-.177.145-.257.145a.495.495 0 0 1-.129-.032c-.852-.354-.996-.402-1.607-.402zm5.256.032c-1.222 0-2.17.498-2.604 1.302l.096.659c.017.096.016.16.016.193 0 .257-.16.45-.369.498.048.499.257.933.61 1.286.45.466.933.724 2.058 1.11 1.158.385 1.399.482 1.64.658.418.322.659.804.659 1.302 0 1.013-.964 1.833-2.154 1.833-.723 0-1.48-.29-1.945-.755a2.82 2.82 0 0 1-.386-.483c-.096.225-.209.45-.338.643.097.45.113.483.242.579.337.257 1.334.498 2.073.498 1.833 0 3.167-1.173 3.167-2.813-.032-1.173-.836-2.025-2.46-2.572-1.64-.546-1.72-.578-2.073-.98a1.477 1.477 0 0 1-.386-1.013c0-.884.707-1.495 1.688-1.495 1.173 0 2.25.691 2.572 1.64.08.257.128.305.209.305.064 0 .129-.08.129-.193 0-.048-.017-.144-.033-.289-.177-1.093-.192-1.141-.209-1.334 0-.225-.048-.322-.16-.322-.032 0-.049.016-.065.032-.16.13-.176.145-.257.145-.032 0-.064-.016-.129-.032-.835-.37-.996-.402-1.591-.402zm4.662.177c-.306 0-.643.016-.98.032-.724.048-.724.048-1.062.048h-.128a.81.81 0 0 1 .048.306c.016.128.016.193.112.723l.113.707a1.1 1.1 0 0 1 .016.193.51.51 0 0 1-.145.37v2.524c.29.417.434.9.434 1.446 0 .627-.177 1.19-.482 1.656-.08.579-.29.723-.82.884-.128.032-.16.048-.16.129 0 .096.048.128.176.128.048 0 .21-.016.338-.032.225-.032.563-.048.884-.048.627 0 1.318.016 1.479.048.177.016.321.032.402.032.112 0 .209-.048.209-.128s-.08-.129-.241-.145c-.933-.096-1.238-.434-1.206-1.35v-2.38c.016-.224.048-.257.386-.24h.723c.29 0 .37.048.515.273.048.08.08.128.08.144l1.623 2.492c.66 1.013 1.238 1.399 2.042 1.399.482 0 .932-.129.932-.258 0-.048-.048-.096-.112-.096-.691.016-1.158-.37-1.977-1.624l-1.833-2.668c1.06-.547 1.64-1.318 1.64-2.299 0-.707-.29-1.334-.804-1.72-.514-.385-1.174-.546-2.202-.546zm10.802.112c-.08 0-.177.016-.322.033-.16.032-.321.048-.595.048-.385 0-1.028-.032-1.27-.048l-.289-.016c-.128 0-.193.048-.193.128 0 .096.049.145.193.177 1.254.177 1.367.466 1.334 3.536v3.15c0 .21-.016.258-.08.242-.032 0-.08-.048-.177-.16l-6.044-6.88c-.128-.145-.209-.193-.353-.193-.048 0-.129 0-.225.016h-.113c-.032 0-.321 0-.514-.016.08.048.16.112.24.16.58.434.933 1.174.933 1.977 0 .129-.016.258-.032.37v4.18l.16.24c.145.21.258.386.37.547v-4.71c0-.225.032-.289.129-.289.064 0 .08.016.16.096l5.546 6.366c.21.241.21.241.306.241.16 0 .209-.097.209-.386v-.128c.016-.386.016-.98.016-1.817v-4.276l.016-.417c-.016-1.592.048-1.753.659-1.913.096-.016.129-.049.129-.113 0-.08-.08-.145-.193-.145zm-11.156.338c.611 0 1.27.209 1.64.547.466.385.739 1.028.739 1.64 0 1.092-.691 1.767-1.849 1.767h-.739c-.434-.016-.466-.048-.466-.466V8.721c0-.45 0-.499.08-.611.097-.129.29-.209.595-.209z"/></svg></a></li>
+              <li><a class="sf__icon" href="https://medium.com/@CryptoZach" target="_blank" rel="noopener noreferrer" aria-label="Medium (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42S14.2 15.54 14.2 12s1.52-6.42 3.38-6.42 3.38 2.88 3.38 6.42zM24 12c0 3.17-.53 5.75-1.19 5.75S21.62 15.17 21.62 12 22.15 6.25 22.81 6.25 24 8.83 24 12z"/></svg></a></li>
+            </ul>
+          </section>
+          <nav class="sf__nav" aria-label="Footer">
+            <div class="sf__group">
+              <h3 class="sf__label" id="sf-evaluate">Evaluate</h3>
+              <ul aria-labelledby="sf-evaluate">
+                <li><a href="/overview/">Field guide</a></li>
+                <li><a href="/frameworks/">Frameworks</a></li>
+                <li><a href="/research/">Research</a></li>
+                <li><a href="/letters/">Letters</a></li>
+                <li><a href="/trackers/genius-act/">GENIUS tracker</a></li>
+                <li><a href="/notes/">Notes</a></li>
+              </ul>
+            </div>
+            <div class="sf__group">
+              <h3 class="sf__label" id="sf-work">Work with us</h3>
+              <ul aria-labelledby="sf-work">
+                <li><a href="/about/">About</a></li>
+                <li><a href="/speaker-and-advisory/">Advisory &amp; Speaking</a></li>
+                <li><a href="/resume/">Roles</a></li>
+                <li><a href="/contact/">Contact</a></li>
+              </ul>
+              <h3 class="sf__label sf__label--sub" id="sf-product">Separate product</h3>
+              <ul aria-labelledby="sf-product">
+                <li><a href="/agent-infrastructure/">Agent Infrastructure</a></li>
+              </ul>
+            </div>
+          </nav>
+          <section class="sf__digest" aria-labelledby="sf-digest-title">
+            <h3 class="sf__label" id="sf-digest-title">Monthly digest</h3>
+            <p class="sf__digest-pitch" id="footer-newsletter-pitch">New papers, frameworks and regulatory events, once a month.</p>
+            <form class="sf__form" action="https://buttondown.email/api/emails/embed-subscribe/tokenizationsystems" method="POST">
+              <label class="sf__field-label" for="footer-newsletter-email">Email address</label>
+              <div class="sf__field-row">
+                <input id="footer-newsletter-email" class="sf__input" type="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="sf-digest-privacy">
+                <button class="sf__button" type="submit">Subscribe</button>
+              </div>
+            </form>
+            <p class="sf__fine" id="sf-digest-privacy">No spam. Unsubscribe anytime. Read the <a href="/privacy/">privacy note</a>.</p>
+          </section>
+        </div>
+        <div class="sf__bar">
+          <p class="sf__copy">&copy; <span id="year">2026</span> Tokenization Systems</p>
+          <ul class="sf__util" aria-label="Site tools">
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><button class="sf__search" type="button" id="cz-cmdk-trigger-btn" aria-keyshortcuts="Control+K Meta+K">Search <kbd class="sf__kbd" data-cmdk-key>Ctrl K</kbd></button></li>
+            <li><a class="sf__top" href="#top">Back to top<span aria-hidden="true"> &uarr;</span></a></li>
+          </ul>
+          <fieldset class="sf__theme">
+            <legend class="sf__theme-legend">Theme</legend>
+            <div class="sf__segs">
+              <label class="sf__seg"><input type="radio" name="sf-theme" value="light" data-theme-choice><span>Light</span></label>
+              <label class="sf__seg"><input type="radio" name="sf-theme" value="dark" data-theme-choice><span>Dark</span></label>
+              <label class="sf__seg"><input type="radio" name="sf-theme" value="system" data-theme-choice><span>System</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </footer>
+    <!-- site-chrome:footer END -->
+
+  <script defer src="/script.js?v=236"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
