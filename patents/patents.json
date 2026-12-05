@@ -1,8 +1,8 @@
 {
   "_generated": "check_patent_count.py from patents/index.html; do not edit by hand",
   "site": "https://tokenization.systems/patents/",
-  "applications_count": 82,
-  "families_count": 72,
+  "applications_count": 88,
+  "families_count": 78,
   "areas_count": 8,
   "areas": [
     {
@@ -133,7 +133,7 @@
       "key": "coordination",
       "name": "Coordination",
       "description": "Many agents share one repository and one queue of work. Without a shared rule for who holds a task and when a change may land, two of them take the same work, or land changes that undo each other.",
-      "filing_count": 12,
+      "filing_count": 13,
       "filings": [
         {
           "title": "Role-routed coordination and self-describing verification registries",
@@ -182,6 +182,10 @@
         {
           "title": "Routing-recall, letter-review, landing-shadow, external-fact, and landing-overlap controls for fleets of autonomous agents sharing an operator's account and repository",
           "application_number": "64/206,073"
+        },
+        {
+          "title": "Evidence-record, landing-path, and host-service controls for fleets of autonomous agents sharing an operator's account and repository",
+          "application_number": "64/209,342"
         }
       ]
     },
@@ -190,7 +194,7 @@
       "key": "fleet-governance",
       "name": "Fleet governance",
       "description": "A fleet of agents acts with its operator's account, keys and budget, so what any one session may publish, send, spend or run has to follow the operator's rules rather than the judgment of the session that wants to act.",
-      "filing_count": 20,
+      "filing_count": 23,
       "filings": [
         {
           "title": "Multi-axis pre-launch admission governance with a shared-directory de-arm sentinel and telemetry-stream isolation",
@@ -271,6 +275,18 @@
         {
           "title": "Host-operation, containment, preservation, research, and specification controls for fleets of autonomous agents sharing an operator's account and repository",
           "application_number": "64/206,134"
+        },
+        {
+          "title": "Operator-surface, decision-record, and launch-gate controls for fleets of autonomous agents sharing an operator's account and repository",
+          "application_number": "64/209,341"
+        },
+        {
+          "title": "Publication, confinement, qualification, comparison-pilot, run-ownership, and resource-window controls for fleets of autonomous agents sharing an operator's account and repository",
+          "application_number": "64/212,946"
+        },
+        {
+          "title": "Host-housekeeping, source-durability, commit-gate, approval-binding, decision-routing, verification, and relay-access controls for fleets of autonomous agents sharing an operator's account and repository",
+          "application_number": "64/212,950"
         }
       ]
     },
@@ -279,7 +295,7 @@
       "key": "session-continuity",
       "name": "Session continuity",
       "description": "An agent can exit in the middle of a task, and work marked as owned by a process that no longer exists is invisible to every other agent, so it sits untouched indefinitely.",
-      "filing_count": 12,
+      "filing_count": 13,
       "filings": [
         {
           "title": "Resource-triggered session handoff with curated state preservation and in-flight work transfer",
@@ -328,6 +344,10 @@
         {
           "title": "Reviewer-push, consumed-mail, signed-wake, wake-admission, launch-argument, specification-freeze, simulation-reporting, provider-admission, and credit-ledger controls for fleets of autonomous agents sharing an operator's account and repository",
           "application_number": "64/206,132"
+        },
+        {
+          "title": "Wake-service, session-mail, request-desk, seat, launch-allowance, relaunch, and agent-resumption controls for fleets of autonomous agents sharing an operator's account and repository",
+          "application_number": "64/212,947"
         }
       ]
     },
@@ -336,7 +356,7 @@
       "key": "measurement-and-detector-validity",
       "name": "Measurement and detector validity",
       "description": "A detector is trustworthy only after it has been shown to fire on a real fault and stay quiet on a clean input. These filings separate a negative measurement from a check that never ran.",
-      "filing_count": 8,
+      "filing_count": 9,
       "filings": [
         {
           "title": "Calibration-gated promotion of threshold detectors using corpus-specific false-alarm and detection-power estimation",
@@ -369,6 +389,10 @@
         {
           "title": "Agent control integrity: observer-first deployment of an enforcement control under a pre-committed arming criterion",
           "application_number": "64/174,920"
+        },
+        {
+          "title": "Choosing the perturbation that changes the most states, with a fixed tie break, when evaluating an automated judgment gate",
+          "application_number": "64/210,248"
         }
       ]
     },
@@ -660,6 +684,13 @@
       "status": "Pending before the USPTO"
     },
     {
+      "application_number": "64/209,342",
+      "title": "Evidence-record, landing-path, and host-service controls for fleets of autonomous agents sharing an operator's account and repository",
+      "area": "Coordination",
+      "area_key": "coordination",
+      "status": "Pending before the USPTO"
+    },
+    {
       "application_number": "64/111,059",
       "title": "Multi-axis pre-launch admission governance with a shared-directory de-arm sentinel and telemetry-stream isolation",
       "area": "Fleet governance",
@@ -800,6 +831,27 @@
       "status": "Pending before the USPTO"
     },
     {
+      "application_number": "64/209,341",
+      "title": "Operator-surface, decision-record, and launch-gate controls for fleets of autonomous agents sharing an operator's account and repository",
+      "area": "Fleet governance",
+      "area_key": "fleet-governance",
+      "status": "Pending before the USPTO"
+    },
+    {
+      "application_number": "64/212,946",
+      "title": "Publication, confinement, qualification, comparison-pilot, run-ownership, and resource-window controls for fleets of autonomous agents sharing an operator's account and repository",
+      "area": "Fleet governance",
+      "area_key": "fleet-governance",
+      "status": "Pending before the USPTO"
+    },
+    {
+      "application_number": "64/212,950",
+      "title": "Host-housekeeping, source-durability, commit-gate, approval-binding, decision-routing, verification, and relay-access controls for fleets of autonomous agents sharing an operator's account and repository",
+      "area": "Fleet governance",
+      "area_key": "fleet-governance",
+      "status": "Pending before the USPTO"
+    },
+    {
       "application_number": "64/111,051",
       "title": "Resource-triggered session handoff with curated state preservation and in-flight work transfer",
       "area": "Session continuity",
@@ -884,6 +936,13 @@
       "status": "Pending before the USPTO"
     },
     {
+      "application_number": "64/212,947",
+      "title": "Wake-service, session-mail, request-desk, seat, launch-allowance, relaunch, and agent-resumption controls for fleets of autonomous agents sharing an operator's account and repository",
+      "area": "Session continuity",
+      "area_key": "session-continuity",
+      "status": "Pending before the USPTO"
+    },
+    {
       "application_number": "64/135,000",
       "title": "Calibration-gated promotion of threshold detectors using corpus-specific false-alarm and detection-power estimation",
       "area": "Measurement and detector validity",
@@ -935,6 +994,13 @@
     {
       "application_number": "64/174,920",
       "title": "Agent control integrity: observer-first deployment of an enforcement control under a pre-committed arming criterion",
+      "area": "Measurement and detector validity",
+      "area_key": "measurement-and-detector-validity",
+      "status": "Pending before the USPTO"
+    },
+    {
+      "application_number": "64/210,248",
+      "title": "Choosing the perturbation that changes the most states, with a fixed tie break, when evaluating an automated judgment gate",
       "area": "Measurement and detector validity",
       "area_key": "measurement-and-detector-validity",
       "status": "Pending before the USPTO"
