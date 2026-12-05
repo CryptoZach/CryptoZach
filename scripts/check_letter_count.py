@@ -54,7 +54,7 @@ import subprocess
 import sys
 import zipfile
 
-INTERNATIONAL_SLUGS = {"fsb-ai-sound-practices"}
+INTERNATIONAL_SLUGS = {"fsb-ai-sound-practices", "canada-finance-stablecoin-regulations", "esma-ccp-collateral-tokenisation"}
 NON_LETTER_SLUGS = {"recommendations"}
 DRAFT_STATUS_MARKER = '"creativeWorkStatus": "Draft"'
 
