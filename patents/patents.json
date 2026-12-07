@@ -1,8 +1,8 @@
 {
   "_generated": "check_patent_count.py from patents/index.html; do not edit by hand",
   "site": "https://tokenization.systems/patents/",
-  "applications_count": 88,
-  "families_count": 78,
+  "applications_count": 96,
+  "families_count": 86,
   "areas_count": 8,
   "areas": [
     {
@@ -10,7 +10,7 @@
       "key": "concurrent-repository-integrity",
       "name": "Concurrent repository integrity",
       "description": "Two agents writing to the same repository at the same time can overwrite or lose each other's work, and the failure usually shows up only under one specific ordering of events, which makes it hard to reproduce and easy to miss.",
-      "filing_count": 8,
+      "filing_count": 9,
       "filings": [
         {
           "title": "Multi-session staging isolation and multi-mode verification",
@@ -43,6 +43,10 @@
         {
           "title": "Agent-scale landing on a shared repository: batched and salvaged landing outside an exclusive publication lock, per-request content re-verification, and verified divergence resolution by machine agents",
           "application_number": "64/183,971"
+        },
+        {
+          "title": "Host-pressure, primary-clone-alignment, floor-delivery, and bulk-transfer controls for fleets of autonomous agents sharing an operator's account and repository",
+          "application_number": "64/213,222"
         }
       ]
     },
@@ -133,7 +137,7 @@
       "key": "coordination",
       "name": "Coordination",
       "description": "Many agents share one repository and one queue of work. Without a shared rule for who holds a task and when a change may land, two of them take the same work, or land changes that undo each other.",
-      "filing_count": 13,
+      "filing_count": 14,
       "filings": [
         {
           "title": "Role-routed coordination and self-describing verification registries",
@@ -186,6 +190,10 @@
         {
           "title": "Evidence-record, landing-path, and host-service controls for fleets of autonomous agents sharing an operator's account and repository",
           "application_number": "64/209,342"
+        },
+        {
+          "title": "Decision-integrity, ownerless-work-queue, claim, and attribution controls for fleets of autonomous agents sharing an operator's account and repository",
+          "application_number": "64/213,213"
         }
       ]
     },
@@ -194,7 +202,7 @@
       "key": "fleet-governance",
       "name": "Fleet governance",
       "description": "A fleet of agents acts with its operator's account, keys and budget, so what any one session may publish, send, spend or run has to follow the operator's rules rather than the judgment of the session that wants to act.",
-      "filing_count": 23,
+      "filing_count": 27,
       "filings": [
         {
           "title": "Multi-axis pre-launch admission governance with a shared-directory de-arm sentinel and telemetry-stream isolation",
@@ -287,6 +295,22 @@
         {
           "title": "Host-housekeeping, source-durability, commit-gate, approval-binding, decision-routing, verification, and relay-access controls for fleets of autonomous agents sharing an operator's account and repository",
           "application_number": "64/212,950"
+        },
+        {
+          "title": "Perimeter, outward-act, key-custody, and sealing controls for fleets of autonomous agents sharing an operator's account and repository",
+          "application_number": "64/213,210"
+        },
+        {
+          "title": "Destructive-act, evidence-preservation, and sealed-record controls for fleets of autonomous agents sharing an operator's account and repository",
+          "application_number": "64/213,212"
+        },
+        {
+          "title": "Launch-routing, launch-proof, budget, and observation-surface controls for fleets of autonomous agents sharing an operator's account and repository",
+          "application_number": "64/213,214"
+        },
+        {
+          "title": "Out-of-model detection and store-wide removal of a secret a user exposes to an AI agent system, with keyed-digest retention and automatic re-removal on recurrence",
+          "application_number": "64/213,506"
         }
       ]
     },
@@ -295,7 +319,7 @@
       "key": "session-continuity",
       "name": "Session continuity",
       "description": "An agent can exit in the middle of a task, and work marked as owned by a process that no longer exists is invisible to every other agent, so it sits untouched indefinitely.",
-      "filing_count": 13,
+      "filing_count": 14,
       "filings": [
         {
           "title": "Resource-triggered session handoff with curated state preservation and in-flight work transfer",
@@ -348,6 +372,10 @@
         {
           "title": "Wake-service, session-mail, request-desk, seat, launch-allowance, relaunch, and agent-resumption controls for fleets of autonomous agents sharing an operator's account and repository",
           "application_number": "64/212,947"
+        },
+        {
+          "title": "Resource-arbitration, landing-throughput, session-continuity, and wake controls for fleets of autonomous agents sharing an operator's account and repository",
+          "application_number": "64/213,218"
         }
       ]
     },
@@ -356,7 +384,7 @@
       "key": "measurement-and-detector-validity",
       "name": "Measurement and detector validity",
       "description": "A detector is trustworthy only after it has been shown to fire on a real fault and stay quiet on a clean input. These filings separate a negative measurement from a check that never ran.",
-      "filing_count": 9,
+      "filing_count": 10,
       "filings": [
         {
           "title": "Calibration-gated promotion of threshold detectors using corpus-specific false-alarm and detection-power estimation",
@@ -393,6 +421,10 @@
         {
           "title": "Choosing the perturbation that changes the most states, with a fixed tie break, when evaluating an automated judgment gate",
           "application_number": "64/210,248"
+        },
+        {
+          "title": "Verification-chain, commit-gate, measurement-integrity, host-recovery, and research-drift controls for fleets of autonomous agents sharing an operator's account and repository",
+          "application_number": "64/213,221"
         }
       ]
     },
@@ -483,6 +515,13 @@
     {
       "application_number": "64/183,971",
       "title": "Agent-scale landing on a shared repository: batched and salvaged landing outside an exclusive publication lock, per-request content re-verification, and verified divergence resolution by machine agents",
+      "area": "Concurrent repository integrity",
+      "area_key": "concurrent-repository-integrity",
+      "status": "Pending before the USPTO"
+    },
+    {
+      "application_number": "64/213,222",
+      "title": "Host-pressure, primary-clone-alignment, floor-delivery, and bulk-transfer controls for fleets of autonomous agents sharing an operator's account and repository",
       "area": "Concurrent repository integrity",
       "area_key": "concurrent-repository-integrity",
       "status": "Pending before the USPTO"
@@ -691,6 +730,13 @@
       "status": "Pending before the USPTO"
     },
     {
+      "application_number": "64/213,213",
+      "title": "Decision-integrity, ownerless-work-queue, claim, and attribution controls for fleets of autonomous agents sharing an operator's account and repository",
+      "area": "Coordination",
+      "area_key": "coordination",
+      "status": "Pending before the USPTO"
+    },
+    {
       "application_number": "64/111,059",
       "title": "Multi-axis pre-launch admission governance with a shared-directory de-arm sentinel and telemetry-stream isolation",
       "area": "Fleet governance",
@@ -852,6 +898,34 @@
       "status": "Pending before the USPTO"
     },
     {
+      "application_number": "64/213,210",
+      "title": "Perimeter, outward-act, key-custody, and sealing controls for fleets of autonomous agents sharing an operator's account and repository",
+      "area": "Fleet governance",
+      "area_key": "fleet-governance",
+      "status": "Pending before the USPTO"
+    },
+    {
+      "application_number": "64/213,212",
+      "title": "Destructive-act, evidence-preservation, and sealed-record controls for fleets of autonomous agents sharing an operator's account and repository",
+      "area": "Fleet governance",
+      "area_key": "fleet-governance",
+      "status": "Pending before the USPTO"
+    },
+    {
+      "application_number": "64/213,214",
+      "title": "Launch-routing, launch-proof, budget, and observation-surface controls for fleets of autonomous agents sharing an operator's account and repository",
+      "area": "Fleet governance",
+      "area_key": "fleet-governance",
+      "status": "Pending before the USPTO"
+    },
+    {
+      "application_number": "64/213,506",
+      "title": "Out-of-model detection and store-wide removal of a secret a user exposes to an AI agent system, with keyed-digest retention and automatic re-removal on recurrence",
+      "area": "Fleet governance",
+      "area_key": "fleet-governance",
+      "status": "Pending before the USPTO"
+    },
+    {
       "application_number": "64/111,051",
       "title": "Resource-triggered session handoff with curated state preservation and in-flight work transfer",
       "area": "Session continuity",
@@ -943,6 +1017,13 @@
       "status": "Pending before the USPTO"
     },
     {
+      "application_number": "64/213,218",
+      "title": "Resource-arbitration, landing-throughput, session-continuity, and wake controls for fleets of autonomous agents sharing an operator's account and repository",
+      "area": "Session continuity",
+      "area_key": "session-continuity",
+      "status": "Pending before the USPTO"
+    },
+    {
       "application_number": "64/135,000",
       "title": "Calibration-gated promotion of threshold detectors using corpus-specific false-alarm and detection-power estimation",
       "area": "Measurement and detector validity",
@@ -1001,6 +1082,13 @@
     {
       "application_number": "64/210,248",
       "title": "Choosing the perturbation that changes the most states, with a fixed tie break, when evaluating an automated judgment gate",
+      "area": "Measurement and detector validity",
+      "area_key": "measurement-and-detector-validity",
+      "status": "Pending before the USPTO"
+    },
+    {
+      "application_number": "64/213,221",
+      "title": "Verification-chain, commit-gate, measurement-integrity, host-recovery, and research-drift controls for fleets of autonomous agents sharing an operator's account and repository",
       "area": "Measurement and detector validity",
       "area_key": "measurement-and-detector-validity",
       "status": "Pending before the USPTO"
