@@ -1148,6 +1148,12 @@ a.plate:hover .stamp.pub{
 #selected-work .signal{transform:none;width:100%;padding-left:clamp(1.5rem,7%,4rem);padding-right:clamp(1.5rem,7%,4rem)}
 #selected-work .hero-aside{padding-top:.5rem}
 #selected-work .proof{margin-top:0}
+/* The Program card centers on the cocoon (author 2026-12-09). Its midline meets the shell's tips, which sit at y=200 of the 400-unit viewBox, the .signal box's own midline. The left column becomes two subgrid rows, the cocoon and then the anchor links, so the card centers on the cocoon alone, and its 2.5rem top margin matches the .signal margin so both center in one box. */
+@media (min-width:1000px){@supports (grid-template-rows:subgrid){
+  #selected-work .hero-inner{grid-template-rows:auto auto}
+  #selected-work .hero-lead{grid-row:1 / span 2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;align-items:start}
+  #selected-work .hero-aside{grid-row:1;align-self:center;padding-top:0;margin-top:2.5rem}
+}}
 @media (max-width:900px){#selected-work .hero-inner{display:block}#selected-work .hero-aside{margin-top:1.5rem}}
 }
 </style>
