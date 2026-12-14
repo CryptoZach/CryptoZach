@@ -76,6 +76,21 @@ def docx_text(path: Path) -> str:
 NUMTOK = r"(\d[\d,]*|[a-z]+(?:-[a-z]+)?)"
 
 
+# A figure stated with its own as-of date in the same clause is a dated reading, frozen at that date, and is never
+# compared with the current one. Measured 2026-12-14: the AI Governance resume carries both "over 128,000 commits"
+# (the proof strip, current) and "validated on over 109,000 commits and 12 to 36 concurrent agents over eight months
+# (as of 2026-12-01)" (a dated claim the resume spec states), and this reader called that a disagreement among the
+# resumes, which refused every figures revision and, since 2026-12-11, every six-hourly resume refresh.
+DATED_RE = re.compile(r"\(as of \d{4}-\d{2}-\d{2}\)")
+
+
+def dated(text: str, end: int) -> bool:
+    """True when the clause after a match (up to the next period or semicolon, 160 characters at most) dates it."""
+    tail = text[end:end + 160]
+    cut = re.search(r"[.;]\s", tail)
+    return bool(DATED_RE.search(tail[:cut.start()] if cut else tail))
+
+
 def resume_reference(resumes: Path) -> tuple[dict, list[str]]:
     ref, problems, seen = {}, [], {}
     files = sorted(resumes.glob("Zukowski_Resume_*.docx"))
@@ -100,6 +115,8 @@ def resume_reference(resumes: Path) -> tuple[dict, list[str]]:
         t = docx_text(f)
         for key, pat in pats.items():
             for m in re.finditer(pat, t, re.I):
+                if dated(t, m.end()):
+                    continue
                 v = num(m.group(1))
                 if v is None:
                     continue

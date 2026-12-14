@@ -10086,7 +10086,7 @@
 
       if(curGate === 'refusals'){
         sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">Fleet-wide hard-gate hold rate</span><span class="b4-stat__val">99.68%</span><span class="b4-stat__sub">24,638 stopped of 24,716 attempts through 2026-12-03; 78 documented overrides; rows written by automated tests excluded</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Fleet-wide hard-gate hold rate</span><span class="b4-stat__val">99.71%</span><span class="b4-stat__sub">27,570 stopped of 27,649 attempts through 2026-12-03; 78 documented overrides; rows written by automated tests excluded</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Kinds of hard gate</span><span class="b4-stat__val">16 on both machines</span><span class="b4-stat__sub">Every action type with an armed hard gate, through 2026-11-21</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Largest hard gate</span><span class="b4-stat__val">11,031 blocked (&lt;1% override)</span><span class="b4-stat__sub">Blocking version of the failed-command warning (10 overrides; 99.9% hold rate)</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Largest gate never overridden</span><span class="b4-stat__val">1,625 blocked / 0 overrides</span><span class="b4-stat__sub">Claiming an absence without naming the search (100% hold rate since 2026-08-30)</span></div>';
@@ -10317,7 +10317,7 @@
           { step: '2. Trace', pct: 92, tool: 'x402 Settlement Fingerprint & Proxy-Leg Reconciliation', action: 'Trace EIP-3009 / SPL settlement through the facilitator set and strip 2-hop proxy double-counting (-36.6% on Base).' },
           { step: '3. Map', pct: 90, tool: 'Count vs Value Facilitator HHI & Buyer Cardinality', action: 'Measure facilitator HHI on both count and dollar layers and compute payments per distinct buyer (26.7 Base vs 144k Polygon).' },
           { step: '4. Compare', pct: 85, tool: 'CLII-AI (5 dimensions) & MVEP-AI (10 categories)', action: 'Audit session-attributed provenance, time-bounded task leases, and irreversible push-payment loss allocation.' },
-          { step: '5. Stress', pct: 88, tool: 'Advisory Saturation vs Armed Hard-Gate Outcome Test', action: 'Measure how often warnings recur in the same workspace (84% for the top warning) vs armed gate hold rate (99.68%, 24,638 of 24,716 stopped).' },
+          { step: '5. Stress', pct: 88, tool: 'Advisory Saturation vs Armed Hard-Gate Outcome Test', action: 'Measure how often warnings recur in the same workspace (84% for the top warning) vs armed gate hold rate (99.71%, 27,570 of 27,649 stopped).' },
           { step: '6. Decide', pct: 78, tool: 'Operator Perimeter & Actuator Arming Sign-Off', action: 'Replace high-repeat advisories with narrow hard gates, require known-false verifier checks, and gate outbound acts.' }
         ]
       }
@@ -10459,7 +10459,7 @@
         seam: 'Irreversible push-payment + unlicensed facilitator HHI (4,040 to 6,009)',
         bars: [
           { label: 'CLII-AI D1: Regulatory licensing & supervisory perimeter', pct: 25, val: 'Bottom tier, illustrative (unlicensed facilitator layer)', note: 'x402 facilitators broadcast EIP-3009 / SPL authorizations without money-transmitter or payment-institution licensing' },
-          { label: 'CLII-AI D3: Access gating, holds & actuator enforcement', pct: 68, val: 'Middle tier, illustrative (armed harness gates vs protocol irreversibility)', note: 'Fleet hard gates hold 99.68% (24,638/24,716), but once x402 settles on-chain no protocol chargeback exists' },
+          { label: 'CLII-AI D3: Access gating, holds & actuator enforcement', pct: 68, val: 'Middle tier, illustrative (armed harness gates vs protocol irreversibility)', note: 'Fleet hard gates hold 99.71% (27,570/27,649), but once x402 settles on-chain no protocol chargeback exists' },
           { label: 'MVEP-AI Cat 2 & 3: System of record & lease reconciliation', pct: 85, val: 'Pass on committed leases; Fail on unattributed sellers', note: 'Time-bounded git leases prevent orphan tasks; top 25 Base x402 sellers remain pseudonymous' },
           { label: 'MVEP-AI Cat 6 & CSA: Execution finality & subsidy distortion', pct: 35, val: 'Fail (36.6% proxy overcount; 144k/buyer Polygon fleet)', note: 'Requires buyer-cardinality filtering and payment-level proxy-leg deduplication before trusting volume' }
         ]
@@ -10522,7 +10522,7 @@
       { dim: 'legal', cat: 'Category 5: Insolvency Posture', tok: '20-regime bankruptcy priority & rehypothecation matrix', ai: 'Vendor-exit continuity, escrowed weights/prompts, and off-branch task-lease recovery on crash', pct: 85 },
       { dim: 'economic', cat: 'Category 6: Settlement Finality', tok: 'Value integrity, par convertibility & halt triggers', ai: 'Action & payment irreversibility bounds (x402 push-payment holds, pre-commit hard gates)', pct: 94 },
       { dim: 'operational', cat: 'Category 7: Reorg & Exception Handling', tok: 'Chain rollback detection, halt criteria & loss allocation', ai: 'Known-false verifier testing, three-valued state checks (present/absent/undetermined) & rollback', pct: 90 },
-      { dim: 'operational', cat: 'Category 8: Governance & Change Control', tok: 'Multisig thresholds, named signers & 48h/7d timelocks', ai: 'Model checkpoint pinning, live hook-byte verification, and logged override auditing (99.68% hold)', pct: 96 },
+      { dim: 'operational', cat: 'Category 8: Governance & Change Control', tok: 'Multisig thresholds, named signers & 48h/7d timelocks', ai: 'Model checkpoint pinning, live hook-byte verification, and logged override auditing (99.71% hold)', pct: 96 },
       { dim: 'legal operational economic', cat: 'Category 9: Disclosures', tok: '3CRD point-of-use reserve, claim & custody disclosure', ai: 'Explicit saturation/override telemetry and bounded-scan unmeasured-remainder disclosure', pct: 86 },
       { dim: 'operational', cat: 'Category 10: Collateral / Stress Operability', tok: '2am Saturday liquidation across 3 paths under stress', ai: 'Dependency operability: deprecation policy, version commitments, export procedures, and a viable exit path', pct: 92 },
       { dim: 'companion', cat: 'Companion: Recursive Settlement / Dependency Test', tok: 'Trace every redemption asset (BUIDL -> USDC)', ai: 'Trace every composed tool, facilitator (Meridian/CDP), and upstream model in the agent chain', pct: 95 }
@@ -10550,7 +10550,7 @@
       sumEl.innerHTML =
         '<div class="b4-stat"><span class="b4-stat__label">Categories shown</span><span class="b4-stat__val">' + filtered.length + ' of 11</span><span class="b4-stat__sub">10 MVEP-AI categories + recursive dependency companion</span></div>' +
         '<div class="b4-stat"><span class="b4-stat__label">Core analytical invariance</span><span class="b4-stat__val">1-to-1 structural map</span><span class="b4-stat__sub">Token label : Gateway gate :: Prompt rule : Armed harness gate</span></div>' +
-        '<div class="b4-stat"><span class="b4-stat__label">Patent-pending coverage</span><span class="b4-stat__val">96 USPTO filings</span><span class="b4-stat__sub">86 patent families across staging, provenance, leases &amp; verifiers</span></div>' +
+        '<div class="b4-stat"><span class="b4-stat__label">Patent-pending coverage</span><span class="b4-stat__val">145 USPTO filings</span><span class="b4-stat__sub">135 patent families across staging, provenance, leases &amp; verifiers</span></div>' +
         '<div class="b4-stat"><span class="b4-stat__label">Regulatory application</span><span class="b4-stat__val">FSB AI Sound Practices</span><span class="b4-stat__sub">Submitted July 2026; paired with x402 SSRN working paper</span></div>';
 
       barsEl.innerHTML = pairList(filtered);
@@ -11530,12 +11530,12 @@
           url: '/resume/ai-governance-infrastructure/',
           pdf: '/resumes/Zukowski_Resume_AI_Governance_Infrastructure.pdf?v=20261009',
           mandate: 'AI safety/governance teams, multi-agent runtime builders & enterprise AI risk leads',
-          proof: '96 USPTO patent applications (86 families) · 119,000+ fleet commits · 99.68% gate hold',
+          proof: '145 USPTO patent applications (135 families) · 119,000+ fleet commits · 99.71% gate hold',
           frameworks: 'CLII-AI, MVEP-AI, Lease Coordination & Outcome-Graded Safeguards',
           bars: [
             { name: 'Multi-agent runtime coordination, staging isolation & lease recovery', pct: 98, val: '24 typical / 61 peak concurrent agents', note: 'Built production operating layer across 119,000+ commits, 192 pre-commit checks, and 33 canonical state files' },
-            { name: 'Outcome measurement of advisories vs armed hard gates', pct: 96, val: '116,183 advisory firings · 24,638 of 24,716 gate attempts refused', note: 'Measured an 84% workspace repeat rate on the top advisory warning vs a 99.68% hold rate on armed hard gates' },
-            { name: 'Intellectual property & international AI supervisory policy', pct: 94, val: '96 USPTO filings · FSB AI consultation', note: '86 patent families covering provenance, verifiers, and fleet governance; Frontiers in Blockchain publication' }
+            { name: 'Outcome measurement of advisories vs armed hard gates', pct: 96, val: '116,183 advisory firings · 27,570 of 27,649 gate attempts refused', note: 'Measured an 84% workspace repeat rate on the top advisory warning vs a 99.71% hold rate on armed hard gates' },
+            { name: 'Intellectual property & international AI supervisory policy', pct: 94, val: '145 USPTO filings · FSB AI consultation', note: '135 patent families covering provenance, verifiers, and fleet governance; Frontiers in Blockchain publication' }
           ]
         },
         risk: {
@@ -11826,27 +11826,47 @@
     /* 3. Patents Crosswalk Explorer (#patents-crosswalk-explorer) */
     var patRoot = document.getElementById('patents-crosswalk-explorer');
     if(patRoot){
+      /* Counts, shares and bar widths come from the page's own area blocks (the filing list above is the record),
+         so this view cannot drift from it: it once read 96 filings and a largest area of 27 after the list had grown. */
+      var PAT_NOTES = {
+        'Fleet governance': 'Operator-controlled perimeter and outward-act governance, signing identity and decision cards, contained host operations, and budget and credit controls',
+        'Coordination': 'Time-bounded task leases, off-branch compare-and-swap claim admission, commit-time gating, serialized landing, and cross-session collision controls',
+        'Session continuity': 'Resource-triggered handoff with in-flight work transfer, session-identity liveness, and pickup, wake and recovery after a session ends',
+        'Provenance and artifact coherence': 'Tamper-evident coordination-proof logging, count-in-artifact staleness detection, and seal-to-log provenance chains',
+        'Measurement and detector validity': 'Instrument-absence controls, calibration-gated detector promotion, typed-judgment offload, and observer-first arming',
+        'Concurrent repository integrity': 'Per-session staging isolation, push-time landing concurrency control, edit-intent collision gating, and false-vs-true contention',
+        'On-chain governance and control attribution': 'Self-calibrating reputation-recovery threshold and deterministic multi-surface control-attribution interlock',
+        'Evidence and retrieval quality': 'Authority-aware context routing, evidence-grounding for cited values, and conjunctive detection of omitted/unsupported claims'
+      };
+      var PAT_SUBS = { 'Fleet governance': 'Limits the operator sets on what agents may publish, send, spend, or run' };
+      function patAreas(){
+        var out = [];
+        document.querySelectorAll('.patent-areas .patent-area').forEach(function(el, i){
+          var s = el.querySelector('p strong');
+          out.push({ n: i + 1, name: s ? s.textContent.trim() : 'Area ' + (i + 1), count: el.querySelectorAll('.patent-filings li').length });
+        });
+        return out;
+      }
       function renderPatAr(){
         var sumEl = document.getElementById('pat-ar-summary');
         var barsEl = document.getElementById('pat-ar-bars');
         if(!sumEl || !barsEl) return;
+        var areas = patAreas();
+        var total = areas.reduce(function(t, x){ return t + x.count; }, 0);
+        if(!total) return;
+        var sorted = areas.slice().sort(function(x, y){ return y.count - x.count || x.n - y.n; });
+        var top = sorted[0];
+        var chain = areas.filter(function(x){ return x.name.indexOf('On-chain') === 0; })[0];
+        var intro = document.querySelector('.patent-intro');
+        var fam = intro ? (intro.textContent.match(/across (\d+) families/) || [])[1] : null;
         sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">USPTO applications</span><span class="b4-stat__val">96 provisional filings</span><span class="b4-stat__sub">Filed in 2026 across 86 distinct patent families</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Largest problem area</span><span class="b4-stat__val">Fleet governance (27)</span><span class="b4-stat__sub">Limits the operator sets on what agents may publish, send, spend, or run</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Production validation</span><span class="b4-stat__val">119,000+ fleet commits</span><span class="b4-stat__sub">24 typical / 61 peak concurrent sessions; 99.68% gate hold</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">On-chain &amp; DePIN families</span><span class="b4-stat__val">6 attribution filings</span><span class="b4-stat__sub">Reputation recovery threshold &amp; control-attribution interlock</span></div>';
-        var arRows = [
-          { name: 'Area 5: Fleet governance', pct: 100, val: '27 filings (28.1%)', note: 'Operator-controlled perimeter and outward-act governance, signing identity and decision cards, contained host operations, and budget and credit controls' },
-          { name: 'Area 4: Coordination', pct: 52, val: '14 filings (14.6%)', note: 'Time-bounded task leases, off-branch compare-and-swap claim admission, commit-time gating, serialized landing, and cross-session collision controls' },
-          { name: 'Area 6: Session continuity', pct: 52, val: '14 filings (14.6%)', note: 'Resource-triggered handoff with in-flight work transfer, session-identity liveness, and pickup, wake and recovery after a session ends' },
-          { name: 'Area 3: Provenance and artifact coherence', pct: 41, val: '11 filings (11.5%)', note: 'Tamper-evident coordination-proof logging, count-in-artifact staleness detection, and seal-to-log provenance chains' },
-          { name: 'Area 7: Measurement and detector validity', pct: 37, val: '10 filings (10.4%)', note: 'Instrument-absence controls, calibration-gated detector promotion, typed-judgment offload, and observer-first arming' },
-          { name: 'Area 1: Concurrent repository integrity', pct: 33, val: '9 filings (9.4%)', note: 'Per-session staging isolation, push-time landing concurrency control, edit-intent collision gating, and false-vs-true contention' },
-          { name: 'Area 8: On-chain governance and control attribution', pct: 22, val: '6 filings (6.3%)', note: 'Self-calibrating reputation-recovery threshold and deterministic multi-surface control-attribution interlock' },
-          { name: 'Area 2: Evidence and retrieval quality', pct: 19, val: '5 filings (5.2%)', note: 'Authority-aware context routing, evidence-grounding for cited values, and conjunctive detection of omitted/unsupported claims' }
-        ];
-        barsEl.innerHTML = arRows.map(function(b){
-          return '<div class="b4-bar-row"><div class="b4-bar-row__top"><span class="b4-bar-row__name">' + b.name + '</span><span class="b4-bar-row__val">' + b.val + '</span></div><div class="b4-bar-track"><div class="b4-bar-fill" style="width:' + b.pct + '%"></div></div><div class="b4-bar-row__meta">' + b.note + '</div></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">USPTO applications</span><span class="b4-stat__val">' + total + ' provisional filings</span><span class="b4-stat__sub">Filed in 2026' + (fam ? ' across ' + fam + ' distinct patent families' : '') + '</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Largest problem area</span><span class="b4-stat__val">' + top.name + ' (' + top.count + ')</span><span class="b4-stat__sub">' + (PAT_SUBS[top.name] || PAT_NOTES[top.name] || '') + '</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Production validation</span><span class="b4-stat__val">119,000+ fleet commits</span><span class="b4-stat__sub">24 typical / 61 peak concurrent sessions; 99.71% gate hold</span></div>' +
+          (chain ? '<div class="b4-stat"><span class="b4-stat__label">On-chain &amp; tokenized assets</span><span class="b4-stat__val">' + chain.count + ' filings (Area ' + chain.n + ')</span><span class="b4-stat__sub">Reputation recovery, control attribution &amp; tokenized-instrument records</span></div>' : '');
+        barsEl.innerHTML = sorted.map(function(x){
+          var val = x.count + ' ' + (x.count === 1 ? 'filing' : 'filings') + ' (' + (100 * x.count / total).toFixed(1) + '%)';
+          return '<div class="b4-bar-row"><div class="b4-bar-row__top"><span class="b4-bar-row__name">Area ' + x.n + ': ' + x.name + '</span><span class="b4-bar-row__val">' + val + '</span></div><div class="b4-bar-track"><div class="b4-bar-fill" style="width:' + Math.round(100 * x.count / top.count) + '%"></div></div><div class="b4-bar-row__meta">' + (PAT_NOTES[x.name] || '') + '</div></div>';
         }).join('');
       }
 
@@ -11854,13 +11874,16 @@
         var sumEl = document.getElementById('pat-pp-summary');
         var barsEl = document.getElementById('pat-pp-bars');
         if(!sumEl || !barsEl) return;
+        var agentList = patAreas().filter(function(x){ return x.name.indexOf('On-chain') !== 0; });
+        var agentN = agentList.reduce(function(t, x){ return t + x.count; }, 0);
+        var agentAreas = agentList.length ? 'Areas ' + agentList[0].n + ' to ' + agentList[agentList.length - 1].n : 'Areas';
         sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">Agent Infrastructure page</span><span class="b4-stat__val">82 filings (Areas 1 to 7)</span><span class="b4-stat__sub">Staging isolation, leases, provenance, and outcome-graded gates</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Agent Infrastructure page</span><span class="b4-stat__val">' + agentN + ' filings (' + agentAreas + ')</span><span class="b4-stat__sub">Staging isolation, leases, provenance, and outcome-graded gates</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Auditing Governance Concentration</span><span class="b4-stat__val">3 filings (Area 8)</span><span class="b4-stat__sub">Multi-surface control-attribution interlock &amp; typed absence</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Operational Risk in Token Economies</span><span class="b4-stat__val">2 filings (Area 8)</span><span class="b4-stat__sub">Self-calibrating reputation-recovery threshold (95% vs 99%)</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">MVEP &amp; Comment Letters</span><span class="b4-stat__val">3 filings (Areas 2 &amp; 3)</span><span class="b4-stat__sub">Evidence grounding for assessments and cited values &amp; stale-count detection</span></div>';
         var ppRows = [
-          { name: 'Agent Infrastructure page: problem Areas 1 to 7', pct: 96, val: '90 filings', note: 'Implements per-session staging isolation, time-bounded task leases, checkers tested on known-false cases, and hard gates observed before they are armed' },
+          { name: 'Agent Infrastructure page: problem ' + agentAreas, pct: 96, val: agentN + ' filings', note: 'Implements per-session staging isolation, time-bounded task leases, checkers tested on known-false cases, and hard gates observed before they are armed' },
           { name: 'Auditing Governance Concentration (paper): Area 8', pct: 90, val: '3 filings', note: 'Formalizes the five-class rule for excluding protocol-controlled addresses and a typed outcome for when control of pseudonymous wallets cannot be determined' },
           { name: 'Operational Risk in Token Economies (paper): Area 8', pct: 88, val: '2 filings', note: 'Formalizes the self-calibrating reputation-recovery threshold that keeps governance from collapsing when validators go offline' },
           { name: 'MVEP & 55-Letter Regulatory Program: Areas 2 & 3', pct: 85, val: '3 filings', note: 'Grounds every cited legal or empirical value in its source and detects stale counts across 140+ letter mentions' }
@@ -11897,8 +11920,8 @@
         { cat: 'feeds', pct: 96, name: 'Recommendation index (/letters/recommendations.csv)', badge: 'CSV · 303 rows', note: 'Flat one-row-per-ask export with letter number, agency, filing date, ask summary, full text, topics, and status' },
         { cat: 'feeds', pct: 92, name: 'GENIUS Act rulemaking tracker (/trackers/genius-act/genius-act.json)', badge: 'JSON · 18 rulemakings', note: 'Every implementing rulemaking under the GENIUS Act with regulation ID number, Federal Register citation, comment window, and status' },
         { cat: 'feeds', pct: 95, name: 'MVEP scorecard & composite rating (/data/mvep/*.csv)', badge: '2 CSVs · 154 cells + 14 ratings', note: 'Exhibit 1 (11 rows x 14 products) and Exhibit 3 non-compensatory composite ratings mirrored from mvep-replication' },
-        { cat: 'feeds', pct: 90, name: 'Patent portfolio registry (/patents/patents.json)', badge: 'JSON · 96 filings · 86 families', note: 'All 96 USPTO provisional serial numbers and descriptions grouped across the 8 technical problem areas' },
-        { cat: 'feeds', pct: 94, name: 'Fleet commit series (/agent-infrastructure/commits-per-3-days.json)', badge: 'JSON · 93 3d bins + 279 1d bins', note: '115,639 commits in series (119,410 on ref) from March 2 through December 5, 2026 in America/New_York time' },
+        { cat: 'feeds', pct: 90, name: 'Patent portfolio registry (/patents/patents.json)', badge: 'JSON · 145 filings · 135 families', note: 'All 145 USPTO provisional serial numbers and descriptions grouped across the 8 technical problem areas' },
+        { cat: 'feeds', pct: 94, name: 'Fleet commit series (/agent-infrastructure/commits-per-3-days.json)', badge: 'JSON · 95 3d bins + 285 1d bins', note: '124,736 commits in series (128,949 on ref) from March 2 through December 11, 2026 in America/New_York time' },
         { cat: 'feeds', pct: 85, name: 'Compiled comment letters packet (/letters/all-letters.pdf)', badge: 'PDF · Bookmarked compilation', note: 'All 55 federal comment letters assembled in filing order with cover table of contents and PDF outline bookmarks' },
         { cat: 'feeds', pct: 82, name: 'Syndication feeds (/letters/feed.xml & /notes/feed.xml)', badge: 'Atom XML · 2 feeds', note: 'Subscribe to new regulatory filings and dated status/event notes' },
         { cat: 'tracka', pct: 100, name: 'Routing the Dollar replication (GitHub v43-post-conference + #a1-routing-explorer)', badge: 'SSRN 6267698 · $60.6T panel', note: '157-week 9-chain panel, 51-address Ethereum gateway registry, Johansen conditional randomization null, and SVB/BUSD scripts' },
@@ -12138,8 +12161,8 @@
     { cat: 'Hub', title: 'Federal Comment Letter Program (55 Letters, 48 Dockets, 281 Asks)', url: '/letters/', kw: 'letters occ fdic fincen ofac treasury sec cftc ncua fed fsb' },
     { cat: 'Hub', title: '281-Recommendation Index (Filterable Table & CSV Export)', url: '/letters/recommendations/', kw: 'recommendations asks table csv filter topic agency' },
     { cat: 'Tracker', title: 'GENIUS Act Rulemaking Tracker (14 Implementing Actions)', url: '/trackers/genius-act/', kw: 'genius act s 1582 pub l 119-27 january 18 2027 effective date tracker' },
-    { cat: 'Hub', title: 'Agent Infrastructure: Operating Layer for Concurrent AI Fleets', url: '/agent-infrastructure/', kw: 'ai agents fleet 119000 commits 24638 hard gates 116183 advisories worktrees leases' },
-    { cat: 'Hub', title: 'Patent-Pending Systems (96 USPTO Applications across 86 Families)', url: '/patents/', kw: 'patents uspto 96 applications 86 families 64/180,865 leases provenance' },
+    { cat: 'Hub', title: 'Agent Infrastructure: Operating Layer for Concurrent AI Fleets', url: '/agent-infrastructure/', kw: 'ai agents fleet 119000 commits 27570 hard gates 116183 advisories worktrees leases' },
+    { cat: 'Hub', title: 'Patent-Pending Systems (145 USPTO Applications across 135 Families)', url: '/patents/', kw: 'patents uspto 145 applications 135 families 64/180,865 leases provenance' },
     { cat: 'Hub', title: 'Data & Code Catalog (JSON/CSV Feeds & Replication Repositories)', url: '/data/', kw: 'data code github replication json csv atom feeds' },
     { cat: 'Hub', title: 'Notes (Dated Rulemaking & Market-Structure Dispatches)', url: '/notes/', kw: 'notes october 2026 sec treasury genius act status' },
     { cat: 'Hub', title: 'Advisory, Consulting & Speaking Formats', url: '/speaker-and-advisory/', kw: 'advisory consulting speaking workshops diligence structuring' },
@@ -12167,7 +12190,7 @@
     { cat: 'Explorer', title: 'Interactive MVEP 14-Product Scorecard & Self-Assessment Tool', url: '/frameworks/#mvep-scorecard', kw: 'mvep interactive scorecard calculator 14 products' },
     { cat: 'Explorer', title: 'Interactive 19-Gateway CLII Sensitivity & Weighting Explorer', url: '/frameworks/#clii-explorer', kw: 'clii 19 gateways circle coinbase tether binance curve 3pool' },
     { cat: 'Explorer', title: 'Interactive Tokenized Dollar Regime Classifier (TDRC): which layer dominates, the app or the issuer', url: '/frameworks/#tdrc-simulator', kw: 'tdrc controlscore issuerscore app layer issuer reserve interest' },
-    { cat: 'Explorer', title: 'Interactive Fleet Commits Chart (93 3-Day Bins, 119,000+ Commits)', url: '/agent-infrastructure/#ai-commit-chart', kw: 'commit chart 92 bins 5371 peak' },
+    { cat: 'Explorer', title: 'Interactive Fleet Commits Chart (95 3-Day Bins, 119,000+ Commits)', url: '/agent-infrastructure/#ai-commit-chart', kw: 'commit chart 92 bins 5371 peak' },
 
     { cat: 'Resume', title: 'Resume Profile: Policy & Market Infrastructure', url: '/resume/policy/', kw: 'policy resume central bank fed occ fdic sec cftc' },
     { cat: 'Resume', title: 'Resume Profile: Asset Management & Tokenization', url: '/resume/asset-management/', kw: 'asset management resume borderless $500m 250 investments layerzero' },
@@ -12438,11 +12461,11 @@
         'ai-fleet': {
           subject: 'AI agent fleet governance & x402 payment control partnership',
           timeline: 'Design partnership or architecture review',
-          framework: 'CLII-AI + MVEP-AI + Outcome-Graded Hard Gates (96 USPTO filings)',
+          framework: 'CLII-AI + MVEP-AI + Outcome-Graded Hard Gates (145 USPTO filings)',
           preread: '/agent-infrastructure/#ai-control-explorer',
           prereadLabel: 'Fleet Advisory vs Hard-Gate Explorer',
           deliverables: [
-            { name: '1. Advisory Saturation vs Armed Hard-Gate Outcome Audit', pct: 98, val: '99.68% hold benchmark', note: 'Measures how often warnings recur in the same workspace (84% for the top warning) and replaces high-repeat advisories with narrow hard gates' },
+            { name: '1. Advisory Saturation vs Armed Hard-Gate Outcome Audit', pct: 98, val: '99.71% hold benchmark', note: 'Measures how often warnings recur in the same workspace (84% for the top warning) and replaces high-repeat advisories with narrow hard gates' },
             { name: '2. Per-Session Worktree Isolation & Time-Bounded Lease Architecture', pct: 94, val: '24 typical / 61 peak agents', note: 'Prevents concurrent write collisions and recovers orphaned tasks automatically when agent sessions exit' },
             { name: '3. x402 Facilitator Concentration & Known-False Verifier Audit', pct: 90, val: 'MVEP-AI 10 categories', note: 'Eliminates confabulated finding references, vacuous passing checks, and unattributed agentic payment legs' }
           ]
@@ -12604,12 +12627,12 @@
           '<div class="b4-stat"><span class="b4-stat__label">1. Research program</span><span class="b4-stat__val">9 SSRN papers</span><span class="b4-stat__sub">One also peer-reviewed (Frontiers in Blockchain), plus 1 memo &amp; 6 briefings</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">2. Diligence frameworks</span><span class="b4-stat__val">13 frameworks</span><span class="b4-stat__sub">MVEP, CLII, TDRC, 3CRD, MGCPT, and eight more, plus the CLII-AI and MVEP-AI extensions</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">3. Regulatory engagement</span><span class="b4-stat__val">55 federal letters (+FSB)</span><span class="b4-stat__sub">281 recommendations across 48 dockets and 11 federal agencies</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">4. Agent fleet &amp; IP</span><span class="b4-stat__val">96 USPTO applications</span><span class="b4-stat__sub">Across 86 patent families · 119,000+ commits · 99.68% gate hold</span></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">4. Agent fleet &amp; IP</span><span class="b4-stat__val">145 USPTO applications</span><span class="b4-stat__sub">Across 135 patent families · 119,000+ commits · 99.71% gate hold</span></div>';
         var pRows = [
           { name: 'Pillar 1: Empirical Research (/research/): Track A (Programmable Money) & Track B (Tokenomics & DePIN)', pct: 100, val: '9 SSRN papers + 1 memo & 6 briefings', note: 'Covers $60.6T stablecoin transfers across 9 chains, 14 tokenized dollar products, 20 insolvency regimes, x402 facilitators, and 52 DAO protocols' },
           { name: 'Pillar 2: Buyer-Side Diagnostic Frameworks (/frameworks/ & /overview/)', pct: 94, val: '13 frameworks', note: 'CLII scores where regulatory obligations attach. MVEP grades whether the product stays equivalent under stress' },
           { name: 'Pillar 3: Federal & International Rulemaking Program (/letters/ & /trackers/genius-act/)', pct: 92, val: '55 federal comment letters · 281 asks', note: 'Applies MVEP, CLII, 3CRD, and MGCPT across OCC, FDIC, FinCEN, Treasury, Federal Reserve, SEC, CFTC, NCUA, and FSB dockets' },
-          { name: 'Pillar 4: Multi-Agent Runtime & Patent Portfolio (/agent-infrastructure/ & /patents/)', pct: 96, val: '96 USPTO filings across 86 families', note: 'Production coordination layer validated across 119,000+ commits, 116,183 advisory firings, and 24,638 hard-gate stops' }
+          { name: 'Pillar 4: Multi-Agent Runtime & Patent Portfolio (/agent-infrastructure/ & /patents/)', pct: 96, val: '145 USPTO filings across 135 families', note: 'Production coordination layer validated across 119,000+ commits, 116,183 advisory firings, and 27,570 hard-gate stops' }
         ];
         barsEl.innerHTML = readingList(pRows);
       }
