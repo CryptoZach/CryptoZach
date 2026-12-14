@@ -11698,23 +11698,89 @@
     /* 2. GENIUS Act Tracker Explorer (#genius-timeline-explorer) */
     var genRoot = document.getElementById('genius-timeline-explorer');
     if(genRoot){
+      /* Every figure in this view comes from genius-act.json, the file render_letters.py writes beside the table
+         above, so the explorer cannot disagree with the table (it once said 14 rulemakings, 2 open and 10 pending
+         while the table said 18, with every comment period closed). */
+      var genData = null, genLoading = false;
+      var GEN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      function genEsc(s){
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function genDate(iso){
+        var p = String(iso || '').split('-');
+        return p.length === 3 ? GEN_MONTHS[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] : genEsc(iso);
+      }
+      function genStat(label, val, sub){
+        return '<div class="b4-stat"><span class="b4-stat__label">' + label + '</span><span class="b4-stat__val">' + val + '</span><span class="b4-stat__sub">' + sub + '</span></div>';
+      }
+      function genNums(rows){
+        var seen = {}, out = [];
+        rows.forEach(function(r){
+          (r.program_letters || []).forEach(function(l){
+            if(l.number && !seen[l.number]){ seen[l.number] = true; out.push(l.number); }
+          });
+        });
+        return out.sort(function(a, b){ return a - b; });
+      }
+      function genSplit(rows){
+        var c = { 'final': 0, 'open': 0, 'closed-pending': 0 };
+        rows.forEach(function(r){ if(c.hasOwnProperty(r.status_state)) c[r.status_state]++; });
+        var bits = [];
+        if(c['final']) bits.push(c['final'] + ' with a final action');
+        if(c['open']) bits.push(c['open'] + ' open for comment');
+        if(c['closed-pending']) bits.push(c['closed-pending'] + ' awaiting final action');
+        return { c: c, text: bits.join(' · ') };
+      }
       function renderGenAg(){
         var sumEl = document.getElementById('gen-ag-summary');
         var barsEl = document.getElementById('gen-ag-bars');
         if(!sumEl || !barsEl) return;
+        if(!genData){
+          if(genLoading) return;
+          genLoading = true;
+          fetch('/trackers/genius-act/genius-act.json').then(function(r){
+            return r.ok ? r.json() : null;
+          }).then(function(d){
+            genLoading = false;
+            if(d && d.rulemakings){ genData = d; renderGenAg(); }
+            else { barsEl.innerHTML = '<p class="fg-route-key">The table above lists every rulemaking and its status.</p>'; }
+          }).catch(function(){
+            genLoading = false;
+            barsEl.innerHTML = '<p class="fg-route-key">The table above lists every rulemaking and its status.</p>';
+          });
+          return;
+        }
+        var rows = genData.rulemakings;
+        var split = genSplit(rows);
+        var commented = rows.filter(function(r){ return (r.program_letters || []).length; }).length;
+        var nLetters = rows.reduce(function(n, r){ return n + (r.program_letters || []).length; }, 0);
+        var nums = genNums(rows);
+        var next = (genData.watch || [])[0];
         sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">Tracked GENIUS actions</span><span class="b4-stat__val">14 rulemakings</span><span class="b4-stat__sub">Published Dec 19, 2025 through Sep 30, 2026</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Rulemaking status split</span><span class="b4-stat__val">2 with a final rule · 2 open · 10 pending</span><span class="b4-stat__sub">Treasury state-certification interim final rule in effect; OCC final rule published Oct 23; 2 Fed proposals open to Nov 30</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Program letter coverage</span><span class="b4-stat__val">10 of 14 rulemakings</span><span class="b4-stat__sub">14 GENIUS-cycle comment letters filed (Nos. 1-4, 6, 8, 10-13, 15-16, 22, 24)</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Next major target</span><span class="b4-stat__val">November 2026</span><span class="b4-stat__sub">Nov 30 Fed / Treasury interim final rule comment close</span></div>';
-        var gRows = [
-          { name: 'FDIC (3 proposed rules: subsidiary applications, stablecoin issuer standards, Bank Secrecy Act and sanctions standards)', pct: 100, val: '3 of 3 commented (Nos. 4, 8, 13) · All pending final rule', note: 'Covers insured bank subsidiary issuance approvals, reserve/redemption standards, and Bank Secrecy Act compliance' },
-          { name: 'U.S. Department of the Treasury (3 actions: state-similarity principles; issuance, offer and sale rule; state-certification interim final rule)', pct: 100, val: '1 interim final rule in effect · 2 proposed rules commented (Nos. 3, 22, 24)', note: 'September 30, 2026 interim final rule on state certification forms is the first GENIUS action in effect' },
-          { name: 'OCC (2 proposed rules: stablecoin issuer framework, Bank Secrecy Act and sanctions standards)', pct: 100, val: '2 of 2 commented (Nos. 1, 2, 15) · Issuer framework final rule published Oct 23, 2026', note: 'The issuer framework final rule was published October 23, 2026 and takes effect January 18, 2027; the Bank Secrecy Act and sanctions rule is pending a final rule' },
-          { name: 'FinCEN & Interagency (2 proposed rules: issuer sanctions and anti-money-laundering programs, 5-agency customer identification program)', pct: 100, val: '2 of 2 commented (Nos. 6, 10, 16) · Pending final rule', note: 'Would set block/freeze/reject capability requirements and customer identification rules across all 5 regulators' },
-          { name: 'NCUA (2 proposed rules: investing in and licensing stablecoin issuers, standards for the issuers it licenses)', pct: 50, val: '1 commented (Nos. 11, 12) · Both pending final rule', note: 'Adapts stablecoin issuer supervision and reserve rules to federally insured credit unions' },
-          { name: 'Board of Governors of the Federal Reserve System (2 proposed rules: issuer reserves and capital, subsidiary applications)', pct: 40, val: '2 open for comment until Nov 30, 2026', note: 'Published September 29, 2026; completes the primary federal regulator proposal set' }
-        ];
+          genStat('Tracked GENIUS actions', rows.length + ' rulemakings', 'Status as of ' + genDate(genData.verified_on)) +
+          genStat('Rulemaking status split', split.text, split.c['open'] ? 'Open rows are still taking comments' : 'No comment period is open') +
+          genStat('Program letter coverage', commented + ' of ' + rows.length + ' rulemakings', nLetters + ' comments filed' + (nums.length ? ' (Nos. ' + nums.join(', ') + ')' : '')) +
+          (next ? genStat('Next date', genDate(next.date), genEsc(next.text)) : '');
+        var by = {}, order = [];
+        rows.forEach(function(r){
+          if(!by[r.agency]){ by[r.agency] = []; order.push(r.agency); }
+          by[r.agency].push(r);
+        });
+        var gRows = order.map(function(a){
+          var rs = by[a];
+          var done = rs.filter(function(r){ return (r.program_letters || []).length; }).length;
+          var n = genNums(rs);
+          var names = rs.map(function(r){
+            var tail = String(r.name || '').split(': ');
+            return genEsc(tail.length > 1 ? tail.slice(1).join(': ') : r.name) + ' (' + genEsc(String(r.status_label || '').charAt(0).toLowerCase() + String(r.status_label || '').slice(1)) + ')';
+          });
+          return {
+            name: genEsc(rs[0].agency_long) + ' (' + rs.length + ' ' + (rs.length === 1 ? 'rulemaking' : 'rulemakings') + ')',
+            pct: Math.round(100 * done / rs.length),
+            val: done + ' of ' + rs.length + ' commented' + (n.length ? ' (Nos. ' + n.join(', ') + ')' : '') + ' · ' + genSplit(rs).text,
+            note: names.join('; ')
+          };
+        });
         barsEl.innerHTML = readingList(gRows);
       }
 
@@ -11730,7 +11796,7 @@
         var sRows = [
           { name: 'Milestone 1: July 18, 2025 (GENIUS Act Enactment)', pct: 100, val: 'Completed (Month 0)', note: 'Sets federal stablecoin issuer perimeter, 1:1 liquid reserve mandate, Bankruptcy Code holder priority, and the ban on issuers paying holders yield' },
           { name: 'Milestone 2: July 18, 2026 (Statutory Rulemaking Deadline, 12 months)', pct: 100, val: 'Elapsed (no final rule by the deadline)', note: 'No primary regulator issued a final rule by September 20, 2026, so the 120-day prong cannot fall before January 18, 2027.' },
-          { name: 'Milestone 3: November 30, 2026 (Comment Close on Federal Reserve Issuer Rules & Treasury State-Certification Rule)', pct: 82, val: 'Active window (Month 16)', note: 'Concludes initial notice-and-comment across all primary federal payment stablecoin regulators' },
+          { name: 'Milestone 3: November 30, 2026 (Comment Close on Federal Reserve Issuer Rules & Treasury State-Certification Rule)', pct: 100, val: 'Closed (Month 16)', note: 'Closed the initial notice-and-comment round across all primary federal payment stablecoin regulators' },
           { name: 'Milestone 4: January 18, 2027 (Statutory Effective Date, 18 months after enactment)', pct: 75, val: 'Binding effective date (Month 18)', note: 'The 18-month prong of the GENIUS Act sets the effective date at January 18, 2027. Final rules were still open on September 20, 2026.' },
           { name: 'Milestone 5: July 18, 2028 (Digital Asset Service Provider Perimeter Lock)', pct: 40, val: 'Month 36 enforcement gate', note: 'Three years after enactment, digital asset service providers may offer or sell to U.S. persons only payment stablecoins issued by qualified permitted issuers or compliant foreign issuers' }
         ];
@@ -11827,9 +11893,9 @@
     if(datRoot){
       var curDat = 'all';
       var datItems = [
-        { cat: 'feeds', pct: 100, name: 'Letters registry (/letters/letters.json)', badge: 'JSON · 55 federal + 1 FSB · 48 dockets', note: 'Complete machine-readable record of dockets, agencies, frameworks, 281 recommendations, and proceeding outcomes' },
-        { cat: 'feeds', pct: 96, name: 'Recommendation index (/letters/recommendations.csv)', badge: 'CSV · 153 rows', note: 'Flat one-row-per-ask export with letter number, agency, filing date, ask summary, full text, topics, and status' },
-        { cat: 'feeds', pct: 92, name: 'GENIUS Act rulemaking tracker (/trackers/genius-act/genius-act.json)', badge: 'JSON · 14 rulemakings', note: 'Every implementing rulemaking under the GENIUS Act with regulation ID number, Federal Register citation, comment window, and status' },
+        { cat: 'feeds', pct: 100, name: 'Letters registry (/letters/letters.json)', badge: 'JSON · 55 federal + 3 international · 48 dockets', note: 'Complete machine-readable record of dockets, agencies, frameworks, 281 recommendations, and proceeding outcomes' },
+        { cat: 'feeds', pct: 96, name: 'Recommendation index (/letters/recommendations.csv)', badge: 'CSV · 303 rows', note: 'Flat one-row-per-ask export with letter number, agency, filing date, ask summary, full text, topics, and status' },
+        { cat: 'feeds', pct: 92, name: 'GENIUS Act rulemaking tracker (/trackers/genius-act/genius-act.json)', badge: 'JSON · 18 rulemakings', note: 'Every implementing rulemaking under the GENIUS Act with regulation ID number, Federal Register citation, comment window, and status' },
         { cat: 'feeds', pct: 95, name: 'MVEP scorecard & composite rating (/data/mvep/*.csv)', badge: '2 CSVs · 154 cells + 14 ratings', note: 'Exhibit 1 (11 rows x 14 products) and Exhibit 3 non-compensatory composite ratings mirrored from mvep-replication' },
         { cat: 'feeds', pct: 90, name: 'Patent portfolio registry (/patents/patents.json)', badge: 'JSON · 96 filings · 86 families', note: 'All 96 USPTO provisional serial numbers and descriptions grouped across the 8 technical problem areas' },
         { cat: 'feeds', pct: 94, name: 'Fleet commit series (/agent-infrastructure/commits-per-3-days.json)', badge: 'JSON · 93 3d bins + 279 1d bins', note: '115,639 commits in series (119,410 on ref) from March 2 through December 5, 2026 in America/New_York time' },
@@ -12364,7 +12430,7 @@
           preread: '/trackers/genius-act/#genius-timeline-explorer',
           prereadLabel: 'GENIUS Act 14-Rulemaking Explorer',
           deliverables: [
-            { name: '1. Statutory & Proposed-Rule Provision-to-Product Translation', pct: 96, val: '14 GENIUS rulemakings', note: 'Maps OCC, FDIC, Treasury, FinCEN, Federal Reserve, SEC, and CFTC proposals onto product and compliance gates' },
+            { name: '1. Statutory & Proposed-Rule Provision-to-Product Translation', pct: 96, val: '18 GENIUS rulemakings', note: 'Maps OCC, FDIC, Treasury, FinCEN, Federal Reserve, SEC, and CFTC proposals onto product and compliance gates' },
             { name: '2. Two-Hop Yield Boundary & TDRC Equilibrium Assessment', pct: 92, val: 'GENIUS & CLARITY yield bans', note: 'Evaluates issuer reserve carry vs 1-hop partner revenue share (OUSD) vs 2-hop customer rewards (USDC)' },
             { name: '3. Comment-Letter Strategy & Administrative-Record Evidence Pack', pct: 88, val: '27-letter benchmark', note: 'Grounds policy positions in reproducible on-chain data and statutory text' }
           ]

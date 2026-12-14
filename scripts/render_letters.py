@@ -317,10 +317,39 @@ class Model:
             l["_proc"] = self.procs[l["proceeding"]]
             l["_outcome"] = l["_proc"]["outcome"]
             l["_children"] = [c for c in self.letters if (c.get("supplements") or {}).get("slug") == l["slug"]]
+        self.derive_closed_periods()
         self.pages = {}
         for l in self.letters:
             path = os.path.join(root, "letters", l["slug"], "index.html")
             self.pages[l["slug"]] = read(path) if os.path.isfile(path) else None
+
+    def derive_closed_periods(self):
+        """Show a comment period closed once its close date is before the date its proceeding was last checked.
+
+        The registry marks a proceeding "open" by hand, and nothing moved it when its comment period closed: on
+        2026-12-13 the hub's "Comment period open" filter read 27 while 14 of those periods had closed, the GENIUS Act
+        tracker read "6 open for comment" with all six deadlines past, and the Board's R-1899 and R-1900 pages read
+        "Comment period open" two weeks after their November 30 close. A close date is a calendar fact, so the
+        renderer computes it. It reads the as-of date (the proceeding's own verified_on when later than the
+        registry's), never the clock, so --check gives the same answer in CI on any day; moving verified_on after a
+        re-check is what moves the statuses. Only "open" is derived: a final action or a withdrawal is a fact the
+        registry records by hand, from its source.
+        """
+        for key, p in self.procs.items():
+            closes = [l["comment_period"].get("close") for l in self.letters
+                      if l["proceeding"] == key and l["comment_period"].get("close")]
+            self._close_if_past(p["outcome"], max(closes) if closes else None, p.get("kind", ""))
+        for a in (self.tracker or {}).get("actions", []):
+            self._close_if_past(a["outcome"], a.get("comment_close"), a.get("kind", ""))
+
+    def _close_if_past(self, o, close, kind):
+        if o.get("state") != "open" or not close:
+            return
+        asof = max(self.verified_on, o.get("verified_on") or self.verified_on)
+        if not_past(close, asof):
+            return
+        o["state"] = "closed-pending"
+        o["status_label"] = derived_closed_label(kind)
 
     # ordering
     def newest_first(self):
@@ -354,6 +383,8 @@ class Model:
             return "the published plan"
         if "consultation" in kind:
             return "the final report"
+        if "paperwork reduction act" in kind:
+            return "OMB's approval"
         return "the final rule"
 
     def rec_status(self, l, r):
@@ -568,6 +599,20 @@ _STATUS_BOILER = (
 def not_past(date, asof):
     """ISO dates of day or month precision: true while the date is not before the as-of date at the same precision."""
     return date >= asof[:len(date)]
+
+
+def derived_closed_label(kind):
+    """The status label for a comment period Model.derive_closed_periods closed.
+
+    A rule change in effect on filing, a change already approved and a meeting have no final action to wait for, so
+    they say only that the period closed; everything else says what the registry's closed-pending state means.
+    """
+    k = (kind or "").lower()
+    if "meeting" in k:
+        return "Statements closed"
+    if "effective on filing" in k or "approved" in k:
+        return "Comment period closed"
+    return "Comment period closed; final action pending"
 
 
 def final_action_text(fa):
@@ -1112,7 +1157,7 @@ def gen_tracker(m):
     n_pending = sum(1 for r in rows if r["state"] == "closed-pending")
     n_letters = sum(len(r["letters"]) for r in rows)
     bits = [f"{n} rulemakings", f"{n_comm} with a program letter ({n_letters} comments filed)", f"{n_open} open for comment",
-            f"{n_pending} awaiting final action", f"{n_final} with a final rule"]
+            f"{n_pending} awaiting final action", f"{n_final} with a final action"]
     out = [f'<p class="letters-meta-strip">{" &middot; ".join(esc(b) for b in bits)}</p>',
            f'<p class="letters-outcomes-lede">One row per rulemaking, in order of Federal Register publication. The last column links each comment the program filed, with its filing date and, once the agency has posted it, the posted copy; the other rows are listed so the implementation picture is complete. Rulemaking status as of {esc(fmt_date(m.verified_on))}; program letters are added as they are filed.</p>',
            '<div class="letters-timeline-table" role="region" aria-label="GENIUS Act rulemakings">',
@@ -1359,6 +1404,29 @@ def selftest():
         ("markup in the text is escaped, not passed through", [] if "&lt;b&gt;" in escaped else ["not escaped"], 0),
         ("an off-site link stays text", [] if 'href="https' not in offsite else ["off-site link written"], 0),
     ]
+    # a comment period closes on its own date: derived from the as-of date, never from the clock
+    def derived(want_state, want_label, state="open", close="2026-11-30", verified="2026-12-14",
+                registry="2026-11-05", kind="Proposed rule"):
+        class M:  # the one field _close_if_past reads
+            verified_on = registry
+        o = {"state": state, "status_label": "Comment period open", "verified_on": verified}
+        Model._close_if_past(M, o, close, kind)
+        return [] if (o["state"], o["status_label"]) == (want_state, want_label) else [f"{o['state']}: {o['status_label']}"]
+
+    closed_label = "Comment period closed; final action pending"
+    cases += [
+        ("an open period past its close at the as-of date reads closed", derived("closed-pending", closed_label), 0),
+        ("a period on its last day stays open", derived("open", "Comment period open", verified="2026-11-30"), 0),
+        ("the registry date counts when the proceeding has none",
+         derived("closed-pending", closed_label, verified=None, registry="2026-12-14"), 0),
+        ("a period still open at the as-of date stays open, whatever the clock says",
+         derived("open", "Comment period open", verified="2026-11-29"), 0),
+        ("a period with no close date stays open", derived("open", "Comment period open", close=None), 0),
+        ("a final action is never derived away", derived("final", "Comment period open", state="final"), 0),
+        ("a change in effect on filing only closes",
+         derived("closed-pending", "Comment period closed", kind="Exchange rule change, effective on filing"), 0),
+        ("a wrong derived label fires", derived("closed-pending", "Final action issued"), 1),
+    ]
     bad = [(name, len(got), want) for name, got, want in cases if len(got) != want]
     for name, got, want in bad:
         print(f"render_letters selftest: FAIL {name}: {got} problem(s), wanted {want}", file=sys.stderr)
@@ -1510,6 +1578,37 @@ def gen_home_latest(m, problems):
     return [f'<p style="margin-top:.8rem"><strong>Latest:</strong> {home_latest_html(text)}</p>']
 
 
+# Registry figures that script.js types by hand, in its data catalog and contact explorers. The GENIUS Act tracker's
+# own explorer reads genius-act.json instead; these badges cannot, so each shape must carry the figure the registry
+# gives and must occur at least the listed number of times (a rewording that drops a shape fails rather than silently
+# switching its check off). On 2026-12-13 the badges read 14 rulemakings and 153 rows against a registry of 18 and 303.
+SCRIPT_JS_REL = "script.js"
+
+
+def script_js_count_shapes(m):
+    n_rows = len(tracker_rows(m)) if m.tracker else None
+    n_csv = sum(len(l["recommendations"]) for l in m.letters)
+    return [("GENIUS tracker rulemakings (data catalog badge)", re.compile(r"JSON · (\d+) rulemakings"), n_rows, 1),
+            ("GENIUS tracker rulemakings (contact explorer)", re.compile(r"\b(\d+) GENIUS rulemakings"), n_rows, 1),
+            ("recommendation CSV rows (data catalog badge)", re.compile(r"CSV · (\d+) rows"), n_csv, 1)]
+
+
+def check_script_js_counts(m, problems):
+    path = os.path.join(m.root, SCRIPT_JS_REL)
+    if not os.path.isfile(path):
+        return
+    text = read(path)
+    for name, rx, want, least in script_js_count_shapes(m):
+        if want is None:
+            continue
+        found = [int(x) for x in rx.findall(text)]
+        if len(found) < least:
+            problems.append(f"{SCRIPT_JS_REL}: {name}: shape found {len(found)} time(s), expected at least {least}")
+        for got in found:
+            if got != want:
+                problems.append(f"{SCRIPT_JS_REL}: {name} reads {got}; the registry gives {want}")
+
+
 def build(m):
     """Return {rel_path: new_text} for every generated surface, collecting problems."""
     problems = []
@@ -1574,6 +1673,7 @@ def build(m):
         else:
             problems.append(f"{TRACKER_REL}: missing (create the page skeleton with the two marker pairs)")
         outputs[TRACKER_JSON_REL] = gen_tracker_json(m)
+    check_script_js_counts(m, problems)
     # editorial discipline: no em or en dashes in generated text (hand-written page
     # text is out of scope here; the pre-commit hook covers it)
     for rel, text in outputs.items():
