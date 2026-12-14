@@ -102,7 +102,7 @@
     "author": { "@type": "Person", "name": "Zach Zukowski", "url": "https://tokenization.systems/" },
     "publisher": { "@type": "Organization", "name": "Tokenization Systems", "url": "https://tokenization.systems/" },
     "datePublished": "2026-08-04",
-    "dateModified": "2026-12-08",
+    "dateModified": "2026-12-14",
     "inLanguage": "en",
     "about": [
       { "@type": "Thing", "name": "Human oversight of AI agents" },
@@ -217,14 +217,14 @@
         <h1 id="agent-infra-page-title">Run many AI agents and stay in charge of them.</h1>
         <p class="ai-hero-lede">We built an operating layer, the software and rules that sit between your AI agents and your work. It keeps them working on the priorities you set and brings you the decisions that need a person. It stops precisely defined risky actions unless a logged override lets them through, and it checks results against evidence before you rely on them. It has run on our own fleet of agents since March 2026.</p>
         <p class="ai-hero-support">When one person runs many agents, oversight is the first thing to break. The choices waiting on you end up buried in transcripts nobody has time to read, so people slow their agents down or stop checking. The layer is built to make staying in the loop easier than switching the checks off.</p>
-        <p class="ai-measured-as">Updated <time datetime="2026-12-08">2026-12-08</time>. Each figure carries the date it was last measured, and changes from prior measurements remain visible.</p>
+        <p class="ai-measured-as">Updated <time datetime="2026-12-14">2026-12-14</time>. Each figure carries the date it was last measured, and changes from prior measurements remain visible.</p>
     <div id="ai-scale-stamp" hidden
-      data-scale-commits-floored="119000"
+      data-scale-commits-floored="128000"
       data-scale-concurrency-p75="24"
       data-scale-concurrency-peak="61"
-      data-scale-advisory-firings="116183"
+      data-scale-advisory-firings="124954"
       data-scale-advisory-classes="48"
-      data-scale-advisory-span-days="151"
+      data-scale-advisory-span-days="157"
       data-scale-coherence-gate-checks="192"
       data-scale-hard-fail-checks="51"
       data-scale-unsuppressable-checks="2"
@@ -244,9 +244,9 @@
 
       </div>
       <div class="ai-proof-strip" role="list" aria-label="Headline measurements">
-        <div class="ai-proof-item" role="listitem"><strong>119,000+</strong><span>commits observed since March</span></div>
+        <div class="ai-proof-item" role="listitem"><strong>128,000+</strong><span>commits observed since March</span></div>
         <div class="ai-proof-item" role="listitem"><strong>24</strong><span>typical concurrent sessions; peak 61</span></div>
-        <div class="ai-proof-item" role="listitem"><strong>116,183</strong><span>warning firings tracked for repeats</span></div>
+        <div class="ai-proof-item" role="listitem"><strong>124,954</strong><span>warning firings tracked for repeats</span></div>
         <div class="ai-proof-item ai-proof-item--held" role="listitem"><strong>299 in 300</strong><span>attempts at a hard gate stopped</span></div>
       </div>
       <p class="ai-note ai-strip-gloss">A commit is one saved change. Concurrent sessions are agents working at the same time. A warning firing is one automatic warning shown to an agent, tracked for whether the same mistake came back. A hard gate blocks a risky action outright; the rare legitimate exception goes through a logged override. All figures come from one operator's fleet, and the <a href="#terms">key terms</a> are defined below.</p>
@@ -319,12 +319,12 @@
     <section id="scale" class="reveal explainer-section" aria-labelledby="scale-title">
       <div class="explainer">
         <h2 id="scale-title">Proof so far: one operator&rsquo;s fleet</h2>
-        <p>The evidence for the layer comes from our own fleet. It covers more than 119,000 commits since March 2026, the controls that held, the warnings that repeated, and the failures that changed the design.</p>
+        <p>The evidence for the layer comes from our own fleet. It covers more than 128,000 commits since March 2026, the controls that held, the warnings that repeated, and the failures that changed the design.</p>
         <p>The identity rules and the safeguards measured in the sections below run inside one shared repository used for research, drafting, verification, and infrastructure work. Sessions run at the same time, and long tasks outlast any one context window (the text a model can hold in view at once), so coordination and evidence must survive any one agent.</p>
-        <p class="ai-note">Each figure below carries its own measurement date: commits, warnings and skills 2026-12-08, hard gates 2026-12-13, concurrency 2026-12-01, comment letters 2026-10-20, shared record files 2026-09-30, and pre-commit checks and the queue 2026-09-21. Values come from their producers and are never retyped.</p>
+        <p class="ai-note">Each figure below carries its own measurement date: commits and warnings 2026-12-14, hard gates 2026-12-13, skills 2026-12-08, concurrency 2026-12-01, comment letters 2026-10-20, shared record files 2026-09-30, and pre-commit checks and the queue 2026-09-21. Values come from their producers and are never retyped.</p>
         <div class="ai-metric-grid">
           <article class="ai-metric">
-            <p class="ai-metric-value">119,000+</p>
+            <p class="ai-metric-value">128,000+</p>
             <p class="ai-metric-label">Commits observed</p>
             <p class="ai-metric-was">since 5 March 2026</p>
           </article>
@@ -339,9 +339,9 @@
             <p class="ai-metric-was">51 block the commit; 2 cannot be bypassed</p>
           </article>
           <article class="ai-metric">
-            <p class="ai-metric-value">116,183</p>
+            <p class="ai-metric-value">124,954</p>
             <p class="ai-metric-label">Warning firings</p>
-            <p class="ai-metric-was">48 classes across 151 days</p>
+            <p class="ai-metric-was">48 classes across 157 days</p>
           </article>
           <article class="ai-metric">
             <p class="ai-metric-value">27,649</p>
@@ -459,15 +459,15 @@
           <summary>Definitions, counting rules, and prior values</summary>
           <div class="ai-table-wrap">
             <table class="ai-table ai-table--scale">
-              <caption>Measured 2026-09-30; the commits row was measured 2026-12-08, the advisory warnings row was measured 2026-12-08, the skill library row was measured 2026-12-08, the concurrency row was measured 2026-12-01, the hard-gate attempts row was measured 2026-12-13 over both machines, and the pre-commit gate and queue rows were measured 2026-09-21. These figures drift, so their producers are rerun and the values are never retyped. Bracketed values are what this page carried on 2026-08-24.</caption>
+              <caption>Measured 2026-09-30; the commits row was measured 2026-12-14, the advisory warnings row was measured 2026-12-14, the skill library row was measured 2026-12-08, the concurrency row was measured 2026-12-01, the hard-gate attempts row was measured 2026-12-13 over both machines, and the pre-commit gate and queue rows were measured 2026-09-21. These figures drift, so their producers are rerun and the values are never retyped. Bracketed values are what this page carried on 2026-08-24.</caption>
               <thead>
                 <tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">How it is counted</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Commits</th><td class="ai-val">over 119,000</td><td class="ai-how">Since 2026-03-05, on the mainline branch. Floored to the thousand on purpose so the published floor stays valid between refreshes <span class="ai-class-gloss">[was over 26,000]</span></td></tr>
+                <tr><th scope="row">Commits</th><td class="ai-val">over 128,000</td><td class="ai-how">Since 2026-03-05, on the mainline branch. Floored to the thousand on purpose so the published floor stays valid between refreshes <span class="ai-class-gloss">[was over 26,000]</span></td></tr>
                 <tr><th scope="row">Concurrent sessions</th><td class="ai-val">24; peak 61</td><td class="ai-how">Sessions whose activity intervals overlap in clock time, over a 30-day window, with a 10-minute idle gap. Re-measured 2026-12-01 across both hosts: median 17, typical busy overlap 24 (75th percentile), 90th percentile 29, peak 61 on 2026-11-19. The claim of 12 to 36 concurrent agents, set 2026-11-03, is supported at both ends: the typical overlap of 24 is at least 12, and the peak of 61 exceeds 36. The claim of 12 to 55 before it, set 2026-09-26 on the 2026-09-28 reading (typical overlap 14, peak 61 on 2026-09-05), failed its high end at every weekly re-verify from 2026-10-11. The earlier claim of 16 to 43 was not supported by the 2026-09-21 reading, whose typical overlap of 12 was below 16. <span class="ai-class-gloss">[was 11 to 43 writing-hours in seven days]</span></td></tr>
                 <tr><th scope="row">Pre-commit gate</th><td class="ai-val">192 checks</td><td class="ai-how">175 top-level plus 17 sub-checks; 51 hard-fail, of which 2 cannot be suppressed at all <span class="ai-class-gloss">[was 132, 31 hard-fail]</span></td></tr>
-                <tr><th scope="row">Advisory warnings</th><td class="ai-val">116,183</td><td class="ai-how">Across 48 classes over 151 days of observation <span class="ai-class-gloss">[was 13,701 across 27 classes]</span></td></tr>
+                <tr><th scope="row">Advisory warnings</th><td class="ai-val">124,954</td><td class="ai-how">Across 48 classes over 157 days of observation <span class="ai-class-gloss">[was 13,701 across 27 classes]</span></td></tr>
                 <tr><th scope="row">Attempts at a hard gate</th><td class="ai-val">27,649</td><td class="ai-how">Calls that reached an armed gate across the 21 classes that carry one, on both of the fleet's machines, through 2026-12-13. 27,570 refused, 79 overridden with the documented escape <span class="ai-class-gloss">[was 2,596 reached, 2,547 refused, on one machine through 2026-09-21]</span></td></tr>
                 <tr><th scope="row">Unowned-work queue</th><td class="ai-val">2,515 open</td><td class="ai-how">Findings filed with no owner since the queue opened 2026-07-27: 5,329 filed, 2,814 closed <span class="ai-class-gloss">[was 1,140 open]</span></td></tr>
                 <tr><th scope="row">Skill library</th><td class="ai-val">81</td><td class="ai-how">Every skill directory under the program skill tree at origin/main. None load at session start <span class="ai-class-gloss">[was 72]</span></td></tr>
