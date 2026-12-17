@@ -9,12 +9,12 @@ Metrics tracked and synchronized:
   1. Fleet commits & 3-day/1-day interactive chart (`agent-infrastructure/commits-per-3-days.*`,
      `agent-infrastructure/index.html`, `resume/**/index.html`, `README.md`, `sitemap.xml`)
   2. Fleet advisory warnings (`advisory_firings`, `advisory_classes`, `advisory_span_days`
-     summed across both fleet hosts on `agent-infrastructure/index.html` and `resume/**/index.html`)
+     summed across every fleet host on `agent-infrastructure/index.html` and `resume/**/index.html`)
   3. Fleet hard-gate refusals & overrides (`attempts`, `stopped`, `overridden`, `armed_classes`,
-     progress-bar width, and measurement dates across `index.html`, `agent-infrastructure/index.html`,
+     progress-bar width, the number of machines the sentences name, and measurement dates across `index.html`, `agent-infrastructure/index.html`,
      and `frameworks/index.html`), read from the workflow repo's
-     `scripts/advisory_effectiveness_fleet.py refusals --through <last closed UTC day> --json`: both
-     machines, test-harness rows out. When that producer refuses, the row reads UNMEASURED and --write
+     `scripts/advisory_effectiveness_fleet.py refusals --through <last closed UTC day> --json`: every
+     fleet machine, test-harness rows out. When that producer refuses, the row reads UNMEASURED and --write
      leaves those surfaces alone; the page's own figures are never read back in place of a measurement.
   4. USPTO patent portfolio (`41` applications across `31` families and `6` problem areas on
      `patents/index.html`, `patents/patents.json`, `index.html`, `resume/**/index.html`)
@@ -72,8 +72,37 @@ def last_closed_utc_day(now: "dt.datetime | None" = None) -> str:
     return (now.date() - dt.timedelta(days=1)).isoformat()
 
 
+# THE MACHINE COUNT IS MEASURED, NOT TYPED (2026-12-17). The hard-gate sentences named "both of the fleet's machines"
+# as a literal while the producer summed every host table it holds, and a third host's log began on 2026-12-11: the
+# figure through 2026-12-13 (27,570 of 27,649) already carried 284 of that host's refusals under a two-machine label.
+# The label is now written from the hosts the producer summed whose log had begun by the cutoff day, and the patterns
+# accept any label written before, so a host joining or leaving relabels every sentence together with its figure.
+MACHINES_LONG = r"(?:both|all\s+(?:[a-z]+|\d+))\s+of\s+the\s+fleet's\s+machines"
+MACHINES_SHORT = r"(?:both|all\s+(?:[a-z]+|\d+))\s+machines"
+_MACHINE_WORDS = {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+
+
+def measured_machines(hosts, cutoff: str) -> "int | None":
+    """How many machines a figure through `cutoff` covers: the producer's hosts whose log had begun by the end of that
+    day (a host with no first_ts counts). None when the producer named no host."""
+    rows = [h for h in (hosts or []) if isinstance(h, dict)]
+    if not rows:
+        return None
+    return sum(1 for h in rows if not h.get("first_ts") or str(h["first_ts"])[:10] <= cutoff)
+
+
+def machines_label(n, short: bool = False) -> "str | None":
+    """The label a hard-gate sentence carries for n machines, or None (the sentence keeps its own) below two."""
+    if not isinstance(n, int) or isinstance(n, bool) or n < 2:
+        return None
+    if n == 2:
+        return "both machines" if short else "both of the fleet's machines"
+    word = _MACHINE_WORDS.get(n, str(n))
+    return ("all %s machines" if short else "all %s of the fleet's machines") % word
+
+
 def measure_hard_gates(sync_ssh: bool = False, through: "str | None" = None) -> dict:
-    """Hard-gate attempts, refusals and overrides over both fleet machines, from the workflow repo's producer.
+    """Hard-gate attempts, refusals and overrides over every fleet machine, from the workflow repo's producer.
 
     `advisory_effectiveness_fleet.py refusals --through <day> --json` sums every host's table with the rows a test
     harness wrote taken OUT of the figure (and counted beside it), and the rows that are exactly a probe string an
@@ -130,6 +159,7 @@ def measure_hard_gates(sync_ssh: bool = False, through: "str | None" = None) -> 
         "raw": doc.get("raw") or {},
         "classes": classes,
         "hosts": [h.get("host") for h in (doc.get("hosts") or []) if isinstance(h, dict)],
+        "machines": measured_machines(doc.get("hosts"), str(doc.get("through") or through)[:10]),
     }
 
 
@@ -260,6 +290,12 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
     bar_s = f"{gate['bar_pct']:.1f}%"
     date_iso = gate["cutoff_date"]
     date_human = fmt_human_date(date_iso)
+    long_label = machines_label(gate.get("machines"))
+    short_label = machines_label(gate.get("machines"), short=True)
+
+    def label(m, short=False):
+        """The measured machine label, or the sentence's own when the measurement does not say how many."""
+        return (short_label if short else long_label) or m["lab"]
 
     # 1. index.html
     home_path = ROOT / "index.html"
@@ -270,8 +306,12 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
         home_orig,
     )
     home_new = re.sub(
-        r"(Across\s+)\d[\d,]*(\s+measured\s+attempts\s+that\s+reached\s+one\s+of\s+these\s+gates\s+on\s+both\s+of\s+the\s+fleet's\s+machines,\s+through\s+)\d+\s+[A-Za-z]+\s+\d{4}(,\s+the\s+system\s+(?:stopped|refused)\s+the\s+action\s+in\s+)\d[\d,]*(\s+cases\.\s*In\s+the\s+other\s+)\d[\d,]*(,\s+the\s+agent\s+used\s+the\s+documented\s+override)",
-        rf"\g<1>{attempts_s}\g<2>{date_human}\g<3>{stopped_s}\g<4>{overridden_s}\g<5>",
+        r"(?P<a>Across\s+)\d[\d,]*(?P<b>\s+measured\s+attempts\s+that\s+reached\s+one\s+of\s+these\s+gates\s+on\s+)"
+        r"(?P<lab>" + MACHINES_LONG + r")(?P<c>,\s+through\s+)\d+\s+[A-Za-z]+\s+\d{4}"
+        r"(?P<d>,\s+the\s+system\s+(?:stopped|refused)\s+the\s+action\s+in\s+)\d[\d,]*"
+        r"(?P<e>\s+cases\.\s*In\s+the\s+other\s+)\d[\d,]*(?P<f>,\s+the\s+agent\s+used\s+the\s+documented\s+override)",
+        lambda m: (m["a"] + attempts_s + m["b"] + label(m) + m["c"] + date_human + m["d"] + stopped_s + m["e"]
+                   + overridden_s + m["f"]),
         home_new,
     )
     ratio = override_ratio(gate["attempts"], gate["overridden"])
@@ -304,23 +344,35 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
         ai_new,
     )
     ai_new = re.sub(
-        r"(the (?:hard-refusal|hard-gate attempts) row was measured )\d{4}-\d{2}-\d{2}( over both machines)",
-        rf"\g<1>{date_iso}\g<2>",
+        r"(?P<a>the (?:hard-refusal|hard-gate attempts) row was measured )\d{4}-\d{2}-\d{2}(?P<b> over )"
+        r"(?P<lab>" + MACHINES_SHORT + r")",
+        lambda m: m["a"] + date_iso + m["b"] + label(m, short=True),
         ai_new,
     )
     ai_new = re.sub(
-        r'(<tr><th scope="row">(?:Hard refusals|Attempts at a hard gate)</th><td class="ai-val">)\d[\d,]*(</td><td class="ai-how">Calls that reached an armed gate across the )\d+( classes that carry one, on both of the fleet\'s machines, through )\d{4}-\d{2}-\d{2}(\.\s*)\d[\d,]*(\s+refused,\s+)\d[\d,]*(\s+overridden with the documented escape)',
-        rf"\g<1>{attempts_s}\g<2>{gate['armed_classes']}\g<3>{date_iso}\g<4>{stopped_s}\g<5>{overridden_s}\g<6>",
+        r'(?P<a><tr><th scope="row">(?:Hard refusals|Attempts at a hard gate)</th><td class="ai-val">)\d[\d,]*'
+        r'(?P<b></td><td class="ai-how">Calls that reached an armed gate across the )\d+(?P<c> classes that carry one, on )'
+        r"(?P<lab>" + MACHINES_LONG + r")(?P<d>, through )\d{4}-\d{2}-\d{2}(?P<e>\.\s*)\d[\d,]*(?P<f>\s+refused,\s+)"
+        r"\d[\d,]*(?P<g>\s+overridden with the documented escape)",
+        lambda m: (m["a"] + attempts_s + m["b"] + str(gate["armed_classes"]) + m["c"] + label(m) + m["d"] + date_iso
+                   + m["e"] + stopped_s + m["f"] + overridden_s + m["g"]),
         ai_new,
     )
     ai_new = re.sub(
-        r'(<p class="ai-callout-stat">)\d[\d,]*\s+of\s+\d[\d,]*(</p>\s*<p(?: class="ai-callout-text")?>actions stopped at a hard gate, on both of the fleet\'s machines through )\d+\s+[A-Za-z]+\s+\d{4}(\.\s*In the other )\d[\d,]*(\s+cases,\s+the agent used the documented override)',
-        rf"\g<1>{stopped_s} of {attempts_s}\g<2>{date_human}\g<3>{overridden_s}\g<4>",
+        r'(?P<a><p class="ai-callout-stat">)\d[\d,]*\s+of\s+\d[\d,]*'
+        r'(?P<b></p>\s*<p(?: class="ai-callout-text")?>actions stopped at a hard gate, on )'
+        r"(?P<lab>" + MACHINES_LONG + r")(?P<c> through )\d+\s+[A-Za-z]+\s+\d{4}(?P<d>\.\s*In the other )\d[\d,]*"
+        r"(?P<e>\s+cases,\s+the agent used the documented override)",
+        lambda m: (m["a"] + f"{stopped_s} of {attempts_s}" + m["b"] + label(m) + m["c"] + date_human + m["d"]
+                   + overridden_s + m["e"]),
         ai_new,
     )
     ai_new = re.sub(
-        r'(armed hard gates that refused the prohibited action <a href="#armed">\d+ times in \d+</a> \()\d[\d,]*(\s+of\s+)\d[\d,]*(\s+attempts across both machines through )\d+\s+[A-Za-z]+\s+\d{4}(\))',
-        rf"\g<1>{stopped_s}\g<2>{attempts_s}\g<3>{date_human}\g<4>",
+        r'(?P<a>armed hard gates that refused the prohibited action <a href="#armed">\d+ times in \d+</a> \()\d[\d,]*'
+        r"(?P<b>\s+of\s+)\d[\d,]*(?P<c>\s+attempts across )(?P<lab>" + MACHINES_SHORT + r")(?P<d> through )"
+        r"\d+\s+[A-Za-z]+\s+\d{4}(?P<e>\))",
+        lambda m: (m["a"] + stopped_s + m["b"] + attempts_s + m["c"] + label(m, short=True) + m["d"] + date_human
+                   + m["e"]),
         ai_new,
     )
     if ratio is not None:
@@ -337,8 +389,9 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
     fw_path = ROOT / "frameworks" / "index.html"
     fw_orig = fw_path.read_text(encoding="utf-8")
     fw_new = re.sub(
-        r"(armed hard gates refused the prohibited action \d+ times in \d+ \()\d[\d,]*(\s+of\s+)\d[\d,]*(\s+attempts across both machines\))",
-        rf"\g<1>{stopped_s}\g<2>{attempts_s}\g<3>",
+        r"(?P<a>armed hard gates refused the prohibited action \d+ times in \d+ \()\d[\d,]*(?P<b>\s+of\s+)\d[\d,]*"
+        r"(?P<c>\s+attempts across )(?P<lab>" + MACHINES_SHORT + r")(?P<d>\))",
+        lambda m: m["a"] + stopped_s + m["b"] + attempts_s + m["c"] + label(m, short=True) + m["d"],
         fw_orig,
     )
     if fw_new != fw_orig:
@@ -359,7 +412,7 @@ def collect_report(refresh_commits: bool = False, sync_ssh: bool = False) -> dic
     # 2. Advisory fleet metrics
     adv = measure_advisory_fleet(sync_ssh=sync_ssh)
 
-    # 3. Hard-gate metrics: both machines through the last closed UTC day, harness rows out, from the workflow
+    # 3. Hard-gate metrics: every fleet machine through the last closed UTC day, harness rows out, from the workflow
     #    repo's producer. It fails closed, and a refusal is reported as one, never replaced by the page's figures.
     gate_live = measure_hard_gates(sync_ssh=sync_ssh)
     gate_site = read_site_hard_gates()
@@ -407,7 +460,7 @@ def collect_report(refresh_commits: bool = False, sync_ssh: bool = False) -> dic
         },
         {
             "key": "advisory_firings",
-            "label": "Advisory warnings (both machines)",
+            "label": "Advisory warnings (every fleet machine)",
             "live": f"{adv['firings']:,} (floor {adv['firings_floor']:,}, {adv['classes']} classes, {adv['span_days']}d)",
             "site": f"floor {resume_ref.get('advisory', 0):,} ({resume_ref.get('advisory_classes', 0)} classes)",
             "ok": adv["firings_floor"] == resume_ref.get("advisory")
@@ -416,7 +469,7 @@ def collect_report(refresh_commits: bool = False, sync_ssh: bool = False) -> dic
         },
         {
             "key": "hard_gates",
-            "label": "Hard-gate refusals (both machines)",
+            "label": "Hard-gate refusals (every fleet machine)",
             "live": hard_gate_live_text(gate_live),
             "site": f"{gate_site['stopped']:,} / {gate_site['attempts']:,} ({gate_site['overridden']} overridden, through {gate_site['date_iso']})",
             "unmeasured": gate_live.get("source") != "fleet_producer",

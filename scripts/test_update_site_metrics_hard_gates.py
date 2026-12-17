@@ -19,6 +19,10 @@ sentence, so 52 overrides at the 2026-11-21 attempts would have made "399 of eve
 passing. update_site_metrics.py now writes it as a floor (override_ratio) and check_agent_infra_stats.py refuses one
 the figures do not bear out. Point those arms at another copy of the checker with CAIS_UNDER_TEST=<path>.
 
+The machine-label arms (2026-12-17): the sentences said "both of the fleet's machines" as a literal while the producer
+summed a third host's table from 2026-12-11. The label is now written from the hosts whose log had begun by the cutoff
+day, and every sentence takes it with its figure, in either direction.
+
 Run: python3 scripts/test_update_site_metrics_hard_gates.py    (exit 0 when every arm passes)
 Point it at another copy of the tool with USM_UNDER_TEST=<path>.
 """
@@ -188,6 +192,52 @@ def main() -> int:
         rc, out = run_cais()
         check("a ratio the figures do not bear out blocks (exit 1) and is named", rc == 1 and "OVERRIDE RATIO" in out,
               out[-300:])
+
+        # The machine label follows the hosts the figure covers (2026-12-17).
+        check("hosts with no first_ts count as measured machines", g.get("machines") == 2, str(g.get("machines")))
+        three = dict(GOOD, through="2026-12-16", hosts=[
+            {"host": "a", "first_ts": "2026-07-10T04:24:24Z"}, {"host": "b", "first_ts": "2026-08-30T08:46:56Z"},
+            {"host": "c", "first_ts": "2026-12-11T10:13:50Z"}])
+        g3 = measure(mod, "good", doc=three, through="2026-12-16")
+        check("three hosts whose logs began by the cutoff are three machines", g3.get("machines") == 3,
+              str(g3.get("machines")))
+        g2 = measure(mod, "good", doc=dict(three, through="2026-11-21"), through="2026-11-21")
+        check("a host whose log began after the cutoff is not counted", g2.get("machines") == 2, str(g2.get("machines")))
+        mod.apply_hard_gate_updates(dict(gate, machines=3))
+        home3 = (site / "index.html").read_text(encoding="utf-8")
+        ai3 = (site / "agent-infrastructure/index.html").read_text(encoding="utf-8")
+        fw3 = (site / "frameworks/index.html").read_text(encoding="utf-8")
+        check("the homepage sentence names all three machines", "gates on all three of the fleet's machines, through" in home3)
+        check("the attempts row names all three machines",
+              "classes that carry one, on all three of the fleet's machines, through 2031-04-15" in ai3)
+        check("the callout names all three machines",
+              "actions stopped at a hard gate, on all three of the fleet's machines through 15 April 2031" in ai3)
+        check("the comparison sentence names all three machines",
+              "attempts across all three machines through 15 April 2031)" in ai3)
+        check("the caption names all three machines", "row was measured 2031-04-15 over all three machines" in ai3)
+        check("the frameworks sentence names all three machines", "attempts across all three machines)" in fw3)
+        check("no hard-gate sentence still names both machines", not any(
+            s in t for s, t in (("gates on both of the fleet's machines", home3), ("carry one, on both of", ai3),
+                                ("hard gate, on both of the fleet", ai3), ("attempts across both machines", ai3 + fw3),
+                                ("over both machines", ai3))))
+        rc, out = run_cais()
+        check("check_agent_infra_stats passes the relabeled pages", rc == 0, out[-200:])
+        back3 = mod.read_site_hard_gates()
+        check("the relabeled pages read back with their figures", (back3["attempts"], back3["stopped"]) == (31415, 31400)
+              and back3["home_agree"] and back3["fw_agree"], str(back3))
+        mod.apply_hard_gate_updates(dict(gate, machines=2))
+        home2 = (site / "index.html").read_text(encoding="utf-8")
+        ai2 = (site / "agent-infrastructure/index.html").read_text(encoding="utf-8")
+        check("two machines relabel every sentence back to both",
+              "gates on both of the fleet's machines, through" in home2 and "attempts across both machines through" in ai2
+              and "over both machines" in ai2 and "of these gates on all three" not in home2)
+        mod.apply_hard_gate_updates(dict(gate, machines=None))
+        check("an unmeasured machine count leaves each label as it is",
+              "gates on both of the fleet's machines, through" in (site / "index.html").read_text(encoding="utf-8"))
+        label = getattr(mod, "machines_label", None)
+        check("the label reads in words to ten and digits past it", label is not None and (
+            label(2), label(3, short=True), label(12), label(1), label(None)) == (
+            "both of the fleet's machines", "all three machines", "all 12 of the fleet's machines", None, None))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("%d failed" % len(failures) if failures else "all arms passed")
