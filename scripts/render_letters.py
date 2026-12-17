@@ -366,11 +366,15 @@ class Model:
         return STATE_CLASS.get(l["_outcome"]["state"], "pending")
 
     def number_label(self, l):
-        return f"No. {l['number']}" if l.get("number") else "International response"
+        if l.get("number"):
+            return f"No. {l['number']}"
+        return "Open letter" if l.get("series") == "open" else "International response"
 
     def rec_phrase(self, l):
         if l["series"] == "international":
             return "international response"
+        if l["series"] == "open":
+            return "open letter"
         if l.get("supplements") and l["rec_count"] == 0:
             parent = self.by_slug[l["supplements"]["slug"]]
             return f"supplements No. {parent['number']}"
@@ -434,14 +438,30 @@ class Model:
         return out
 
 
+def date_verb(l):
+    """What a letter's registry date records. The "open" series holds open letters: published on the program site
+    and sent to the agency as a courtesy copy, never filed in a docket. Its "filed" field is the date on the
+    letter's own date line, and every surface that prints it says "Dated", so an open letter is never shown as a
+    filing, and the date stays true however long the signed push that publishes it waits. Open letters are outside
+    every federal count (Model.federal here, OPEN_LETTER_SLUGS in check_letter_count.py), as the international
+    responses are."""
+    return "Dated" if l.get("series") == "open" else "Filed"
+
+
 # ----------------------------------------------------------------------------- hub
 def gen_summary(m):
     first = min(l["filed"] for l in m.federal)
     last = max(l["filed"] for l in m.federal)
     intl = [l for l in m.letters if l["series"] == "international"]
+    opn = [l for l in m.letters if l["series"] == "open"]
     bits = [fmt_range(first, last), f"{m.n_recs} recommendations", f"{word(len(m.frameworks))} frameworks"]
+    extra = []
     if intl:
-        bits.append(f"plus {word(len(intl))} international {'response' if len(intl) == 1 else 'responses'}")
+        extra.append(f"{word(len(intl))} international {'response' if len(intl) == 1 else 'responses'}")
+    if opn:
+        extra.append(f"{word(len(opn))} open {'letter' if len(opn) == 1 else 'letters'}")
+    if extra:
+        bits.append("plus " + " and ".join(extra))
     return [f'<p class="letters-meta-strip">{" &middot; ".join(esc(b) for b in bits)}</p>']
 
 
@@ -548,8 +568,10 @@ def gen_row(m, l):
     dock = (f'<a href="{attr(docket["url"])}" target="_blank" rel="noopener noreferrer"{hover}>{esc(plain)}</a>'
             if docket.get("url") else esc(plain))
     recs = str(l["rec_count"]) if l["rec_count"] else ("supp." if l.get("supplements") else "")
+    # The column is "Filed"; an open letter was never filed, and its cell says what its date is.
+    published = (' <span class="letters-outcome-id">open letter, dated</span>' if date_verb(l) == "Dated" else "")
     return [f"<tr {card_attrs(m, l)}>",
-            f'  <td data-label="Filed"><time datetime="{attr(l["filed"])}">{esc(l["filed"])}</time></td>',
+            f'  <td data-label="Filed"><time datetime="{attr(l["filed"])}">{esc(l["filed"])}</time>{published}</td>',
             f'  <td data-label="Letter"><span class="list-number">{esc(m.number_label(l))}</span> '
             f'<a href="/letters/{attr(l["slug"])}/">{esc(l["short_title"])}</a></td>',
             f'  <td data-label="Agency">{esc(l["agency_display"])}</td>',
@@ -667,7 +689,7 @@ def gen_outcomes(m):
         p = m.procs[key]
         ls = [l for l in m.filing_order() if l["proceeding"] == key]
         o = p["outcome"]
-        letters = ", ".join(f'<a href="/letters/{attr(l["slug"])}/">{esc(m.number_label(l) if l.get("number") else l["agency"])}</a>' for l in ls)
+        letters = ", ".join(f'<a href="/letters/{attr(l["slug"])}/">{esc(m.number_label(l) if l.get("number") or l.get("series") == "open" else l["agency"])}</a>' for l in ls)
         closes = sorted({l["comment_period"].get("close") for l in ls if l["comment_period"].get("close")})
         closed = ", ".join(fmt_date(c) for c in closes) or "n/a"
         n_recs = sum(l["rec_count"] for l in ls)
@@ -911,12 +933,13 @@ FILED_CHIP_RE = re.compile(r'(<div class="paper-badges[^"]*">\s*<span class="bad
 
 
 def sync_filed_chip(page, l, rel, problems):
-    """Write the date chip under the breadcrumb as "Filed <date>" from the registry, so it says what it dates."""
+    """Write the date chip under the breadcrumb as "Filed <date>" from the registry, so it says what it dates.
+    An open letter's chip reads "Dated <date>" (date_verb)."""
     mm = FILED_CHIP_RE.search(page)
     if not mm:
         problems.append(f"{rel}: no date chip under the breadcrumb (a paper-badges row whose first badge is the filed date)")
         return page
-    want = f"Filed {fmt_date(l['filed'])}"
+    want = f"{date_verb(l)} {fmt_date(l['filed'])}"
     if mm.group(2) == want:
         return page
     return page[:mm.start(2)] + want + page[mm.end(2):]
@@ -1028,7 +1051,7 @@ def gen_feed(m):
     out = ['<?xml version="1.0" encoding="utf-8"?>',
            '<feed xmlns="http://www.w3.org/2005/Atom">',
            "  <title>Tokenization Systems: comment letters</title>",
-           f"  <subtitle>Federal comment letters and international standard-setter responses, newest first. {m.n_recs} recommendations across {word(m.n_federal)} federal letters.</subtitle>",
+           f"  <subtitle>Federal comment letters{', open letters' if any(l['series'] == 'open' for l in letters) else ''} and international standard-setter responses, newest first. {m.n_recs} recommendations across {word(m.n_federal)} federal letters.</subtitle>",
            f'  <link href="{SITE}/letters/feed.xml" rel="self" type="application/atom+xml"/>',
            f'  <link href="{SITE}/letters/" rel="alternate" type="text/html"/>',
            f"  <id>{SITE}/letters/</id>",
@@ -1039,14 +1062,14 @@ def gen_feed(m):
         out += ["  <entry>",
                 f"    <title>{xml(l['headline'])}</title>",
                 f'    <link href="{SITE}/letters/{l["slug"]}/" rel="alternate" type="text/html"/>',
-                *([f'    <link href="{SITE}{l["pdf"]}" rel="enclosure" type="application/pdf" title="Filed PDF"/>']
+                *([f'    <link href="{SITE}{l["pdf"]}" rel="enclosure" type="application/pdf" title="{date_verb(l)} PDF"/>']
                   if l.get("pdf") else []),  # no enclosure for a letter filed as comment-box text
                 f"    <id>{SITE}/letters/{l['slug']}/</id>",
                 f"    <published>{l['filed']}T00:00:00Z</published>",
                 f"    <updated>{l['filed']}T00:00:00Z</updated>",
                 f'    <category term="{xml(l["agency"])}" label="{xml(l["agency_display"])}"/>',
                 f'    <category term="{xml(l["cycle"])}" label="{xml(m.cycles[l["cycle"]]["label"])}"/>',
-                f"    <summary type=\"text\">{xml(l['thesis'])} Filed {xml(fmt_date(l['filed']))} on {xml(l['_proc']['plain_name'])}; {xml(m.rec_phrase(l))}; {xml(m.status_label(l).lower())}.</summary>",
+                f"    <summary type=\"text\">{xml(l['thesis'])} {date_verb(l)} {xml(fmt_date(l['filed']))} on {xml(l['_proc']['plain_name'])}; {xml(m.rec_phrase(l))}; {xml(m.status_label(l).lower())}.</summary>",
                 "  </entry>"]
     out.append("</feed>")
     return "\n".join(out) + "\n"
@@ -1130,9 +1153,11 @@ def tracker_rows(m):
 def tracker_letter_cell(m, l):
     """One filed letter in the tracker: its page by name, its filing date and, once the agency has posted it, the posted copy."""
     link = f'<a href="/letters/{attr(l["slug"])}/">{esc(m.number_label(l))}: {esc(l["short_title"])}</a>'
-    filed = f'filed {esc(fmt_date(l["filed"]))}'
+    filed = f'{date_verb(l).lower()} {esc(fmt_date(l["filed"]))}'
     channel = l["docket"].get("channel") or ""
-    if l["docket"].get("comment_url"):
+    if l.get("series") == "open":
+        pass  # published on the site, not filed: no posted copy and no filing channel to name
+    elif l["docket"].get("comment_url"):
         filed += f'<br><a href="{attr(l["docket"]["comment_url"])}" target="_blank" rel="noopener noreferrer">posted comment</a>'
     elif "email" in channel:
         filed += " by email"
@@ -1155,11 +1180,15 @@ def gen_tracker(m):
     n_open = sum(1 for r in rows if r["state"] == "open")
     n_final = sum(1 for r in rows if r["state"] == "final")
     n_pending = sum(1 for r in rows if r["state"] == "closed-pending")
-    n_letters = sum(len(r["letters"]) for r in rows)
-    bits = [f"{n} rulemakings", f"{n_comm} with a program letter ({n_letters} comments filed)", f"{n_open} open for comment",
+    # An open letter is published, never filed, so it is not one of the "comments filed".
+    n_letters = sum(1 for r in rows for l in r["letters"] if l.get("series") != "open")
+    n_open_letters = sum(1 for r in rows for l in r["letters"] if l.get("series") == "open")
+    filed = f"{n_letters} comments filed" + (
+        f", {word(n_open_letters)} open {'letter' if n_open_letters == 1 else 'letters'}" if n_open_letters else "")
+    bits = [f"{n} rulemakings", f"{n_comm} with a program letter ({filed})", f"{n_open} open for comment",
             f"{n_pending} awaiting final action", f"{n_final} with a final action"]
     out = [f'<p class="letters-meta-strip">{" &middot; ".join(esc(b) for b in bits)}</p>',
-           f'<p class="letters-outcomes-lede">One row per rulemaking, in order of Federal Register publication. The last column links each comment the program filed, with its filing date and, once the agency has posted it, the posted copy; the other rows are listed so the implementation picture is complete. Rulemaking status as of {esc(fmt_date(m.verified_on))}; program letters are added as they are filed.</p>',
+           f'<p class="letters-outcomes-lede">One row per rulemaking, in order of Federal Register publication. The last column links each comment the program filed, with its filing date and, once the agency has posted it, the posted copy, and any open letter the program published on a final rule, with its date; the other rows are listed so the implementation picture is complete. Rulemaking status as of {esc(fmt_date(m.verified_on))}; program letters are added as they are filed.</p>',
            '<div class="letters-timeline-table" role="region" aria-label="GENIUS Act rulemakings">',
            '  <table class="letters-timeline letters-outcomes letters-stackable tracker-table">',
            "    <thead>",
@@ -1256,6 +1285,7 @@ def gen_tracker_json(m):
                      "status_label": r["status_label"], "note": r.get("note"), "sources": r.get("sources", []),
                      "final_action": r.get("final_action"),
                      "program_letters": [{"number": l["number"], "slug": l["slug"], "filed": l["filed"],
+                                          "series": l["series"],   # "open": an open letter, dated, never filed
                                           "url": f"{SITE}/letters/{l['slug']}/",
                                           "posted_comment_url": l["docket"].get("comment_url")} for l in r["letters"]]})
     data = {"_generated": "render_letters.py from scripts/letters_registry.json; do not edit",
@@ -1368,6 +1398,25 @@ def selftest():
         ("a chip date that differs from the registry is rewritten", chip(chip_page.replace("April 10", "April 11")), 0),
         ("a page with no date chip fires", chip("<div>no chip</div>"), 2),
     ]
+
+    # an open letter is dated, not filed: its chip, its label and its phrase say so, and it is never numbered
+    def open_letter_probs():
+        probs = []
+        out = sync_filed_chip(chip_page.replace(">April", ">Filed April"), {"filed": "2026-04-10", "series": "open"}, "x", probs)
+        if '<span class="badge">Dated April 10, 2026</span>' not in out:
+            probs.append("an open letter's chip does not read Dated <date>")
+        opn = {"series": "open", "number": None, "rec_count": 0}
+        if Model.number_label(None, opn) != "Open letter":
+            probs.append(f"label {Model.number_label(None, opn)!r}")
+        if Model.rec_phrase(None, opn) != "open letter":
+            probs.append(f"phrase {Model.rec_phrase(None, opn)!r}")
+        if Model.number_label(None, {"series": "international", "number": None}) != "International response":
+            probs.append("the international label moved")
+        if date_verb({"series": "federal"}) != "Filed":
+            probs.append("a federal letter no longer reads Filed")
+        return probs
+
+    cases += [("an open letter reads Dated, Open letter and open letter, never Filed or a number", open_letter_probs(), 0)]
     cases += [
         ("an identifier in visible text fires", visible_proxies("<td>RIN 3064-AG19; 91 Fed. Reg. 18534</td>"), 2),
         ("an identifier in a title or data attribute does not fire",
