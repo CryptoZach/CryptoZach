@@ -12190,7 +12190,7 @@
     { cat: 'Explorer', title: 'Interactive MVEP 14-Product Scorecard & Self-Assessment Tool', url: '/frameworks/#mvep-scorecard', kw: 'mvep interactive scorecard calculator 14 products' },
     { cat: 'Explorer', title: 'Interactive 19-Gateway CLII Sensitivity & Weighting Explorer', url: '/frameworks/#clii-explorer', kw: 'clii 19 gateways circle coinbase tether binance curve 3pool' },
     { cat: 'Explorer', title: 'Interactive Tokenized Dollar Regime Classifier (TDRC): which layer dominates, the app or the issuer', url: '/frameworks/#tdrc-simulator', kw: 'tdrc controlscore issuerscore app layer issuer reserve interest' },
-    { cat: 'Explorer', title: 'Interactive Fleet Commits Chart (96 3-Day Bins, 134,000+ Commits)', url: '/agent-infrastructure/#ai-commit-chart', kw: 'commit chart 92 bins 5371 peak' },
+    { cat: 'Explorer', title: 'Interactive Fleet Commits Chart (96 3-Day Bins, 134,000+ Commits)', url: '/agent-infrastructure/#ai-commit-chart', kw: 'commit chart 96 bins 6286 peak' },
 
     { cat: 'Resume', title: 'Resume Profile: Policy & Market Infrastructure', url: '/resume/policy/', kw: 'policy resume central bank fed occ fdic sec cftc' },
     { cat: 'Resume', title: 'Resume Profile: Asset Management & Tokenization', url: '/resume/asset-management/', kw: 'asset management resume borderless $500m 250 investments layerzero' },
