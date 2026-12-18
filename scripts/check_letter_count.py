@@ -13,8 +13,10 @@ compiled all-letters.pdf packet.
 Sources of truth
 ----------------
 1. N = the number of PUBLISHED federal letter pages: `letters/<slug>/index.html`
-   directories, excluding `NON_LETTER_SLUGS` (`recommendations`) and
-   `INTERNATIONAL_SLUGS` (`fsb-ai-sound-practices`), and excluding any unfiled
+   directories, excluding `NON_LETTER_SLUGS` (`recommendations`),
+   `INTERNATIONAL_SLUGS` (`fsb-ai-sound-practices`) and `OPEN_LETTER_SLUGS`
+   (`genius-final-rules-reaction`: an open letter, published on the site and
+   never filed in a docket, registry series "open"), and excluding any unfiled
    draft (`"creativeWorkStatus": "Draft"`).
 2. `scripts/letters_registry.json`: must contain exactly N federal letter entries
    with matching slugs, from which we derive:
@@ -55,6 +57,10 @@ import sys
 import zipfile
 
 INTERNATIONAL_SLUGS = {"fsb-ai-sound-practices", "canada-finance-stablecoin-regulations", "esma-ccp-collateral-tokenisation"}
+# Open letters are published on the site and sent to the agency as a courtesy copy; none is filed in a docket, so
+# none is a federal comment letter and none moves N. Each is a registry letter of series "open" (render_letters.py
+# date_verb), and the registry-versus-pages comparison below still catches a page that is in neither list.
+OPEN_LETTER_SLUGS = {"genius-final-rules-reaction"}
 NON_LETTER_SLUGS = {"recommendations"}
 DRAFT_STATUS_MARKER = '"creativeWorkStatus": "Draft"'
 
@@ -280,6 +286,8 @@ def derive_n(root):
         if slug in NON_LETTER_SLUGS:
             continue
         if slug in INTERNATIONAL_SLUGS:
+            continue
+        if slug in OPEN_LETTER_SLUGS:
             continue
         if _is_unfiled_draft(os.path.join(d, "index.html")):
             continue
