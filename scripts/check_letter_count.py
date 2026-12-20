@@ -56,7 +56,7 @@ import subprocess
 import sys
 import zipfile
 
-INTERNATIONAL_SLUGS = {"fsb-ai-sound-practices", "canada-finance-stablecoin-regulations", "esma-ccp-collateral-tokenisation"}
+INTERNATIONAL_SLUGS = {"fsb-ai-sound-practices", "canada-finance-stablecoin-regulations", "esma-ccp-collateral-tokenisation", "boe-ccp-tokenised-collateral"}
 # Open letters are published on the site and sent to the agency as a courtesy copy; none is filed in a docket, so
 # none is a federal comment letter and none moves N. Each is a registry letter of series "open" (render_letters.py
 # date_verb), and the registry-versus-pages comparison below still catches a page that is in neither list.

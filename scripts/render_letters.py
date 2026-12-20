@@ -120,7 +120,7 @@ START_TMPL = ("<!-- letters:{name} START (generated from scripts/letters_registr
               " edit the registry, then: python3 scripts/render_letters.py --write) -->")
 END_TMPL = "<!-- letters:{name} END -->"
 
-AGENCY_ORDER = ["OCC", "FDIC", "FinCEN", "Treasury", "IRS", "NCUA", "Federal Reserve", "SEC", "CFTC", "CFPB", "Joint", "FSB", "ESMA", "Finance Canada"]
+AGENCY_ORDER = ["OCC", "FDIC", "FinCEN", "Treasury", "IRS", "NCUA", "Federal Reserve", "SEC", "CFTC", "CFPB", "Joint", "FSB", "ESMA", "Finance Canada", "Bank of England"]
 
 
 def check_agencies_listed(letters, order):
