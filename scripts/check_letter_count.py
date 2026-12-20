@@ -41,6 +41,16 @@ What it checks
    and outline bookmark count match N.
 5. `sitemap.xml` includes `<loc>` entries for all N federal letter pages.
 
+JSON-LD
+-------
+Every HTML line is read as raw text, so JSON-LD blocks (`<script type="application/ld+json">`) have always been
+scanned like prose. The 2026-08-27 miss on the advisory page ("ten letters filed" in its JSON-LD while N was
+eighteen) was a phrasing this check did not know until 2026-10-06, not a skipped block. What raw text cannot read is
+a JSON escape: a count written `55\\u00a0federal comment letters` inside a JSON-LD string. So, since 2026-12-20, the
+part of each line inside an `application/ld+json` block is read with its JSON escapes decoded, which is how the
+page's structured data states it. A mismatch found on such a line carries `"jsonld_decoded": true`. The count writer
+(render_letter_count.py) rewrites raw text, so a count behind an escape is fixed by hand.
+
 Usage
 -----
     python3 scripts/check_letter_count.py            # report; exit 1 on any mismatch
@@ -49,6 +59,7 @@ Usage
     python3 scripts/check_letter_count.py --map       # print complete atomic surface map
 """
 import argparse
+import bisect
 import json
 import os
 import re
@@ -385,6 +396,63 @@ def logical_text(lines):
     return joined, lineno_at
 
 
+# JSON-LD blocks are read with their JSON escapes decoded (2026-12-20; module docstring, JSON-LD). The type attribute
+# is taken quoted or bare, in any letter case.
+JSONLD_BLOCK_RE = re.compile(
+    r"<script\b[^>]*\btype\s*=\s*[\"']?application/ld\+json[\"']?[^>]*>(.*?)</script\s*>", re.I | re.S)
+JSON_ESCAPE_RE = re.compile(r'\\(?:u([0-9a-fA-F]{4})|(["\\/bfnrt]))')
+_JSON_SIMPLE_ESCAPES = {'"': '"', "\\": "\\", "/": "/", "b": " ", "f": " ", "n": " ", "r": " ", "t": " "}
+
+
+def decode_json_escapes(s):
+    """The text a JSON string's escapes stand for. A backslash-u escape becomes its character (a control character
+    becomes a space and a lone surrogate U+FFFD), an escaped quote, backslash or slash becomes itself, and the control
+    escapes b, f, n, r and t become a space, which the count patterns' whitespace reads as it reads a real one. The
+    scan runs left to right, so an escaped backslash followed by u0041 stays the six characters it stands for."""
+    def repl(m):
+        if m.group(1):
+            cp = int(m.group(1), 16)
+            if cp < 0x20:
+                return " "
+            return "\ufffd" if 0xD800 <= cp <= 0xDFFF else chr(cp)
+        return _JSON_SIMPLE_ESCAPES[m.group(2)]
+    return JSON_ESCAPE_RE.sub(repl, s)
+
+
+def jsonld_decoded_lines(lines):
+    """{line number: the line with JSON escapes decoded inside each application/ld+json block}, for every line whose
+    decoded text differs from its raw text. Only the part of a line inside a block is decoded, and a line carrying
+    two blocks has each decoded on its own span. A page with no escape in its JSON-LD gets {}, so the scan reads
+    exactly the raw lines it read before."""
+    starts, pos = [], 0
+    for ln in lines:
+        starts.append(pos)
+        pos += len(ln)
+    spans = {}
+    for m in JSONLD_BLOCK_RE.finditer("".join(lines)):
+        b0, b1 = m.start(1), m.end(1)
+        i = max(0, bisect.bisect_right(starts, b0) - 1)
+        while i < len(lines) and starts[i] < b1:
+            c0 = max(b0, starts[i]) - starts[i]
+            c1 = min(b1, starts[i] + len(lines[i])) - starts[i]
+            if c1 > c0:
+                spans.setdefault(i + 1, []).append((c0, c1))
+            i += 1
+    out = {}
+    for lineno, segs in spans.items():
+        raw = lines[lineno - 1]
+        parts, cur = [], 0
+        for c0, c1 in sorted(segs):
+            parts.append(raw[cur:c0])
+            parts.append(decode_json_escapes(raw[c0:c1]))
+            cur = c1
+        parts.append(raw[cur:])
+        decoded = "".join(parts)
+        if decoded != raw:
+            out[lineno] = decoded
+    return out
+
+
 def token_to_int(tok):
     tok = tok.strip().lower()
     if tok.isdigit():
@@ -443,9 +511,14 @@ def scan_detailed(root, stats):
             units = [(lineno_at, joined)]
 
         indiv_letter = is_individual_letter_page(rel)
+        decoded_jsonld = jsonld_decoded_lines(lines) if rel.endswith(".html") else {}
 
         for lineno, line in units:
             resolved_line = lineno(0) if callable(lineno) else lineno
+            via_jsonld = not callable(lineno) and lineno in decoded_jsonld
+            if via_jsonld:
+                line = decoded_jsonld[lineno]
+            first_mismatch, first_hit = len(mismatches), len(surface_hits)
 
             # A. Total federal-letter count patterns
             seen_spans = set()
@@ -633,6 +706,10 @@ def scan_detailed(root, stats):
                                 "expected": supplements,
                                 "text": m.group(0).strip(),
                             })
+
+            if via_jsonld:
+                for entry in mismatches[first_mismatch:] + surface_hits[first_hit:]:
+                    entry["jsonld_decoded"] = True
 
     # 2. Resume DOCX and PDF checks (`resumes/Zukowski_Resume_*.docx` and `.pdf`)
     resumes_dir = os.path.join(root, "resumes")
@@ -867,8 +944,10 @@ def main():
               f"('{expected_word}', D={stats['dockets']}, A={stats['agencies']}, R={stats['recommendations']}).")
         print(f"{len(mismatches)} stale mention(s) (of {checked} checked):")
         for mm in mismatches:
+            note = ("   [read in JSON-LD with its JSON escapes decoded: if render_letter_count.py --write leaves it, "
+                    "the count sits behind an escape, so fix it by hand]" if mm.get("jsonld_decoded") else "")
             print(f"  {mm['file']}:{mm['line']} [{mm.get('kind', 'count')}] "
-                  f"found {mm['found']}, expected {mm['expected']}   ->  \"{mm['text']}\"")
+                  f"found {mm['found']}, expected {mm['expected']}   ->  \"{mm['text']}\"{note}")
         print("\nRun `python3 scripts/render_letter_count.py --write` to sync automatically, "
               "or add a documented exception (ALLOWLIST or 'count-guard-ignore').")
         return 1
