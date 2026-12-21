@@ -1152,7 +1152,11 @@ def tracker_rows(m):
 
 def tracker_letter_cell(m, l):
     """One filed letter in the tracker: its page by name, its filing date and, once the agency has posted it, the posted copy."""
-    link = f'<a href="/letters/{attr(l["slug"])}/">{esc(m.number_label(l))}: {esc(l["short_title"])}</a>'
+    label, title = m.number_label(l), l["short_title"]
+    # A title that already opens with its label ("Open letter on the OCC ...") is shown alone:
+    # the label and a colon in front of it read "Open letter: Open letter on ...".
+    name = esc(title) if title.lower().startswith(label.lower()) else f"{esc(label)}: {esc(title)}"
+    link = f'<a href="/letters/{attr(l["slug"])}/">{name}</a>'
     filed = f'{date_verb(l).lower()} {esc(fmt_date(l["filed"]))}'
     channel = l["docket"].get("channel") or ""
     if l.get("series") == "open":

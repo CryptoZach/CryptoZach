@@ -535,11 +535,31 @@
       .tracker-page .tracker-related span{font-size:.9rem;color:var(--muted)}
       @media (min-width: 721px){
         body.letters-landing .tracker-table{table-layout:fixed}
-        body.letters-landing .tracker-table th:nth-child(1){width:40%}
-        body.letters-landing .tracker-table th:nth-child(2){width:14%}
-        body.letters-landing .tracker-table th:nth-child(3){width:16%}
-        body.letters-landing .tracker-table th:nth-child(4){width:16%}
-        body.letters-landing .tracker-table th:nth-child(5){width:14%}
+        /* Program letter gets the room: at 14% a three-letter cell set the row's height and broke
+           "Supplemental" mid-word on a tablet, while the rulemaking column ran half empty. */
+        body.letters-landing .tracker-table th:nth-child(1){width:33%}
+        body.letters-landing .tracker-table th:nth-child(2){width:13%}
+        body.letters-landing .tracker-table th:nth-child(3){width:15%}
+        body.letters-landing .tracker-table th:nth-child(4){width:17%}
+        body.letters-landing .tracker-table th:nth-child(5){width:22%}
+      }
+      @media (max-width: 720px){
+        /* Phones: the stacked first cell has no padding, so the bar drawn inside it sat on the agency
+           name. Every row gets a gutter, and the bar marks the whole entry: the row and its note. The
+           row's half reaches 1px into its note, so the halves never meet at a fractional pixel and
+           leave a faint seam. */
+        .tracker-page .tracker-row--commented td:first-child{box-shadow:none}
+        body.letters-landing .tracker-page .tracker-table.letters-stackable tbody tr{position:relative;padding-left:.9rem;border-bottom:0}
+        body.letters-landing .tracker-page .tracker-table.letters-stackable tbody tr.tracker-row--commented::before,
+        body.letters-landing .tracker-page .tracker-table.letters-stackable tbody tr.tracker-row--commented + tr.letters-outcome-note::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+        body.letters-landing .tracker-page .tracker-table.letters-stackable tbody tr.tracker-row--commented:has(+ tr.letters-outcome-note)::before{bottom:-1px}
+        /* The two dates share a labeled line; the status and the letters each take a line of their own. */
+        body.letters-landing .tracker-page .tracker-table td[data-label="Rulemaking"],
+        body.letters-landing .tracker-page .tracker-table td[data-label="Status"],
+        body.letters-landing .tracker-page .tracker-table td[data-label="Program letter"]{flex-basis:100%}
+        body.letters-landing .tracker-page .tracker-table td[data-label="Published"]::before,
+        body.letters-landing .tracker-page .tracker-table td[data-label="Comments"]::before,
+        body.letters-landing .tracker-page .tracker-table td[data-label="Program letter"]:has(> .tracker-none)::before{content:attr(data-label) ": "}
       }
     </style>
     <section class="reveal tracker-page">
@@ -615,7 +635,7 @@
               <td data-label="Published">March 2, 2026</td>
               <td data-label="Comments">closed May 1, 2026</td>
               <td data-label="Status"><span class="status-chip status-chip--final">Final rule published October 23, 2026</span><br><span class="letters-outcome-id"><a href="https://www.federalregister.gov/documents/2026/10/23/2026-21706/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the" target="_blank" rel="noopener noreferrer" title="91 FR 67000; FR Doc 2026-21706">Final rule text</a> (October 23, 2026)</span></td>
-              <td data-label="Program letter"><span class="tracker-letter"><a href="/letters/occ-mvep-v4/">No. 1: OCC stablecoin issuer rule (MVEP anchor)</a><br><span class="letters-outcome-id">filed April 10, 2026<br><a href="https://www.regulations.gov/comment/OCC-2025-0372-0057" target="_blank" rel="noopener noreferrer">posted comment</a></span></span><span class="tracker-letter"><a href="/letters/occ-supplemental/">No. 2: OCC Supplemental (control-layer)</a><br><span class="letters-outcome-id">filed April 13, 2026<br><a href="https://www.regulations.gov/comment/OCC-2025-0372-0069" target="_blank" rel="noopener noreferrer">posted comment</a></span></span><span class="tracker-letter"><a href="/letters/genius-final-rules-reaction/">Open letter: Open letter on the OCC GENIUS Act final rule</a><br><span class="letters-outcome-id">dated December 17, 2026</span></span></td>
+              <td data-label="Program letter"><span class="tracker-letter"><a href="/letters/occ-mvep-v4/">No. 1: OCC stablecoin issuer rule (MVEP anchor)</a><br><span class="letters-outcome-id">filed April 10, 2026<br><a href="https://www.regulations.gov/comment/OCC-2025-0372-0057" target="_blank" rel="noopener noreferrer">posted comment</a></span></span><span class="tracker-letter"><a href="/letters/occ-supplemental/">No. 2: OCC Supplemental (control-layer)</a><br><span class="letters-outcome-id">filed April 13, 2026<br><a href="https://www.regulations.gov/comment/OCC-2025-0372-0069" target="_blank" rel="noopener noreferrer">posted comment</a></span></span><span class="tracker-letter"><a href="/letters/genius-final-rules-reaction/">Open letter on the OCC GENIUS Act final rule</a><br><span class="letters-outcome-id">dated December 17, 2026</span></span></td>
             </tr>
             <tr class="letters-outcome-note"><td colspan="5">The OCC published its final rule on October 23, 2026. It takes effect January 18, 2027. <a href="https://www.federalregister.gov/documents/2026/10/23/2026-21706/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the" target="_blank" rel="noopener noreferrer" title="91 FR 67000; FR Doc 2026-21706">Federal Register notice of the final rule (October 23, 2026)</a></td></tr>
             <tr class="tracker-row--commented" data-identifiers="RIN 1505-AC90 | Docket TREAS-DO-2026-0232 | 91 Fed. Reg. 16844 | 91 FR 16844 | FR Doc 2026-06489 | 12 CFR parts 1520 and 1521 | section 4(c) | 12 CFR part 1521 | TREAS-DO-2026-0232 | TREAS-DO-2026-0232-0007">

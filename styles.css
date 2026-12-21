@@ -17728,6 +17728,14 @@ body.letters-landing .letters-timeline tbody tr:hover{
 :root:not([data-theme="dark"]) body.letters-landing .letters-timeline tbody tr:hover{
   background-color: color-mix(in srgb, var(--line) 30%, transparent);
 }
+/* Touch screens: a tap leaves :hover on the row until the next tap, which tinted one entry as if
+   it were selected. The tint is a pointer affordance, so it stays off where there is no pointer. */
+@media (hover: none){
+  body.letters-landing .letters-timeline tbody tr:hover,
+  :root:not([data-theme="dark"]) body.letters-landing .letters-timeline tbody tr:hover{
+    background-color: transparent;
+  }
+}
 
 /* Light-theme polish: swap rgba(255,255,255,*) dividers for
    neutral line color so dividers remain visible against a light bg */
@@ -22089,14 +22097,23 @@ body.letters-landing .letters-timeline tr.letters-outcome-note td{font-size:var(
    recommendation index have different first and fourth columns. */
 body.letters-landing .letters-outcomes td:nth-child(1),
 body.letters-landing .rec-index td:nth-child(4){font-family:inherit;font-size:inherit;white-space:normal}
-body.letters-landing .letters-outcomes td:nth-child(4){white-space:normal}
+body.letters-landing .letters-outcomes td:nth-child(4){white-space:normal;font-family:inherit;font-size:inherit}
 body.letters-landing .rec-index td:nth-child(1){white-space:nowrap}
+/* The open letter's Filed cell follows its date with a note, "open letter, dated". The note took
+   the column's monospace and, on wider screens, its nowrap, so it ran over the Letter column.
+   Only the date keeps the monospace now. */
+body.letters-landing .letters-list td:nth-child(1){font-family:inherit}
+body.letters-landing .letters-list td:nth-child(1) time{font-family:var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace)}
 body.letters-landing .letters-list td:nth-child(2),
 body.letters-landing .letters-outcomes td:nth-child(2),
 body.letters-landing .rec-index td:nth-child(3){min-width:14rem}
 @media (max-width: 720px){
-  /* Phone layout for the three stackable tables: one compact block per row. */
-  body.letters-landing .letters-timeline.letters-stackable tbody tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .45rem}
+  /* Phone layout for the three stackable tables: one compact block per row. Items are set apart
+     by the gap, not by a separator glyph: a trailing dot dangled at the end of every line whose
+     next item wrapped, which on a phone was most of them. */
+  body.letters-landing .letters-timeline.letters-stackable tbody tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .9rem}
+  body.letters-landing .letters-timeline.letters-stackable .status-chip,
+  body.letters-landing .letters-timeline.letters-stackable .rec-status{white-space:normal;max-width:100%}
   body.letters-landing .letters-timeline.letters-stackable td{display:inline;padding:0;border:0;min-width:0}
   body.letters-landing .letters-timeline.letters-stackable td::before{content:none}
   body.letters-landing .letters-list td[data-label="Letter"],
@@ -22109,14 +22126,6 @@ body.letters-landing .rec-index td:nth-child(3){min-width:14rem}
   body.letters-landing .letters-list td[data-label="PDF"]{order:4}
   body.letters-landing .letters-list td[data-label="Proceeding"],
   body.letters-landing .letters-list td[data-label="Recs"]{display:none}
-  body.letters-landing .letters-list td[data-label="Filed"]::after,
-  body.letters-landing .letters-list td[data-label="Agency"]::after,
-  body.letters-landing .letters-list td[data-label="Status"]::after,
-  body.letters-landing .letters-outcomes td[data-label="Letters"]::after,
-  body.letters-landing .letters-outcomes td[data-label="Comments closed"]::after,
-  body.letters-landing .letters-outcomes td[data-label="Status"]::after,
-  body.letters-landing .rec-index td[data-label="No."]::after,
-  body.letters-landing .rec-index td[data-label="Topics"]::after{content:"\00b7";color:var(--muted);margin-left:.45rem}
   body.letters-landing .letters-outcomes td[data-label="Letters"]::before,
   body.letters-landing .letters-outcomes td[data-label="Comments closed"]::before,
   body.letters-landing .letters-outcomes td[data-label="Recommendations"]::before,
@@ -22159,6 +22168,7 @@ body.letters-landing .rec-index td:nth-child(3){min-width:0}
   body.letters-landing .letters-timeline.letters-stackable .status-chip,
   body.letters-landing .letters-timeline.letters-stackable .rec-status{white-space:normal;line-height:1.35}
   body.letters-landing .letters-list td:nth-child(1){white-space:nowrap;overflow-wrap:normal}
+  body.letters-landing .letters-list td:nth-child(1) .letters-outcome-id{display:block;white-space:normal}
   /* letters list: Filed, Letter, Agency, Proceeding, Recs, Status, PDF */
   body.letters-landing .letters-list th:nth-child(1){width:12%}
   body.letters-landing .letters-list th:nth-child(2){width:29%}
@@ -22445,6 +22455,9 @@ html:has(#mvep-sc:focus-within){scroll-padding-top:calc(var(--header-h) + env(sa
    elements that put white on the accent get dark text in the dark theme, where the accent is
    light (#5b9cf5: white on it is 2.8:1, #0a0c10 on it is 7:1). */
 .letters-outcome-note a,.letters-watch a,.tracker-statute a{text-decoration:underline;text-underline-offset:.12em}
+/* A note's sources follow its prose separated by one space each (render_letters.py), so two
+   underlined titles read as one. A muted dot sets them apart; term links in the prose are skipped. */
+.letters-outcome-note a:not(.term) + a:not(.term)::before{content:"\00b7";display:inline-block;margin:0 .45rem 0 .15rem;color:var(--muted);text-decoration:none}
 :root[data-theme="dark"] .letters-follow .letters-follow__button,:root[data-theme="dark"] .letters-follow__button{color:#0a0c10}
 :root[data-theme="dark"] .mvep-sc__n{color:#0a0c10}
 .work-with__steps .cta-link{text-decoration:underline;text-underline-offset:.12em}
