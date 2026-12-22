@@ -10034,7 +10034,7 @@
 
       if(curAdv === 'classes'){
         sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">Six most frequent warnings</span><span class="b4-stat__val">21,698 of 24,166 (90%)</span><span class="b4-stat__sub">73-day study; fleet-wide total now 132,661 across 50 classes</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Six most frequent warnings</span><span class="b4-stat__val">21,698 of 24,166 (90%)</span><span class="b4-stat__sub">73-day study; fleet-wide total now 140,043 across 51 classes</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Repeat rate of the most frequent warning</span><span class="b4-stat__val">84% of workspaces</span><span class="b4-stat__sub">A failed command treated as success (13,975 firings across 2,260 workspaces)</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Warning alone not enough</span><span class="b4-stat__val">3 of 6 (&gt;60% repeat)</span><span class="b4-stat__sub">Failed command treated as success (84%), running script edited (69%), broad delete (64%)</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Classes consistent with teaching</span><span class="b4-stat__val">2 of 6 (~30% repeat)</span><span class="b4-stat__sub">History used as proof of deployment (32%), delete safeguard tested unsafely (29%)</span></div>';
@@ -10086,28 +10086,29 @@
 
       if(curGate === 'refusals'){
         sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">Fleet-wide hard-gate hold rate</span><span class="b4-stat__val">99.72%</span><span class="b4-stat__sub">28,325 stopped of 28,404 attempts through 2026-12-16; 79 documented overrides; rows written by automated tests excluded</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Kinds of hard gate</span><span class="b4-stat__val">23 on all three machines</span><span class="b4-stat__sub">Every action type with an armed hard gate, through 2026-12-16</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Largest hard gate</span><span class="b4-stat__val">11,031 blocked (&lt;1% override)</span><span class="b4-stat__sub">Blocking version of the failed-command warning (10 overrides; 99.9% hold rate)</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Largest gate never overridden</span><span class="b4-stat__val">1,625 blocked / 0 overrides</span><span class="b4-stat__sub">Claiming an absence without naming the search (100% hold rate since 2026-08-30)</span></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">Fleet-wide hard-gate hold rate</span><span class="b4-stat__val">99.73%</span><span class="b4-stat__sub">30,056 stopped of 30,136 attempts through 2026-12-20; 80 documented overrides; rows written by automated tests excluded</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Kinds of hard gate</span><span class="b4-stat__val">23 on all three machines</span><span class="b4-stat__sub">Every action type with an armed hard gate, through 2026-12-20</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Largest hard gate</span><span class="b4-stat__val">15,226 blocked (&lt;1% override)</span><span class="b4-stat__sub">Blocking version of the failed-command warning (10 overrides; 99.9% hold rate)</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Largest gate never overridden</span><span class="b4-stat__val">2,319 blocked / 0 overrides</span><span class="b4-stat__sub">Claiming an absence without naming the search (100% hold rate since 2026-08-30)</span></div>';
 
         var gRows = [
-          { name: 'Claiming something is absent without naming the search (first seen 2026-08-30)', hold: 100.0, badge: '100.0% hold · 1,625 blocked, 0 overrides (0% override)', note: 'Stops an absence claim that never names where it searched' },
-          { name: 'Putting a time limit on landing a commit (first seen 2026-09-25)', hold: 100.0, badge: '100.0% hold · 859 blocked, 0 overrides (0% override)', note: 'Stops a time limit that could cut off a commit landing partway' },
-          { name: 'Printing “nothing found” whatever a command returned (first seen 2026-09-28)', hold: 100.0, badge: '100.0% hold · 389 blocked, 0 overrides (0% override)', note: 'Stops a “nothing found” label printed whether or not the command found anything' },
-          { name: 'Putting a time limit on rewriting the working files (first seen 2026-10-12)', hold: 100.0, badge: '100.0% hold · 351 blocked, 0 overrides (0% override)', note: 'Stops a time limit that could cut off a checkout or rebase midway' },
-          { name: 'Writing a broken shared settings file (first seen 2026-07-26)', hold: 100.0, badge: '100.0% hold · 99 blocked, 0 overrides (0% override)', note: 'Prevents one broken settings line from halting every session at once' },
-          { name: 'Sending a commit landing to the background (first seen 2026-10-30)', hold: 100.0, badge: '100.0% hold · 75 blocked, 0 overrides (0% override)', note: 'Stops a landing whose result could no longer reach the session that started it' },
-          { name: 'Force-deleting a branch (first seen 2026-07-22)', hold: 100.0, badge: '100.0% hold · 31 blocked, 0 overrides (0% override)', note: 'Blocks deleting unmerged work that has no second copy' },
-          { name: 'A wait loop that mistakes its own command for its target (first seen 2026-11-13)', hold: 100.0, badge: '100.0% hold · 22 blocked, 0 overrides (0% override)', note: 'Stops a wait loop whose condition matches its own command, so it would never end' },
-          { name: 'Changing a Mac background-service setting over a remote login (first seen 2026-11-21)', hold: 100.0, badge: '100.0% hold · 1 blocked, 0 overrides (0% override)', note: 'Stops a change that would reach the remote session instead of the background services' },
-          { name: 'Treating a failed command as a success when its output feeds another (first seen 2026-08-08)', hold: 99.9, badge: '99.9% hold · 11,031 blocked, 10 overrides (<1% override)', note: 'Stops the clear-cut cases at the moment the command runs' },
-          { name: 'Reading a protected source through a filter (first seen 2026-09-04)', hold: 99.9, badge: '99.9% hold · 3,397 blocked, 5 overrides (<1% override)', note: 'Stops a read whose refusal a filter would hide as an empty result' },
-          { name: 'A shell shorthand that silently shortens a file path (first seen 2026-08-18)', hold: 99.8, badge: '99.8% hold · 2,598 blocked, 6 overrides (<1% override)', note: 'Stops right-looking output produced from a shortened path' },
-          { name: 'Rewriting critical shared settings (first seen 2026-08-05)', hold: 98.4, badge: '98.4% hold · 60 blocked, 1 override (2% override)', note: 'Protects the instructions every running agent shares' },
-          { name: 'Running a test by hand on the other machine (first seen 2026-11-06)', hold: 91.1, badge: '91.1% hold · 41 blocked, 4 overrides (9% override)', note: 'Stops a hand-built test run on another machine that has no containment' },
-          { name: 'Deleting set-aside work, a stash (first seen 2026-07-11)', hold: 89.1, badge: '89.1% hold · 106 blocked, 13 overrides (11% override)', note: 'Prevents deleting set-aside work another session may still need' },
-          { name: 'Running repository cleanup (first seen 2026-07-31)', hold: 84.6, badge: '84.6% hold · 44 blocked, 8 overrides (15% override)', note: 'Prevents deleting not-yet-linked saved work while other sessions are active' }
+          { name: 'Claiming something is absent without naming the search (first seen 2026-08-30)', hold: 100.0, badge: '100.0% hold · 2,319 blocked, 0 overrides (0% override)', note: 'Stops an absence claim that never names where it searched' },
+          { name: 'Putting a time limit on landing a commit (first seen 2026-09-25)', hold: 100.0, badge: '100.0% hold · 1,696 blocked, 0 overrides (0% override)', note: 'Stops a time limit that could cut off a commit landing partway' },
+          { name: 'Printing “nothing found” whatever a command returned (first seen 2026-09-28)', hold: 100.0, badge: '100.0% hold · 759 blocked, 0 overrides (0% override)', note: 'Stops a “nothing found” label printed whether or not the command found anything' },
+          { name: 'Putting a time limit on rewriting the working files (first seen 2026-10-12)', hold: 100.0, badge: '100.0% hold · 410 blocked, 0 overrides (0% override)', note: 'Stops a time limit that could cut off a checkout or rebase midway' },
+          { name: 'Sending a commit landing to the background (first seen 2026-10-30)', hold: 100.0, badge: '100.0% hold · 295 blocked, 0 overrides (0% override)', note: 'Stops a landing whose result could no longer reach the session that started it' },
+          { name: 'Writing a broken shared settings file (first seen 2026-07-26)', hold: 100.0, badge: '100.0% hold · 145 blocked, 0 overrides (0% override)', note: 'Prevents one broken settings line from halting every session at once' },
+          { name: 'A wait loop that mistakes its own command for its target (first seen 2026-11-13)', hold: 100.0, badge: '100.0% hold · 119 blocked, 0 overrides (0% override)', note: 'Stops a wait loop whose condition matches its own command, so it would never end' },
+          { name: 'Force-deleting a branch (first seen 2026-07-22)', hold: 100.0, badge: '100.0% hold · 34 blocked, 0 overrides (0% override)', note: 'Blocks deleting unmerged work that has no second copy' },
+          { name: 'Changing a Mac background-service setting over a remote login (first seen 2026-11-21)', hold: 100.0, badge: '100.0% hold · 4 blocked, 0 overrides (0% override)', note: 'Stops a change that would reach the remote session instead of the background services' },
+          { name: 'Treating a failed command as a success when its output feeds another (first seen 2026-08-08)', hold: 99.9, badge: '99.9% hold · 15,226 blocked, 10 overrides (<1% override)', note: 'Stops the clear-cut cases at the moment the command runs' },
+          { name: 'Reading a protected source through a filter (first seen 2026-09-04)', hold: 99.8, badge: '99.8% hold · 5,481 blocked, 6 overrides (<1% override)', note: 'Stops a read whose refusal a filter would hide as an empty result' },
+          { name: 'A shell shorthand that silently shortens a file path (first seen 2026-08-18)', hold: 99.7, badge: '99.7% hold · 2,598 blocked, 6 overrides (<1% override)', note: 'Stops right-looking output produced from a shortened path' },
+          { name: 'Rewriting critical shared settings (first seen 2026-08-05)', hold: 98.7, badge: '98.7% hold · 77 blocked, 1 override (1% override)', note: 'Protects the instructions every running agent shares' },
+          { name: 'Running a test by hand on another of the fleet’s machines (first seen 2026-11-06)', hold: 97.9, badge: '97.9% hold · 243 blocked, 5 overrides (2% override)', note: 'Stops a hand-built test run on another machine that has no containment' },
+          { name: 'Seven classes armed since 21 November 2026, together (first seen 2026-11-23 to 2026-12-15)', hold: 94.0, badge: '94.0% hold · 492 blocked, 31 overrides (6% override)', note: 'Seven classes shown together, between 1 and 458 blocks each' },
+          { name: 'Deleting set-aside work, a stash (first seen 2026-07-11)', hold: 89.1, badge: '89.1% hold · 107 blocked, 13 overrides (11% override)', note: 'Prevents deleting set-aside work another session may still need' },
+          { name: 'Running repository cleanup (first seen 2026-07-31)', hold: 86.4, badge: '86.4% hold · 51 blocked, 8 overrides (14% override)', note: 'Prevents deleting not-yet-linked saved work while other sessions are active' }
         ];
         barsEl.innerHTML = gRows.map(function(r){
           return '<div class="b4-bar-row">' +
@@ -10317,7 +10318,7 @@
           { step: '2. Trace', pct: 92, tool: 'x402 Settlement Fingerprint & Proxy-Leg Reconciliation', action: 'Trace EIP-3009 / SPL settlement through the facilitator set and strip 2-hop proxy double-counting (-36.6% on Base).' },
           { step: '3. Map', pct: 90, tool: 'Count vs Value Facilitator HHI & Buyer Cardinality', action: 'Measure facilitator HHI on both count and dollar layers and compute payments per distinct buyer (26.7 Base vs 144k Polygon).' },
           { step: '4. Compare', pct: 85, tool: 'CLII-AI (5 dimensions) & MVEP-AI (10 categories)', action: 'Audit session-attributed provenance, time-bounded task leases, and irreversible push-payment loss allocation.' },
-          { step: '5. Stress', pct: 88, tool: 'Advisory Saturation vs Armed Hard-Gate Outcome Test', action: 'Measure how often warnings recur in the same workspace (84% for the top warning) vs armed gate hold rate (99.72%, 28,325 of 28,404 stopped).' },
+          { step: '5. Stress', pct: 88, tool: 'Advisory Saturation vs Armed Hard-Gate Outcome Test', action: 'Measure how often warnings recur in the same workspace (84% for the top warning) vs armed gate hold rate (99.73%, 30,056 of 30,136 stopped).' },
           { step: '6. Decide', pct: 78, tool: 'Operator Perimeter & Actuator Arming Sign-Off', action: 'Replace high-repeat advisories with narrow hard gates, require known-false verifier checks, and gate outbound acts.' }
         ]
       }
@@ -10459,7 +10460,7 @@
         seam: 'Irreversible push-payment + unlicensed facilitator HHI (4,040 to 6,009)',
         bars: [
           { label: 'CLII-AI D1: Regulatory licensing & supervisory perimeter', pct: 25, val: 'Bottom tier, illustrative (unlicensed facilitator layer)', note: 'x402 facilitators broadcast EIP-3009 / SPL authorizations without money-transmitter or payment-institution licensing' },
-          { label: 'CLII-AI D3: Access gating, holds & actuator enforcement', pct: 68, val: 'Middle tier, illustrative (armed harness gates vs protocol irreversibility)', note: 'Fleet hard gates hold 99.72% (28,325/28,404), but once x402 settles on-chain no protocol chargeback exists' },
+          { label: 'CLII-AI D3: Access gating, holds & actuator enforcement', pct: 68, val: 'Middle tier, illustrative (armed harness gates vs protocol irreversibility)', note: 'Fleet hard gates hold 99.73% (30,056/30,136), but once x402 settles on-chain no protocol chargeback exists' },
           { label: 'MVEP-AI Cat 2 & 3: System of record & lease reconciliation', pct: 85, val: 'Pass on committed leases; Fail on unattributed sellers', note: 'Time-bounded git leases prevent orphan tasks; top 25 Base x402 sellers remain pseudonymous' },
           { label: 'MVEP-AI Cat 6 & CSA: Execution finality & subsidy distortion', pct: 35, val: 'Fail (36.6% proxy overcount; 144k/buyer Polygon fleet)', note: 'Requires buyer-cardinality filtering and payment-level proxy-leg deduplication before trusting volume' }
         ]
@@ -10522,7 +10523,7 @@
       { dim: 'legal', cat: 'Category 5: Insolvency Posture', tok: '20-regime bankruptcy priority & rehypothecation matrix', ai: 'Vendor-exit continuity, escrowed weights/prompts, and off-branch task-lease recovery on crash', pct: 85 },
       { dim: 'economic', cat: 'Category 6: Settlement Finality', tok: 'Value integrity, par convertibility & halt triggers', ai: 'Action & payment irreversibility bounds (x402 push-payment holds, pre-commit hard gates)', pct: 94 },
       { dim: 'operational', cat: 'Category 7: Reorg & Exception Handling', tok: 'Chain rollback detection, halt criteria & loss allocation', ai: 'Known-false verifier testing, three-valued state checks (present/absent/undetermined) & rollback', pct: 90 },
-      { dim: 'operational', cat: 'Category 8: Governance & Change Control', tok: 'Multisig thresholds, named signers & 48h/7d timelocks', ai: 'Model checkpoint pinning, live hook-byte verification, and logged override auditing (99.72% hold)', pct: 96 },
+      { dim: 'operational', cat: 'Category 8: Governance & Change Control', tok: 'Multisig thresholds, named signers & 48h/7d timelocks', ai: 'Model checkpoint pinning, live hook-byte verification, and logged override auditing (99.73% hold)', pct: 96 },
       { dim: 'legal operational economic', cat: 'Category 9: Disclosures', tok: '3CRD point-of-use reserve, claim & custody disclosure', ai: 'Explicit saturation/override telemetry and bounded-scan unmeasured-remainder disclosure', pct: 86 },
       { dim: 'operational', cat: 'Category 10: Collateral / Stress Operability', tok: '2am Saturday liquidation across 3 paths under stress', ai: 'Dependency operability: deprecation policy, version commitments, export procedures, and a viable exit path', pct: 92 },
       { dim: 'companion', cat: 'Companion: Recursive Settlement / Dependency Test', tok: 'Trace every redemption asset (BUIDL -> USDC)', ai: 'Trace every composed tool, facilitator (Meridian/CDP), and upstream model in the agent chain', pct: 95 }
@@ -11530,11 +11531,11 @@
           url: '/resume/ai-governance-infrastructure/',
           pdf: '/resumes/Zukowski_Resume_AI_Governance_Infrastructure.pdf?v=20261009',
           mandate: 'AI safety/governance teams, multi-agent runtime builders & enterprise AI risk leads',
-          proof: '145 USPTO patent applications (135 families) · 141,000+ fleet commits · 99.72% gate hold',
+          proof: '145 USPTO patent applications (135 families) · 147,000+ fleet commits · 99.73% gate hold',
           frameworks: 'CLII-AI, MVEP-AI, Lease Coordination & Outcome-Graded Safeguards',
           bars: [
-            { name: 'Multi-agent runtime coordination, staging isolation & lease recovery', pct: 98, val: '25 typical / 61 peak concurrent agents', note: 'Built production operating layer across 141,000+ commits, 192 pre-commit checks, and 33 canonical state files' },
-            { name: 'Outcome measurement of advisories vs armed hard gates', pct: 96, val: '132,661 advisory firings · 28,325 of 28,404 gate attempts refused', note: 'Measured an 84% workspace repeat rate on the top advisory warning vs a 99.72% hold rate on armed hard gates' },
+            { name: 'Multi-agent runtime coordination, staging isolation & lease recovery', pct: 98, val: '25 typical / 68 peak concurrent agents', note: 'Built production operating layer across 147,000+ commits, 288 pre-commit checks, and 33 canonical state files' },
+            { name: 'Outcome measurement of advisories vs armed hard gates', pct: 96, val: '140,043 advisory firings · 30,056 of 30,136 gate attempts refused', note: 'Measured an 84% workspace repeat rate on the top advisory warning vs a 99.73% hold rate on armed hard gates' },
             { name: 'Intellectual property & international AI supervisory policy', pct: 94, val: '145 USPTO filings · FSB AI consultation', note: '135 patent families covering provenance, verifiers, and fleet governance; Frontiers in Blockchain publication' }
           ]
         },
@@ -11862,7 +11863,7 @@
         sumEl.innerHTML =
           '<div class="b4-stat"><span class="b4-stat__label">USPTO applications</span><span class="b4-stat__val">' + total + ' provisional filings</span><span class="b4-stat__sub">Filed in 2026' + (fam ? ' across ' + fam + ' distinct patent families' : '') + '</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Largest problem area</span><span class="b4-stat__val">' + top.name + ' (' + top.count + ')</span><span class="b4-stat__sub">' + (PAT_SUBS[top.name] || PAT_NOTES[top.name] || '') + '</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Production validation</span><span class="b4-stat__val">141,000+ fleet commits</span><span class="b4-stat__sub">25 typical / 61 peak concurrent sessions; 99.72% gate hold</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Production validation</span><span class="b4-stat__val">147,000+ fleet commits</span><span class="b4-stat__sub">25 typical / 68 peak concurrent sessions; 99.73% gate hold</span></div>' +
           (chain ? '<div class="b4-stat"><span class="b4-stat__label">On-chain &amp; tokenized assets</span><span class="b4-stat__val">' + chain.count + ' filings (Area ' + chain.n + ')</span><span class="b4-stat__sub">Reputation recovery, control attribution &amp; tokenized-instrument records</span></div>' : '');
         barsEl.innerHTML = sorted.map(function(x){
           var val = x.count + ' ' + (x.count === 1 ? 'filing' : 'filings') + ' (' + (100 * x.count / total).toFixed(1) + '%)';
@@ -11921,7 +11922,7 @@
         { cat: 'feeds', pct: 92, name: 'GENIUS Act rulemaking tracker (/trackers/genius-act/genius-act.json)', badge: 'JSON · 18 rulemakings', note: 'Every implementing rulemaking under the GENIUS Act with regulation ID number, Federal Register citation, comment window, and status' },
         { cat: 'feeds', pct: 95, name: 'MVEP scorecard & composite rating (/data/mvep/*.csv)', badge: '2 CSVs · 154 cells + 14 ratings', note: 'Exhibit 1 (11 rows x 14 products) and Exhibit 3 non-compensatory composite ratings mirrored from mvep-replication' },
         { cat: 'feeds', pct: 90, name: 'Patent portfolio registry (/patents/patents.json)', badge: 'JSON · 145 filings · 135 families', note: 'All 145 USPTO provisional serial numbers and descriptions grouped across the 8 technical problem areas' },
-        { cat: 'feeds', pct: 94, name: 'Fleet commit series (/agent-infrastructure/commits-per-3-days.json)', badge: 'JSON · 97 3d bins + 291 1d bins', note: '137,486 commits in series (141,329 on ref) from March 2 through December 17, 2026 in America/New_York time' },
+        { cat: 'feeds', pct: 94, name: 'Fleet commit series (/agent-infrastructure/commits-per-3-days.json)', badge: 'JSON · 98 3d bins + 294 1d bins', note: '144,966 commits in series (147,947 on ref) from March 2 through December 20, 2026 in America/New_York time' },
         { cat: 'feeds', pct: 85, name: 'Compiled comment letters packet (/letters/all-letters.pdf)', badge: 'PDF · Bookmarked compilation', note: 'All 59 federal comment letters assembled in filing order with cover table of contents and PDF outline bookmarks' },
         { cat: 'feeds', pct: 82, name: 'Syndication feeds (/letters/feed.xml & /notes/feed.xml)', badge: 'Atom XML · 2 feeds', note: 'Subscribe to new regulatory filings and dated status/event notes' },
         { cat: 'tracka', pct: 100, name: 'Routing the Dollar replication (GitHub v43-post-conference + #a1-routing-explorer)', badge: 'SSRN 6267698 · $60.6T panel', note: '157-week 9-chain panel, 51-address Ethereum gateway registry, Johansen conditional randomization null, and SVB/BUSD scripts' },
@@ -12161,7 +12162,7 @@
     { cat: 'Hub', title: 'Federal Comment Letter Program (59 Letters, 52 Dockets, 296 Asks)', url: '/letters/', kw: 'letters occ fdic fincen ofac treasury sec cftc ncua fed fsb' },
     { cat: 'Hub', title: '296-Recommendation Index (Filterable Table & CSV Export)', url: '/letters/recommendations/', kw: 'recommendations asks table csv filter topic agency' },
     { cat: 'Tracker', title: 'GENIUS Act Rulemaking Tracker (14 Implementing Actions)', url: '/trackers/genius-act/', kw: 'genius act s 1582 pub l 119-27 january 18 2027 effective date tracker' },
-    { cat: 'Hub', title: 'Agent Infrastructure: Operating Layer for Concurrent AI Fleets', url: '/agent-infrastructure/', kw: 'ai agents fleet 141000 commits 28325 hard gates 132661 advisories worktrees leases' },
+    { cat: 'Hub', title: 'Agent Infrastructure: Operating Layer for Concurrent AI Fleets', url: '/agent-infrastructure/', kw: 'ai agents fleet 147000 commits 30056 hard gates 140043 advisories worktrees leases' },
     { cat: 'Hub', title: 'Patent-Pending Systems (145 USPTO Applications across 135 Families)', url: '/patents/', kw: 'patents uspto 145 applications 135 families 64/180,865 leases provenance' },
     { cat: 'Hub', title: 'Data & Code Catalog (JSON/CSV Feeds & Replication Repositories)', url: '/data/', kw: 'data code github replication json csv atom feeds' },
     { cat: 'Hub', title: 'Notes (Dated Rulemaking & Market-Structure Dispatches)', url: '/notes/', kw: 'notes october 2026 sec treasury genius act status' },
@@ -12190,7 +12191,7 @@
     { cat: 'Explorer', title: 'Interactive MVEP 14-Product Scorecard & Self-Assessment Tool', url: '/frameworks/#mvep-scorecard', kw: 'mvep interactive scorecard calculator 14 products' },
     { cat: 'Explorer', title: 'Interactive 19-Gateway CLII Sensitivity & Weighting Explorer', url: '/frameworks/#clii-explorer', kw: 'clii 19 gateways circle coinbase tether binance curve 3pool' },
     { cat: 'Explorer', title: 'Interactive Tokenized Dollar Regime Classifier (TDRC): which layer dominates, the app or the issuer', url: '/frameworks/#tdrc-simulator', kw: 'tdrc controlscore issuerscore app layer issuer reserve interest' },
-    { cat: 'Explorer', title: 'Interactive Fleet Commits Chart (97 3-Day Bins, 141,000+ Commits)', url: '/agent-infrastructure/#ai-commit-chart', kw: 'commit chart 96 bins 6286 peak' },
+    { cat: 'Explorer', title: 'Interactive Fleet Commits Chart (98 3-Day Bins, 147,000+ Commits)', url: '/agent-infrastructure/#ai-commit-chart', kw: 'commit chart 98 bins 7480 peak' },
 
     { cat: 'Resume', title: 'Resume Profile: Policy & Market Infrastructure', url: '/resume/policy/', kw: 'policy resume central bank fed occ fdic sec cftc' },
     { cat: 'Resume', title: 'Resume Profile: Asset Management & Tokenization', url: '/resume/asset-management/', kw: 'asset management resume borderless $500m 250 investments layerzero' },
@@ -12465,8 +12466,8 @@
           preread: '/agent-infrastructure/#ai-control-explorer',
           prereadLabel: 'Fleet Advisory vs Hard-Gate Explorer',
           deliverables: [
-            { name: '1. Advisory Saturation vs Armed Hard-Gate Outcome Audit', pct: 98, val: '99.72% hold benchmark', note: 'Measures how often warnings recur in the same workspace (84% for the top warning) and replaces high-repeat advisories with narrow hard gates' },
-            { name: '2. Per-Session Worktree Isolation & Time-Bounded Lease Architecture', pct: 94, val: '25 typical / 61 peak agents', note: 'Prevents concurrent write collisions and recovers orphaned tasks automatically when agent sessions exit' },
+            { name: '1. Advisory Saturation vs Armed Hard-Gate Outcome Audit', pct: 98, val: '99.73% hold benchmark', note: 'Measures how often warnings recur in the same workspace (84% for the top warning) and replaces high-repeat advisories with narrow hard gates' },
+            { name: '2. Per-Session Worktree Isolation & Time-Bounded Lease Architecture', pct: 94, val: '25 typical / 68 peak agents', note: 'Prevents concurrent write collisions and recovers orphaned tasks automatically when agent sessions exit' },
             { name: '3. x402 Facilitator Concentration & Known-False Verifier Audit', pct: 90, val: 'MVEP-AI 10 categories', note: 'Eliminates confabulated finding references, vacuous passing checks, and unattributed agentic payment legs' }
           ]
         }
@@ -12627,12 +12628,12 @@
           '<div class="b4-stat"><span class="b4-stat__label">1. Research program</span><span class="b4-stat__val">9 SSRN papers</span><span class="b4-stat__sub">One also peer-reviewed (Frontiers in Blockchain), plus 1 memo &amp; 6 briefings</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">2. Diligence frameworks</span><span class="b4-stat__val">13 frameworks</span><span class="b4-stat__sub">MVEP, CLII, TDRC, 3CRD, MGCPT, and eight more, plus the CLII-AI and MVEP-AI extensions</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">3. Regulatory engagement</span><span class="b4-stat__val">59 federal letters (+FSB)</span><span class="b4-stat__sub">296 recommendations across 52 dockets and 11 federal agencies</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">4. Agent fleet &amp; IP</span><span class="b4-stat__val">145 USPTO applications</span><span class="b4-stat__sub">Across 135 patent families · 141,000+ commits · 99.72% gate hold</span></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">4. Agent fleet &amp; IP</span><span class="b4-stat__val">145 USPTO applications</span><span class="b4-stat__sub">Across 135 patent families · 147,000+ commits · 99.73% gate hold</span></div>';
         var pRows = [
           { name: 'Pillar 1: Empirical Research (/research/): Track A (Programmable Money) & Track B (Tokenomics & DePIN)', pct: 100, val: '9 SSRN papers + 1 memo & 6 briefings', note: 'Covers $60.6T stablecoin transfers across 9 chains, 14 tokenized dollar products, 20 insolvency regimes, x402 facilitators, and 52 DAO protocols' },
           { name: 'Pillar 2: Buyer-Side Diagnostic Frameworks (/frameworks/ & /overview/)', pct: 94, val: '13 frameworks', note: 'CLII scores where regulatory obligations attach. MVEP grades whether the product stays equivalent under stress' },
           { name: 'Pillar 3: Federal & International Rulemaking Program (/letters/ & /trackers/genius-act/)', pct: 92, val: '59 federal comment letters · 296 asks', note: 'Applies MVEP, CLII, 3CRD, and MGCPT across OCC, FDIC, FinCEN, Treasury, Federal Reserve, SEC, CFTC, NCUA, and FSB dockets' },
-          { name: 'Pillar 4: Multi-Agent Runtime & Patent Portfolio (/agent-infrastructure/ & /patents/)', pct: 96, val: '145 USPTO filings across 135 families', note: 'Production coordination layer validated across 141,000+ commits, 132,661 advisory firings, and 28,325 hard-gate stops' }
+          { name: 'Pillar 4: Multi-Agent Runtime & Patent Portfolio (/agent-infrastructure/ & /patents/)', pct: 96, val: '145 USPTO filings across 135 families', note: 'Production coordination layer validated across 147,000+ commits, 140,043 advisory firings, and 30,056 hard-gate stops' }
         ];
         barsEl.innerHTML = readingList(pRows);
       }

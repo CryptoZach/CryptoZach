@@ -53,7 +53,7 @@
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1920" />
   <meta property="og:image:height" content="880" />
-  <meta property="og:image:alt" content="Fleet commits per three days, March through 17 December 2026. Peak 6,464 from 15 December to 17 December." />
+  <meta property="og:image:alt" content="Fleet commits per three days, March through 20 December 2026. Peak 7,480 from 18 December to 20 December." />
   <link rel="canonical" href="https://tokenization.systems/agent-infrastructure/" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -61,7 +61,7 @@
   <meta name="twitter:title" content="Agent Infrastructure" />
   <meta name="twitter:description" content="An operating layer for people who run many AI agents: decisions come to you, risky actions stop at a gate, results are checked against evidence. In daily use on our own fleet since March 2026." />
   <meta name="twitter:image" content="https://tokenization.systems/agent-infrastructure/commits-per-3-days.png" />
-  <meta name="twitter:image:alt" content="Fleet commits per three days, March through 17 December 2026. Peak 6,464 from 15 December to 17 December." />
+  <meta name="twitter:image:alt" content="Fleet commits per three days, March through 20 December 2026. Peak 7,480 from 18 December to 20 December." />
   <meta name="twitter:creator" content="@CryptoZach" />
 
   <link rel="icon" href="/Publication-Images/Zachcoin-32.png" type="image/png" sizes="32x32" />
@@ -102,7 +102,7 @@
     "author": { "@type": "Person", "name": "Zach Zukowski", "url": "https://tokenization.systems/" },
     "publisher": { "@type": "Organization", "name": "Tokenization Systems", "url": "https://tokenization.systems/" },
     "datePublished": "2026-08-04",
-    "dateModified": "2026-12-20",
+    "dateModified": "2026-12-22",
     "inLanguage": "en",
     "about": [
       { "@type": "Thing", "name": "Human oversight of AI agents" },
@@ -217,36 +217,35 @@
         <h1 id="agent-infra-page-title">Run many AI agents and stay in charge of them.</h1>
         <p class="ai-hero-lede">We built an operating layer, the software and rules that sit between your AI agents and your work. It keeps them working on the priorities you set and brings you the decisions that need a person. It stops precisely defined risky actions unless a logged override lets them through, and it checks results against evidence before you rely on them. It has run on our own fleet of agents since March 2026.</p>
         <p class="ai-hero-support">When one person runs many agents, oversight is the first thing to break. The choices waiting on you end up buried in transcripts nobody has time to read, so people slow their agents down or stop checking. The layer is built to make staying in the loop easier than switching the checks off.</p>
-        <p class="ai-measured-as">Updated <time datetime="2026-12-19">2026-12-19</time>. Each figure carries the date it was last measured, and changes from prior measurements remain visible.</p>
+        <p class="ai-measured-as">Updated <time datetime="2026-12-22">2026-12-22</time>. Each figure carries the date it was last measured, and changes from prior measurements remain visible.</p>
     <div id="ai-scale-stamp" hidden
-      data-scale-commits-floored="141000"
+      data-scale-commits-floored="147000"
       data-scale-concurrency-p75="25"
-      data-scale-concurrency-peak="61"
-      data-scale-advisory-firings="132661"
-      data-scale-advisory-classes="50"
-      data-scale-advisory-span-days="162"
-      data-scale-coherence-gate-checks="192"
-      data-scale-hard-fail-checks="51"
-      data-scale-unsuppressable-checks="2"
+      data-scale-concurrency-peak="68"
+      data-scale-advisory-firings="140043"
+      data-scale-advisory-classes="51"
+      data-scale-advisory-span-days="165"
+      data-scale-coherence-gate-checks="288"
+      data-scale-hard-fail-checks="92"
+      data-scale-unsuppressable-checks="7"
       data-scale-skill-library="81"
       data-scale-canonical-state-files="33"
       data-scale-uspto-applications="145"
       data-scale-uspto-families="135"
       data-scale-federal-comment-letters="59"
       data-scale-ssrn-live="9"
-      data-scale-unowned-open="2515"
-      data-scale-unowned-filed="5329"
-      data-scale-unowned-closed="2814"
-      data-scale-hard-gate-deny="28325"
-      data-scale-hard-gate-bypass="79"
-      data-scale-as-of="2026-09-30"
-      data-scale-carried-from-2026-09-21="coherence-gate-checks hard-fail-checks unsuppressable-checks unowned-filed unowned-closed unowned-open"></div>
+      data-scale-unowned-open="3990"
+      data-scale-unowned-filed="19206"
+      data-scale-unowned-closed="15216"
+      data-scale-hard-gate-deny="30056"
+      data-scale-hard-gate-bypass="80"
+      data-scale-as-of="2026-09-30"></div>
 
       </div>
       <div class="ai-proof-strip" role="list" aria-label="Headline measurements">
-        <div class="ai-proof-item" role="listitem"><strong>141,000+</strong><span>commits observed since March</span></div>
-        <div class="ai-proof-item" role="listitem"><strong>25</strong><span>typical concurrent sessions; peak 61</span></div>
-        <div class="ai-proof-item" role="listitem"><strong>132,661</strong><span>warning firings tracked for repeats</span></div>
+        <div class="ai-proof-item" role="listitem"><strong>147,000+</strong><span>commits observed since March</span></div>
+        <div class="ai-proof-item" role="listitem"><strong>25</strong><span>typical concurrent sessions; peak 68</span></div>
+        <div class="ai-proof-item" role="listitem"><strong>140,043</strong><span>warning firings tracked for repeats</span></div>
         <div class="ai-proof-item ai-proof-item--held" role="listitem"><strong>299 in 300</strong><span>attempts at a hard gate stopped</span></div>
       </div>
       <p class="ai-note ai-strip-gloss">A commit is one saved change. Concurrent sessions are agents working at the same time. A warning firing is one automatic warning shown to an agent, tracked for whether the same mistake came back. A hard gate blocks a risky action outright; the rare legitimate exception goes through a logged override. All figures come from one operator's fleet, and the <a href="#terms">key terms</a> are defined below.</p>
@@ -319,39 +318,39 @@
     <section id="scale" class="reveal explainer-section" aria-labelledby="scale-title">
       <div class="explainer">
         <h2 id="scale-title">Proof so far: one operator&rsquo;s fleet</h2>
-        <p>The evidence for the layer comes from our own fleet. It covers more than 141,000 commits since March 2026, the controls that held, the warnings that repeated, and the failures that changed the design.</p>
+        <p>The evidence for the layer comes from our own fleet. It covers more than 147,000 commits since March 2026, the controls that held, the warnings that repeated, and the failures that changed the design.</p>
         <p>The identity rules and the safeguards measured in the sections below run inside one shared repository used for research, drafting, verification, and infrastructure work. Sessions run at the same time, and long tasks outlast any one context window (the text a model can hold in view at once), so coordination and evidence must survive any one agent.</p>
-        <p class="ai-note">Each figure below carries its own measurement date: commits and warnings 2026-12-19, hard gates 2026-12-16, concurrency 2026-12-15, skills 2026-12-08, comment letters 2026-10-20, shared record files 2026-09-30, and pre-commit checks and the queue 2026-09-21. Values come from their producers and are never retyped.</p>
+        <p class="ai-note">Each figure below carries its own measurement date: commits and warnings 2026-12-22, concurrency, comment letters, pre-commit checks and the queue 2026-12-21, hard gates 2026-12-20, skills 2026-12-08, and shared record files 2026-09-30. Values come from their producers and are never retyped.</p>
         <div class="ai-metric-grid">
           <article class="ai-metric">
-            <p class="ai-metric-value">141,000+</p>
+            <p class="ai-metric-value">147,000+</p>
             <p class="ai-metric-label">Commits observed</p>
             <p class="ai-metric-was">since 5 March 2026</p>
           </article>
           <article class="ai-metric">
             <p class="ai-metric-value">25</p>
             <p class="ai-metric-label">Typical concurrent sessions</p>
-            <p class="ai-metric-was">75th percentile; peak 61 on 2026-11-19</p>
+            <p class="ai-metric-was">75th percentile; peak 68 on 2026-12-16</p>
           </article>
           <article class="ai-metric">
-            <p class="ai-metric-value">192</p>
+            <p class="ai-metric-value">288</p>
             <p class="ai-metric-label">Pre-commit checks</p>
-            <p class="ai-metric-was">51 block the commit; 2 cannot be bypassed</p>
+            <p class="ai-metric-was">92 block the commit; 7 cannot be bypassed</p>
           </article>
           <article class="ai-metric">
-            <p class="ai-metric-value">132,661</p>
+            <p class="ai-metric-value">140,043</p>
             <p class="ai-metric-label">Warning firings</p>
-            <p class="ai-metric-was">50 classes across 162 days</p>
+            <p class="ai-metric-was">51 classes across 165 days</p>
           </article>
           <article class="ai-metric">
-            <p class="ai-metric-value">28,404</p>
+            <p class="ai-metric-value">30,136</p>
             <p class="ai-metric-label">Actions reached a hard gate</p>
-            <p class="ai-metric-was">28,325 stopped; 79 overridden</p>
+            <p class="ai-metric-was">30,056 stopped; 80 overridden</p>
           </article>
           <article class="ai-metric">
-            <p class="ai-metric-value">2,515</p>
+            <p class="ai-metric-value">3,990</p>
             <p class="ai-metric-label">Ownerless findings still open</p>
-            <p class="ai-metric-was">5,329 filed, 2,814 closed</p>
+            <p class="ai-metric-was">19,206 filed, 15,216 closed</p>
           </article>
           <article class="ai-metric">
             <p class="ai-metric-value">81</p>
@@ -368,7 +367,7 @@
         <figure class="ai-commit-chart" id="ai-commit-chart" aria-label="Interactive fleet commits chart">
           <div class="ai-cc__bar">
             <div class="ai-cc__readout" id="ai-cc-readout" aria-live="polite">
-              <span class="ai-cc__summary">137,486 commits across 97 three-day bins · Peak 6,464 (Dec 15-17) · Latest complete bin 6,464 (15-17 Dec)</span>
+              <span class="ai-cc__summary">144,966 commits across 98 three-day bins · Peak 7,480 (Dec 18-20) · Latest complete bin 7,480 (18-20 Dec)</span>
             </div>
             <div class="ai-cc__controls" role="toolbar" aria-label="Chart view controls">
               <div class="ai-cc__group" role="group" aria-label="Aggregation mode">
@@ -384,7 +383,7 @@
             </div>
           </div>
           <div class="ai-cc__stage" id="ai-cc-stage" tabindex="0" role="application" aria-label="Fleet commits chart. Use left and right arrow keys or hover to inspect individual time windows.">
-            <svg xmlns="http://www.w3.org/2000/svg" id="ai-cc-svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="Commits per 3 days, March through 17 December 2026. Peak 6,464 from 15 December to 17 December.">
+            <svg xmlns="http://www.w3.org/2000/svg" id="ai-cc-svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="Commits per 3 days, March through 20 December 2026. Peak 7,480 from 18 December to 20 December.">
   <defs>
     <linearGradient id="ai-cc-fill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#ccfbe5" stop-opacity="0.38"/>
@@ -412,28 +411,28 @@
   <circle cx="938" cy="22" r="3.2" fill="#0a0c10" stroke="#ccfbe5" stroke-opacity="0.55"/>
   <circle cx="22" cy="418" r="3.2" fill="#0a0c10" stroke="#5b9cf5" stroke-opacity="0.7"/>
   <circle cx="938" cy="418" r="3.2" fill="#0a0c10" stroke="#ccfbe5" stroke-opacity="0.55"/>
-  <g id="ai-cc-grid"><line x1="78" y1="352.0" x2="928" y2="352.0" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="356.0" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">0</text><line x1="78" y1="314.0" x2="928" y2="314.0" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="318.0" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">1,000</text><line x1="78" y1="276.0" x2="928" y2="276.0" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="280.0" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">2,000</text><line x1="78" y1="238.0" x2="928" y2="238.0" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="242.0" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">3,000</text><line x1="78" y1="200.0" x2="928" y2="200.0" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="204.0" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">4,000</text><line x1="78" y1="162.0" x2="928" y2="162.0" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="166.0" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">5,000</text><line x1="78" y1="124.0" x2="928" y2="124.0" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="128.0" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">6,000</text><line x1="78" y1="86.0" x2="928" y2="86.0" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="90.0" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">7,000</text></g>
+  <g id="ai-cc-grid"><line x1="78" y1="352.0" x2="928" y2="352.0" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="356.0" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">0</text><line x1="78" y1="318.8" x2="928" y2="318.8" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="322.8" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">1,000</text><line x1="78" y1="285.5" x2="928" y2="285.5" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="289.5" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">2,000</text><line x1="78" y1="252.2" x2="928" y2="252.2" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="256.2" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">3,000</text><line x1="78" y1="219.0" x2="928" y2="219.0" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="223.0" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">4,000</text><line x1="78" y1="185.8" x2="928" y2="185.8" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="189.8" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">5,000</text><line x1="78" y1="152.5" x2="928" y2="152.5" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="156.5" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">6,000</text><line x1="78" y1="119.2" x2="928" y2="119.2" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="123.2" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">7,000</text><line x1="78" y1="86.0" x2="928" y2="86.0" stroke="#606c3e" stroke-opacity="0.45" stroke-width="1"/><text x="66" y="90.0" text-anchor="end" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">8,000</text></g>
   <g id="ai-cc-months">
 <text x="78.0" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Mar</text>
-<text x="165.6" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Apr</text>
-<text x="253.3" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">May</text>
-<text x="349.6" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Jun</text>
-<text x="437.3" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Jul</text>
-<text x="524.9" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Aug</text>
-<text x="612.5" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Sep</text>
-<text x="700.2" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Oct</text>
-<text x="796.6" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Nov</text>
-<text x="884.2" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Dec</text>
+<text x="164.7" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Apr</text>
+<text x="251.5" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">May</text>
+<text x="346.9" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Jun</text>
+<text x="433.6" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Jul</text>
+<text x="520.3" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Aug</text>
+<text x="607.1" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Sep</text>
+<text x="693.8" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Oct</text>
+<text x="789.2" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Nov</text>
+<text x="876.0" y="380" text-anchor="middle" fill="#9ca3af" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">Dec</text>
   </g>
-  <polygon id="ai-cc-area" points="78.0,352.0 78.0,352.0 86.8,351.9 95.5,352.0 104.3,352.0 113.1,352.0 121.8,349.5 130.6,350.4 139.3,351.6 148.1,347.3 156.9,351.8 165.6,351.8 174.4,352.0 183.2,352.0 191.9,352.0 200.7,351.9 209.4,350.4 218.2,349.4 227.0,343.2 235.7,349.0 244.5,348.0 253.3,350.9 262.0,350.4 270.8,351.1 279.5,348.8 288.3,349.2 297.1,347.6 305.8,335.9 314.6,340.1 323.4,346.5 332.1,342.4 340.9,340.5 349.6,347.2 358.4,349.5 367.2,343.9 375.9,345.7 384.7,331.9 393.5,336.1 402.2,337.7 411.0,336.3 419.8,332.8 428.5,310.7 437.3,317.8 446.0,328.4 454.8,313.8 463.6,337.1 472.3,311.7 481.1,330.8 489.9,300.0 498.6,291.0 507.4,317.7 516.1,285.4 524.9,316.5 533.7,289.1 542.4,298.3 551.2,309.7 560.0,292.6 568.7,303.5 577.5,302.9 586.2,291.8 595.0,297.7 603.8,225.5 612.5,230.1 621.3,266.3 630.1,272.8 638.8,241.2 647.6,296.5 656.4,264.0 665.1,270.3 673.9,262.1 682.6,287.2 691.4,263.1 700.2,264.7 708.9,329.9 717.7,270.9 726.5,289.1 735.2,305.8 744.0,308.8 752.7,303.1 761.5,264.0 770.3,253.2 779.0,280.1 787.8,262.7 796.6,239.9 805.3,253.7 814.1,250.2 822.8,238.9 831.6,249.3 840.4,227.3 849.1,147.9 857.9,160.7 866.7,171.6 875.4,201.2 884.2,168.6 892.9,190.0 901.7,168.3 910.5,113.1 919.2,106.4 919.2,352.0" fill="url(#ai-cc-fill)"/>
-  <polyline id="ai-cc-glow-line" points="78.0,352.0 86.8,351.9 95.5,352.0 104.3,352.0 113.1,352.0 121.8,349.5 130.6,350.4 139.3,351.6 148.1,347.3 156.9,351.8 165.6,351.8 174.4,352.0 183.2,352.0 191.9,352.0 200.7,351.9 209.4,350.4 218.2,349.4 227.0,343.2 235.7,349.0 244.5,348.0 253.3,350.9 262.0,350.4 270.8,351.1 279.5,348.8 288.3,349.2 297.1,347.6 305.8,335.9 314.6,340.1 323.4,346.5 332.1,342.4 340.9,340.5 349.6,347.2 358.4,349.5 367.2,343.9 375.9,345.7 384.7,331.9 393.5,336.1 402.2,337.7 411.0,336.3 419.8,332.8 428.5,310.7 437.3,317.8 446.0,328.4 454.8,313.8 463.6,337.1 472.3,311.7 481.1,330.8 489.9,300.0 498.6,291.0 507.4,317.7 516.1,285.4 524.9,316.5 533.7,289.1 542.4,298.3 551.2,309.7 560.0,292.6 568.7,303.5 577.5,302.9 586.2,291.8 595.0,297.7 603.8,225.5 612.5,230.1 621.3,266.3 630.1,272.8 638.8,241.2 647.6,296.5 656.4,264.0 665.1,270.3 673.9,262.1 682.6,287.2 691.4,263.1 700.2,264.7 708.9,329.9 717.7,270.9 726.5,289.1 735.2,305.8 744.0,308.8 752.7,303.1 761.5,264.0 770.3,253.2 779.0,280.1 787.8,262.7 796.6,239.9 805.3,253.7 814.1,250.2 822.8,238.9 831.6,249.3 840.4,227.3 849.1,147.9 857.9,160.7 866.7,171.6 875.4,201.2 884.2,168.6 892.9,190.0 901.7,168.3 910.5,113.1 919.2,106.4" fill="none" stroke="#5b9cf5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="0.35" filter="url(#ai-cc-glow)"/>
-  <polyline id="ai-cc-line" points="78.0,352.0 86.8,351.9 95.5,352.0 104.3,352.0 113.1,352.0 121.8,349.5 130.6,350.4 139.3,351.6 148.1,347.3 156.9,351.8 165.6,351.8 174.4,352.0 183.2,352.0 191.9,352.0 200.7,351.9 209.4,350.4 218.2,349.4 227.0,343.2 235.7,349.0 244.5,348.0 253.3,350.9 262.0,350.4 270.8,351.1 279.5,348.8 288.3,349.2 297.1,347.6 305.8,335.9 314.6,340.1 323.4,346.5 332.1,342.4 340.9,340.5 349.6,347.2 358.4,349.5 367.2,343.9 375.9,345.7 384.7,331.9 393.5,336.1 402.2,337.7 411.0,336.3 419.8,332.8 428.5,310.7 437.3,317.8 446.0,328.4 454.8,313.8 463.6,337.1 472.3,311.7 481.1,330.8 489.9,300.0 498.6,291.0 507.4,317.7 516.1,285.4 524.9,316.5 533.7,289.1 542.4,298.3 551.2,309.7 560.0,292.6 568.7,303.5 577.5,302.9 586.2,291.8 595.0,297.7 603.8,225.5 612.5,230.1 621.3,266.3 630.1,272.8 638.8,241.2 647.6,296.5 656.4,264.0 665.1,270.3 673.9,262.1 682.6,287.2 691.4,263.1 700.2,264.7 708.9,329.9 717.7,270.9 726.5,289.1 735.2,305.8 744.0,308.8 752.7,303.1 761.5,264.0 770.3,253.2 779.0,280.1 787.8,262.7 796.6,239.9 805.3,253.7 814.1,250.2 822.8,238.9 831.6,249.3 840.4,227.3 849.1,147.9 857.9,160.7 866.7,171.6 875.4,201.2 884.2,168.6 892.9,190.0 901.7,168.3 910.5,113.1 919.2,106.4" fill="none" stroke="#ccfbe5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon id="ai-cc-area" points="78.0,352.0 78.0,352.0 86.7,351.9 95.3,352.0 104.0,352.0 112.7,352.0 121.4,349.8 130.0,350.6 138.7,351.6 147.4,347.9 156.1,351.8 164.7,351.8 173.4,352.0 182.1,352.0 190.8,352.0 199.4,351.9 208.1,350.6 216.8,349.7 225.4,344.3 234.1,349.3 242.8,348.5 251.5,351.0 260.1,350.6 268.8,351.2 277.5,349.2 286.2,349.6 294.8,348.1 303.5,337.9 312.2,341.6 320.9,347.1 329.5,343.6 338.2,342.0 346.9,347.8 355.6,349.8 364.2,344.9 372.9,346.5 381.6,334.4 390.2,338.1 398.9,339.5 407.6,338.3 416.3,335.2 424.9,315.9 433.6,322.1 442.3,331.4 451.0,318.6 459.6,338.9 468.3,316.7 477.0,333.4 485.7,306.5 494.3,298.6 503.0,322.0 511.7,293.7 520.3,320.9 529.0,296.9 537.7,305.0 546.4,315.0 555.0,300.0 563.7,309.6 572.4,309.0 581.1,299.4 589.7,304.5 598.4,241.3 607.1,245.3 615.8,277.0 624.4,282.7 633.1,255.0 641.8,303.5 650.4,275.0 659.1,280.5 667.8,273.3 676.5,295.3 685.1,274.2 693.8,275.6 702.5,332.6 711.2,281.1 719.8,296.9 728.5,311.6 737.2,314.2 745.9,309.2 754.5,275.0 763.2,265.6 771.9,289.1 780.6,273.9 789.2,253.9 797.9,265.9 806.6,262.9 815.2,253.0 823.9,262.2 832.6,242.9 841.3,173.4 849.9,184.7 858.6,194.2 867.3,220.0 876.0,191.5 884.6,210.3 893.3,191.3 902.0,143.0 910.7,137.1 919.3,103.3 919.3,352.0" fill="url(#ai-cc-fill)"/>
+  <polyline id="ai-cc-glow-line" points="78.0,352.0 86.7,351.9 95.3,352.0 104.0,352.0 112.7,352.0 121.4,349.8 130.0,350.6 138.7,351.6 147.4,347.9 156.1,351.8 164.7,351.8 173.4,352.0 182.1,352.0 190.8,352.0 199.4,351.9 208.1,350.6 216.8,349.7 225.4,344.3 234.1,349.3 242.8,348.5 251.5,351.0 260.1,350.6 268.8,351.2 277.5,349.2 286.2,349.6 294.8,348.1 303.5,337.9 312.2,341.6 320.9,347.1 329.5,343.6 338.2,342.0 346.9,347.8 355.6,349.8 364.2,344.9 372.9,346.5 381.6,334.4 390.2,338.1 398.9,339.5 407.6,338.3 416.3,335.2 424.9,315.9 433.6,322.1 442.3,331.4 451.0,318.6 459.6,338.9 468.3,316.7 477.0,333.4 485.7,306.5 494.3,298.6 503.0,322.0 511.7,293.7 520.3,320.9 529.0,296.9 537.7,305.0 546.4,315.0 555.0,300.0 563.7,309.6 572.4,309.0 581.1,299.4 589.7,304.5 598.4,241.3 607.1,245.3 615.8,277.0 624.4,282.7 633.1,255.0 641.8,303.5 650.4,275.0 659.1,280.5 667.8,273.3 676.5,295.3 685.1,274.2 693.8,275.6 702.5,332.6 711.2,281.1 719.8,296.9 728.5,311.6 737.2,314.2 745.9,309.2 754.5,275.0 763.2,265.6 771.9,289.1 780.6,273.9 789.2,253.9 797.9,265.9 806.6,262.9 815.2,253.0 823.9,262.2 832.6,242.9 841.3,173.4 849.9,184.7 858.6,194.2 867.3,220.0 876.0,191.5 884.6,210.3 893.3,191.3 902.0,143.0 910.7,137.1 919.3,103.3" fill="none" stroke="#5b9cf5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="0.35" filter="url(#ai-cc-glow)"/>
+  <polyline id="ai-cc-line" points="78.0,352.0 86.7,351.9 95.3,352.0 104.0,352.0 112.7,352.0 121.4,349.8 130.0,350.6 138.7,351.6 147.4,347.9 156.1,351.8 164.7,351.8 173.4,352.0 182.1,352.0 190.8,352.0 199.4,351.9 208.1,350.6 216.8,349.7 225.4,344.3 234.1,349.3 242.8,348.5 251.5,351.0 260.1,350.6 268.8,351.2 277.5,349.2 286.2,349.6 294.8,348.1 303.5,337.9 312.2,341.6 320.9,347.1 329.5,343.6 338.2,342.0 346.9,347.8 355.6,349.8 364.2,344.9 372.9,346.5 381.6,334.4 390.2,338.1 398.9,339.5 407.6,338.3 416.3,335.2 424.9,315.9 433.6,322.1 442.3,331.4 451.0,318.6 459.6,338.9 468.3,316.7 477.0,333.4 485.7,306.5 494.3,298.6 503.0,322.0 511.7,293.7 520.3,320.9 529.0,296.9 537.7,305.0 546.4,315.0 555.0,300.0 563.7,309.6 572.4,309.0 581.1,299.4 589.7,304.5 598.4,241.3 607.1,245.3 615.8,277.0 624.4,282.7 633.1,255.0 641.8,303.5 650.4,275.0 659.1,280.5 667.8,273.3 676.5,295.3 685.1,274.2 693.8,275.6 702.5,332.6 711.2,281.1 719.8,296.9 728.5,311.6 737.2,314.2 745.9,309.2 754.5,275.0 763.2,265.6 771.9,289.1 780.6,273.9 789.2,253.9 797.9,265.9 806.6,262.9 815.2,253.0 823.9,262.2 832.6,242.9 841.3,173.4 849.9,184.7 858.6,194.2 867.3,220.0 876.0,191.5 884.6,210.3 893.3,191.3 902.0,143.0 910.7,137.1 919.3,103.3" fill="none" stroke="#ccfbe5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
   <g id="ai-cc-peak">
-    <circle cx="919.2" cy="106.4" r="4.2" fill="#0a0c10" stroke="#ccfbe5" stroke-width="1.6"/>
-    <text x="911.2" y="92.4" text-anchor="end" fill="#ccfbe5" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">6,464</text>
-    <text x="911.2" y="105.4" text-anchor="end" fill="#8fe6c4" font-size="10" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">DEC 15-17</text>
+    <circle cx="919.3" cy="103.3" r="4.2" fill="#0a0c10" stroke="#ccfbe5" stroke-width="1.6"/>
+    <text x="911.3" y="89.3" text-anchor="end" fill="#ccfbe5" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">7,480</text>
+    <text x="911.3" y="102.3" text-anchor="end" fill="#8fe6c4" font-size="10" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">DEC 18-20</text>
   </g>
-  <text x="78" y="404" id="ai-cc-footer" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">MARCH THROUGH 17 DECEMBER 2026</text>
+  <text x="78" y="404" id="ai-cc-footer" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, ui-monospace, Menlo, monospace">MARCH THROUGH 20 DECEMBER 2026</text>
   <g id="ai-cc-hover" opacity="0" pointer-events="none">
     <line id="ai-cc-cursor-line" x1="78" y1="66" x2="78" y2="352" stroke="#8fbcff" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 3"/>
     <circle id="ai-cc-cursor-halo" cx="78" cy="352" r="9" fill="#5b9cf5" fill-opacity="0.22"/>
@@ -452,31 +451,31 @@
             <span>Hover, drag, or use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> keys to inspect any window. Incomplete current bin is excluded so the trailing edge never reads artificially low.</span>
             <a class="ai-cc__dl" href="/agent-infrastructure/commits-per-3-days.json" download="fleet-commits-per-3-days.json">Download JSON</a>
           </figcaption>
-          <script type="application/json" id="ai-commit-chart-data">{"measured_at":"2026-12-20T00:12:02Z","ref":"origin/main","commits_on_ref":141329,"start_date":"2026-03-02","bin_days":3,"definition":"committer time, America/New_York calendar day, three-day bins from 2026-03-02","bins":97,"commits_in_series":137486,"series":[0,2,0,0,0,67,41,11,123,6,6,0,0,1,2,43,69,231,80,105,30,43,25,83,73,117,424,313,146,253,302,126,65,214,166,530,418,377,412,504,1087,899,620,1004,393,1061,559,1369,1605,903,1752,934,1656,1413,1112,1564,1276,1293,1583,1429,3329,3208,2255,2085,2916,1460,2315,2151,2366,1704,2340,2298,582,2133,1656,1216,1138,1286,2317,2599,1891,2350,2950,2588,2679,2977,2702,3281,5371,5033,4747,3969,4827,4263,4834,6286,6464],"series_1d":[0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,11,56,8,10,23,9,0,2,47,63,13,2,4,0,4,2,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,43,15,47,7,38,93,100,30,22,28,18,45,42,26,0,4,31,7,5,21,4,0,21,6,56,42,31,0,0,72,45,127,136,161,143,42,128,0,33,113,78,99,76,79,61,162,92,15,19,37,0,28,48,66,100,10,96,60,190,68,272,160,107,151,214,110,53,158,58,196,155,70,279,266,453,368,308,488,103,101,231,288,224,356,424,261,95,37,377,585,99,188,78,293,336,597,436,566,531,508,368,69,466,706,748,298,288,311,335,516,719,421,457,436,520,402,443,267,589,424,551,346,638,292,396,374,523,447,363,773,542,477,410,339,1107,1883,345,1371,1492,950,821,484,377,368,1340,1092,804,1020,618,666,176,832,881,602,761,1125,265,443,1056,867,811,529,364,587,905,848,1195,550,553,3,326,253,850,675,608,476,617,563,507,351,358,416,370,352,254,529,503,801,558,958,845,877,877,616,652,623,483,741,1126,1023,937,990,851,938,799,840,759,1080,1003,933,1041,972,1026,704,955,1413,913,1909,1747,1715,1107,2042,1884,1443,1563,1741,1567,1691,711,1380,1881,1566,1333,1385,1545,1377,1545,1912,1710,2154,2422,1241,2139,3084],"captions":{"through":"17 December 2026","peak_value":6464,"peak_index":96,"peak_short":"DEC 15-17","svg_aria":"Commits per 3 days, March through 17 December 2026. Peak 6,464 from 15 December to 17 December.","svg_footer":"MARCH THROUGH 17 DECEMBER 2026","page_img_alt":"Commits per three days, March through 17 December 2026. Fleet workload. Peak 6,464 from 15 December to 17 December.","social_alt":"Fleet commits per three days, March through 17 December 2026. Peak 6,464 from 15 December to 17 December.","readme_line":"Commits per three days, March through 17 December 2026. The series is fleet workload. Peak 6,464 from 15 December to 17 December.","sitemap_title":"Fleet commits per three days, March through 17 December 2026"}}</script>
+          <script type="application/json" id="ai-commit-chart-data">{"measured_at":"2026-12-22T13:50:24Z","ref":"origin/main","commits_on_ref":147947,"start_date":"2026-03-02","bin_days":3,"definition":"committer time, America/New_York calendar day, three-day bins from 2026-03-02","bins":98,"commits_in_series":144966,"series":[0,2,0,0,0,67,41,11,123,6,6,0,0,1,2,43,69,231,80,105,30,43,25,83,73,117,424,313,146,253,302,126,65,214,166,530,418,377,412,504,1087,899,620,1004,393,1061,559,1369,1605,903,1752,934,1656,1413,1112,1564,1276,1293,1583,1429,3329,3208,2255,2085,2916,1460,2315,2151,2366,1704,2340,2298,582,2133,1656,1216,1138,1286,2317,2599,1891,2350,2950,2588,2679,2977,2702,3281,5371,5033,4747,3969,4827,4263,4834,6286,6464,7480],"series_1d":[0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,11,56,8,10,23,9,0,2,47,63,13,2,4,0,4,2,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,43,15,47,7,38,93,100,30,22,28,18,45,42,26,0,4,31,7,5,21,4,0,21,6,56,42,31,0,0,72,45,127,136,161,143,42,128,0,33,113,78,99,76,79,61,162,92,15,19,37,0,28,48,66,100,10,96,60,190,68,272,160,107,151,214,110,53,158,58,196,155,70,279,266,453,368,308,488,103,101,231,288,224,356,424,261,95,37,377,585,99,188,78,293,336,597,436,566,531,508,368,69,466,706,748,298,288,311,335,516,719,421,457,436,520,402,443,267,589,424,551,346,638,292,396,374,523,447,363,773,542,477,410,339,1107,1883,345,1371,1492,950,821,484,377,368,1340,1092,804,1020,618,666,176,832,881,602,761,1125,265,443,1056,867,811,529,364,587,905,848,1195,550,553,3,326,253,850,675,608,476,617,563,507,351,358,416,370,352,254,529,503,801,558,958,845,877,877,616,652,623,483,741,1126,1023,937,990,851,938,799,840,759,1080,1003,933,1041,972,1026,704,955,1413,913,1909,1747,1715,1107,2042,1884,1443,1563,1741,1567,1691,711,1380,1881,1566,1333,1385,1545,1377,1545,1912,1710,2154,2422,1241,2139,3084,1460,3016,3004],"captions":{"through":"20 December 2026","peak_value":7480,"peak_index":97,"peak_short":"DEC 18-20","svg_aria":"Commits per 3 days, March through 20 December 2026. Peak 7,480 from 18 December to 20 December.","svg_footer":"MARCH THROUGH 20 DECEMBER 2026","page_img_alt":"Commits per three days, March through 20 December 2026. Fleet workload. Peak 7,480 from 18 December to 20 December.","social_alt":"Fleet commits per three days, March through 20 December 2026. Peak 7,480 from 18 December to 20 December.","readme_line":"Commits per three days, March through 20 December 2026. The series is fleet workload. Peak 7,480 from 18 December to 20 December.","sitemap_title":"Fleet commits per three days, March through 20 December 2026"}}</script>
         </figure>
 <!-- commit-chart:figure END -->
         <details class="ai-method">
           <summary>Definitions, counting rules, and prior values</summary>
           <div class="ai-table-wrap">
             <table class="ai-table ai-table--scale">
-              <caption>Measured 2026-09-30; the commits row was measured 2026-12-19, the advisory warnings row was measured 2026-12-19, the skill library row was measured 2026-12-08, the concurrency row was measured 2026-12-15, the hard-gate attempts row was measured 2026-12-16 over all three machines, and the pre-commit gate and queue rows were measured 2026-09-21. These figures drift, so their producers are rerun and the values are never retyped. Bracketed values are what this page carried on 2026-08-24.</caption>
+              <caption>Measured 2026-09-30; the commits row was measured 2026-12-22, the advisory warnings row was measured 2026-12-22, the skill library row was measured 2026-12-08, the concurrency row was measured 2026-12-21, the hard-gate attempts row was measured 2026-12-20 over all three machines, and the pre-commit gate and queue rows were measured 2026-12-21. These figures drift, so their producers are rerun and the values are never retyped. Bracketed values are what this page carried on 2026-08-24.</caption>
               <thead>
                 <tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">How it is counted</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Commits</th><td class="ai-val">over 141,000</td><td class="ai-how">Since 2026-03-05, on the mainline branch. Floored to the thousand on purpose so the published floor stays valid between refreshes <span class="ai-class-gloss">[was over 26,000]</span></td></tr>
-                <tr><th scope="row">Concurrent sessions</th><td class="ai-val">25; peak 61</td><td class="ai-how">Sessions whose activity intervals overlap in clock time, over a 30-day window, with a 10-minute idle gap. Re-measured 2026-12-15 across all three hosts: median 19, typical busy overlap 25 (75th percentile), 90th percentile 30, peak 61 on 2026-11-19. The claim of 12 to 36 concurrent agents, set 2026-11-03, is supported at both ends: the typical overlap of 25 is at least 12, and the peak of 61 exceeds 36. The claim of 12 to 55 before it, set 2026-09-26 on the 2026-09-28 reading (typical overlap 14, peak 61 on 2026-09-05), failed its high end at every weekly re-verify from 2026-10-11. The earlier claim of 16 to 43 was not supported by the 2026-09-21 reading, whose typical overlap of 12 was below 16. <span class="ai-class-gloss">[was 11 to 43 writing-hours in seven days]</span></td></tr>
-                <tr><th scope="row">Pre-commit gate</th><td class="ai-val">192 checks</td><td class="ai-how">175 top-level plus 17 sub-checks; 51 hard-fail, of which 2 cannot be suppressed at all <span class="ai-class-gloss">[was 132, 31 hard-fail]</span></td></tr>
-                <tr><th scope="row">Advisory warnings</th><td class="ai-val">132,661</td><td class="ai-how">Across 50 classes over 162 days of observation <span class="ai-class-gloss">[was 13,701 across 27 classes]</span></td></tr>
-                <tr><th scope="row">Attempts at a hard gate</th><td class="ai-val">28,404</td><td class="ai-how">Calls that reached an armed gate across the 23 classes that carry one, on all three of the fleet's machines, through 2026-12-16. 28,325 refused, 79 overridden with the documented escape <span class="ai-class-gloss">[was 2,596 reached, 2,547 refused, on one machine through 2026-09-21]</span></td></tr>
-                <tr><th scope="row">Unowned-work queue</th><td class="ai-val">2,515 open</td><td class="ai-how">Findings filed with no owner since the queue opened 2026-07-27: 5,329 filed, 2,814 closed <span class="ai-class-gloss">[was 1,140 open]</span></td></tr>
+                <tr><th scope="row">Commits</th><td class="ai-val">over 147,000</td><td class="ai-how">Since 2026-03-05, on the mainline branch. Floored to the thousand on purpose so the published floor stays valid between refreshes <span class="ai-class-gloss">[was over 26,000]</span></td></tr>
+                <tr><th scope="row">Concurrent sessions</th><td class="ai-val">25; peak 68</td><td class="ai-how">Sessions whose activity intervals overlap in clock time, over a 30-day window, with a 10-minute idle gap. Re-measured 2026-12-21 across all three hosts: median 20, typical busy overlap 25 (75th percentile), 90th percentile 30, peak 68 on 2026-12-16. The claim of 12 to 36 concurrent agents, set 2026-11-03, is supported at both ends: the typical overlap of 25 is at least 12, and the peak of 68 exceeds 36. The claim of 12 to 55 before it, set 2026-09-26 on the 2026-09-28 reading (typical overlap 14, peak 61 on 2026-09-05), failed its high end at every weekly re-verify from 2026-10-11. The earlier claim of 16 to 43 was not supported by the 2026-09-21 reading, whose typical overlap of 12 was below 16. <span class="ai-class-gloss">[was 11 to 43 writing-hours in seven days]</span></td></tr>
+                <tr><th scope="row">Pre-commit gate</th><td class="ai-val">288 checks</td><td class="ai-how">268 top-level plus 20 sub-checks; 92 hard-fail, of which 7 cannot be suppressed at all <span class="ai-class-gloss">[was 132, 31 hard-fail]</span></td></tr>
+                <tr><th scope="row">Advisory warnings</th><td class="ai-val">140,043</td><td class="ai-how">Across 51 classes over 165 days of observation <span class="ai-class-gloss">[was 13,701 across 27 classes]</span></td></tr>
+                <tr><th scope="row">Attempts at a hard gate</th><td class="ai-val">30,136</td><td class="ai-how">Calls that reached an armed gate across the 23 classes that carry one, on all three of the fleet's machines, through 2026-12-20. 30,056 refused, 80 overridden with the documented escape <span class="ai-class-gloss">[was 2,596 reached, 2,547 refused, on one machine through 2026-09-21]</span></td></tr>
+                <tr><th scope="row">Unowned-work queue</th><td class="ai-val">3,990 open</td><td class="ai-how">Findings filed with no owner since the queue opened 2026-07-27: 19,206 filed, 15,216 closed <span class="ai-class-gloss">[was 1,140 open]</span></td></tr>
                 <tr><th scope="row">Skill library</th><td class="ai-val">81</td><td class="ai-how">Every skill directory under the program skill tree at origin/main. None load at session start <span class="ai-class-gloss">[was 72]</span></td></tr>
                 <tr><th scope="row">Canonical state</th><td class="ai-val">33 files</td><td class="ai-how">The durable record agents read at start and write at close. Unchanged since 2026-08-04</td></tr>
               </tbody>
             </table>
           </div>
         </details>
-        <p class="ai-note">Each figure answers a specific question. For example, 192 counts all checks while 51 counts only those that stop a commit. Both are correct, but they describe different properties. The expandable table keeps each definition and prior value visible.</p>
+        <p class="ai-note">Each figure answers a specific question. For example, 288 counts all checks while 92 counts only those that stop a commit. Both are correct, but they describe different properties. The expandable table keeps each definition and prior value visible.</p>
       </div>
     </section>
 
@@ -570,7 +569,7 @@
         <p><strong>The core metric is repeat rate</strong>: the share of workspaces where the same warning appears again after its first appearance (the measurement tool calls this saturation). A high repeat rate shows the warning alone is not changing the behavior. A lower rate is consistent with the warning teaching the agent, though it shows an association, not proof of cause.</p>
         <div class="ai-finding" role="note">
           <p class="ai-finding-label">The largest result</p>
-          <p class="ai-finding-text">The warning for treating a failed command as successful generated 13,975 events, more than half of all warnings, and returned in 84% of workspaces. Re-measured on 2026-12-08 across both machines over 151 days, the same warning had fired 40,224 times and returned in 82% of the 7,073 workspaces it fired in. A dashboard that only counted firings would show a busy safeguard; outcome data showed the warning alone was not stopping the mistake.</p>
+          <p class="ai-finding-text">The warning for treating a failed command as successful generated 13,975 events, more than half of all warnings, and returned in 84% of workspaces. Re-measured through 2026-12-20 across all three machines, over 163 days, the same warning had fired 46,006 times and returned in 82% of the 8,239 workspaces it fired in. A dashboard that only counted firings would show a busy safeguard; outcome data showed the warning alone was not stopping the mistake.</p>
         </div>
         <div class="ai-table-wrap">
           <table class="ai-table ai-table--effectiveness ai-table--advisories">
@@ -625,40 +624,41 @@
       <div class="explainer">
         <h2 id="armed-title">What hard gates actually stopped</h2>
         <div class="ai-callout" role="note">
-          <p class="ai-callout-stat">28,325 of 28,404</p>
-          <p class="ai-callout-text">actions stopped at a hard gate, on all three of the fleet's machines through 16 December 2026. In the other 79 cases, the agent used the documented override and continued. The gates therefore held in about 299 of every 300 measured attempts.</p>
+          <p class="ai-callout-stat">30,056 of 30,136</p>
+          <p class="ai-callout-text">actions stopped at a hard gate, on all three of the fleet's machines through 20 December 2026. In the other 80 cases, the agent used the documented override and continued. The gates therefore held in about 299 of every 300 measured attempts.</p>
         </div>
         <p>A hard gate refuses an action instead of only warning about it. The table shows every kind of action a hard gate is armed to stop, how often it blocked that action, and how often an agent used the override.</p>
         <div class="ai-table-wrap">
           <table class="ai-table ai-table--effectiveness ai-table--refusals">
-            <caption>Hard-gate results on both of the fleet's machines through 2026-11-21, every armed gate class, ranked by times blocked. An override means the agent used the documented escape and continued. Every block and override leaves a log entry. Rows written by automated tests are left out (312 blocks and 16 overrides). Another 57 blocks and 22 overrides exactly match a test command an operator could also have typed. They stay in. With all of them out, no override rate rises. One machine's log starts 2026-07-10 and the other's 2026-08-30, so a class first seen within days of either start may have been armed earlier. The rows sum to 20,729 blocked and 47 overrides, the figure above on 2026-11-21.</caption>
+            <caption>Hard-gate results on all three of the fleet's machines through 2026-12-20, every armed gate class: the sixteen armed by 21 November 2026 ranked by times blocked, and the seven armed since then together in the last row. An override means the agent used the documented escape and continued. Every block and override leaves a log entry. Rows written by automated tests are left out (312 blocks and 16 overrides). Another 57 blocks and 22 overrides exactly match a test command an operator could also have typed. They stay in. With all of them out, no override rate rises. The machines' logs start 2026-07-10, 2026-08-30 and 2026-12-11, so a class first seen within days of the first two starts may have been armed earlier. The rows sum to 30,056 blocked and 80 overrides, the figure above.</caption>
             <thead>
               <tr><th scope="col">Action the gate stopped</th><th scope="col" class="ai-num-head">Times blocked</th><th scope="col" class="ai-num-head">Overrides</th><th scope="col" class="ai-num-head">Override rate</th><th scope="col">First seen</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Treating a failed command as a success when its output feeds another command <span class="ai-class-gloss">The blocking version of the failed-command warning</span></th><td class="ai-num">11,031</td><td class="ai-num">10</td><td class="ai-num ai-num--key">&lt;1%</td><td class="ai-how">2026-08-08</td></tr>
-              <tr><th scope="row">Reading a protected source through a filter <span class="ai-class-gloss">A refused read looks the same as an empty result</span></th><td class="ai-num">3,397</td><td class="ai-num">5</td><td class="ai-num ai-num--key">&lt;1%</td><td class="ai-how">2026-09-04</td></tr>
+              <tr><th scope="row">Treating a failed command as a success when its output feeds another command <span class="ai-class-gloss">The blocking version of the failed-command warning</span></th><td class="ai-num">15,226</td><td class="ai-num">10</td><td class="ai-num ai-num--key">&lt;1%</td><td class="ai-how">2026-08-08</td></tr>
+              <tr><th scope="row">Reading a protected source through a filter <span class="ai-class-gloss">A refused read looks the same as an empty result</span></th><td class="ai-num">5,481</td><td class="ai-num">6</td><td class="ai-num ai-num--key">&lt;1%</td><td class="ai-how">2026-09-04</td></tr>
               <tr><th scope="row">A shell shorthand that silently shortens a file path <span class="ai-class-gloss">The output looks right but uses the wrong path</span></th><td class="ai-num">2,598</td><td class="ai-num">6</td><td class="ai-num ai-num--key">&lt;1%</td><td class="ai-how">2026-08-18</td></tr>
-              <tr><th scope="row">Claiming something is absent without naming the search <span class="ai-class-gloss">Never says where it looked</span></th><td class="ai-num">1,625</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-08-30</td></tr>
-              <tr><th scope="row">Putting a time limit on landing a commit in the shared record <span class="ai-class-gloss">Cut off midway, the save is left half-done and nothing reports it</span></th><td class="ai-num">859</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-09-25</td></tr>
-              <tr><th scope="row">Printing “nothing found” whatever a command returned <span class="ai-class-gloss">The label can contradict the result</span></th><td class="ai-num">389</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-09-28</td></tr>
-              <tr><th scope="row">Putting a time limit on rewriting the working files (a checkout or rebase) <span class="ai-class-gloss">Cut off midway, the files are left half-rewritten</span></th><td class="ai-num">351</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-10-12</td></tr>
-              <tr><th scope="row">Deleting set-aside work (a stash) <span class="ai-class-gloss">Another session may not have recovered it yet</span></th><td class="ai-num">106</td><td class="ai-num">13</td><td class="ai-num ai-num--key">11%</td><td class="ai-how">2026-07-11</td></tr>
-              <tr><th scope="row">Writing a broken shared settings file <span class="ai-class-gloss">One bad line breaks every session at once</span></th><td class="ai-num">99</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-07-26</td></tr>
-              <tr><th scope="row">Sending a commit landing to the background <span class="ai-class-gloss">Its result can no longer reach the session that started it</span></th><td class="ai-num">75</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-10-30</td></tr>
-              <tr><th scope="row">Rewriting critical shared settings <span class="ai-class-gloss">Changes what every other session does next</span></th><td class="ai-num">60</td><td class="ai-num">1</td><td class="ai-num ai-num--key">2%</td><td class="ai-how">2026-08-05</td></tr>
-              <tr><th scope="row">Running repository cleanup (garbage collection) <span class="ai-class-gloss">Saved work not yet linked anywhere is lost for good</span></th><td class="ai-num">44</td><td class="ai-num">8</td><td class="ai-num ai-num--key">15%</td><td class="ai-how">2026-07-31</td></tr>
-              <tr><th scope="row">Running a test by hand on the fleet&rsquo;s other machine <span class="ai-class-gloss">Nothing contains it if the connection drops</span></th><td class="ai-num">41</td><td class="ai-num">4</td><td class="ai-num ai-num--key">9%</td><td class="ai-how">2026-11-06</td></tr>
-              <tr><th scope="row">Force-deleting a branch (a separate line of work) <span class="ai-class-gloss">Its unmerged commits have no second copy</span></th><td class="ai-num">31</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-07-22</td></tr>
-              <tr><th scope="row">A wait loop that mistakes its own command for the process it waits on <span class="ai-class-gloss">The condition never changes, so it never ends</span></th><td class="ai-num">22</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-11-13</td></tr>
-              <tr><th scope="row">Reading or changing a Mac&rsquo;s background-service settings over a remote login <span class="ai-class-gloss">It reaches the remote session, not the background services</span></th><td class="ai-num">1</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-11-21</td></tr>
+              <tr><th scope="row">Claiming something is absent without naming the search <span class="ai-class-gloss">Never says where it looked</span></th><td class="ai-num">2,319</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-08-30</td></tr>
+              <tr><th scope="row">Putting a time limit on landing a commit in the shared record <span class="ai-class-gloss">Cut off midway, the save is left half-done and nothing reports it</span></th><td class="ai-num">1,696</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-09-25</td></tr>
+              <tr><th scope="row">Printing “nothing found” whatever a command returned <span class="ai-class-gloss">The label can contradict the result</span></th><td class="ai-num">759</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-09-28</td></tr>
+              <tr><th scope="row">Putting a time limit on rewriting the working files (a checkout or rebase) <span class="ai-class-gloss">Cut off midway, the files are left half-rewritten</span></th><td class="ai-num">410</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-10-12</td></tr>
+              <tr><th scope="row">Sending a commit landing to the background <span class="ai-class-gloss">Its result can no longer reach the session that started it</span></th><td class="ai-num">295</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-10-30</td></tr>
+              <tr><th scope="row">Running a test by hand on another of the fleet&rsquo;s machines <span class="ai-class-gloss">Nothing contains it if the connection drops</span></th><td class="ai-num">243</td><td class="ai-num">5</td><td class="ai-num ai-num--key">2%</td><td class="ai-how">2026-11-06</td></tr>
+              <tr><th scope="row">Writing a broken shared settings file <span class="ai-class-gloss">One bad line breaks every session at once</span></th><td class="ai-num">145</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-07-26</td></tr>
+              <tr><th scope="row">A wait loop that mistakes its own command for the process it waits on <span class="ai-class-gloss">The condition never changes, so it never ends</span></th><td class="ai-num">119</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-11-13</td></tr>
+              <tr><th scope="row">Deleting set-aside work (a stash) <span class="ai-class-gloss">Another session may not have recovered it yet</span></th><td class="ai-num">107</td><td class="ai-num">13</td><td class="ai-num ai-num--key">11%</td><td class="ai-how">2026-07-11</td></tr>
+              <tr><th scope="row">Rewriting critical shared settings <span class="ai-class-gloss">Changes what every other session does next</span></th><td class="ai-num">77</td><td class="ai-num">1</td><td class="ai-num ai-num--key">1%</td><td class="ai-how">2026-08-05</td></tr>
+              <tr><th scope="row">Running repository cleanup (garbage collection) <span class="ai-class-gloss">Saved work not yet linked anywhere is lost for good</span></th><td class="ai-num">51</td><td class="ai-num">8</td><td class="ai-num ai-num--key">14%</td><td class="ai-how">2026-07-31</td></tr>
+              <tr><th scope="row">Force-deleting a branch (a separate line of work) <span class="ai-class-gloss">Its unmerged commits have no second copy</span></th><td class="ai-num">34</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-07-22</td></tr>
+              <tr><th scope="row">Reading or changing a Mac&rsquo;s background-service settings over a remote login <span class="ai-class-gloss">It reaches the remote session, not the background services</span></th><td class="ai-num">4</td><td class="ai-num">0</td><td class="ai-num ai-num--key">0%</td><td class="ai-how">2026-11-21</td></tr>
+              <tr><th scope="row">Seven classes armed since 21 November 2026, shown together <span class="ai-class-gloss">Between 1 and 458 blocks each, first seen 2026-11-23 to 2026-12-15</span></th><td class="ai-num">492</td><td class="ai-num">31</td><td class="ai-num ai-num--key">6%</td><td class="ai-how">2026-11-23</td></tr>
             </tbody>
           </table>
         </div>
         <p class="ai-note">The override log is essential. Without it, we could count how often a gate fired but could not tell whether the block held.</p>
         <p>An override remains necessary because a gate that blocks valid work needs a recovery path. The same override data also reveals gates that agents routinely step around.</p>
         <p><strong>More than a fifth of warnings reached a hard gate.</strong> A gate is safe to arm only when the wrong action is unambiguous. Destroying a stash or force-deleting a branch can be recognized from the command. Passing one command&rsquo;s output into another is usually valid, so most failed-command warnings remain warnings only.</p>
-        <p><strong>Arming a gate covers only the unambiguous subset of a warning class.</strong> On both machines through 21 November 2026, the blocking version of the failed-command warning stopped 11,031 actions, with 10 documented overrides: just under a third of that warning's 34,604 events. The rest stayed warnings only. On the one machine the 73-day study measured, the share has risen from about 15% (2,080 of 13,975 events through 21 September 2026) to about 22%, while the broader cases of passing output between commands remain warnings only.</p>
+        <p><strong>Arming a gate covers only the unambiguous subset of a warning class.</strong> On all three machines through 20 December 2026, the blocking version of the failed-command warning stopped 15,226 actions, with 10 documented overrides: just under a third of that warning's 46,006 events. The rest stayed warnings only. On the one machine the 73-day study measured, the share has risen from about 15% (2,080 of 13,975 events through 21 September 2026) to about 24% (4,192 of 17,722 through 20 December 2026), while the broader cases of passing output between commands remain warnings only.</p>
         <blockquote class="paper-thesis-line ai-thesis">
           <p>A gate is effective when it intercepts the target behavior and holds with a low override rate.</p>
         </blockquote>
@@ -702,7 +702,7 @@
               <div class="b4-explorer__control-group" role="group" aria-label="Hard gate and silent failure view">
                 <span class="b4-explorer__control-label">View</span>
                 <div class="b4-explorer__pills">
-                  <button type="button" class="b4-pill is-active" data-ai-gate="refusals" aria-pressed="true">16 hard gates (held vs overridden)</button>
+                  <button type="button" class="b4-pill is-active" data-ai-gate="refusals" aria-pressed="true">23 hard gates (held vs overridden)</button>
                   <button type="button" class="b4-pill" data-ai-gate="silent" aria-pressed="false">11 silent failures where the signal looked healthy</button>
                 </div>
               </div>
@@ -713,7 +713,7 @@
           </div>
 
           <figcaption class="b4-explorer__foot">
-            Data: control logs from both of the fleet&rsquo;s machines. Repeat rate is the share of workspaces where a warning came back after its first firing. Hold rate is blocked attempts divided by all attempts that reached a hard gate.
+            Data: control logs. The warning views come from one machine&rsquo;s log (the 73-day study and the equal-window test), and the hard-gate view from all three of the fleet&rsquo;s machines through 20 December 2026. Repeat rate is the share of workspaces where a warning came back after its first firing. Hold rate is blocked attempts divided by all attempts that reached a hard gate.
           </figcaption>
         </figure>
       </div>
@@ -748,19 +748,19 @@
         <p>The system therefore <strong>files</strong> ownerless findings in a queue kept in the shared record. Each entry appears in every session's startup summary, escalates as it ages, and can be claimed only through a time-limited lease. It leaves the queue only when it closes with evidence.</p>
         <div class="ai-metric-grid">
           <article class="ai-metric">
-            <p class="ai-metric-value">5,329</p>
+            <p class="ai-metric-value">19,206</p>
             <p class="ai-metric-label">Findings filed</p>
             <p class="ai-metric-was">since the queue opened 2026-07-27</p>
           </article>
           <article class="ai-metric">
-            <p class="ai-metric-value">2,814</p>
+            <p class="ai-metric-value">15,216</p>
             <p class="ai-metric-label">Findings closed</p>
-            <p class="ai-metric-was">about 50 per day</p>
+            <p class="ai-metric-was">about 100 per day</p>
           </article>
           <article class="ai-metric">
-            <p class="ai-metric-value">2,515</p>
+            <p class="ai-metric-value">3,990</p>
             <p class="ai-metric-label">Findings still open</p>
-            <p class="ai-metric-was">337 raised to the human operator, 2,173 escalated, 5 not yet escalated</p>
+            <p class="ai-metric-was">459 raised to the human operator, 487 escalated, 79 claimed, 2,965 not yet escalated</p>
           </article>
           <article class="ai-metric">
             <p class="ai-metric-value">95 / 50</p>
@@ -824,7 +824,7 @@
           </li>
           <li>
             <h3>Rotate memory instead of weakening retrieval</h3>
-            <p>The memory index loaded at startup, a list of pointers to stored lessons, is capped at 25,000 text units (UTF-16 code units, about one per character) or 200 lines. An earlier revision of this page gave the cap as 24.4 KB, which was the same 25,000 divided by 1,024. Re-measured on 2026-11-30 on both computers that run sessions, the index held 24,720 units in 172 lines with 163 pointers on one and 21,101 units in 183 lines with 161 pointers on the other, and every file they point to was present. Shortening the line that says when an entry applies would make retrieval less reliable, and trimming the other lines frees little space, so the number of entries is what gets managed: complete entries move to a searchable archive. An earlier reading of 105 pointers in 19.7 KB, against a 1,466-entry collection, now reproduces from the repository&rsquo;s copy of the index saved on 2026-08-24, shortly before that reading was published: 105 pointers in 19,687 units (the 19.7 counted thousands of units, not kilobytes), and 1,466 files when the index and its archive are counted. The same collection now holds 3,872 files on one computer and 3,867 on the other.</p>
+            <p>The memory index loaded at startup, a list of pointers to stored lessons, is capped at 25,000 text units (UTF-16 code units, about one per character) or 200 lines. An earlier revision of this page gave the cap as 24.4 KB, which was the same 25,000 divided by 1,024. Re-measured on 2026-12-21 on all three computers that run sessions, the index held 24,897 units in 173 lines with 168 pointers on one, 24,896 units in 173 lines with 168 pointers on the second and 21,190 units in 183 lines with 163 pointers on the third, and every file they point to was present. Shortening the line that says when an entry applies would make retrieval less reliable, and trimming the other lines frees little space, so the number of entries is what gets managed: complete entries move to a searchable archive. An earlier reading of 105 pointers in 19.7 KB, against a 1,466-entry collection, now reproduces from the repository&rsquo;s copy of the index saved on 2026-08-24, shortly before that reading was published: 105 pointers in 19,687 units (the 19.7 counted thousands of units, not kilobytes), and 1,466 files when the index and its archive are counted. The same collection now holds 4,282 files on each of the three computers.</p>
           </li>
         </ol>
         <blockquote class="paper-thesis-line ai-thesis">
@@ -903,7 +903,7 @@
               <tr>
                 <th scope="row">Stated claim vs. enforced control</th>
                 <td data-label="Tokenized money &amp; securities">Marketing terms or legal labels vs. a stablecoin gateway&rsquo;s power to freeze funds, compliance screening, and pass-or-fail entry tests that a strong score elsewhere cannot offset (the program&rsquo;s <a href="/frameworks/#clii">Control Layer Intensity Index</a> and <a href="/frameworks/#mvep">Minimum Viable Equivalence Pack</a>)</td>
-                <td class="ai-how" data-label="AI agent fleets &amp; agentic payments">The most frequent warning, which came back in <a href="#measurement">84% of workspaces</a>, vs. armed hard gates that refused the prohibited action <a href="#armed">299 times in 300</a> (28,325 of 28,404 attempts across all three machines through 16 December 2026)</td>
+                <td class="ai-how" data-label="AI agent fleets &amp; agentic payments">The most frequent warning, which came back in <a href="#measurement">84% of workspaces</a>, vs. armed hard gates that refused the prohibited action <a href="#armed">299 times in 300</a> (30,056 of 30,136 attempts across all three machines through 20 December 2026)</td>
               </tr>
               <tr>
                 <th scope="row">System of record &amp; provenance</th>
