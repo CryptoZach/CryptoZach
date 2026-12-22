@@ -9446,15 +9446,15 @@
       if(curMacro === 'null'){
         sumEl.innerHTML =
           '<div class="b4-stat"><span class="b4-stat__label">Stablecoin supply (Fed securities + ON RRP)</span><span class="b4-stat__val">Trace 46.01 (p = 0.025)</span><span class="b4-stat__sub">Exceeds 43.3 critical value at lag 8; block bootstrap p = 0.032</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Bitcoin cointegration test</span><span class="b4-stat__val">p = 0.83 (Null)</span><span class="b4-stat__sub">No long-run equilibrium with Fed balance-sheet variables</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Ethereum cointegration test</span><span class="b4-stat__val">p = 0.57 (Null)</span><span class="b4-stat__sub">Confirms transmission channel is dollar-specific</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Bitcoin cointegration test</span><span class="b4-stat__val">p = 0.81 (Null)</span><span class="b4-stat__sub">No long-run equilibrium with Fed balance-sheet variables</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Ethereum cointegration test</span><span class="b4-stat__val">p = 0.58 (Null)</span><span class="b4-stat__sub">Confirms transmission channel is dollar-specific</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Securities held outright kurtosis</span><span class="b4-stat__val">0.02 vs 41.6</span><span class="b4-stat__sub">Avoids March 2023 emergency-facility spike ($354B) in total assets</span></div>';
 
         var rows = [
           { label: 'Dollar stablecoin supply (3-variable system, lag 8)', val: 46.01, max: 55, badge: 'Trace 46.01 vs 43.3 CV (p = 0.025)', note: 'Cointegrated under conditional randomization null (size 0.05) and block bootstrap (p = 0.032)' },
           { label: '95% conditional randomization critical value (lag 8)', val: 43.30, max: 55, badge: 'CV = 43.30', note: 'Size-controlled threshold accounting for non-stationary finite-sample persistence' },
-          { label: 'Ethereum (ETH) placebo system', val: 24.80, max: 55, badge: 'p = 0.57 (Null)', note: 'No statistically significant cointegrating vector with Fed securities + ON RRP' },
-          { label: 'Bitcoin (BTC) placebo system', val: 19.40, max: 55, badge: 'p = 0.83 (Null)', note: 'No statistically significant cointegrating vector; rules out generic crypto beta' }
+          { label: 'Ethereum (ETH) placebo system', val: 31.50, max: 55, badge: 'Trace 31.50 (p = 0.58)', note: 'No statistically significant cointegrating vector with Fed securities + ON RRP' },
+          { label: 'Bitcoin (BTC) placebo system', val: 28.11, max: 55, badge: 'Trace 28.11 (p = 0.81)', note: 'No statistically significant cointegrating vector; rules out generic crypto beta' }
         ];
         barsEl.innerHTML = rows.map(function(r){
           var pct = Math.min(100, (r.val / r.max) * 100).toFixed(1);
@@ -9487,14 +9487,14 @@
       } else {
         sumEl.innerHTML =
           '<div class="b4-stat"><span class="b4-stat__label">Yield-spread Granger causality</span><span class="b4-stat__val">F = 11.30 (p = 0.001)</span><span class="b4-stat__sub">3m T-bill minus on-chain lending rate (Compound / Aave) forecasts supply growth</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">26-week variance share (FEVD)</span><span class="b4-stat__val">2.2% (securities held outright)</span><span class="b4-stat__sub">5-week smoothed equilibrium adjustment half-life</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">26-week variance share (FEVD)</span><span class="b4-stat__val">2.2% (securities held outright)</span><span class="b4-stat__sub">Earlier drafts: 13.9% on the mortgage-backed-securities series</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">25 FOMC meetings event study</span><span class="b4-stat__val">Null (p = 0.092 adj.)</span><span class="b4-stat__sub">No announcement effect survives Bonferroni correction</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Issuer bank-deposit recycling</span><span class="b4-stat__val">4% to 100%</span><span class="b4-stat__sub">Tether ~4%, Circle ~14%, Gemini ~100% held in bank deposits</span></div>';
 
         var spRows = [
           { label: 'Gemini (GUSD) bank-deposit reserve recycling share', val: 100, max: 100, badge: '~100% bank deposits', note: 'Reserves remain inside commercial banking perimeter' },
           { label: 'Circle (USDC) bank-deposit reserve recycling share', val: 14, max: 100, badge: '~14% bank deposits', note: '86% in short-duration Treasuries and repo via Circle Reserve Fund (BNY)' },
-          { label: 'Fed + ON RRP 26-week forecast-error variance share', val: 2.2, max: 100, badge: '2.2% of supply variance', note: 'Securities held outright. Earlier drafts reported 13.9% on the mortgage-backed-securities series. Smoothed half-life is about five weeks.' },
+          { label: 'Fed + ON RRP 26-week forecast-error variance share', val: 2.2, max: 100, badge: '2.2% of supply variance', note: 'Securities held outright. Earlier drafts reported 13.9% on the mortgage-backed-securities series. The five-week half-life in earlier drafts is withdrawn.' },
           { label: 'Tether (USDT) bank-deposit reserve recycling share', val: 4, max: 100, badge: '~4% bank deposits', note: 'Predominantly Treasury bills and repo; minimal commercial-bank deposit recycling' }
         ];
         barsEl.innerHTML = readingList(spRows.map(function(r){ return { name: r.label, val: r.badge, note: r.note }; }));
@@ -9536,16 +9536,16 @@
       } else {
         sumEl.innerHTML =
           '<div class="b4-stat"><span class="b4-stat__label">Ethereum Tier 1 share (gross / net)</span><span class="b4-stat__val">41% gross / 47% net</span><span class="b4-stat__sub">Coinbase (56%) + Circle (44%) form Tier 1 duopoly</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Cross-chain Tier 1 presence</span><span class="b4-stat__val">11% Solana / 0% Tron</span><span class="b4-stat__sub">Tron is 58% Tier 3 protocols and 42% Tier 2 offshore</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Cross-chain Tier 1 presence</span><span class="b4-stat__val">18% Solana / 0% Tron</span><span class="b4-stat__sub">All measured Tron volume is Tier 2: offshore exchanges and the Tether treasury</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Entity HHI (gross / net)</span><span class="b4-stat__val">2,742 / 2,583</span><span class="b4-stat__sub">Exceeds DOJ/FTC 1,800 threshold for highly concentrated markets</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Wintermute counterparty share</span><span class="b4-stat__val">1.4% -> 19.9%</span><span class="b4-stat__sub">Unique counterparties fell 25%; cross-gateway pairs 5.8% -> 2.6%</span></div>';
 
         var chainRows = [
           { name: 'Ethereum mainnet: Tier 1 regulated gateway share (net of internal rebalancing)', val: 47.0, badge: '47.0% net (41.0% gross)', note: 'Tier 2 is 50% net (55% gross); Tier 3 is 4% (Nansen rank correlation = 0.94)' },
           { name: 'Wintermute share of identified counterparty volume (end of 35-month window)', val: 19.9, badge: '1.4% -> 19.9%', note: 'Expanded across post-BUSD secondary routing while Cumberland fell from 3.3% to 0.1%' },
-          { name: 'Solana: Tier 1 regulated gateway share', val: 11.0, badge: '~11.0% Tier 1', note: 'Predominantly Tier 2 exchange and Tier 3 DEX aggregator routing' },
+          { name: 'Solana: Tier 1 regulated gateway share', val: 18.0, badge: '~18% Tier 1', note: 'The other 82% of measured transfers is Tier 2. Without the estimated Circle volume the Tier 1 share is 15%' },
           { name: 'USDT on Ethereum: share routed through Tier 1 regulated gateways', val: 10.8, badge: '10.8% via Tier 1', note: 'Offshore-issued token still touches U.S.-regulated gateways on 10.8% of Ethereum flow' },
-          { name: 'Tron & BNB Chain: Tier 1 regulated gateway share', val: 0.5, badge: '0.0% Tier 1 (58% Tier 3 on Tron)', note: 'Zero monitored Tier 1 gateway presence on Tron or BNB Chain' }
+          { name: 'Tron: Tier 1 regulated gateway share', val: 0, badge: '0% Tier 1', note: 'All measured volume is Tier 2. Earlier drafts gave Tier 3 protocols 58%; that comparison is withdrawn' }
         ];
         barsEl.innerHTML = readingList(chainRows.map(function(r){ return { name: r.name, val: r.badge, note: r.note }; }));
       }
