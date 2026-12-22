@@ -947,6 +947,38 @@ def sync_filed_chip(page, l, rel, problems):
     return page[:mm.start(2)] + want + page[mm.end(2):]
 
 
+NOT_PROSE_RE = re.compile(r'(<!--\s*letters:\w[\w-]* START\b.*?<!--\s*letters:\w[\w-]* END\s*-->|<li id="rec-[\w-]+">.*?</li>)', re.S)
+MONTHS = "January February March April May June July August September October November December".split()
+DUE_RE = re.compile(r"\b(comments) are (due)((?: by)? (" + "|".join(MONTHS) + r") (\d{1,2})(?:, (\d{4}))?\b)?", re.I)
+CLOSES_RE = re.compile(r"\b(before the comment period) closes\b")
+
+
+def sync_comment_tense(page, close, asof):
+    """Put a letter page's hand-written sentences about its comment period in the past once the period has closed.
+
+    "Comments are due December 4, 2026." and "eight days before the comment period closes" kept their tense beside a badge
+    that had moved: nine pages read so on 2026-12-22. The rule and the as-of date are the badge's, so the two always
+    agree. A sentence that names a date is judged by that date (a date with no year takes the close date's year), and one
+    that names none by the letter's own close date. The generated blocks are left alone, and so are the recommendations:
+    they restate the filed letter, and the recommendation index prints the same words.
+    """
+    if not close:
+        return page
+
+    def due(mm):
+        day = close
+        if mm.group(3):
+            day = f"{mm.group(6) or close[:4]}-{MONTHS.index(mm.group(4).capitalize()) + 1:02d}-{int(mm.group(5)):02d}"
+        return mm.group(0) if not_past(day, asof) else f"{mm.group(1)} were {mm.group(2)}{mm.group(3) or ''}"
+
+    parts = NOT_PROSE_RE.split(page)
+    for i in range(0, len(parts), 2):
+        parts[i] = DUE_RE.sub(due, parts[i])
+        if not not_past(close, asof):
+            parts[i] = CLOSES_RE.sub(r"\1 closed", parts[i])
+    return "".join(parts)
+
+
 # ----------------------------------------------------------------------------- recommendation index
 def gen_recommendations(m):
     letters = [l for l in m.filing_order() if l["rec_count"]]
@@ -1482,6 +1514,29 @@ def selftest():
          derived("closed-pending", "Comment period closed", kind="Exchange rule change, effective on filing"), 0),
         ("a wrong derived label fires", derived("closed-pending", "Final action issued"), 1),
     ]
+    # the sentences written by hand follow the badge: past once the period closed at the as-of date, and not before
+    def tense(text, want, close="2026-12-08", asof="2026-12-14"):
+        got = sync_comment_tense(text, close, asof)
+        return [] if got == want else [got]
+
+    rec = '<li id="rec-6">posted three weeks before the comment period closes, leaving three weeks</li>'
+    block = "<!-- letters:related START --><p>Comments are due December 1, 2026.</p><!-- letters:related END -->"
+    cases += [
+        ("a due date that has passed reads were due", tense("Comments are due December 8, 2026.", "Comments were due December 8, 2026."), 0),
+        ("a due date on the as-of date stays", tense("Comments are due December 14, 2026.", "Comments are due December 14, 2026.",
+                                                     close="2026-12-14"), 0),
+        ("a date with no year takes the close date's year", tense("on December 4, 2026; comments are due December 8.",
+                                                                  "on December 4, 2026; comments were due December 8."), 0),
+        ("a sentence with no date follows the letter's close date", tense("the day before comments are due.", "the day before comments were due."), 0),
+        ("another proceeding's later date on the page stays", tense("Comments are due January 25, 2027.", "Comments are due January 25, 2027."), 0),
+        ("days before the period closes move with it", tense("nine days before the comment period closes.",
+                                                            "nine days before the comment period closed."), 0),
+        ("an open period keeps closes", tense("before the comment period closes.", "before the comment period closes.", close="2026-12-23"), 0),
+        ("a letter with no close date is left alone", tense("Comments are due December 8, 2026.", "Comments are due December 8, 2026.", close=None), 0),
+        ("a generated block is left alone", tense(block, block), 0),
+        ("a recommendation keeps the filed letter's words", tense(rec, rec), 0),
+        ("a sentence left in the wrong tense fires", tense("Comments are due December 8, 2026.", "Comments are due December 8, 2026."), 1),
+    ]
     bad = [(name, len(got), want) for name, got, want in cases if len(got) != want]
     for name, got, want in bad:
         print(f"render_letters selftest: FAIL {name}: {got} problem(s), wanted {want}", file=sys.stderr)
@@ -1702,6 +1757,9 @@ def build(m):
         check_visible_proxies(gen_outcome(m, l) + gen_related(m, l), f"{rel} status", problems)
         text = sync_rec_chips(text, l)
         text = sync_filed_chip(text, l, rel, problems)
+        o = l["_outcome"]
+        text = sync_comment_tense(text, l["comment_period"].get("close"),
+                                  max(m.verified_on, o.get("verified_on") or m.verified_on))
         outputs[rel] = text
     # recommendation index
     recs_path = os.path.join(m.root, RECS_REL)
