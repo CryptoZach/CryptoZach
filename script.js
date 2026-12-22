@@ -7741,7 +7741,7 @@
     { name: 'Rocket Pool (RPL)', sec: 'DeFi', pca: 0.0406, uniform: 0.0360, nocex: 0.0440, raw: 0.0920, top10: '52.6%', note: 'Liquid staking governance' },
     { name: 'MakerDAO (MKR)', sec: 'DeFi', pca: 0.0404, uniform: 0.0404, nocex: 0.0470, raw: 0.0980, top10: '50.6%', note: '2017 launch; mature DeFi' },
     { name: 'Frax Finance (FXS)', sec: 'DeFi', pca: 0.0324, uniform: 0.0310, nocex: 0.0380, raw: 0.1180, top10: '50.3%', note: 'veFXS lockup 11.4x amplification' },
-    { name: 'Balancer (BAL)', sec: 'DeFi', pca: 0.0290, uniform: 0.0290, nocex: 0.0340, raw: 0.0880, top10: '35.2%', note: 'veBAL lockup ~21x amplification' },
+    { name: 'Balancer (BAL)', sec: 'DeFi', pca: 0.0290, uniform: 0.0290, nocex: 0.0340, raw: 0.0880, top10: '35.2%', note: 'veBAL lockup ~22x amplification' },
     { name: 'Drift (DRIFT)', sec: 'DeFi', pca: 0.0265, uniform: 0.0265, nocex: 0.0330, raw: 0.4190, top10: '37.5%', note: 'Raw 0.419 -> 0.026 post-PCA (16.1x)' },
     { name: 'Synthetix (SNX)', sec: 'DeFi', pca: 0.0171, uniform: 0.0171, nocex: 0.0230, raw: 0.0740, top10: '36.5%', note: 'EVM derivatives governance' },
     { name: 'Curve (CRV)', sec: 'DeFi', pca: 0.0146, uniform: 0.0146, nocex: 0.0210, raw: 0.1420, top10: '31.5%', note: 'Post-Convex raw CRV; veCRV ~0.26' },
@@ -7756,11 +7756,11 @@
     { name: 'Axelar (AXL)', sec: 'Infra', pca: 0.0231, uniform: 0.0231, nocex: 0.0290, raw: 0.0820, top10: '38.6%', note: 'Cross-chain infrastructure' },
     { name: 'The Graph (GRT)', sec: 'Infra', pca: 0.0214, uniform: 0.0195, nocex: 0.0270, raw: 0.0790, top10: '32.9%', note: 'Indexing protocol' },
     { name: 'LayerZero (ZRO)', sec: 'Infra', pca: 0.0143, uniform: 0.0143, nocex: 0.0190, raw: 0.0680, top10: '29.9%', note: 'Omnichain messaging' },
-    { name: 'Arbitrum (ARB)', sec: 'Infra', pca: 0.0122, uniform: 0.0122, nocex: 0.0180, raw: 0.0760, top10: '22.4%', note: '7 PCA exclusions; 3.1x delegation' },
+    { name: 'Arbitrum (ARB)', sec: 'Infra', pca: 0.0122, uniform: 0.0122, nocex: 0.0180, raw: 0.0760, top10: '22.4%', note: '7 PCA exclusions; 3.0x delegation' },
     { name: 'Wormhole (W)', sec: 'Infra', pca: 0.0119, uniform: 0.0119, nocex: 0.0170, raw: 0.1260, top10: '18.5%', note: 'Raw 0.126 -> 0.012 post-PCA (10.5x)' },
-    { name: 'Optimism (OP)', sec: 'Infra', pca: 0.0094, uniform: 0.0094, nocex: 0.0150, raw: 0.0690, top10: '21.1%', note: '7 PCA exclusions; 3.6x delegation' },
+    { name: 'Optimism (OP)', sec: 'Infra', pca: 0.0094, uniform: 0.0094, nocex: 0.0150, raw: 0.0690, top10: '21.1%', note: '7 PCA exclusions; 3.5x delegation' },
     { name: 'Bittensor (TAO)', sec: 'Infra', pca: 0.0075, uniform: 0.0075, nocex: 0.0110, raw: 0.0380, top10: '25.9%', note: '9.6x validator delegation ratio' },
-    { name: 'Polkadot (DOT)', sec: 'Infra', pca: 0.0052, uniform: 0.0052, nocex: 0.0095, raw: 0.0310, top10: '21.0%', note: 'Lowest holding HHI (0.0052); 25.6x vote' }
+    { name: 'Polkadot (DOT)', sec: 'Infra', pca: 0.0052, uniform: 0.0052, nocex: 0.0095, raw: 0.0310, top10: '21.0%', note: 'Lowest holding HHI (0.0052); 25.9x vote' }
   ];
 
   var B2_TREAT_META = {
@@ -7800,22 +7800,22 @@
 
   /* Exact 18-protocol delegation + 3 vote-escrow dataset from Table 5 & Section 4.5.2 */
   var B2_DELEGATION = [
-    { name: 'Polkadot (DOT)', group: 'amplify', hold: 0.0052, vote: 0.1330, ratio: 25.6, src: 'Subscan (239)' },
-    { name: 'Balancer (veBAL)', group: 've', hold: 0.0290, vote: 0.6090, ratio: 21.0, src: 'veBAL lock (~21x)' },
-    { name: 'Curve (veCRV)', group: 've', hold: 0.0146, vote: 0.2600, ratio: 15.0, src: 'veCRV top-50 (Convex 48%)' },
+    { name: 'Polkadot (DOT)', group: 'amplify', hold: 0.0052, vote: 0.1330, ratio: 25.9, src: 'Subscan (239)' },
+    { name: 'Balancer (veBAL)', group: 've', hold: 0.0290, vote: 0.6260, ratio: 21.6, src: 'veBAL lock (~22x)' },
+    { name: 'Curve (veCRV)', group: 've', hold: 0.0146, vote: 0.2600, ratio: 18.0, src: 'veCRV top-50 (Convex 48%)' },
     { name: 'Frax (veFXS)', group: 've', hold: 0.0324, vote: 0.3690, ratio: 11.4, src: 'veFXS lock (11.4x)' },
-    { name: 'Compound (COMP)', group: 'amplify', hold: 0.0086, vote: 0.0890, ratio: 9.9, src: 'Snapshot (138)' },
+    { name: 'Compound (COMP)', group: 'amplify', hold: 0.0086, vote: 0.0890, ratio: 10.3, src: 'Snapshot (138)' },
     { name: 'Bittensor (TAO)', group: 'amplify', hold: 0.0075, vote: 0.0720, ratio: 9.6, src: 'Taostats (75)' },
     { name: 'DIMO (DIMO)', group: 'amplify', hold: 0.0249, vote: 0.2280, ratio: 9.1, src: 'Snapshot (10)' },
-    { name: 'Lido (LDO)', group: 'amplify', hold: 0.0077, vote: 0.0500, ratio: 6.3, src: 'Snapshot (333)' },
-    { name: 'Synthetix (SNX)', group: 'amplify', hold: 0.0171, vote: 0.0950, ratio: 5.6, src: 'Snapshot (30)' },
-    { name: 'Aave (AAVE)', group: 'amplify', hold: 0.0128, vote: 0.0580, ratio: 4.4, src: 'Tally (150,911)' },
+    { name: 'Lido (LDO)', group: 'amplify', hold: 0.0077, vote: 0.0500, ratio: 6.5, src: 'Snapshot (333)' },
+    { name: 'Synthetix (SNX)', group: 'amplify', hold: 0.0171, vote: 0.0950, ratio: 5.5, src: 'Snapshot (30)' },
+    { name: 'Aave (AAVE)', group: 'amplify', hold: 0.0128, vote: 0.0580, ratio: 4.5, src: 'Tally (150,911)' },
     { name: 'WeatherXM (WXM)', group: 'amplify', hold: 0.1479, vote: 0.5560, ratio: 3.8, src: 'Snapshot (73)' },
-    { name: 'Optimism (OP)', group: 'amplify', hold: 0.0094, vote: 0.0330, ratio: 3.6, src: 'Tally (1,000)' },
-    { name: 'Arbitrum (ARB)', group: 'amplify', hold: 0.0122, vote: 0.0380, ratio: 3.1, src: 'Snapshot (5,466)' },
+    { name: 'Optimism (OP)', group: 'amplify', hold: 0.0094, vote: 0.0330, ratio: 3.5, src: 'Tally (1,000)' },
     { name: 'Drift (DRIFT)', group: 'amplify', hold: 0.0265, vote: 0.0830, ratio: 3.1, src: 'Solana VSR (641)' },
+    { name: 'Arbitrum (ARB)', group: 'amplify', hold: 0.0122, vote: 0.0370, ratio: 3.0, src: 'Snapshot (7,252)' },
     { name: 'Uniswap (UNI)', group: 'amplify', hold: 0.0100, vote: 0.0270, ratio: 2.7, src: 'Tally (1,000)' },
-    { name: 'Gnosis (GNO)', group: 'amplify', hold: 0.0425, vote: 0.1040, ratio: 2.5, src: 'Snapshot (481)' },
+    { name: 'Gnosis (GNO)', group: 'amplify', hold: 0.0425, vote: 0.1040, ratio: 2.4, src: 'Snapshot (481)' },
     { name: 'GMX (GMX)', group: 'disperse', hold: 0.0647, vote: 0.0570, ratio: 0.87, src: 'Tally (1,000)' },
     { name: 'ENS (ENS)', group: 'disperse', hold: 0.0463, vote: 0.0220, ratio: 0.48, src: 'Tally (1,000)' },
     { name: 'Helium (HNT)', group: 'disperse', hold: 0.0988, vote: 0.0325, ratio: 0.33, src: 'Solana VSR (1,835)' },

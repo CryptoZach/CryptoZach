@@ -114,7 +114,7 @@
       "headline": "Auditing Governance Concentration Beyond Token Allocation",
       "author": { "@id": "https://tokenization.systems/#person" },
       "datePublished": "2026-08-05",
-      "dateModified": "2026-12-15",
+      "dateModified": "2026-12-22",
       "description": "Live-governance audit of 52 protocols spanning DePIN, DeFi, L1/L2 infrastructure, and social tokens (holder snapshots collected March to May 2026, top-1,000 holders). Launch allocation is uninformative about post-distribution governance concentration (insider allocation Pearson r = 0.09, p = 0.55, N = 50); post-distribution insider retention (Spearman rho = 0.44), sector (DePIN > DeFi, Mann-Whitney p = 0.028, Cohen's d = 0.65), and delegation design are the operative correlates. Methodological contribution: a generalizable five-class protocol-controlled-address (PCA) exclusion typology correcting median 2.3x (maximum approximately 18x) inflation in prior holder-list studies; 133 PCA exclusions across 38 protocols plus 64 centralized-exchange custody wallets across 21. Powered multivariate model N = 50; voting-HHI for 18 protocols.",
       "url": "https://tokenization.systems/papers/governance-concentration/",
       "mainEntityOfPage": { "@type": "WebPage", "@id": "https://tokenization.systems/papers/governance-concentration/" },
@@ -192,7 +192,7 @@
           "name": "What is delegation amplification?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "When token holders delegate their votes, a small number of delegates can aggregate voting weight, so concentration in delegated voting power exceeds concentration in the underlying token holdings. Across 18 protocols with sufficient governance data, delegation amplifies concentration in 13, by roughly 2.5x to 25.6x; five protocols (ENS, GMX, HNT, JUP, LPT) instead disperse it. Delegate-program design, not sector, governs the direction and magnitude."
+            "text": "When token holders delegate their votes, a small number of delegates can aggregate voting weight, so concentration in delegated voting power exceeds concentration in the underlying token holdings. Across 18 protocols with sufficient governance data, delegation amplifies concentration in 13, by roughly 2.4x to 25.9x; five protocols (ENS, GMX, HNT, JUP, LPT) instead disperse it. Delegate-program design, not sector, governs the direction and magnitude."
           }
         },
         {
@@ -332,7 +332,7 @@
         <h2>The findings in four numbers</h2>
         <p><span class="key-num" aria-hidden="true">1</span><span class="key-num-copy"><strong>Launch allocation does not predict concentration</strong><br />Insider allocation r = 0.09 (p = 0.55, N = 50); no launch-design or financial covariate is associated with it</span></p>
         <p><span class="key-num" aria-hidden="true">2</span><span class="key-num-copy"><strong>DePIN governance is more concentrated than DeFi</strong><br />Mann-Whitney p = 0.028, Cohen's d = 0.65, after correcting for addresses that hold tokens but cannot vote</span></p>
-        <p><span class="key-num" aria-hidden="true">3</span><span class="key-num-copy"><strong>Delegation usually amplifies voting power</strong><br />In 13 of 18 protocols, by 2.5x to 25.6x (median 4.4x)</span></p>
+        <p><span class="key-num" aria-hidden="true">3</span><span class="key-num-copy"><strong>Delegation usually amplifies voting power</strong><br />In 13 of 18 protocols, by 2.4x to 25.9x (median 4.5x)</span></p>
         <p><span class="key-num" aria-hidden="true">4</span><span class="key-num-copy"><strong>Holder lists overstate concentration</strong><br />By a median 2.3x (maximum roughly 18x) until 133 protocol-controlled addresses are removed</span></p>
       </div>
 
@@ -387,7 +387,7 @@
           <span class="brief-finding-num" aria-hidden="true">5</span>
           <div class="brief-finding-copy">
             <h3>Delegation usually amplifies concentration, by design</h3>
-            <p>Delegated voting power is more concentrated than underlying holdings in <strong>13 of 18 protocols</strong> (2.5x to 25.6x, median 4.4x), because delegates aggregate weight from many holders. Five protocols disperse instead (ENS, GMX, HNT, JUP, LPT), and vote-escrow systems that weight votes by lock duration (Curve, Balancer, Frax) amplify far more, roughly 11x to 21x.</p>
+            <p>Delegated voting power is more concentrated than underlying holdings in <strong>13 of 18 protocols</strong> (2.4x to 25.9x, median 4.5x), because delegates aggregate weight from many holders. Five protocols disperse instead (ENS, GMX, HNT, JUP, LPT), and vote-escrow systems that weight votes by lock duration (Curve, Balancer, Frax) amplify far more, roughly 11x to 22x.</p>
             <p class="brief-what-this-means"><strong>What this means:</strong> A delegate program is itself a governance instrument that concentrates or disperses power by design, so it needs its own concentration audit rather than a presumption that delegation deconcentrates.</p>
           </div>
         </div>
@@ -520,9 +520,9 @@
               <label>Filter by governance mechanism behavior:</label>
               <div class="b4-exp__scen-group" role="group" aria-label="Delegation behavior filter">
                 <button type="button" class="b4-exp__scen is-active" aria-pressed="true" data-b2-del="all">All 18 delegate + 3 vote-escrow</button>
-                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-del="amplify">13 Delegate amplifiers (2.5x to 25.6x)</button>
+                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-del="amplify">13 Delegate amplifiers (2.4x to 25.9x)</button>
                 <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-del="disperse">5 Dispersers (0.12x to 0.87x)</button>
-                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-del="ve">3 Vote-escrow locks (11.4x to ~21x)</button>
+                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-del="ve">3 Vote-escrow locks (11.4x to ~22x)</button>
               </div>
             </div>
           </div>
@@ -531,17 +531,17 @@
             <div class="b4-exp__card">
               <span class="b4-exp__label">Delegate amplification rate</span>
               <strong class="b4-exp__val" id="b2-d-rate">13 of 18 (72%)</strong>
-              <span class="b4-exp__sub" id="b2-d-rate-sub">Amplify voting HHI above post-PCA holding HHI · Median amplification 4.4x (Aave)</span>
+              <span class="b4-exp__sub" id="b2-d-rate-sub">Amplify voting HHI above post-PCA holding HHI · Median amplification 4.5x (Aave)</span>
             </div>
             <div class="b4-exp__card">
               <span class="b4-exp__label">Amplification range</span>
-              <strong class="b4-exp__val" id="b2-d-range">2.5x to 25.6x</strong>
-              <span class="b4-exp__sub" id="b2-d-range-sub">Gnosis (2.5x), Arbitrum (3.1x), Optimism (3.6x) up to Compound (9.9x) and Polkadot (25.6x)</span>
+              <strong class="b4-exp__val" id="b2-d-range">2.4x to 25.9x</strong>
+              <span class="b4-exp__sub" id="b2-d-range-sub">Gnosis (2.4x), Arbitrum (3.0x), Optimism (3.5x) up to Compound (10.3x) and Polkadot (25.9x)</span>
             </div>
             <div class="b4-exp__card">
               <span class="b4-exp__label">Dispersers &amp; vote-escrow locks</span>
               <strong class="b4-exp__val" id="b2-d-ve">5 disperse · 3 ve-locks</strong>
-              <span class="b4-exp__sub" id="b2-d-ve-sub">ENS (0.48x), GMX (0.87x), HNT (0.33x), LPT (0.27x), JUP (0.12x) · ve: Frax 11.4x, Curve ~15x, Balancer ~21x</span>
+              <span class="b4-exp__sub" id="b2-d-ve-sub">ENS (0.48x), GMX (0.87x), HNT (0.33x), LPT (0.27x), JUP (0.12x) · ve: Frax 11.4x, Curve ~18x, Balancer ~22x</span>
             </div>
           </div>
 
@@ -577,8 +577,8 @@
         <p>One financial covariate does show a raw association: subsidy intensity, the rate at which a protocol funds operations from token issuance rather than revenue. The levels correlation between subsidy intensity and concentration is Pearson r = 0.62, p = 0.002, N = 23. It vanishes once Livepeer is excluded. Livepeer sits at 88.5x subsidy intensity, a 3.5-sigma outlier far above any other protocol: without it, r falls to 0.07, p = 0.76, N = 22. A Token Terminal robustness sample returns r = 0.12, p = 0.61, and relaxing the non-zero filter to include twelve genuine-zero-subsidy protocols (N = 35) reproduces the same pattern (r = 0.61 with Livepeer, r = 0.09 without). The paper treats subsidy as a non-generalizing single-observation association, not a population pattern. Financial sustainability is neither necessary nor sufficient for governance decentralization.</p>
 
         <h3>6. Delegation usually amplifies concentration, and the magnitude is a design choice</h3>
-        <p>Where token holdings are concentrated, delegated voting power is usually more concentrated still, because a small number of delegates aggregate voting authority from many holders. Across the 18 protocols with sufficient governance data, delegation amplifies concentration in 13, by 2.5x (Gnosis) to 25.6x (Polkadot), with a median near 4.4x. Infrastructure protocols were framed in earlier work as dispersers, but they amplify once non-voting addresses are excluded consistently (Optimism 3.6x, Arbitrum 3.1x).</p>
-        <p>Five protocols disperse instead of amplify (ENS, GMX, HNT, JUP, LPT), reflecting mature-delegate-program, vote-weight-mechanism, or bonded-stake-delegation designs that push voting power below the holding baseline. Vote-escrow systems form a separate, more extreme class: Curve, Balancer, and Frax amplify by roughly 15x, 21x, and 11.4x through lock-duration weighting. A delegate program is itself a governance instrument that concentrates or disperses power by design, so it needs a concentration audit of its own rather than a presumption that delegation deconcentrates.</p>
+        <p>Where token holdings are concentrated, delegated voting power is usually more concentrated still, because a small number of delegates aggregate voting authority from many holders. Across the 18 protocols with sufficient governance data, delegation amplifies concentration in 13, by 2.4x (Gnosis) to 25.9x (Polkadot), with a median near 4.5x. Infrastructure protocols were framed in earlier work as dispersers, but they amplify once non-voting addresses are excluded consistently (Optimism 3.5x, Arbitrum 3.0x).</p>
+        <p>Five protocols disperse instead of amplify (ENS, GMX, HNT, JUP, LPT), reflecting mature-delegate-program, vote-weight-mechanism, or bonded-stake-delegation designs that push voting power below the holding baseline. Vote-escrow systems form a separate, more extreme class: Curve, Balancer, and Frax amplify by roughly 18x, 22x, and 11.4x through lock-duration weighting. A delegate program is itself a governance instrument that concentrates or disperses power by design, so it needs a concentration audit of its own rather than a presumption that delegation deconcentrates.</p>
 
         <h3>7. Concentration spans two orders of magnitude</h3>
         <p>Post-exclusion holding HHI ranges from 0.0052 (Polkadot) to 0.199 (Livepeer), with a median near 0.04. The highest concentrations cluster in DePIN (Livepeer 0.199, WeatherXM 0.148, Aethir 0.100, Helium 0.099); DeFi and L1/L2 protocols sit predominantly below 0.05. No protocol exceeds the 0.25 HHI antitrust benchmark (DOJ Horizontal Merger Guidelines), reported here for descriptive interpretation only: a market-concentration threshold is not a democratic-legitimacy threshold. Low-concentration DePIN counterexamples (Anyone Protocol, Hivemapper) make the sector pattern design-tractable rather than sector destiny.</p>
@@ -626,7 +626,7 @@
           <p><span class="key-num" aria-hidden="true">6</span><span class="key-num-copy"><strong>Subsidy correlation (single Livepeer outlier)</strong><br>
           With Livepeer: Pearson r = 0.62, p = 0.002, N = 23 · excluding Livepeer (88.5x outlier): r = 0.07, p = 0.76, N = 22 · zero-inclusive robustness (N = 35): r = 0.61 with, r = 0.09 without</span></p>
           <p><span class="key-num" aria-hidden="true">7</span><span class="key-num-copy"><strong>Delegation amplification</strong><br>
-          13 of 18 protocols amplify, 2.5x to 25.6x (median 4.4x) · five dispersers: ENS, GMX, HNT, JUP, LPT · separate vote-escrow class: Curve ~15x, Balancer ~21x, Frax ~11x</span></p>
+          13 of 18 protocols amplify, 2.4x to 25.9x (median 4.5x) · five dispersers: ENS, GMX, HNT, JUP, LPT · separate vote-escrow class: Curve ~18x, Balancer ~22x, Frax ~11x</span></p>
           <p><span class="key-num" aria-hidden="true">8</span><span class="key-num-copy"><strong>Concentration range</strong><br>
           Post-exclusion holding HHI 0.0052 (Polkadot) to 0.199 (Livepeer), median near 0.04 · DePIN clusters upper half; DeFi and L1/L2 predominantly below 0.05 · none exceed the 0.25 antitrust benchmark</span></p>
           <p><span class="key-num" aria-hidden="true">9</span><span class="key-num-copy"><strong>Measurement finding</strong><br>
