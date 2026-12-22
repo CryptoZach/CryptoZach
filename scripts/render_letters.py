@@ -899,8 +899,10 @@ def gen_related(m, l):
     # links both defining papers, and says which framework each one defines
     for p in l.get("papers") or []:
         defines = [f for f in l["frameworks"] if m.framework_papers.get(f) == p["url"]]
-        sub = (f"Defines the {m.frameworks[defines[0]]} framework this letter applies." if defines
-               else "The research behind this letter.")
+        # a paper row's own note wins: a letter can name a framework without applying it (the OCC open letter)
+        sub = p.get("note") or (
+            f"Defines the {m.frameworks[defines[0]]} framework this letter applies." if defines
+            else "The research behind this letter.")
         cards += related_card(p["url"], p["kind"].capitalize(), p["label"], sub)
     if not cards:
         return []
