@@ -219,7 +219,7 @@
         <p class="ai-hero-support">When one person runs many agents, oversight is the first thing to break. The choices waiting on you end up buried in transcripts nobody has time to read, so people slow their agents down or stop checking. The layer is built to make staying in the loop easier than switching the checks off.</p>
         <p class="ai-measured-as">Updated <time datetime="2026-12-22">2026-12-22</time>. Each figure carries the date it was last measured, and changes from prior measurements remain visible.</p>
     <div id="ai-scale-stamp" hidden
-      data-scale-commits-floored="147000"
+      data-scale-commits-floored="148000"
       data-scale-concurrency-p75="25"
       data-scale-concurrency-peak="68"
       data-scale-advisory-firings="140043"
@@ -230,8 +230,8 @@
       data-scale-unsuppressable-checks="7"
       data-scale-skill-library="81"
       data-scale-canonical-state-files="33"
-      data-scale-uspto-applications="145"
-      data-scale-uspto-families="135"
+      data-scale-uspto-applications="149"
+      data-scale-uspto-families="139"
       data-scale-federal-comment-letters="59"
       data-scale-ssrn-live="9"
       data-scale-unowned-open="3990"
@@ -243,7 +243,7 @@
 
       </div>
       <div class="ai-proof-strip" role="list" aria-label="Headline measurements">
-        <div class="ai-proof-item" role="listitem"><strong>147,000+</strong><span>commits observed since March</span></div>
+        <div class="ai-proof-item" role="listitem"><strong>148,000+</strong><span>commits observed since March</span></div>
         <div class="ai-proof-item" role="listitem"><strong>25</strong><span>typical concurrent sessions; peak 68</span></div>
         <div class="ai-proof-item" role="listitem"><strong>140,043</strong><span>warning firings tracked for repeats</span></div>
         <div class="ai-proof-item ai-proof-item--held" role="listitem"><strong>299 in 300</strong><span>attempts at a hard gate stopped</span></div>
@@ -318,12 +318,12 @@
     <section id="scale" class="reveal explainer-section" aria-labelledby="scale-title">
       <div class="explainer">
         <h2 id="scale-title">Proof so far: one operator&rsquo;s fleet</h2>
-        <p>The evidence for the layer comes from our own fleet. It covers more than 147,000 commits since March 2026, the controls that held, the warnings that repeated, and the failures that changed the design.</p>
+        <p>The evidence for the layer comes from our own fleet. It covers more than 148,000 commits since March 2026, the controls that held, the warnings that repeated, and the failures that changed the design.</p>
         <p>The identity rules and the safeguards measured in the sections below run inside one shared repository used for research, drafting, verification, and infrastructure work. Sessions run at the same time, and long tasks outlast any one context window (the text a model can hold in view at once), so coordination and evidence must survive any one agent.</p>
         <p class="ai-note">Each figure below carries its own measurement date: commits and warnings 2026-12-22, concurrency, comment letters, pre-commit checks and the queue 2026-12-21, hard gates 2026-12-20, skills 2026-12-08, and shared record files 2026-09-30. Values come from their producers and are never retyped.</p>
         <div class="ai-metric-grid">
           <article class="ai-metric">
-            <p class="ai-metric-value">147,000+</p>
+            <p class="ai-metric-value">148,000+</p>
             <p class="ai-metric-label">Commits observed</p>
             <p class="ai-metric-was">since 5 March 2026</p>
           </article>
@@ -451,7 +451,7 @@
             <span>Hover, drag, or use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> keys to inspect any window. Incomplete current bin is excluded so the trailing edge never reads artificially low.</span>
             <a class="ai-cc__dl" href="/agent-infrastructure/commits-per-3-days.json" download="fleet-commits-per-3-days.json">Download JSON</a>
           </figcaption>
-          <script type="application/json" id="ai-commit-chart-data">{"measured_at":"2026-12-22T13:50:24Z","ref":"origin/main","commits_on_ref":147947,"start_date":"2026-03-02","bin_days":3,"definition":"committer time, America/New_York calendar day, three-day bins from 2026-03-02","bins":98,"commits_in_series":144966,"series":[0,2,0,0,0,67,41,11,123,6,6,0,0,1,2,43,69,231,80,105,30,43,25,83,73,117,424,313,146,253,302,126,65,214,166,530,418,377,412,504,1087,899,620,1004,393,1061,559,1369,1605,903,1752,934,1656,1413,1112,1564,1276,1293,1583,1429,3329,3208,2255,2085,2916,1460,2315,2151,2366,1704,2340,2298,582,2133,1656,1216,1138,1286,2317,2599,1891,2350,2950,2588,2679,2977,2702,3281,5371,5033,4747,3969,4827,4263,4834,6286,6464,7480],"series_1d":[0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,11,56,8,10,23,9,0,2,47,63,13,2,4,0,4,2,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,43,15,47,7,38,93,100,30,22,28,18,45,42,26,0,4,31,7,5,21,4,0,21,6,56,42,31,0,0,72,45,127,136,161,143,42,128,0,33,113,78,99,76,79,61,162,92,15,19,37,0,28,48,66,100,10,96,60,190,68,272,160,107,151,214,110,53,158,58,196,155,70,279,266,453,368,308,488,103,101,231,288,224,356,424,261,95,37,377,585,99,188,78,293,336,597,436,566,531,508,368,69,466,706,748,298,288,311,335,516,719,421,457,436,520,402,443,267,589,424,551,346,638,292,396,374,523,447,363,773,542,477,410,339,1107,1883,345,1371,1492,950,821,484,377,368,1340,1092,804,1020,618,666,176,832,881,602,761,1125,265,443,1056,867,811,529,364,587,905,848,1195,550,553,3,326,253,850,675,608,476,617,563,507,351,358,416,370,352,254,529,503,801,558,958,845,877,877,616,652,623,483,741,1126,1023,937,990,851,938,799,840,759,1080,1003,933,1041,972,1026,704,955,1413,913,1909,1747,1715,1107,2042,1884,1443,1563,1741,1567,1691,711,1380,1881,1566,1333,1385,1545,1377,1545,1912,1710,2154,2422,1241,2139,3084,1460,3016,3004],"captions":{"through":"20 December 2026","peak_value":7480,"peak_index":97,"peak_short":"DEC 18-20","svg_aria":"Commits per 3 days, March through 20 December 2026. Peak 7,480 from 18 December to 20 December.","svg_footer":"MARCH THROUGH 20 DECEMBER 2026","page_img_alt":"Commits per three days, March through 20 December 2026. Fleet workload. Peak 7,480 from 18 December to 20 December.","social_alt":"Fleet commits per three days, March through 20 December 2026. Peak 7,480 from 18 December to 20 December.","readme_line":"Commits per three days, March through 20 December 2026. The series is fleet workload. Peak 7,480 from 18 December to 20 December.","sitemap_title":"Fleet commits per three days, March through 20 December 2026"}}</script>
+          <script type="application/json" id="ai-commit-chart-data">{"measured_at":"2026-12-22T15:37:49Z","ref":"origin/main","commits_on_ref":148149,"start_date":"2026-03-02","bin_days":3,"definition":"committer time, America/New_York calendar day, three-day bins from 2026-03-02","bins":98,"commits_in_series":144966,"series":[0,2,0,0,0,67,41,11,123,6,6,0,0,1,2,43,69,231,80,105,30,43,25,83,73,117,424,313,146,253,302,126,65,214,166,530,418,377,412,504,1087,899,620,1004,393,1061,559,1369,1605,903,1752,934,1656,1413,1112,1564,1276,1293,1583,1429,3329,3208,2255,2085,2916,1460,2315,2151,2366,1704,2340,2298,582,2133,1656,1216,1138,1286,2317,2599,1891,2350,2950,2588,2679,2977,2702,3281,5371,5033,4747,3969,4827,4263,4834,6286,6464,7480],"series_1d":[0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,11,56,8,10,23,9,0,2,47,63,13,2,4,0,4,2,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,43,15,47,7,38,93,100,30,22,28,18,45,42,26,0,4,31,7,5,21,4,0,21,6,56,42,31,0,0,72,45,127,136,161,143,42,128,0,33,113,78,99,76,79,61,162,92,15,19,37,0,28,48,66,100,10,96,60,190,68,272,160,107,151,214,110,53,158,58,196,155,70,279,266,453,368,308,488,103,101,231,288,224,356,424,261,95,37,377,585,99,188,78,293,336,597,436,566,531,508,368,69,466,706,748,298,288,311,335,516,719,421,457,436,520,402,443,267,589,424,551,346,638,292,396,374,523,447,363,773,542,477,410,339,1107,1883,345,1371,1492,950,821,484,377,368,1340,1092,804,1020,618,666,176,832,881,602,761,1125,265,443,1056,867,811,529,364,587,905,848,1195,550,553,3,326,253,850,675,608,476,617,563,507,351,358,416,370,352,254,529,503,801,558,958,845,877,877,616,652,623,483,741,1126,1023,937,990,851,938,799,840,759,1080,1003,933,1041,972,1026,704,955,1413,913,1909,1747,1715,1107,2042,1884,1443,1563,1741,1567,1691,711,1380,1881,1566,1333,1385,1545,1377,1545,1912,1710,2154,2422,1241,2139,3084,1460,3016,3004],"captions":{"through":"20 December 2026","peak_value":7480,"peak_index":97,"peak_short":"DEC 18-20","svg_aria":"Commits per 3 days, March through 20 December 2026. Peak 7,480 from 18 December to 20 December.","svg_footer":"MARCH THROUGH 20 DECEMBER 2026","page_img_alt":"Commits per three days, March through 20 December 2026. Fleet workload. Peak 7,480 from 18 December to 20 December.","social_alt":"Fleet commits per three days, March through 20 December 2026. Peak 7,480 from 18 December to 20 December.","readme_line":"Commits per three days, March through 20 December 2026. The series is fleet workload. Peak 7,480 from 18 December to 20 December.","sitemap_title":"Fleet commits per three days, March through 20 December 2026"}}</script>
         </figure>
 <!-- commit-chart:figure END -->
         <details class="ai-method">
@@ -463,7 +463,7 @@
                 <tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">How it is counted</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Commits</th><td class="ai-val">over 147,000</td><td class="ai-how">Since 2026-03-05, on the mainline branch. Floored to the thousand on purpose so the published floor stays valid between refreshes <span class="ai-class-gloss">[was over 26,000]</span></td></tr>
+                <tr><th scope="row">Commits</th><td class="ai-val">over 148,000</td><td class="ai-how">Since 2026-03-05, on the mainline branch. Floored to the thousand on purpose so the published floor stays valid between refreshes <span class="ai-class-gloss">[was over 26,000]</span></td></tr>
                 <tr><th scope="row">Concurrent sessions</th><td class="ai-val">25; peak 68</td><td class="ai-how">Sessions whose activity intervals overlap in clock time, over a 30-day window, with a 10-minute idle gap. Re-measured 2026-12-21 across all three hosts: median 20, typical busy overlap 25 (75th percentile), 90th percentile 30, peak 68 on 2026-12-16. The claim of 12 to 36 concurrent agents, set 2026-11-03, is supported at both ends: the typical overlap of 25 is at least 12, and the peak of 68 exceeds 36. The claim of 12 to 55 before it, set 2026-09-26 on the 2026-09-28 reading (typical overlap 14, peak 61 on 2026-09-05), failed its high end at every weekly re-verify from 2026-10-11. The earlier claim of 16 to 43 was not supported by the 2026-09-21 reading, whose typical overlap of 12 was below 16. <span class="ai-class-gloss">[was 11 to 43 writing-hours in seven days]</span></td></tr>
                 <tr><th scope="row">Pre-commit gate</th><td class="ai-val">288 checks</td><td class="ai-how">268 top-level plus 20 sub-checks; 92 hard-fail, of which 7 cannot be suppressed at all <span class="ai-class-gloss">[was 132, 31 hard-fail]</span></td></tr>
                 <tr><th scope="row">Advisory warnings</th><td class="ai-val">140,043</td><td class="ai-how">Across 51 classes over 165 days of observation <span class="ai-class-gloss">[was 13,701 across 27 classes]</span></td></tr>
@@ -884,7 +884,7 @@
         </ul>
         <h3>The next test: can another team use it without us?</h3>
         <p>The next test is whether an outside team, running its own agents, stays in the loop with the layer. Three questions decide it. Do decisions reach the person? Do gates hold at similar rates? Does the team keep the checks switched on? <a href="#work-with-us">Design partners</a> run that test with us.</p>
-        <p class="ai-closing-creds"><strong>What exists today.</strong> The layer has run on our fleet since March 2026 and is measured continuously. Its architecture is covered by 138 of the program&rsquo;s 145 USPTO applications (every problem area on the <a href="/patents/">patents page</a> except on-chain governance and control attribution). The surrounding research program includes nine papers on SSRN, one peer-reviewed publication in <em>Frontiers in Blockchain</em>, and 59 federal regulatory comment letters.</p>
+        <p class="ai-closing-creds"><strong>What exists today.</strong> The layer has run on our fleet since March 2026 and is measured continuously. Its architecture is covered by 142 of the program&rsquo;s 149 USPTO applications (every problem area on the <a href="/patents/">patents page</a> except on-chain governance and control attribution). The surrounding research program includes nine papers on SSRN, one peer-reviewed publication in <em>Frontiers in Blockchain</em>, and 59 federal regulatory comment letters.</p>
         <p class="ai-closing-creds"><strong>The product thesis.</strong> Measuring what agents do after a safeguard fires is what separates a configured rule from a verified control.</p>
       </div>
     </section>
@@ -928,7 +928,7 @@
             </tbody>
           </table>
         </div>
-        <p>When AI agents begin initiating and settling machine-to-machine payments over stablecoin and tokenized-deposit rails, these two tracks merge into a single operating surface: the agent harness (the software that runs the agent) decides what action is proposed, and the payment facilitator and gateway decide whether value moves. That convergence is formalized in the program&rsquo;s frameworks for AI operators (<a href="/frameworks/#ai-extension">CLII-AI and MVEP-AI</a>), measured on-chain in <a href="/papers/who-controls-agentic-payments/"><em>Who Controls Agentic Payments?</em></a> and <a href="/papers/agentic-payments-control-layer/"><em>The Agentic Payments Control Layer</em></a>, and translated into supervisory guidance in the <a href="/letters/fsb-ai-sound-practices/">Financial Stability Board AI Sound Practices comment</a>; the program has also filed <a href="/patents/">145 USPTO patent applications</a>.</p>
+        <p>When AI agents begin initiating and settling machine-to-machine payments over stablecoin and tokenized-deposit rails, these two tracks merge into a single operating surface: the agent harness (the software that runs the agent) decides what action is proposed, and the payment facilitator and gateway decide whether value moves. That convergence is formalized in the program&rsquo;s frameworks for AI operators (<a href="/frameworks/#ai-extension">CLII-AI and MVEP-AI</a>), measured on-chain in <a href="/papers/who-controls-agentic-payments/"><em>Who Controls Agentic Payments?</em></a> and <a href="/papers/agentic-payments-control-layer/"><em>The Agentic Payments Control Layer</em></a>, and translated into supervisory guidance in the <a href="/letters/fsb-ai-sound-practices/">Financial Stability Board AI Sound Practices comment</a>; the program has also filed <a href="/patents/">149 USPTO patent applications</a>.</p>
       </div>
     </section>
 
@@ -954,7 +954,7 @@
           </div>
           <div class="ai-lane" role="listitem">
             <h3>Review the evidence and intellectual property</h3>
-            <p>The architecture is documented across 145 USPTO applications in 135 families. The surrounding program includes nine SSRN papers, one peer-reviewed publication, and 59 federal regulatory comment letters, available in full.</p>
+            <p>The architecture is documented across 149 USPTO applications in 139 families. The surrounding program includes nine SSRN papers, one peer-reviewed publication, and 59 federal regulatory comment letters, available in full.</p>
             <div class="ai-lane-links">
               <a href="/research/">Review the research program</a>
               <a href="/letters/">Read the comment letters</a>
