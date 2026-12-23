@@ -31,7 +31,8 @@ What it checks
 3. Agent-infrastructure scale metric: value N with "S stopped; O overridden".
 4. Agent-infrastructure method table: "S refused, O overridden".
 All extracted (N, S, O) triples must be identical, and S + O must equal N.
-5. The override ratio on both pages ("held in about X of every Y attempts") is a
+5. The override ratio on every page that states it ("held in about X of every Y
+   attempts", "refused the prohibited action X times in Y") is a
    floor the figures bear out: X is Y - 1 and O * Y is at most N. Nothing read it
    before 2026-11-22, when 52 overrides at that day's attempts would have made the
    published "399 of every 400" false with every check passing.
@@ -87,6 +88,9 @@ PATTERNS = [
      re.compile(r"armed\s+hard\s+gates\s+refused\s+the\s+prohibited\s+action\s+\d+\s+times\s+in\s+\d+\s*\(\s*(\d[\d,]*)\s+of\s+(\d[\d,]*)\s+attempts", re.I),
      lambda g: {"s": g[0], "n": g[1]}),
 ]
+
+
+HELD_RATIO = r"(?:held|holding)\s+in\s+about\s+(\d[\d,]*)\s+of\s+every\s+(\d[\d,]*)"
 
 
 def repo_root():
@@ -158,12 +162,20 @@ def main():
     # The override ratio, published as a floor. update_site_metrics.py writes it from the same figures
     # (override_ratio), and this refuses a sentence the figures no longer bear out.
     if not drift and None not in (n, o):
-        for path in (HOME, AI):
-            for m in re.finditer(r"(?:held|holding)\s+in\s+about\s+(\d[\d,]*)\s+of\s+every\s+(\d[\d,]*)", texts[path]):
+        # "299 times in 300" is the same floor in other words, on the agent page's comparison row and the frameworks page.
+        # The writer left it at 399 times in 400 on 2026-12-04, beside figures that gave 299 in 300, and nothing read it.
+        times_in = r"refused\s+the\s+prohibited\s+action\s+(?:<a\b[^>]*>)?(\d[\d,]*)\s+times\s+in\s+(\d[\d,]*)"
+        for path, pattern in ((HOME, HELD_RATIO), (AI, HELD_RATIO), (AI, times_in), ("frameworks/index.html", times_in)):
+            hits = list(re.finditer(pattern, texts[path]))
+            if pattern is times_in and not hits:
+                print(f"check_agent_infra_stats: WARN pattern not found (the ratio stated as X times in Y, in {path}). "
+                      "The prose was likely reworded; update this script. Guard did not run.")
+                return 2
+            for m in hits:
                 x, y = int(m.group(1).replace(",", "")), int(m.group(2).replace(",", ""))
                 if x != y - 1 or o * y > n:
                     one = f"one in {n / o:.1f}" if o else "none"
-                    drift.append(f"OVERRIDE RATIO: {path} says the gates held in about {x} of every {y}, but {o} "
+                    drift.append(f"OVERRIDE RATIO: {path} says the gates held in {x} of {y} attempts, but {o} "
                                  f"overrides in {n} attempts is {one} (the sentence must be a floor: X = Y - 1, O * Y <= N)")
 
     # The agent page's headline strip states the same ratio in short form ("X in Y" over "attempts at a hard gate

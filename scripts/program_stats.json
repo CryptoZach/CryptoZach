@@ -36,7 +36,7 @@
       "key": "onchain_months",
       "value": "46",
       "label": "Months of on-chain data",
-      "source": "Month-difference convention, as for the prior 35 (Feb 2023 through Jan 2026), 43 (through Sep 2026) and 45 (through Nov 2026): Feb 2023 to Dec 2026 is 46, which is also the count of complete months, Feb 2023 through Nov 2026. The program's weekly stablecoin issuance series ran through the week of 2026-11-30 (the pop-os tracker run of 2026-12-07, window 2026-11-30 to 2026-12-06, read ok), so November 2026 is complete. The analyzed Routing the Dollar volume ($60.6T) and that paper's sample still end January 2026."
+      "source": "Written by scripts/measure_onchain_months.py: the whole months from February 2023 through November 2026, both included. Routing the Dollar's panel covers February 2023 through January 2026, and the program's weekly stablecoin issuance series covers every week since, through the week of 2026-12-14. The analyzed transfer volume ($60.6T) and that paper's sample still end January 2026."
     }
   ]
 }

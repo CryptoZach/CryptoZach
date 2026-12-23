@@ -97,7 +97,11 @@ rewire_settings        || rc=1
 # hook opens pages on it; loading it here makes "open localhost on a site edit"
 # always land on a live server on a fresh clone.
 if [ "$MODE" != check ] && [ -f scripts/serve-site.sh ]; then
-  bash scripts/serve-site.sh --install 2>&1 | sed 's/^/  /' || echo "  (serve-site --install returned non-zero; non-fatal)"
+  # Through a file, never a pipe: a server that outlives serve-site.sh keeps a pipe open, and the reader
+  # then waits for its end forever (this installer hung that way on Linux, 2026-09-28).
+  preview_log="$(mktemp)"
+  bash scripts/serve-site.sh --install >"$preview_log" 2>&1 </dev/null || echo "  (serve-site --install returned non-zero; non-fatal)"
+  sed 's/^/  /' "$preview_log"; rm -f "$preview_log"
 fi
 if [ "$MODE" = check ]; then
   [ "$rc" -eq 0 ] && echo "All site hooks installed and in sync." || echo "Site hooks NOT fully installed (see above)." >&2

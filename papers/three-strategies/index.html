@@ -174,7 +174,7 @@
     }
   </script>
   <link rel="stylesheet" href="/vault.css?v=9" />
-  <script src="/vault.js?v=8" defer></script>
+  <script src="/vault.js?v=9" defer></script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -369,9 +369,9 @@
                 <button type="button" class="b4-exp__scen" aria-pressed="false" data-a4-entity="canton">Canton Network (2/3)</button>
                 <button type="button" class="b4-exp__scen" aria-pressed="false" data-a4-entity="bny">BNY (3/3)</button>
                 <button type="button" class="b4-exp__scen" aria-pressed="false" data-a4-entity="jpmd">Kinexys / JPMD (2/3)</button>
-                <button type="button" class="b4-exp__scen" aria-pressed="false" data-a4-entity="citi">Citi (2/3)</button>
+                <button type="button" class="b4-exp__scen" aria-pressed="false" data-a4-entity="citi">Citi (3/3)</button>
                 <button type="button" class="b4-exp__scen" aria-pressed="false" data-a4-entity="ondo">Ondo / Oasis Pro (2/3)</button>
-                <button type="button" class="b4-exp__scen" aria-pressed="false" data-a4-entity="nasdaq">Nasdaq (1/3)</button>
+                <button type="button" class="b4-exp__scen" aria-pressed="false" data-a4-entity="nasdaq">Nasdaq (2/3)</button>
                 <button type="button" class="b4-exp__scen" aria-pressed="false" data-a4-entity="nyse">NYSE / ICE (1/3)</button>
               </div>
             </div>
@@ -385,8 +385,8 @@
             </div>
             <div class="b4-exp__card">
               <span class="b4-exp__label">Outage / stress scenario</span>
-              <strong class="b4-exp__val" id="a4-m-scen">System-wide TA freeze</strong>
-              <span class="b4-exp__sub" id="a4-m-scen-sub">Scenario 3C + the Securitize concentration analysis: halts minting, burning, and register updates across all three strategies simultaneously</span>
+              <strong class="b4-exp__val" id="a4-m-scen">Scenario 3C outage</strong>
+              <span class="b4-exp__sub" id="a4-m-scen-sub">A 72-hour outage halts minting, burning, and register updates on both exchanges (3C). The paper says a Securitize failure would degrade all three strategies at the same time</span>
             </div>
             <div class="b4-exp__card">
               <span class="b4-exp__label">Primary MVEP failure chain</span>
@@ -395,11 +395,11 @@
             </div>
           </div>
 
-                    <p class="fg-route-key"><strong>How to read this.</strong> Each cell is one operator's role in that strategy. Red is a primary outage point. Blue is an active dependency.</p>
+                    <p class="fg-route-key"><strong>How to read this.</strong> Each cell is one MVEP category in one strategy, read for the operator you select. Red: a stress scenario in which this operator fails or is hit names the category as failing, degrading or the binding question. Scenario 3A is read with the paper's part on corporate actions, which develops it. Figure 1 names Ondo as the yield aggregator of Strategy 2, so Scenarios 2A and 2B count as its own. Blue: the paper gives this operator a part in the category. No color: the paper names no link.</p>
 <div class="b4-exp__chart-wrap">
             <svg id="a4-outage-svg" viewBox="0 0 880 350" width="880" height="350" role="img" aria-label="3 strategies by 10 MVEP categories dependency and outage propagation matrix"></svg>
           </div>
-          <p class="b4-exp__note">Source: the sections on the infrastructure map, stress scenarios, Securitize concentration and the MVEP application in <em>Three Tokenization Strategies</em> (SSRN 6483198). Cells highlight which of the 10 MVEP diligence categories each strategy relies on the selected entity to satisfy. Cell shading is an editorial reading of those sections; the paper&rsquo;s 72-hour outage case is Securitize (Scenario 3C).</p>
+          <p class="b4-exp__note">Source: the sections on the infrastructure map, stress scenarios, Securitize concentration and the MVEP application in <em>Three Tokenization Strategies</em> (SSRN 6483198). The paper does not print this matrix. Each color follows from its words by the rule above, with the operator roles taken from Figure 1, the strategy sections and the MVEP table.</p>
         </div>
 
         <div class="b4-exp__panel" id="a4-panel-corp" role="tabpanel" hidden>
@@ -427,8 +427,8 @@
             </div>
             <div class="b4-exp__card">
               <span class="b4-exp__label">Regulatory &amp; MVEP trade-off</span>
-              <strong class="b4-exp__val" id="a4-c-rule">Fits existing SEC rules</strong>
-              <span class="b4-exp__sub" id="a4-c-rule-sub">Strong Cat. 2 &amp; Cat. 3 (no divergence); weakens Cat. 10 (24/7 collateral operability paused during corporate actions)</span>
+              <strong class="b4-exp__val" id="a4-c-rule">The traditional market approach</strong>
+              <span class="b4-exp__sub" id="a4-c-rule-sub">Eliminates the reconciliation problem (Cat. 2 &amp; Cat. 3) but partially defeats the value of 24/7 trading</span>
             </div>
           </div>
 
@@ -457,7 +457,7 @@
 
         <h2>Finding 2. Securitize's cross-strategy role creates system-level concentration beyond entity-level scores</h2>
         <p>Securitize (whose business combination with Cantor Equity Partners II closed on July 1, 2026 to trade on the NYSE as SECZ, with a subsequent registration statement filed July 30, 2026) is the transfer agent for BUIDL (BlackRock's tokenized US Treasury money-market fund and the largest on-chain institutional tokenized product), for the BUIDL layer of Strategy 2's yield stack, and for NYSE's digital-asset trading platform. It is also the first digital transfer agent approved to mint on NYSE's Digital Trading Platform and an expected broker-dealer participant there. The same entity therefore connects the collateral asset layer, the yield-stack underlying layer, and the equity-venue register.</p>
-        <p>A 72-hour Securitize operational failure, from any cause, would freeze the authoritative register in all three strategies simultaneously. No fallback digital transfer agent is documented in the BUIDL operating documents or in the public NYSE Digital Trading Platform materials. Entity-level regulatory scoring rates Securitize high, consistent with its SEC registration and institutional client base. System-effective regulatory strength, measured as the degree of independent redundancy across the three strategies, is lower.</p>
+        <p>A 72-hour Securitize operational failure, from any cause, would degrade all three strategies simultaneously. No fallback digital transfer agent is documented in the BUIDL operating documents or in the public NYSE Digital Trading Platform materials. Entity-level regulatory scoring rates Securitize high, consistent with its SEC registration and institutional client base. System-effective regulatory strength, measured as the degree of independent redundancy across the three strategies, is lower.</p>
         <p class="brief-what-this-means"><strong>What this means:</strong> Entity-level regulatory frameworks (<a href="/frameworks/#clii">CLII</a>, transfer-agent licensing, cybersecurity rules) must be paired with a system-level diligence pass that names which entities appear in more than one strategy and what fallback infrastructure exists for each.</p>
 
         <h2>Finding 3. Strategy 3's corporate-actions gap requires an explicit architecture choice</h2>

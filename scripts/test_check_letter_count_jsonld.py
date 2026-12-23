@@ -13,6 +13,9 @@ Every arm builds its own small site (three federal letter pages and a registry),
 The escaped arms fail on the check as it stood before 2026-12-20 (run with CLC_UNDER_TEST pointing at that copy); the
 plain arm passes on both, which is the record that JSON-LD prose was never skipped.
 
+Since 2026-12-22 three more arms pin the resume and PDF surfaces: the Experience bullet is read whatever words follow
+"letters", a run without pypdf names each PDF it left out, and a PDF that cannot be read fails the check.
+
 Run: python3 scripts/test_check_letter_count_jsonld.py    (exit 0 when every arm passes, 1 when any fails)
 Point it at another copy of the check with CLC_UNDER_TEST=<path>. Temporary sites go under TMPDIR.
 """
@@ -24,6 +27,7 @@ import subprocess
 import sys
 import tempfile
 import traceback
+import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -212,6 +216,56 @@ def arm_cli_exit_codes_and_note(clc, tmp):
         assert r.returncode == want_rc, "%s: rc %d, expected %d: %s" % (name, r.returncode, want_rc, out[-600:])
         if want_rc == 1:
             assert "read in JSON-LD with its JSON escapes decoded" in out, "%s: no JSON-LD note: %s" % (name, out)
+
+
+def run_cli(site, *flags):
+    shutil.copy(str(TOOL), str(site / "scripts" / "check_letter_count.py"))
+    # The script's own folder comes first on its path, so the fixture's scripts/pypdf.py stands in for the real package.
+    r = subprocess.run([sys.executable, "scripts/check_letter_count.py", *flags], cwd=str(site), capture_output=True,
+                       text=True, timeout=120)
+    return r.returncode, r.stdout + r.stderr
+
+
+def make_docx(path, text):
+    with zipfile.ZipFile(path, "w") as zf:
+        zf.writestr("word/document.xml", "<w:document><w:t>" + text + "</w:t></w:document>")
+
+
+def arm_resume_bullet_is_read_whatever_follows_letters(clc, tmp):
+    """A resume that says 3 in its strip and 2 in its Experience bullet fails on the bullet, whatever words follow it."""
+    for name, tail in (("agencies", " to federal agencies"), ("program", " across a federal regulatory program"),
+                       ("reworded", " on stablecoin rules")):
+        site = make_site(tmp, "resume_" + name, page())
+        (site / "resumes").mkdir()
+        make_docx(site / "resumes" / "Zukowski_Resume_X.docx",
+                  "3 federal comment letters. Contributed 2 comment letters" + tail + ".")
+        mm, _, _ = clc.scan_detailed(str(site), clc.derive_program_stats(str(site)))
+        got = [m["found"] for m in mm if m["kind"] == "resume_docx_letters"]
+        assert got == [2], "%s: expected the bullet's 2 alone, got %r" % (name, got)
+
+
+def arm_pdf_left_out_without_pypdf_is_named(clc, tmp):
+    """With pypdf not importable the run still passes, and names each PDF it left out, with --quiet too."""
+    site = make_site(tmp, "nopypdf", page())
+    (site / "resumes").mkdir()
+    (site / "resumes" / "Zukowski_Resume_X.pdf").write_bytes(b"%PDF-1.4")
+    (site / "letters" / "all-letters.pdf").write_bytes(b"%PDF-1.4")
+    (site / "scripts" / "pypdf.py").write_text("raise ImportError('no pypdf in this fixture')\n", encoding="utf-8")
+    for flags in ((), ("--quiet",)):
+        rc, out = run_cli(site, *flags)
+        assert "NOT READ" in out and "resumes/Zukowski_Resume_X.pdf" in out and "letters/all-letters.pdf" in out, out[-600:]
+        assert "2 PDF surface(s)" in out, out[-600:]
+        assert "could not be read" not in out, out[-600:]
+        assert rc == 0, "rc %d: %s" % (rc, out[-600:])
+
+
+def arm_unreadable_pdf_fails(clc, tmp):
+    """With pypdf present, a PDF that cannot be parsed fails the check and is named, never passed over."""
+    site = make_site(tmp, "badpdf", page())
+    (site / "letters" / "all-letters.pdf").write_bytes(b"not a pdf")
+    (site / "scripts" / "pypdf.py").write_text("def PdfReader(path):\n    raise ValueError('broken file')\n", encoding="utf-8")
+    rc, out = run_cli(site, "--quiet")
+    assert rc == 1 and "letters/all-letters.pdf: ValueError: broken file" in out, "rc %d: %s" % (rc, out[-600:])
 
 
 ARMS = [v for k, v in sorted(globals().items()) if k.startswith("arm_")]

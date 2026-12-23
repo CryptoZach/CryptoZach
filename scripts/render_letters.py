@@ -61,6 +61,11 @@ except the feed, which is generated whole):
         tracker-jsonld     the page's ItemList
     trackers/genius-act/genius-act.json
                            the same rows as JSON (whole file)
+    script.js (marker comments in the JavaScript form)
+        explorer-agencies, explorer-frameworks, explorer-cycles
+                           the letters hub explorer's summary tiles and rows
+        explorer-topics, explorer-recs-agencies
+                           the recommendation index explorer's summary tiles and rows
     index.html (the homepage)
         home-latest        the "Latest:" line under "Regulatory engagement", from the newest federal
                            letter's home_latest text ([label](/path/) becomes a link, a right arrow is
@@ -1387,6 +1392,50 @@ def check_frameworks_and_papers(letters, frameworks, framework_papers, pages):
     return problems
 
 
+def explorer_case(drop=None):
+    """The explorer generator over three synthetic letters. Returns its problems, plus one when the rows do not total the
+    registry, a part of the total is left unmarked, or a second render changes the text."""
+    from types import SimpleNamespace as NS
+    def letter(slug, agency, series, n_recs, topic):
+        return {"slug": slug, "agency": agency, "agencies": [agency], "agency_display": agency, "series": series, "cycle": "c-" + series,
+                "proceeding": slug, "filed": "2026-04-10", "number": 1, "frameworks": ["mvep"], "rec_count": n_recs if series == "federal" else 0,
+                "recommendations": [{"topics": [topic]}] * n_recs}
+    fed = [letter("a", "SEC", "federal", 120, "reserves"), letter("b", "OCC", "federal", 30, "capital")]
+    intl = letter("c", "FSB", "international", 5, "other")
+    ex = {"agencies": {k: {"name": k, "topics": "t", "note": "n"} for k in ("SEC", "OCC")},
+          "topics": {k: {"label": k, "note": "n"} for k in ("reserves", "capital")}, "international_note": "n",
+          "agency_tiles": [{"label": "x", "agencies": ["OCC"], "sub": "s"}], "cycle_tiles": [{"label": "x", "cycles": ["c-federal"], "sub": "s"}]}
+    # One prudential tag is enough for the tile's first line, so give the second line one as well.
+    fed.append(letter("d", "OCC", "federal", 1, "redemption"))
+    fed.append(letter("e", "OCC", "federal", 1, "deposit insurance"))
+    ex["topics"].update({k: {"label": k, "note": "n"} for k in ("redemption", "deposit insurance")})
+    if drop == "agency":
+        del ex["agencies"]["OCC"]
+    if drop == "topic":
+        del ex["topics"]["reserves"]
+    if drop == "agency":
+        ex["agency_tiles"] = []
+    m = NS(reg={"explorers": ex}, federal=fed, letters=fed + [intl], n_federal=len(fed), n_recs=sum(l["rec_count"] for l in fed),
+           filing_order=lambda: fed + [intl], cycles={"c-federal": {"label": "F", "order": 1, "blurb": "b"},
+                                                     "c-international": {"label": "I", "order": 2, "blurb": "b"}})
+    problems = []
+    blocks = gen_explorers(m, problems)
+    js = "\n".join(f"  /* letters:{n} START */\n  x\n  /* letters:{n} END */" for n in blocks if not (drop == "region" and n == "explorer-topics"))
+    for _ in range(2):
+        before = js
+        for name, body in blocks.items():
+            js = stamp_js(js, name, body, problems)
+        if drop == "region":
+            return problems
+    if blocks:
+        rows = "\n".join(blocks["explorer-agencies"])
+        parts = [ln for b in blocks.values() for ln in b if "120 rec" in ln]
+        if (sum(int(n) for n in re.findall(r"· (\d+) recommendation", rows)) != 152 or js != before
+                or not parts or any("count-guard-ignore" not in ln for ln in parts)):
+            problems.append("the explorer rows do not total the registry, or a part of the total is unmarked, or a second render moved")
+    return problems
+
+
 def selftest():
     """Prove each frameworks-and-papers check can FAIL on a synthetic bad case, and passes a good one.
     Also prove the filed-date chip is written from the registry and fires on a page without one."""
@@ -1416,6 +1465,10 @@ def selftest():
          run(page=good_page.replace('href="/papers/routing-the-dollar/"', 'href="/papers/other/"')), 1),
         ("a section reference is not an id", run(page=good_page.replace(">MVEP<", ">MVEP, Section 3(a)<")), 0),
         ("a listed agency passes", check_agencies_listed([{"slug": "x", "number": 1, "agency": "IRS"}], AGENCY_ORDER), 0),
+        ("the explorers total what the registry holds", explorer_case(), 0),
+        ("an agency with no explorer row fires", explorer_case(drop="agency"), 1),
+        ("a topic with no explorer row fires", explorer_case(drop="topic"), 1),
+        ("a script.js region without its markers fires", explorer_case(drop="region"), 1),
         ("an agency missing from the filter order fires",
          check_agencies_listed([{"slug": "x", "number": 1, "agency": "BLS"}], AGENCY_ORDER), 1),
     ]
@@ -1700,7 +1753,13 @@ def script_js_count_shapes(m):
     n_csv = sum(len(l["recommendations"]) for l in m.letters)
     return [("GENIUS tracker rulemakings (data catalog badge)", re.compile(r"JSON · (\d+) rulemakings"), n_rows, 1),
             ("GENIUS tracker rulemakings (contact explorer)", re.compile(r"\b(\d+) GENIUS rulemakings"), n_rows, 1),
-            ("recommendation CSV rows (data catalog badge)", re.compile(r"CSV · (\d+) rows"), n_csv, 1)]
+            ("GENIUS tracker rulemakings (quick-jump title)", re.compile(r"Rulemaking Tracker \((\d+) Implementing Actions\)"), n_rows, 1),
+            ("recommendation CSV rows (data catalog badge)", re.compile(r"CSV · (\d+) rows"), n_csv, 1),
+            ("federal letters (data catalog badge)", re.compile(r"JSON · (\d+) federal \+"), m.n_federal, 1),
+            ("international responses (data catalog badge)", re.compile(r"federal \+ (\d+) international \+"),
+             sum(1 for l in m.letters if l["series"] == "international"), 1),
+            ("open letters (data catalog badge)", re.compile(r"international \+ (\d+) open letter"),
+             sum(1 for l in m.letters if l["series"] == "open"), 1)]
 
 
 def check_script_js_counts(m, problems):
@@ -1717,6 +1776,171 @@ def check_script_js_counts(m, problems):
         for got in found:
             if got != want:
                 problems.append(f"{SCRIPT_JS_REL}: {name} reads {got}; the registry gives {want}")
+
+
+# The two explorers in script.js: every count, share and date below is computed from the registry, and the words come
+# from its "explorers" record. Until 2026-12-22 the rows were typed by hand and still totalled 27 letters and 148
+# recommendations while the registry held 59 and 296.
+JS_START_TMPL = ("/* letters:{name} START (generated from scripts/letters_registry.json;"
+                 " edit the registry, then: python3 scripts/render_letters.py --write) */")
+JS_END_TMPL = "/* letters:{name} END */"
+
+
+def js_str(s):
+    return "'" + s.replace("\\", "\\\\").replace("'", "\\'").replace("\n", " ") + "'"
+
+
+def js_part(line, total):
+    """The line, marked count-guard-ignore when it states a three-digit recommendation count that is a part of the total:
+    check_letter_count.py and its writer read a three-digit count as the program total."""
+    parts = [n for n in re.findall(r"\b(\d{3}) rec(?:ommendation)?s\b", line) if int(n) != total]
+    return line + (" /* count-guard-ignore: a part of the total */" if parts else "")
+
+
+def js_tiles(tiles, total):
+    """sumEl.innerHTML = the four summary tiles; each tile is (label, value, line below), already HTML."""
+    out = ["sumEl.innerHTML ="]
+    for i, (label, value, sub) in enumerate(tiles):
+        tile = (f'<div class="b4-stat"><span class="b4-stat__label">{label}</span><span class="b4-stat__val">{value}</span>'
+                f'<span class="b4-stat__sub">{sub}</span></div>')
+        out.append(js_part("  " + js_str(tile) + (";" if i == len(tiles) - 1 else " +"), total))
+    return out
+
+
+def js_rows(var, rows, total):
+    """var <var> = the reading list's rows; each row is (name, value, note), already HTML."""
+    return ([f"var {var} = ["]
+            + [js_part("  { name: " + js_str(n) + ", val: " + js_str(v) + ", note: " + js_str(t) + " }"
+                       + ("," if i < len(rows) - 1 else ""), total)
+               for i, (n, v, t) in enumerate(rows)]
+            + ["];"])
+
+
+def tally(letters, key):
+    """{key: (letters, recommendations)} over `letters`."""
+    out = {}
+    for l in letters:
+        n, r = out.get(l[key], (0, 0))
+        out[l[key]] = (n + 1, r + l["rec_count"])
+    return out
+
+
+def and_list(items):
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def gen_explorers(m, problems):
+    """{region name: lines} for script.js, or {} when the registry has no "explorers" record."""
+    ex = m.reg.get("explorers")
+    if not ex:
+        problems.append('registry: no "explorers" record; the letters and recommendation explorers have no source')
+        return {}
+    ag, cyc, topics = tally(m.federal, "agency"), tally(m.federal, "cycle"), {}
+    for l in m.federal:
+        for rec in l["recommendations"]:
+            for t in rec["topics"]:
+                topics[t] = topics.get(t, 0) + 1
+    for kind, have, want in (("agency", ex["agencies"], ag), ("topic", ex["topics"], topics)):
+        for k in want:
+            if k not in have:
+                problems.append(f"registry: explorers has no row for {kind} {k!r}")
+        for k in have:
+            if k not in want:
+                problems.append(f"registry: explorers has a row for {kind} {k!r}, which no federal letter carries")
+    for kind, tiles, want in (("cycles", ex["cycle_tiles"], cyc), ("agencies", ex["agency_tiles"], ag)):
+        for k in [k for t in tiles for k in t[kind] if k not in want]:
+            problems.append(f"registry: explorers tile names {kind} {k!r}, which no federal letter carries")
+    if problems:
+        return {}
+    intl = [l for l in m.filing_order() if l["series"] == "international"]
+    recs = lambda n: plural(n, "recommendation")
+    share = lambda n: f"{100.0 * n / m.n_recs:.1f}%"
+    by_recs = sorted(ag, key=lambda k: (-ag[k][1], -ag[k][0], k))
+    topic_order = sorted(topics, key=lambda k: (-topics[k], k))
+    lab = lambda t: esc(ex["topics"][t]["label"])
+    agency_name = lambda k: (f"{esc(ex['agencies'][k]['name'])} ({plural(ag[k][0], 'letter')}: {esc(ex['agencies'][k]['topics'])})")
+    named = [a for l in m.federal for a in l["agencies"]]
+    recipients = sorted(set(named), key=lambda a: (-named.count(a), a))
+    # 7 rulemakings of the April batch shared 6 docket numbers (the same rule as check_letter_count.py's D).
+    dockets = len({l["proceeding"] for l in m.federal}) - 1
+    first, last = min(l["filed"] for l in m.federal), max(l["filed"] for l in m.federal)
+    supplements = sum(1 for l in m.federal if l.get("supplements"))
+
+    def applied(framework):
+        n = sum(1 for l in m.federal if framework in l["frameworks"])
+        others = [f"the {l['agency']} response" for l in intl if framework in l["frameworks"]]
+        others += ["the open letter" for l in m.letters if l["series"] == "open" and framework in l["frameworks"]]
+        return n, f"{n} of {m.n_federal} federal letters" + (f", plus {and_list(others)}" if others else "")
+
+    clii, mvep, control = applied("clii"), applied("mvep"), applied("control-layer")
+    out = {}
+    tiles, rows = (lambda t: js_tiles(t, m.n_recs)), (lambda var, body: js_rows(var, body, m.n_recs))
+    out["explorer-agencies"] = tiles([
+        ("Federal comment letters", f"{m.n_federal} letters (+{len(intl)} international)",
+         f"Filed {fmt_range(first, last)} across {dockets} dockets"),
+        ("Recipient agencies", f"{len(recipients)} federal agencies", esc(", ".join(recipients))),
+        ("Numbered recommendations", f"{m.n_recs} concrete asks", "Every ask indexed with statutory &amp; empirical citations"),
+        ("Initial 10-day sprint", "8 letters (Apr 10 to 20)", "7 rulemakings across 6 docket IDs and 6 agencies"),
+    ]) + rows("aRows", [
+        (agency_name(k), f"{plural(ag[k][0], 'letter')} · {recs(ag[k][1])}", esc(ex["agencies"][k]["note"])) for k in by_recs
+    ] + [("International (" + esc(and_list(l["agency_display"] for l in intl)) + ")", plural(len(intl), "response"),
+          esc(ex["international_note"]))])
+    out["explorer-frameworks"] = tiles([
+        ("CLII applied in", f"{clii[0]} of {m.n_federal} letters", "5-dimension operator regulatory intensity &amp; drift index"),
+        ("MVEP applied in", f"{mvep[0]} of {m.n_federal} letters", "10-category non-compensatory product equivalence standard"),
+        ("Control-layer frame", f"{control[0]} of {m.n_federal} letters", "Holds, routing defaults &amp; PCA exclusion"),
+        ("AI extension (CLII-AI / MVEP-AI)", "FSB response", "Autonomous agent fleets &amp; x402 facilitator concentration"),
+    ]) + rows("fRows", [
+        ("CLII (Control Layer Intensity Index): 0-to-1 gateway & operator scoring across 5 dimensions", clii[1],
+         "Scores where regulatory obligations attach: licensing, transparency, freeze, compliance, and geography. Stress retention is its own reading."),
+        ("MVEP (Minimum Viable Equivalence Pack): 10-category buyer-side diligence gate", mvep[1],
+         "Tests Legal, Operational, and Economic equivalence; applied in the program's "
+         + and_list(k for k in AGENCY_ORDER if any(l["agency"] == k and "mvep" in l["frameworks"] for l in m.federal)) + " letters"),
+        ("Control-Layer Mandate & On-Chain Measurement (Holds, routing defaults, PCA exclusion)", control[1],
+         "Grounds supervisory triggers in directly observable contract state and PCA-corrected holder concentration"),
+        ("3CRD (Three-Category Reserve Disclosure) & MGCPT (MVEP-Gated Conditional Pass-Through)",
+         "OCC, Treasury & FDIC issuer standards core asks",
+         "Surfaces legal claim, reserve composition, and custody location at point of use; gates FDIC pass-through on 6 MVEP categories"),
+    ])
+    out["explorer-cycles"] = tiles([
+        (esc(t["label"]), f"{plural(sum(cyc[c][0] for c in t['cycles']), 'letter')} ({sum(cyc[c][1] for c in t['cycles'])} recs)",
+         esc(t["sub"])) for t in ex["cycle_tiles"]
+    ]) + rows("cRows", [
+        (esc(c["label"]), f"{plural(cyc[k][0], 'letter')} · {recs(cyc[k][1])}" if k in cyc
+         else plural(sum(1 for l in intl if l["cycle"] == k), "response"), esc(c["blurb"]))
+        for k, c in sorted(m.cycles.items(), key=lambda kv: kv[1]["order"]) if k in cyc or any(l["cycle"] == k for l in intl)])
+    prudential = [t for t in ("redemption", "insolvency and resolution", "deposit insurance", "capital") if t in topics]
+    out["explorer-topics"] = tiles([
+        ("Total numbered asks", f"{m.n_recs} recommendations",
+         f"Across {m.n_federal - supplements} principal letters and {supplements} supplements"),
+        ("Most common subjects", " · ".join(f"{lab(t)} ({topics[t]})" for t in topic_order[:2]),
+         "Followed by " + and_list(f"{lab(t)} ({topics[t]})" for t in topic_order[2:4])),
+        ("Prudential &amp; risk tags", " · ".join(f"{lab(t)} ({topics[t]})" for t in prudential[:2]),
+         and_list(f"{lab(t)} ({topics[t]})" for t in prudential[2:])),
+        ("Machine-readable export", '<a href="/letters/recommendations.csv" download="tokenization-systems-recommendations.csv" '
+         'style="color:inherit;text-decoration:underline;">recommendations.csv</a>',
+         "One row per ask with letter, agency, date, and anchor link"),
+    ]) + rows("tRows", [(f"{i}. {lab(t)}", f"{recs(topics[t])} ({share(topics[t])})", esc(ex["topics"][t]["note"]))
+                           for i, t in enumerate(topic_order, 1)])
+    top = by_recs[0]
+    out["explorer-recs-agencies"] = tiles([
+        ("Most asks to one agency", f"{esc(ex['agencies'][top]['name'])} ({ag[top][1]} asks)", f"Across {plural(ag[top][0], 'letter')}"),
+    ] + [(esc(t["label"]), " · ".join(f"{esc(ex['agencies'][k]['name'].replace('U.S. Department of the ', '').replace(' Board', ''))} ({ag[k][1]})"
+                                      for k in t["agencies"]), esc(t["sub"])) for t in ex["agency_tiles"]]
+    ) + rows("agRows", [(agency_name(k), f"{recs(ag[k][1])} ({share(ag[k][1])})", esc(ex["agencies"][k]["note"])) for k in by_recs])
+    return out
+
+
+def stamp_js(text, name, body, problems):
+    """Replace the lines of script.js's region `name` with `body`, at the start marker's indent."""
+    pat = re.compile(r"^([ \t]*)/\* letters:" + re.escape(name) + r" START\b.*?/\* letters:" + re.escape(name) + r" END \*/$", re.S | re.M)
+    found = pat.findall(text)
+    if len(found) != 1:
+        problems.append(f"{SCRIPT_JS_REL}: region letters:{name} found {len(found)} time(s), expected 1")
+        return text
+    lines = [JS_START_TMPL.format(name=name)] + body + [JS_END_TMPL.format(name=name)]
+    return pat.sub(lambda mm: "\n".join(mm.group(1) + ln for ln in lines), text)
 
 
 def build(m):
@@ -1787,6 +2011,16 @@ def build(m):
             problems.append(f"{TRACKER_REL}: missing (create the page skeleton with the two marker pairs)")
         outputs[TRACKER_JSON_REL] = gen_tracker_json(m)
     check_script_js_counts(m, problems)
+    # the explorers' rows in script.js
+    js_path = os.path.join(m.root, SCRIPT_JS_REL)
+    if os.path.isfile(js_path) and not problems:
+        text = read(js_path)
+        for name, body in gen_explorers(m, problems).items():
+            text = stamp_js(text, name, body, problems)
+            check_visible_proxies(body, f"{SCRIPT_JS_REL} {name}", problems)
+            if re.search("[\\u2014\\u2013]", "\n".join(body)):
+                problems.append(f"{SCRIPT_JS_REL} {name}: generated text contains an em or en dash")
+        outputs[SCRIPT_JS_REL] = text
     # editorial discipline: no em or en dashes in generated text (hand-written page
     # text is out of scope here; the pre-commit hook covers it)
     for rel, text in outputs.items():

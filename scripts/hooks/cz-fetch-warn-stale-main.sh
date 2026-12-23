@@ -26,12 +26,20 @@ esac
 
 # (A) behind-origin staleness.
 git -C "$REPO" -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=8 \
-    fetch --quiet origin main 2>/dev/null || true
-behind="$(git -C "$REPO" rev-list --count main..origin/main 2>/dev/null || echo 0)"
-ahead="$(git -C "$REPO" rev-list --count origin/main..main 2>/dev/null || echo 0)"
+    fetch --quiet origin main 2>/dev/null
+fetch_rc=$?
+# A count git cannot compute stays empty and is reported as UNMEASURED. It never reads as 0, up to date.
+behind="$(git -C "$REPO" rev-list --count main..origin/main 2>/dev/null)" || behind=""
+ahead="$(git -C "$REPO" rev-list --count origin/main..main 2>/dev/null)" || ahead=""
 
 msg=""
-if [ "${behind:-0}" -gt 0 ]; then
+if [ -z "$behind" ]; then
+  msg="COORDINATION WARNING (CryptoZach site clone): whether local main is behind origin/main is UNMEASURED (git could not compare the two).
+This is not a reading of up to date. ACTION before editing/committing: git fetch origin main, then git rev-list --count main..origin/main"
+elif [ "$behind" -eq 0 ] && [ "$fetch_rc" -ne 0 ]; then
+  msg="COORDINATION WARNING (CryptoZach site clone): the fetch of origin/main failed (exit ${fetch_rc}), so staleness is UNMEASURED.
+Local main matches the origin/main of the last good fetch, which may be old. ACTION before editing/committing: git fetch origin main"
+elif [ "$behind" -gt 0 ]; then
   state="${behind} commit(s) BEHIND origin/main"
   [ "${ahead:-0}" -gt 0 ] && state="${state} and ${ahead} ahead (DIVERGED)"
   recent="$(git -C "$REPO" log --oneline -5 main..origin/main 2>/dev/null || true)"

@@ -16,12 +16,15 @@ Metrics tracked and synchronized:
      `scripts/advisory_effectiveness_fleet.py refusals --through <last closed UTC day> --json`: every
      fleet machine, test-harness rows out. When that producer refuses, the row reads UNMEASURED and --write
      leaves those surfaces alone; the page's own figures are never read back in place of a measurement.
+     The per-class table, its explorer in `script.js`, and the counts of pre-commit checks and ownerless
+     findings are written by `scripts/render_fleet_tables.py` in the same run.
   4. USPTO patent portfolio (`41` applications across `31` families and `6` problem areas on
      `patents/index.html`, `patents/patents.json`, `index.html`, `resume/**/index.html`)
   5. Federal comment letters, dockets, agencies & recommendations (`letters/**`,
      `trackers/genius-act/**`, `scripts/letters_registry.json`, and all site count mentions)
   6. Published SSRN papers (`9` papers across `papers/**/index.html`) & Notes (`notes/**`)
-  7. Homepage hero stats (`scripts/program_stats.json` -> `index.html`)
+  7. Homepage hero stats (`scripts/program_stats.json` -> `index.html`). The months of on-chain data are counted from
+     the weekly series by `scripts/measure_onchain_months.py`; the other tiles are kept by hand from their papers.
 
 Usage:
   python3 scripts/update_site_metrics.py                  # Print live metrics & drift report
@@ -58,6 +61,7 @@ import check_paper_count as cpc  # noqa: E402
 import check_patent_count as cpat  # noqa: E402
 import check_scale_figures as csf  # noqa: E402
 import render_commit_chart as rcc  # noqa: E402
+import render_fleet_tables as rft  # noqa: E402
 import sync_script_js_figures as sjf  # noqa: E402
 
 
@@ -159,6 +163,8 @@ def measure_hard_gates(sync_ssh: bool = False, through: "str | None" = None) -> 
         "raw": doc.get("raw") or {},
         "classes": classes,
         "hosts": [h.get("host") for h in (doc.get("hosts") or []) if isinstance(h, dict)],
+        "log_starts": sorted(str(h["first_ts"])[:10] for h in (doc.get("hosts") or [])
+                             if isinstance(h, dict) and h.get("first_ts") and str(h["first_ts"])[:10] <= through),
         "machines": measured_machines(doc.get("hosts"), str(doc.get("through") or through)[:10]),
     }
 
@@ -315,6 +321,9 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
         home_new,
     )
     ratio = override_ratio(gate["attempts"], gate["overridden"])
+    # The agent page's comparison row and the frameworks page carry the same floor as "refused the prohibited action 299
+    # times in 300". Until 2026-12-22 the writer kept those words as they were and moved only the counts beside them.
+    times = f"{ratio[0]} times in {ratio[1]}" if ratio else None
     if ratio is None:
         print(f"   The override-ratio sentences were left as they were: {gate['overridden']:,} overrides in "
               f"{gate['attempts']:,} attempts fit no 'about X of every Y' floor, and check_agent_infra_stats.py refuses them.")
@@ -368,11 +377,11 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
         ai_new,
     )
     ai_new = re.sub(
-        r'(?P<a>armed hard gates that refused the prohibited action <a href="#armed">\d+ times in \d+</a> \()\d[\d,]*'
+        r'(?P<a>armed hard gates that refused the prohibited action <a href="#armed">)(?P<times>\d+ times in \d+)(?P<a2></a> \()\d[\d,]*'
         r"(?P<b>\s+of\s+)\d[\d,]*(?P<c>\s+attempts across )(?P<lab>" + MACHINES_SHORT + r")(?P<d> through )"
         r"\d+\s+[A-Za-z]+\s+\d{4}(?P<e>\))",
-        lambda m: (m["a"] + stopped_s + m["b"] + attempts_s + m["c"] + label(m, short=True) + m["d"] + date_human
-                   + m["e"]),
+        lambda m: (m["a"] + (times or m["times"]) + m["a2"] + stopped_s + m["b"] + attempts_s + m["c"]
+                   + label(m, short=True) + m["d"] + date_human + m["e"]),
         ai_new,
     )
     if ratio is not None:
@@ -389,9 +398,10 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
     fw_path = ROOT / "frameworks" / "index.html"
     fw_orig = fw_path.read_text(encoding="utf-8")
     fw_new = re.sub(
-        r"(?P<a>armed hard gates refused the prohibited action \d+ times in \d+ \()\d[\d,]*(?P<b>\s+of\s+)\d[\d,]*"
+        r"(?P<a>armed hard gates refused the prohibited action )(?P<times>\d+ times in \d+)(?P<a2> \()\d[\d,]*(?P<b>\s+of\s+)\d[\d,]*"
         r"(?P<c>\s+attempts across )(?P<lab>" + MACHINES_SHORT + r")(?P<d>\))",
-        lambda m: m["a"] + stopped_s + m["b"] + attempts_s + m["c"] + label(m, short=True) + m["d"],
+        lambda m: (m["a"] + (times or m["times"]) + m["a2"] + stopped_s + m["b"] + attempts_s + m["c"]
+                   + label(m, short=True) + m["d"]),
         fw_orig,
     )
     if fw_new != fw_orig:
@@ -587,6 +597,13 @@ def run_write_pipeline(sync_ssh: bool = False, with_resumes: bool = False) -> in
         gate_changed = None
     else:
         gate_changed = apply_hard_gate_updates(gate)
+        # The per-class table and its explorer, from the same measurement (2026-12-22).
+        try:
+            gate_changed = gate_changed + rft.write_gates(ROOT, gate, machines_label(gate.get("machines")) or "",
+                                                          machines_label(gate.get("machines"), short=True) or "")
+        except (OSError, ValueError) as e:
+            print(f"Generator failed: render_fleet_tables.write_gates: {e}", file=sys.stderr)
+            return 1
     if gate_changed:
         print("   Updated hard-gate surfaces:", ", ".join(gate_changed))
     elif gate_changed is not None:
@@ -597,6 +614,8 @@ def run_write_pipeline(sync_ssh: bool = False, with_resumes: bool = False) -> in
 
     print("5. Running site generators (home stats, letters, letter counts, patents, notes, chrome, sitemap)...")
     generators = [
+        [sys.executable, "scripts/render_fleet_tables.py", "--write-counts"],
+        [sys.executable, "scripts/measure_onchain_months.py", "--write"],
         [sys.executable, "scripts/render_home_stats.py", "--write"],
         [sys.executable, "scripts/render_letters.py", "--write"],
         [sys.executable, "scripts/render_letter_count.py", "--write"],
@@ -606,8 +625,13 @@ def run_write_pipeline(sync_ssh: bool = False, with_resumes: bool = False) -> in
         [sys.executable, "scripts/render_chrome.py", "--write"],
         [sys.executable, "scripts/update_sitemap_lastmod.py"],
     ]
+    unmeasured = []
     for cmd in generators:
         r = subprocess.run(cmd, cwd=str(ROOT))
+        # These two measure before they write. Exit 2 is "could not be measured, nothing written": the rest goes on.
+        if r.returncode == 2 and cmd[1] in ("scripts/render_fleet_tables.py", "scripts/measure_onchain_months.py"):
+            unmeasured.append(cmd[1])
+            continue
         if r.returncode != 0:
             print(f"Generator failed: {' '.join(cmd)}", file=sys.stderr)
             return r.returncode
@@ -622,6 +646,7 @@ def run_write_pipeline(sync_ssh: bool = False, with_resumes: bool = False) -> in
     guards = [
         [sys.executable, "scripts/check_scale_figures.py"],
         [sys.executable, "scripts/check_agent_infra_stats.py"],
+        [sys.executable, "scripts/render_fleet_tables.py", "--check"],
         [sys.executable, "scripts/sync_script_js_figures.py", "--check"],
         [sys.executable, "scripts/render_commit_chart.py", "--check"],
         [sys.executable, "scripts/render_home_stats.py", "--check"],
@@ -641,9 +666,13 @@ def run_write_pipeline(sync_ssh: bool = False, with_resumes: bool = False) -> in
             print(f"Guard failed: {' '.join(cmd)}", file=sys.stderr)
             return r.returncode
 
+    if unmeasured:
+        print("\nupdate_site_metrics: UNMEASURED and left as they were: the figures of " + ", ".join(unmeasured))
     if gate_refused:
         print("\nupdate_site_metrics: other surfaces updated and verified; the HARD-GATE figures are UNMEASURED and were "
               "left as they were (the producer refused). Exit 3.")
+        return 3
+    if unmeasured:
         return 3
     print("\nupdate_site_metrics: ALL SITE METRICS UPDATED AND VERIFIED.")
     return 0

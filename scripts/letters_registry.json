@@ -787,7 +787,7 @@
         "Form TA-2",
         "17ad"
       ],
-      "cfr": "17 CFR parts 240 and 249"
+      "cfr": "17 CFR parts 240 and 249b"
     },
     "FINCEN-2026-0265": {
       "name": "FinCEN: proposal of special measure prohibiting the transmittal of funds regarding transactions involving the A7 Network's Sub-Agents",
@@ -2215,6 +2215,186 @@
           ]
         }
       ]
+    }
+  },
+  "explorers": {
+    "_comment": "Row text of the two explorers in script.js (the letters hub and the recommendation index). Counts, shares and dates are computed by scripts/render_letters.py. An agency or a topic with no row here fails its check.",
+    "agencies": {
+      "SEC": {
+        "name": "SEC",
+        "topics": "strategic plan, Regulation Crypto Assets and its paperwork, tokenized stock, transfer agents, custody, broker-dealers, audit trail, interval funds, cross trades, tokenized share disclosure, and exchange and clearing agency filings",
+        "note": "Asks for tests that a reader can check against the public ledger: who controls a crypto asset, which record governs a tokenized security, and what a client owns if a custodian fails"
+      },
+      "FDIC": {
+        "name": "FDIC",
+        "topics": "stablecoin issuer standards, subsidiary applications, resolution submissions, deposit insurance assessments, Bank Secrecy Act and sanctions standards, confidential information disclosure, bank mergers, IT examinations, custodial deposits",
+        "note": "Asks for conditional pass-through deposit insurance for stablecoin reserve deposits (issuer standards letter, Recommendation 7), and for resolution submissions to keep the information that predicts a run"
+      },
+      "FinCEN": {
+        "name": "FinCEN and OFAC",
+        "topics": "anti-money-laundering program rewrite and supplement, stablecoin issuer sanctions rule and supplement, joint customer identification rule for issuers, customer due diligence, A7 Network special measure",
+        "note": "Asks for independent tests of an issuer's capability to block, freeze and reject, and for observable hallmarks of the formal relationship behind customer identification"
+      },
+      "Treasury": {
+        "name": "U.S. Department of the Treasury",
+        "topics": "State similarity principles, issuance, offer and sale rule and supplement, State certification forms, digital asset intake form",
+        "note": "Asks that the issuer's capability to comply with a lawful order be checked in its deployed contract, and that State certifications show whether each requirement operates in practice"
+      },
+      "Federal Reserve": {
+        "name": "Federal Reserve Board",
+        "topics": "anti-money-laundering program rule, stablecoin issuer standards, stablecoin subsidiary applications",
+        "note": "Asks the Board to add the FinCEN consultation provisions that its sibling rules contain, and to ask applicants who holds the keys and where the reserves would sit"
+      },
+      "CFTC": {
+        "name": "CFTC",
+        "topics": "clearing organization reporting and its correction, crypto asset markets, product submissions, security futures, direct clearing",
+        "note": "Asks clearing organizations to record, for each tokenized instrument, how it was found equivalent to the traditional asset and which liquidation paths survive stress"
+      },
+      "OCC": {
+        "name": "OCC",
+        "topics": "stablecoin issuer rule and its supplemental, Bank Secrecy Act and sanctions standards, application forms, reporting forms, final rule collection",
+        "note": "The first filing in the program (Letter No. 1). The comment on the final rule's collection asks each issuer to name every institution that holds more than 5 percent of its reserves"
+      },
+      "NCUA": {
+        "name": "NCUA",
+        "topics": "stablecoin issuer standards and supplemental, Call Report stablecoin schedule",
+        "note": "Asks for the core diversification standards as requirements, not an optional safe harbor, and for Call Report custody figures for each issuer"
+      },
+      "Joint": {
+        "name": "Joint banking agencies",
+        "topics": "bank anti-money-laundering program rule, Call Report reciprocal deposits",
+        "note": "Asks that bank risk assessments address reserve custody relationships with stablecoin issuers"
+      },
+      "IRS": {
+        "name": "IRS",
+        "topics": "digital asset broker return",
+        "note": "Asks for the basis of the 1.1 billion form count, where the approved inventory counted customers"
+      },
+      "CFPB": {
+        "name": "CFPB",
+        "topics": "electronic fund transfer collection",
+        "note": "Asks who the counted respondents are, and whether stablecoin accounts are among them"
+      }
+    },
+    "international_note": "Outside the federal counts above",
+    "agency_tiles": [
+      {
+        "label": "Illicit finance and customer identification",
+        "agencies": [
+          "FinCEN"
+        ],
+        "sub": "Programs, sanctions, customer identification and due diligence, and the A7 Network special measure"
+      },
+      {
+        "label": "Banking and credit union supervisors",
+        "agencies": [
+          "FDIC",
+          "Federal Reserve",
+          "OCC",
+          "NCUA"
+        ],
+        "sub": "Counted by the agency each letter went to"
+      },
+      {
+        "label": "Treasury, derivatives, tax and consumer",
+        "agencies": [
+          "Treasury",
+          "CFTC",
+          "IRS",
+          "CFPB"
+        ],
+        "sub": "State certification, clearing, broker returns and electronic transfers"
+      }
+    ],
+    "cycle_tiles": [
+      {
+        "label": "GENIUS implementation cycle",
+        "cycles": [
+          "genius"
+        ],
+        "sub": "Spans OCC, FDIC, FinCEN and OFAC, Treasury, NCUA and the Federal Reserve"
+      },
+      {
+        "label": "AML/CFT program reform",
+        "cycles": [
+          "aml-reform"
+        ],
+        "sub": "FinCEN, the joint banking agencies, and the Federal Reserve"
+      },
+      {
+        "label": "FDIC resolution, mergers and deposits",
+        "cycles": [
+          "fdic-resolution",
+          "fdic-mergers",
+          "fdic-deposits-exams"
+        ],
+        "sub": "Resolution submissions, assessments, disclosure, merger review, custodial deposits and IT examinations"
+      },
+      {
+        "label": "SEC and CFTC market structure",
+        "cycles": [
+          "sec-plan",
+          "sec-crypto",
+          "sec-sro",
+          "cftc-clearing",
+          "cftc-crypto"
+        ],
+        "sub": "Crypto asset and tokenized securities rules, exchange filings, clearing, and crypto asset markets"
+      }
+    ],
+    "topics": {
+      "disclosure and reporting": {
+        "label": "Disclosure and reporting",
+        "note": "What an issuer, a custodian or an agency form should show: holder rights, reserve composition, and where reserves are held"
+      },
+      "measurement and data": {
+        "label": "Measurement and data",
+        "note": "Tests that a second reader can repeat from the public ledger, and burden estimates that show their basis"
+      },
+      "custody and collateral": {
+        "label": "Custody and collateral",
+        "note": "Who holds reserves, client assets and margin collateral, and on what terms"
+      },
+      "supervision": {
+        "label": "Supervision",
+        "note": "What examiners should ask for, how often, and which changes should prompt a new look"
+      },
+      "reserves": {
+        "label": "Reserves",
+        "note": "Composition, concentration at one institution, and custody. The FDIC and NCUA letters cite the Silicon Valley Bank record"
+      },
+      "coordination": {
+        "label": "Interagency coordination",
+        "note": "Asks the Board to add the FinCEN consultation provisions to its proposed anti-money-laundering program rule, and asks sibling rules to align"
+      },
+      "AML/CFT": {
+        "label": "AML/CFT",
+        "note": "Program criteria, customer identification and due diligence, and coordination between a parent bank's program and its issuer subsidiary's program"
+      },
+      "redemption": {
+        "label": "Redemption",
+        "note": "Who may redeem, at what fee, and through how many paths in stress"
+      },
+      "other": {
+        "label": "Other",
+        "note": "Asks that fit no other tag, such as access for independent researchers and corrections to an agency's text"
+      },
+      "sanctions": {
+        "label": "Sanctions compliance",
+        "note": "Tests of the capability to block, freeze and reject, and on-chain checks of a foreign issuer's representations"
+      },
+      "insolvency and resolution": {
+        "label": "Insolvency and resolution",
+        "note": "What holders and clients own if an issuer, a custodian or a bank fails"
+      },
+      "deposit insurance": {
+        "label": "Deposit insurance",
+        "note": "Conditional pass-through insurance for reserve deposits, and how the caps count stablecoin balances"
+      },
+      "capital": {
+        "label": "Capital",
+        "note": "A floor scaled to outstanding issuance, and a common calibration across the federal regulators"
+      }
     }
   },
   "letters": [
@@ -5781,8 +5961,8 @@
         "url": "https://www.regulations.gov/docket/FINCEN-2026-0265",
         "rin": "1506-AB77",
         "fr_citation": "91 Fed. Reg. 63208",
-        "comment_id": null,
-        "comment_url": null,
+        "comment_id": "FINCEN-2026-0265-0009",
+        "comment_url": "https://www.regulations.gov/comment/FINCEN-2026-0265-0009",
         "tracking_number": "mw3-257e-1srt",
         "channel": "regulations.gov"
       },

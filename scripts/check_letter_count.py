@@ -37,8 +37,8 @@ What it checks
    derived from `scripts/letters_registry.json`.
 3. Every resume DOCX (`resumes/Zukowski_Resume_*.docx`) and PDF (`resumes/*.pdf`)
    states N federal comment letters.
-4. `letters/all-letters.pdf` exists and (when `pypdf` is available) its cover page
-   and outline bookmark count match N.
+4. The cover page of `letters/all-letters.pdf` states N. A PDF is read with `pypdf`: a run
+   without it names every PDF it left out, and a file that cannot be read fails the check.
 5. `sitemap.xml` includes `<loc>` entries for all N federal letter pages.
 
 JSON-LD
@@ -470,8 +470,19 @@ def is_individual_letter_page(rel):
     )
 
 
-def scan_detailed(root, stats):
-    """Scan all surfaces and return (mismatches, checked_count, surface_hits)."""
+def note_unread(unread, rel, exc):
+    """Record a resume file or the compiled letters PDF that this run did not read, and why. Until 2026-12-22 both PDF
+    branches dropped the surface without a word, so a run with no pypdf printed OK over 13 fewer mentions."""
+    if unread is not None:
+        missing = isinstance(exc, ImportError)
+        unread.append({"file": rel, "missing_pypdf": missing,
+                       "reason": "pypdf is not importable" if missing else f"{type(exc).__name__}: {exc}"})
+
+
+def scan_detailed(root, stats, unread=None):
+    """Scan all surfaces and return (mismatches, checked_count, surface_hits).
+
+    A list passed as `unread` receives each resume file and compiled PDF the scan could not read (note_unread)."""
     n = stats["n"]
     dockets = stats["dockets"]
     agencies = stats["agencies"]
@@ -715,10 +726,10 @@ def scan_detailed(root, stats):
     resumes_dir = os.path.join(root, "resumes")
     resume_letter_pats = [
         re.compile(COUNT_TOKEN + r"\s+federal\s+comment\s+letters\b", re.I),
-        # "across a federal" as well as "to federal agencies" (2026-11-07): the six resumes say "Contributed N
-        # comment letters across a federal regulatory program", which this pattern did not read, so the bullet
-        # stayed at 25 through the 26 and 27 letter updates while the check reported every mention in agreement.
-        re.compile(r"Contributed\s+" + COUNT_TOKEN + r"\s+comment\s+letters\s+(?:to\s+federal\s+agencies|across\s+a\s+federal)\b", re.I),
+        # No words are required after "letters" (2026-12-22). The six resumes say "Contributed N comment letters across
+        # a federal regulatory program"; the pattern once required "to federal agencies", so the bullet stayed at 25
+        # through the 26 and 27 letter updates while the check reported every mention in agreement.
+        re.compile(r"Contributed\s+" + COUNT_TOKEN + r"\s+comment\s+letters\b", re.I),
     ]
     if os.path.isdir(resumes_dir):
         for fname in sorted(os.listdir(resumes_dir)):
@@ -753,8 +764,8 @@ def scan_detailed(root, stats):
                                     "expected": n,
                                     "text": m.group(0).strip(),
                                 })
-                except Exception:
-                    pass
+                except Exception as exc:
+                    note_unread(unread, rel, exc)
             elif fname.endswith(".pdf"):
                 try:
                     from pypdf import PdfReader
@@ -784,10 +795,8 @@ def scan_detailed(root, stats):
                                     "expected": n,
                                     "text": m.group(0).strip(),
                                 })
-                except ImportError:
-                    pass
-                except Exception:
-                    pass
+                except Exception as exc:       # ImportError included: pypdf is optional, and its absence is reported
+                    note_unread(unread, rel, exc)
 
     # 3. Compiled `letters/all-letters.pdf` check
     all_pdf = os.path.join(root, "letters", "all-letters.pdf")
@@ -818,10 +827,8 @@ def scan_detailed(root, stats):
                         "expected": n,
                         "text": f"{m.group(0).strip()} (run: python3 scripts/build_letters_pdf.py)",
                     })
-        except ImportError:
-            pass
-        except Exception:
-            pass
+        except Exception as exc:
+            note_unread(unread, "letters/all-letters.pdf", exc)
 
     # 4. Sitemap coverage of all published federal letter pages
     sitemap_path = os.path.join(root, "sitemap.xml")
@@ -917,7 +924,9 @@ def main():
               file=sys.stderr)
         return 2
 
-    mismatches, checked, surface_hits = scan_detailed(root, stats)
+    unread = []
+    mismatches, checked, surface_hits = scan_detailed(root, stats, unread)
+    broken = [u for u in unread if not u["missing_pypdf"]]
     expected_word = INT_TO_WORD.get(n, str(n))
 
     if args.map:
@@ -935,9 +944,16 @@ def main():
             "federal_slugs": federal_slugs,
             "mentions_checked": checked,
             "mismatches": mismatches,
-            "ok": not mismatches,
+            "unread": unread,
+            "ok": not mismatches and not broken,
         }, indent=2))
-        return 1 if mismatches else 0
+        return 1 if mismatches or broken else 0
+
+    # Printed with --quiet too: an OK over fewer surfaces must say which ones it left out.
+    skipped = [u["file"] for u in unread if u["missing_pypdf"]]
+    if skipped:
+        print(f"check_letter_count: NOT READ, pypdf is not importable: {len(skipped)} PDF surface(s) "
+              f"({', '.join(skipped)}). Their counts were not checked in this run.")
 
     if mismatches:
         print(f"check_letter_count: FAIL. Authoritative federal count N = {n} "
@@ -950,6 +966,11 @@ def main():
                   f"found {mm['found']}, expected {mm['expected']}   ->  \"{mm['text']}\"{note}")
         print("\nRun `python3 scripts/render_letter_count.py --write` to sync automatically, "
               "or add a documented exception (ALLOWLIST or 'count-guard-ignore').")
+    if broken:
+        print(f"check_letter_count: FAIL. {len(broken)} file(s) could not be read, so their counts are unchecked:")
+        for u in broken:
+            print(f"  {u['file']}: {u['reason']}")
+    if mismatches or broken:
         return 1
 
     if not args.quiet:

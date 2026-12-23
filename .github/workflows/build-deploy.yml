@@ -126,6 +126,22 @@ jobs:
           # names each drifted figure, and scripts/sync_script_js_figures.py --write rewrites them all.
           run_check scripts/sync_script_js_figures.py --check --quiet
           run_check scripts/test_sync_script_js_figures.py
+          # The letter-count check's own arms (2026-12-22): a count behind a JSON escape is read, the resume bullet is
+          # read whatever follows it, and a PDF the run did not read is named. An edit that drops one stops the deploy.
+          run_check scripts/test_check_letter_count_jsonld.py
+          run_check scripts/render_letters.py --selftest
+          run_check scripts/test_check_patent_count_subtotal.py
+          # The agent page's per-class gate rows sum to its headline, and every check and queue count agrees (2026-12-22).
+          run_check scripts/render_fleet_tables.py --check --quiet
+          run_check scripts/test_render_fleet_tables.py
+          run_check scripts/measure_onchain_months.py --selftest
+
+      - name: Site hooks test (installer, pre-push, stale-main)
+        # Arms in throwaway repositories: the installer returns, a hook copy behind its source is named, and a
+        # count git cannot compute reads UNMEASURED. A hook fault never reaches a visitor, so it warns here.
+        continue-on-error: true
+        timeout-minutes: 3
+        run: bash scripts/test_site_hooks.sh
 
       - name: Sitemap lastmod from git history
         # Derives <lastmod> for every sitemap URL from the last commit that touched
@@ -175,6 +191,20 @@ jobs:
       - name: Post-process (PurgeCSS + minify + critical CSS)
         run: npm run build:postprocess:with-purgecss
 
+      - name: Read the locked Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the Playwright browser
+        # Keyed on the version, so a run downloads the browser only after Playwright changes (2026-12-22). A cache
+        # that cannot be read is a miss, and the install below then downloads as before.
+        id: browser-cache
+        continue-on-error: true
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
       - name: Install browser for homepage interaction gate
         # A healthy install takes 15 to 25 s. A stalled download held this step to its 5-minute limit on 3 of the last 40 runs
         # (measured 2026-11-05), and each time the whole deploy failed. So a try gets 2 minutes and a stall gets a fresh try.
@@ -196,9 +226,20 @@ jobs:
           fi
           exit 1
 
-      - name: Homepage load helper test (the gate's openHome)
+      - name: Save the Playwright browser
+        # Never after the fallback to the runner's Chrome: a cache without the browser would stay until the
+        # version changes.
+        if: steps.browser-cache.outputs.cache-hit != 'true' && env.CHROME_EXECUTABLE_PATH == ''
+        continue-on-error: true
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
+      - name: Homepage load helper test (the gate's openHome and frames)
         # Pages that lose their execution context on cue: the gate's loader must absorb
         # one browser race per run and still fail a page that navigates or redirects.
+        # Its frame wait must hold on a page with slow frames and give up on one with none.
         timeout-minutes: 3
         run: node scripts/test_homepage_open_home.cjs
 
@@ -206,7 +247,9 @@ jobs:
         # Test the post-processed artifact that Pages will publish. A source-only
         # helper test cannot prove the loaded page still delivers the interaction.
         # Browser setup errors and failed gestures both block upload and deploy.
-        timeout-minutes: 3
+        # It waits for the page's own frames (2026-12-22), so a slow runner takes longer instead of failing:
+        # 4 minutes at 5 to 6 times load. The limit leaves room for that.
+        timeout-minutes: 8
         run: node scripts/check_homepage_interactions.cjs _site
 
       - name: Cache-buster deploy gate (built _site/)

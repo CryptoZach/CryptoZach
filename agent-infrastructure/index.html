@@ -123,7 +123,7 @@
   }
   </script>
   <link rel="stylesheet" href="/vault.css?v=9" />
-  <script src="/vault.js?v=8" defer></script>
+  <script src="/vault.js?v=9" defer></script>
 </head>
 
 <body class="overview-page agent-infra-page">
@@ -225,8 +225,8 @@
       data-scale-advisory-firings="140043"
       data-scale-advisory-classes="51"
       data-scale-advisory-span-days="165"
-      data-scale-coherence-gate-checks="288"
-      data-scale-hard-fail-checks="92"
+      data-scale-coherence-gate-checks="292"
+      data-scale-hard-fail-checks="94"
       data-scale-unsuppressable-checks="7"
       data-scale-skill-library="81"
       data-scale-canonical-state-files="33"
@@ -234,9 +234,9 @@
       data-scale-uspto-families="139"
       data-scale-federal-comment-letters="59"
       data-scale-ssrn-live="9"
-      data-scale-unowned-open="3990"
-      data-scale-unowned-filed="19206"
-      data-scale-unowned-closed="15216"
+      data-scale-unowned-open="3665"
+      data-scale-unowned-filed="19517"
+      data-scale-unowned-closed="15852"
       data-scale-hard-gate-deny="30056"
       data-scale-hard-gate-bypass="80"
       data-scale-as-of="2026-09-30"></div>
@@ -320,7 +320,7 @@
         <h2 id="scale-title">Proof so far: one operator&rsquo;s fleet</h2>
         <p>The evidence for the layer comes from our own fleet. It covers more than 148,000 commits since March 2026, the controls that held, the warnings that repeated, and the failures that changed the design.</p>
         <p>The identity rules and the safeguards measured in the sections below run inside one shared repository used for research, drafting, verification, and infrastructure work. Sessions run at the same time, and long tasks outlast any one context window (the text a model can hold in view at once), so coordination and evidence must survive any one agent.</p>
-        <p class="ai-note">Each figure below carries its own measurement date: commits and warnings 2026-12-22, concurrency, comment letters, pre-commit checks and the queue 2026-12-21, hard gates 2026-12-20, skills 2026-12-08, and shared record files 2026-09-30. Values come from their producers and are never retyped.</p>
+        <p class="ai-note">Each figure below carries its own measurement date: commits, warnings, pre-commit checks and the queue 2026-12-22, concurrency and comment letters 2026-12-21, hard gates 2026-12-20, skills 2026-12-08, and shared record files 2026-09-30. Values come from their producers and are never retyped.</p>
         <div class="ai-metric-grid">
           <article class="ai-metric">
             <p class="ai-metric-value">148,000+</p>
@@ -333,9 +333,9 @@
             <p class="ai-metric-was">75th percentile; peak 68 on 2026-12-16</p>
           </article>
           <article class="ai-metric">
-            <p class="ai-metric-value">288</p>
+            <p class="ai-metric-value">292</p>
             <p class="ai-metric-label">Pre-commit checks</p>
-            <p class="ai-metric-was">92 block the commit; 7 cannot be bypassed</p>
+            <p class="ai-metric-was">94 block the commit; 7 cannot be bypassed</p>
           </article>
           <article class="ai-metric">
             <p class="ai-metric-value">140,043</p>
@@ -348,9 +348,9 @@
             <p class="ai-metric-was">30,056 stopped; 80 overridden</p>
           </article>
           <article class="ai-metric">
-            <p class="ai-metric-value">3,990</p>
+            <p class="ai-metric-value">3,665</p>
             <p class="ai-metric-label">Ownerless findings still open</p>
-            <p class="ai-metric-was">19,206 filed, 15,216 closed</p>
+            <p class="ai-metric-was">19,517 filed, 15,852 closed</p>
           </article>
           <article class="ai-metric">
             <p class="ai-metric-value">81</p>
@@ -458,24 +458,24 @@
           <summary>Definitions, counting rules, and prior values</summary>
           <div class="ai-table-wrap">
             <table class="ai-table ai-table--scale">
-              <caption>Measured 2026-09-30; the commits row was measured 2026-12-22, the advisory warnings row was measured 2026-12-22, the skill library row was measured 2026-12-08, the concurrency row was measured 2026-12-21, the hard-gate attempts row was measured 2026-12-20 over all three machines, and the pre-commit gate and queue rows were measured 2026-12-21. These figures drift, so their producers are rerun and the values are never retyped. Bracketed values are what this page carried on 2026-08-24.</caption>
+              <caption>Measured 2026-09-30; the commits row was measured 2026-12-22, the advisory warnings row was measured 2026-12-22, the skill library row was measured 2026-12-08, the concurrency row was measured 2026-12-21, the hard-gate attempts row was measured 2026-12-20 over all three machines, and the pre-commit gate and queue rows were measured 2026-12-22. These figures drift, so their producers are rerun and the values are never retyped. Bracketed values are what this page carried on 2026-08-24.</caption>
               <thead>
                 <tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">How it is counted</th></tr>
               </thead>
               <tbody>
                 <tr><th scope="row">Commits</th><td class="ai-val">over 148,000</td><td class="ai-how">Since 2026-03-05, on the mainline branch. Floored to the thousand on purpose so the published floor stays valid between refreshes <span class="ai-class-gloss">[was over 26,000]</span></td></tr>
                 <tr><th scope="row">Concurrent sessions</th><td class="ai-val">25; peak 68</td><td class="ai-how">Sessions whose activity intervals overlap in clock time, over a 30-day window, with a 10-minute idle gap. Re-measured 2026-12-21 across all three hosts: median 20, typical busy overlap 25 (75th percentile), 90th percentile 30, peak 68 on 2026-12-16. The claim of 12 to 36 concurrent agents, set 2026-11-03, is supported at both ends: the typical overlap of 25 is at least 12, and the peak of 68 exceeds 36. The claim of 12 to 55 before it, set 2026-09-26 on the 2026-09-28 reading (typical overlap 14, peak 61 on 2026-09-05), failed its high end at every weekly re-verify from 2026-10-11. The earlier claim of 16 to 43 was not supported by the 2026-09-21 reading, whose typical overlap of 12 was below 16. <span class="ai-class-gloss">[was 11 to 43 writing-hours in seven days]</span></td></tr>
-                <tr><th scope="row">Pre-commit gate</th><td class="ai-val">288 checks</td><td class="ai-how">268 top-level plus 20 sub-checks; 92 hard-fail, of which 7 cannot be suppressed at all <span class="ai-class-gloss">[was 132, 31 hard-fail]</span></td></tr>
+                <tr><th scope="row">Pre-commit gate</th><td class="ai-val">292 checks</td><td class="ai-how">272 top-level plus 20 sub-checks; 94 hard-fail, of which 7 cannot be suppressed at all <span class="ai-class-gloss">[was 132, 31 hard-fail]</span></td></tr>
                 <tr><th scope="row">Advisory warnings</th><td class="ai-val">140,043</td><td class="ai-how">Across 51 classes over 165 days of observation <span class="ai-class-gloss">[was 13,701 across 27 classes]</span></td></tr>
                 <tr><th scope="row">Attempts at a hard gate</th><td class="ai-val">30,136</td><td class="ai-how">Calls that reached an armed gate across the 23 classes that carry one, on all three of the fleet's machines, through 2026-12-20. 30,056 refused, 80 overridden with the documented escape <span class="ai-class-gloss">[was 2,596 reached, 2,547 refused, on one machine through 2026-09-21]</span></td></tr>
-                <tr><th scope="row">Unowned-work queue</th><td class="ai-val">3,990 open</td><td class="ai-how">Findings filed with no owner since the queue opened 2026-07-27: 19,206 filed, 15,216 closed <span class="ai-class-gloss">[was 1,140 open]</span></td></tr>
+                <tr><th scope="row">Unowned-work queue</th><td class="ai-val">3,665 open</td><td class="ai-how">Findings filed with no owner since the queue opened 2026-07-27: 19,517 filed, 15,852 closed <span class="ai-class-gloss">[was 1,140 open]</span></td></tr>
                 <tr><th scope="row">Skill library</th><td class="ai-val">81</td><td class="ai-how">Every skill directory under the program skill tree at origin/main. None load at session start <span class="ai-class-gloss">[was 72]</span></td></tr>
                 <tr><th scope="row">Canonical state</th><td class="ai-val">33 files</td><td class="ai-how">The durable record agents read at start and write at close. Unchanged since 2026-08-04</td></tr>
               </tbody>
             </table>
           </div>
         </details>
-        <p class="ai-note">Each figure answers a specific question. For example, 288 counts all checks while 92 counts only those that stop a commit. Both are correct, but they describe different properties. The expandable table keeps each definition and prior value visible.</p>
+        <p class="ai-note">Each figure answers a specific question. For example, 292 counts all checks while 94 counts only those that stop a commit. Both are correct, but they describe different properties. The expandable table keeps each definition and prior value visible.</p>
       </div>
     </section>
 
@@ -629,6 +629,7 @@
         </div>
         <p>A hard gate refuses an action instead of only warning about it. The table shows every kind of action a hard gate is armed to stop, how often it blocked that action, and how often an agent used the override.</p>
         <div class="ai-table-wrap">
+          <!-- fleet-tables:gates START (generated by scripts/render_fleet_tables.py; do not edit by hand) -->
           <table class="ai-table ai-table--effectiveness ai-table--refusals">
             <caption>Hard-gate results on all three of the fleet's machines through 2026-12-20, every armed gate class: the sixteen armed by 21 November 2026 ranked by times blocked, and the seven armed since then together in the last row. An override means the agent used the documented escape and continued. Every block and override leaves a log entry. Rows written by automated tests are left out (312 blocks and 16 overrides). Another 57 blocks and 22 overrides exactly match a test command an operator could also have typed. They stay in. With all of them out, no override rate rises. The machines' logs start 2026-07-10, 2026-08-30 and 2026-12-11, so a class first seen within days of the first two starts may have been armed earlier. The rows sum to 30,056 blocked and 80 overrides, the figure above.</caption>
             <thead>
@@ -654,6 +655,7 @@
               <tr><th scope="row">Seven classes armed since 21 November 2026, shown together <span class="ai-class-gloss">Between 1 and 458 blocks each, first seen 2026-11-23 to 2026-12-15</span></th><td class="ai-num">492</td><td class="ai-num">31</td><td class="ai-num ai-num--key">6%</td><td class="ai-how">2026-11-23</td></tr>
             </tbody>
           </table>
+          <!-- fleet-tables:gates END -->
         </div>
         <p class="ai-note">The override log is essential. Without it, we could count how often a gate fired but could not tell whether the block held.</p>
         <p>An override remains necessary because a gate that blocks valid work needs a recovery path. The same override data also reveals gates that agents routinely step around.</p>
@@ -748,29 +750,29 @@
         <p>The system therefore <strong>files</strong> ownerless findings in a queue kept in the shared record. Each entry appears in every session's startup summary, escalates as it ages, and can be claimed only through a time-limited lease. It leaves the queue only when it closes with evidence.</p>
         <div class="ai-metric-grid">
           <article class="ai-metric">
-            <p class="ai-metric-value">19,206</p>
+            <p class="ai-metric-value">19,517</p>
             <p class="ai-metric-label">Findings filed</p>
             <p class="ai-metric-was">since the queue opened 2026-07-27</p>
           </article>
           <article class="ai-metric">
-            <p class="ai-metric-value">15,216</p>
+            <p class="ai-metric-value">15,852</p>
             <p class="ai-metric-label">Findings closed</p>
-            <p class="ai-metric-was">about 100 per day</p>
+            <p class="ai-metric-was">about 110 per day</p>
           </article>
           <article class="ai-metric">
-            <p class="ai-metric-value">3,990</p>
+            <p class="ai-metric-value">3,665</p>
             <p class="ai-metric-label">Findings still open</p>
-            <p class="ai-metric-was">459 raised to the human operator, 487 escalated, 79 claimed, 2,965 not yet escalated</p>
+            <p class="ai-metric-was">448 raised to the human operator, 387 escalated, 108 claimed, 2,722 not yet escalated</p>
           </article>
           <article class="ai-metric">
             <p class="ai-metric-value">95 / 50</p>
             <p class="ai-metric-label">Arrivals / closures per day</p>
-            <p class="ai-metric-was">lifetime average over 56 days; 7-day rates not re-measured this revision</p>
+            <p class="ai-metric-was">average over the first 56 days, to 2026-09-21</p>
           </article>
         </div>
         <p><strong>Every entry must say how closure can be verified.</strong> As of 2026-08-24, 41% of open entries stated a condition a machine can evaluate, and nearly all of the rest explained the specific human judgment required. Eight entries had neither. That split was not re-measured on 2026-09-21. Requiring an answer turns “needs human review” from a vague deferral into a named decision.</p>
         <h3>Managing a continuous arrival stream with a rate target</h3>
-        <p>The queue owner was originally told to assign every unclaimed entry. At 95 arrivals a day, that would require roughly 95 new assignments every day. The workable duty is a rate target: close at least as many entries as arrive.</p>
+        <p>The queue owner was originally told to assign every unclaimed entry. At the 95 arrivals a day of its first 56 days (to September 21, 2026), that would have required roughly 95 new assignments every day. The workable duty is a rate target: close at least as many entries as arrive.</p>
         <p>The old all-or-nothing duty stayed in a startup instruction file after the rate target replaced it. Two agents who held the role in turn then failed the same way, because both loaded the same impossible instruction. Replacing the person left the startup instruction unchanged. The same split appears when a <a href="#invented-facts">startup file loads only part of its instructions</a>, and when a <a href="#vacuous">committed rule differs from the copy that executes</a>.</p>
         <blockquote class="paper-thesis-line ai-thesis">
           <p>When a rule is written in two places, the copy that reaches readers governs, whichever copy is current.</p>

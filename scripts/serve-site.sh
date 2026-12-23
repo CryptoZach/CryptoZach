@@ -97,6 +97,11 @@ case "${1:-}" in
     serving && { echo "site preview UP: http://localhost:${PORT}/ (serving $SITE)"; exit 0; } || { echo "site preview DOWN on :${PORT}"; exit 1; }
     ;;
   --install)
+    # The agent is a macOS launchd job. Elsewhere there is nothing to install, so write nothing and say so.
+    if ! command -v launchctl >/dev/null 2>&1; then
+      echo "no launchd on this machine, so no preview agent installed; start a preview by hand: bash scripts/serve-site.sh"
+      exit 0
+    fi
     mkdir -p "$HOME/Library/LaunchAgents"
     if [ -f "$PLIST_SRC" ]; then cp "$PLIST_SRC" "$PLIST_DST"; else echo "ERROR: missing $PLIST_SRC" >&2; exit 2; fi
     launchctl bootout "$DOM/${LABEL}" 2>/dev/null || true

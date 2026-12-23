@@ -33,7 +33,8 @@ FILES = ("script.js", "agent-infrastructure/index.html", "agent-infrastructure/c
 NEW_STAMP = {"commits-floored": "923000", "concurrency-p75": "121", "concurrency-peak": "164", "advisory-firings": "987654",
              "advisory-classes": "143", "hard-gate-deny": "31400", "hard-gate-bypass": "15"}
 NEW_CHART = {"bins": 331, "series_1d": 991, "commits_in_series": 920321, "commits_on_ref": 923456,
-             "start_date": "2026-03-02", "through": "27 November 2026"}
+             "start_date": "2026-03-02", "through": "27 November 2026", "peak_value": 98765}
+NEW_GATES_DAY = "2026-11-27"
 
 
 def load_tool():
@@ -80,7 +81,15 @@ def set_chart(site: Path, c: dict) -> None:
     d["bins"], d["series_1d"] = c["bins"], [0] * c["series_1d"]
     d["commits_in_series"], d["commits_on_ref"] = c["commits_in_series"], c["commits_on_ref"]
     d["start_date"], d["captions"]["through"] = c["start_date"], c["through"]
+    d["captions"]["peak_value"] = c["peak_value"]
     p.write_text(json.dumps(d), encoding="utf-8")
+
+
+def set_gates_day(site: Path, day: str) -> None:
+    p = site / "agent-infrastructure" / "index.html"
+    t, n = re.subn(r"(, hard gates )\d{4}-\d{2}-\d{2}\b", r"\g<1>%s" % day, p.read_text(encoding="utf-8"))
+    assert n == 1, n
+    p.write_text(t, encoding="utf-8")
 
 
 def main() -> int:
@@ -104,6 +113,7 @@ def main() -> int:
 
         set_stamp(site, NEW_STAMP)
         set_chart(site, NEW_CHART)
+        set_gates_day(site, NEW_GATES_DAY)
         rc, out = run(site, "--check")
         check("a moved stamp and chart are drift, and the check blocks", rc == 1, "rc=%d" % rc)
         missing = [what for what, _, _ in mod.FIGURES if what not in out]
@@ -135,7 +145,10 @@ def main() -> int:
                      "99.95%, 31,400 of 31,415 stopped",
                      "99.95% (31,400/31,415)",
                      "31,400 of 31,415 gate attempts refused",
-                     "31,400 stopped of 31,415 attempts",
+                     # 2026-12-04: the counts moved and the date and the overrides beside them did not
+                     "31,400 stopped of 31,415 attempts through 2026-11-27; 15 documented overrides",
+                     "Every action type with an armed hard gate, through 2026-11-27",
+                     "commit chart 331 bins 98765 peak",
                      "31,400 hard-gate stops"):
             check("script.js carries %r" % want, want in new)
 
@@ -143,6 +156,7 @@ def main() -> int:
         check("a second write changes nothing", rc == 0 and js.read_text(encoding="utf-8") == new)
 
         set_stamp(site, {k: stamp_of(make_site(tmp, "orig"))[k] for k in NEW_STAMP})
+        set_gates_day(site, old["gates_through"])
         shutil.copy(ROOT / FILES[2], site / FILES[2])
         rc, _ = run(site, "--write")
         check("writing the original figures back restores script.js byte for byte (nothing else moved)",
@@ -167,6 +181,13 @@ def main() -> int:
         check("a stamp without a figure blocks and names it", rc == 1 and "data-scale-concurrency-peak" in out,
               out[-300:])
         check("and the write leaves script.js alone", (gone / "script.js").read_text(encoding="utf-8") == original)
+
+        undated = make_site(tmp, "undated")
+        p = undated / "agent-infrastructure" / "index.html"
+        p.write_text(p.read_text(encoding="utf-8").replace(", hard gates " + old["gates_through"], ", hard gates"),
+                     encoding="utf-8")
+        rc, out = run(undated, "--check")
+        check("a figure note without the hard gates' day blocks and says so", rc == 1 and "hard gates" in out, out[-300:])
 
         (gone / FILES[2]).unlink()
         rc, _ = run(gone, "--check")

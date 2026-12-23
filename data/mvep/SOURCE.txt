@@ -11,7 +11,10 @@ mvep_composite_rating_data.csv  Exhibit 3: the per-product composite rating reco
 Upstream: https://github.com/CryptoZach/mvep-replication (exhibits/exhibit_01_mvep_scorecard and
 exhibits/exhibit_03_mvep_composite_rating), the replication package of "Minimum Viable Equivalence
 Pack: An Institutional Diligence Framework for Tokenized Products", SSRN abstract 6363138.
-Mirrored 2026-10-12 from the main branch, byte for byte. The verdict vocabulary, the source tags and
+First mirrored 2026-10-12 from the main branch, byte for byte. Refreshed 2026-12-22 from the exhibit
+sources of the paper's November 24, 2026 version, which moved three verdicts (USYC Category 5 to
+Ambiguous, USDY Category 2 and BENJI Category 3 to Partial) and the ratings computed from them. The
+refresh did not compare the upstream repository again. The verdict vocabulary, the source tags and
 the rating rule are documented in each exhibit's CAPTION.md upstream and in the paper's
 Supplementary Materials. These two files drive the interactive scorecard on /frameworks/
 (scripts/render_mvep_scorecard.py stamps them into the page; --check in CI).

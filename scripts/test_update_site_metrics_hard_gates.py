@@ -188,6 +188,19 @@ def main() -> int:
         ai = ai_path.read_text(encoding="utf-8")
         check("52 overrides in 20,781 attempts writes 299 of every 300",
               "held in about 299 of every 300 measured attempts" in ai)
+        # The same floor in other words, "X times in Y", on the agent page and the frameworks page (2026-12-22).
+        fw_path = site / "frameworks" / "index.html"
+        fw = fw_path.read_text(encoding="utf-8")
+        check("the comparison row states the ratio as 299 times in 300",
+              'refused the prohibited action <a href="#armed">299 times in 300</a> (20,729 of 20,781' in ai)
+        check("the frameworks sentence states the ratio as 299 times in 300",
+              "refused the prohibited action 299 times in 300 (20,729 of 20,781" in fw)
+        for page, body in ((ai_path, ai), (fw_path, fw)):
+            page.write_text(body.replace("299 times in 300", "399 times in 400"), encoding="utf-8")
+            rc, out = run_cais()
+            check("a stale 'times in' ratio blocks and is named (%s)" % page.parent.name,
+                  rc == 1 and "OVERRIDE RATIO: %s/index.html" % page.parent.name in out, out[-300:])
+            page.write_text(body, encoding="utf-8")
         ai_path.write_text(ai.replace("about 299 of every 300", "about 399 of every 400"), encoding="utf-8")
         rc, out = run_cais()
         check("a ratio the figures do not bear out blocks (exit 1) and is named", rc == 1 and "OVERRIDE RATIO" in out,

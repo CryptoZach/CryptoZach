@@ -36,6 +36,8 @@ WHAT IT CHECKS (AND UPDATES WITH `--write`)
      states `<N> USPTO patent applications across <F> families`, and the family
      decomposition in `Zukowski_Resume_AI_Governance_Infrastructure.docx` (`four families
      ... other <F-4> families`) sums to `F`.
+  6. The agent page's subtotal (`covered by <n> of the program's <N> USPTO applications (every
+     problem area on the patents page except <area>)`) equals the applications outside that area.
 
 USAGE
 -----
@@ -336,6 +338,49 @@ def plan_line(line, n_apps, n_families):
         new = new[:start] + repl + new[end:]
         changes.append((old, repl, kind, val, exp, snippet))
     return new, changes, hits
+
+
+# The agent page's subtotal, "covered by 142 of the program's 149 USPTO applications (every problem area on the patents
+# page except on-chain governance and control attribution)". APP_PATTERNS hold the 149. Nothing held the 142: on
+# 2026-12-05 it stayed at 76 of 88 through a bump that made it 82, and every check passed.
+SUBTOTAL_RE = re.compile(
+    r"covered by (?P<n>\d+) of the program(?:&rsquo;|\u2019|')s \d+ USPTO applications "
+    r"\(every problem area on the (?:<a\b[^>]*>)?patents page(?:</a>)? except (?P<except>[^()<]+)\)"
+)
+
+
+def plan_subtotal(text, areas):
+    """(new text, problems, hits) for the agent page's subtotal: the sentence names the one area it leaves out, so the
+    count is every application outside that area. A sentence that is gone or names no area is a problem, not a pass."""
+    m = SUBTOTAL_RE.search(text)
+    if not m:
+        return text, ["the sentence 'covered by N of the program's M USPTO applications (every problem area on the patents "
+                      "page except <area>)' was not found, so its subtotal is unchecked; update SUBTOTAL_RE with it"], []
+    left_out = re.sub(r"\s+", " ", m.group("except")).strip().lower()
+    kept = [a for a in areas if a["name"].lower() != left_out]
+    if len(kept) != len(areas) - 1:
+        return text, [f"the subtotal sentence leaves out {left_out!r}, which is no problem area on the patents page"], []
+    want, got = len({n for a in kept for n in a["apps"]}), int(m.group("n"))
+    hit = {"kind": "areas_subtotal", "line": text.count("\n", 0, m.start("n")) + 1, "token": m.group("n"), "value": got,
+           "expected": want, "text": f"{got} of the program's applications, all areas except {left_out}"}
+    if got == want:
+        return text, [], [hit]
+    return (text[:m.start("n")] + str(want) + text[m.end("n"):],
+            [f"says {got} applications outside {left_out}, the enumeration has {want}"], [hit])
+
+
+def check_and_sync_subtotal(areas, write_mode):
+    path = ROOT / "agent-infrastructure" / "index.html"
+    if not path.is_file():
+        return [], [], 0
+    text = path.read_text(encoding="utf-8")
+    new, problems, hits = plan_subtotal(text, areas)
+    rel = "agent-infrastructure/index.html"
+    hits = [{"file": rel, **h} for h in hits]
+    if write_mode and new != text:
+        path.write_text(new, encoding="utf-8")
+        return [], hits, 1
+    return [f"{rel}: {p}" for p in problems], hits, 0
 
 
 CHIP_RE = re.compile(r'(<span class="patent-chip__n">)(\d+)(</span>)')
@@ -820,6 +865,11 @@ def main():
         )
         problems.extend(chip_probs)
         total_written += chip_written
+
+    s_probs, s_hits, s_written = check_and_sync_subtotal(truth_info["areas"], args.write)
+    problems.extend(s_probs)
+    surface_hits.extend(s_hits)
+    total_written += s_written
 
     # Resumes DOCX and PDF
     r_probs, r_hits, r_written = check_and_sync_resumes(truth, n_families, args.write)

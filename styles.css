@@ -10017,7 +10017,7 @@ main footer.sf{
   border-color: #22c55e;
   text-decoration: none;
 }
-a.badge-access-code:hover{ background: #1a9c4b; border-color: #4ade80; color: #ffffff; }
+a.badge-access-code:hover{ background: #166534; border-color: #4ade80; color: #ffffff; }
 :root[data-theme="dark"] .badge-status-submitted{ background: rgba(26,86,219,.25); color: #7eb8ff; }
 :root[data-theme="dark"] .badge-status-published{ background: rgba(96,108,62,.42); color: var(--status-open-ink-dark); }
 :root[data-theme="dark"] .badge-status-draft{ background: rgba(180,83,9,.25); color: #f0b87a; }
@@ -14969,6 +14969,7 @@ header.scrolled {
    via grid-auto-rows: 1fr. */
 .card--dollar-object > p:not(.card-eyebrow){
   flex-grow: 1;
+  max-width: none;
 }
 
 .card-tag-strip{
@@ -18892,8 +18893,16 @@ body.contact-page .contact-page-foreground > .contact-page .about-item p:last-ch
     padding: 0.9rem 1rem;
     gap: 1.25rem;
   }
+}
+/* The address stays on one line on a phone (2026-12-22). The 2rem card padding left too little room, so it
+   broke inside its last word below about 400px. overflow-wrap above stays as the fallback. */
+@media (max-width: 430px){
+  body.contact-page .contact-page-foreground > .contact-page .contact-email-block,
+  body.contact-page .contact-page-foreground > .contact-page .contact-guidance{
+    padding: 1.5rem 1.25rem;
+  }
   body.contact-page .contact-page-foreground > .contact-page .contact-email-address{
-    font-size: clamp(0.95rem, 4.8vw, 1.15rem);
+    font-size: clamp(0.85rem, 4.4vw, 1.15rem);
   }
 }
 
@@ -20203,9 +20212,8 @@ html:has(.paper-action-bar.visible){ scroll-padding-bottom: 5rem; }
 
 /* ============================================================
    Newsletter sign-up (footer site-wide + homepage hero band)
-   Substack-as-sender + capture-on-tokenization.systems.
-   Form action TODO_SUBSTACK_URL is a placeholder; swapped post Phase 1
-   author-manual Substack publication setup. Search-and-replace target.
+   Every form posts to Buttondown, and script.js swaps it for an inline
+   confirmation without leaving the page.
    ============================================================ */
 
 .visually-hidden{
@@ -20348,8 +20356,8 @@ html:has(.paper-action-bar.visible){ scroll-padding-bottom: 5rem; }
   display:none !important;
 }
 
-/* Newsletter post-submit confirmation: replaces the form inline (no new tab
-   to substack.com). Fade-in green; sized to roughly the form footprint so
+/* Newsletter post-submit confirmation: replaces the form inline (no new
+   tab). Fade-in green; sized to roughly the form footprint so
    layout does not jump when the form is swapped out. */
 .newsletter-thanks{
   color:var(--status-positive);
@@ -22477,6 +22485,7 @@ html:has(#mvep-sc:focus-within){scroll-padding-top:calc(var(--header-h) + env(sa
   border-radius: 14px;
   background: color-mix(in srgb, var(--panel) 95%, var(--bg));
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 .b4-exp__head{
@@ -22743,6 +22752,12 @@ button.access-cite-btn:focus-visible,
   color: var(--bg, #0a0c10);
   border-color: var(--accent);
   font-weight: 700;
+}
+/* On a phone the steps go under the text: beside it, the last one or two were cut off at the right edge. */
+@media (max-width: 640px){
+  .tdrc-comp-grid{ grid-template-columns: minmax(0, 1fr); }
+  .tdrc-comp-row{ flex-direction: column; }
+  .tdrc-comp-steps{ flex-wrap: wrap; }
 }
 
 /* Research filter bar & site-wide vertical rhythm tightening */

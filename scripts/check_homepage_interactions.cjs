@@ -4,6 +4,18 @@ const {createRequire}=require('node:module');
 const root=path.resolve(process.argv[2]||'_site');
 const {chromium}=createRequire(path.resolve(process.env.PLAYWRIGHT_PACKAGE_ROOT||process.cwd(),'package.json'))('playwright');
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+// WAIT FOR THE PAGE'S FRAMES, NOT ONLY THE CLOCK (2026-12-22). The page animates one step per frame and
+// caps each step (32 ms for the shell), so on a busy machine a fixed 160 ms pause can end before the
+// animation has moved at all: on 2026-11-19 and 2026-12-22 this gate failed the deployed homepage on every
+// run at 7 to 14 times load. frames() waits for the given time and for the frames that time holds at 60 a
+// second, so a quiet runner waits as long as before and a busy one waits for the same animation. It gives
+// up after FRAME_WAIT_CAP_MS, and the assertion that follows then judges what the page shows.
+// scripts/test_homepage_open_home.cjs drives it against a page with slow frames and one with none (F1 to F3).
+const FRAME_MS=1000/60,FRAME_WAIT_CAP_MS=20000;
+const frames=(page,ms,cap=FRAME_WAIT_CAP_MS)=>page.evaluate(({ms,need,cap})=>new Promise(resolve=>{
+ const start=performance.now();let count=0,timer=setTimeout(()=>resolve(count),cap);
+ (function step(){requestAnimationFrame(()=>{count++;if(count>=need&&performance.now()-start>=ms){clearTimeout(timer);resolve(count);}else step();});})();
+}),{ms,need:Math.ceil(ms/FRAME_MS),cap});
 const paintBoundaryError='MATRIX_PAINT_OUT_OF_BOUNDS ';
 const report={asOf:new Date().toISOString(),root,mode:process.env.HOMEPAGE_INTERACTIONS_ONLY==='dial-captions'?'dial-captions':'full',method:'Unmodified served HTML, seeded scene, trusted browser input, passive canvas and event observations',sceneSeed:431,htmlSha256:require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'index.html'))).digest('hex'),cases:[]};
 // ONE HOMEPAGE LOAD, SETTLED BEFORE ITS FIRST READ (2026-09-29). goto resolves at DOMContentLoaded, and in
@@ -209,7 +221,10 @@ function fadeEvidence(frames){
  return {fadeInTracks:ups.size,fadeOutTracks:downs.size,samples};
 }
 async function matrixFlowSample(page){
- await reset(page);await pause(600);return rowRates((await snapshot(page)).frames);
+ // Sample until 5 columns have 8 uncapped steps each, so slow frames mean a longer sample, not a thin one.
+ await reset(page);const start=Date.now();let rates;
+ do{await frames(page,600);rates=rowRates((await snapshot(page)).frames);}while(Object.keys(rates).length<8&&Date.now()-start<FRAME_WAIT_CAP_MS);
+ return rates;
 }
 function compareFlow(actual,idle){
  const columns=Object.keys(idle).filter(key=>Number.isFinite(actual[key])&&actual[key]>0);
@@ -225,26 +240,26 @@ async function heroInputPoint(page){
 }
 async function checkSmoothing(page){
  // rowRates uses ordinary text baselines only. Dollar warps and nudged logo centers are excluded by observe().
- await page.mouse.move(0,0);await pause(650);const idle=await matrixFlowSample(page);
- const point=await heroInputPoint(page);await page.mouse.move(point.x,point.y);await pause(650);
+ await page.mouse.move(0,0);await frames(page,650);const idle=await matrixFlowSample(page);
+ const point=await heroInputPoint(page);await page.mouse.move(point.x,point.y);await frames(page,650);
  const hovered=compareFlow(await matrixFlowSample(page),idle);
  const cta=page.locator('#hero a[href="/papers/routing-the-dollar/"]').first();await cta.scrollIntoViewIfNeeded();const b=await cta.boundingBox();assert.ok(b);
- await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await pause(650);
+ await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await frames(page,650);
  const ctaHovered=compareFlow(await matrixFlowSample(page),idle);
- await page.mouse.move(0,0);await pause(650);const released=compareFlow(await matrixFlowSample(page),idle);
+ await page.mouse.move(0,0);await frames(page,650);const released=compareFlow(await matrixFlowSample(page),idle);
  const measured={idleColumns:Object.keys(idle).length,hovered,ctaHovered,released};report.currentCase.smoothing=measured;
  assert.ok(measured.idleColumns>=5&&[hovered,ctaHovered,released].every(v=>v.columns>=5),'enough common painted columns to measure mouse flow');
  assert.ok(hovered.idleRatio>.50&&hovered.idleRatio<.72,'mouse hover anywhere in the hero slows actual matrix flow to about sixty percent');
  assert.ok(ctaHovered.idleRatio>.50&&ctaHovered.idleRatio<.72,'CTA hover keeps the same slow matrix flow without renewed acceleration');
  assert.ok(Math.abs(ctaHovered.idleRatio-hovered.idleRatio)<.12,'CTA proximity does not change the hero hover speed');
  assert.ok(released.idleRatio>.85&&released.idleRatio<1.15,'matrix flow returns to idle after the mouse leaves the hero');
- await reset(page);await pause(4200);const raw=await snapshot(page);measured.fades=fadeEvidence(raw.frames);measured.spacing=summary(raw.frames);
+ await reset(page);await frames(page,4200);const raw=await snapshot(page);measured.fades=fadeEvidence(raw.frames);measured.spacing=summary(raw.frames);
  assert.ok(measured.fades.fadeInTracks>=1&&measured.fades.fadeOutTracks>=1,'actual logo paints show consecutive fade-in and fade-out alpha steps');
  assert.equal(measured.spacing.overlaps,0);assert.equal(measured.spacing.repeats,0);
  await page.evaluate(()=>scrollTo(0,0));await pause(200);return measured;
 }
 async function checkTouchFlow(page,cdp){
- await page.evaluate(()=>scrollTo(0,0));await pause(650);const idle=await matrixFlowSample(page);
+ await page.evaluate(()=>scrollTo(0,0));await frames(page,650);const idle=await matrixFlowSample(page);
  const point=await heroInputPoint(page);await touch(cdp,'touchStart',[point]);
  // Continue moving through native pan, so a touch-induced 500ms speed ramp could not hide in a short tap.
  for(let i=1;i<=20;i++){await touch(cdp,'touchMove',[{x:point.x,y:point.y-i*2}]);await pause(30);}
@@ -252,7 +267,7 @@ async function checkTouchFlow(page,cdp){
  for(let i=21;i<=40;i++){await touch(cdp,'touchMove',[{x:point.x,y:point.y-i*2}]);await pause(30);}
  const raw=await snapshot(page),held=compareFlow(rowRates(raw.frames),idle);
  assert.ok(raw.events.filter(e=>e.type==='touchmove'&&e.trusted).length>=6,'touch-speed measurement observes sustained trusted finger movement');
- await touch(cdp,'touchEnd',[]);await pause(650);const released=compareFlow(await matrixFlowSample(page),idle);
+ await touch(cdp,'touchEnd',[]);await frames(page,650);const released=compareFlow(await matrixFlowSample(page),idle);
  const measured={idleColumns:Object.keys(idle).length,held,released};report.currentCase.touchFlow=measured;
  assert.ok(measured.idleColumns>=4&&held.columns>=4&&released.columns>=4,'enough common painted columns to measure touch flow');
  assert.ok(held.idleRatio>.85&&held.idleRatio<1.15,'finger interaction preserves the idle matrix speed');
@@ -298,11 +313,12 @@ function shellDisplacement(base,next){
  return {maximum,moved,still,total};
 }
 async function settleShell(page,mobile,base){
- const start=Date.now();let state,displacement;
+ const start=Date.now();let state,displacement,settled=0;
+ // The bound is 2,600 ms of animation (156 frames), whatever the clock says.
  do{
-  await pause(100);state=await shellState(page,mobile);displacement=shellDisplacement(base,state);
+  settled+=await frames(page,100);state=await shellState(page,mobile);displacement=shellDisplacement(base,state);
   if(!state.active&&displacement.maximum<.08&&state.responseOpacity<.02)break;
- }while(Date.now()-start<2600);
+ }while(settled<156&&Date.now()-start<FRAME_WAIT_CAP_MS);
  assert.ok(!state.active&&displacement.maximum<.08&&state.responseOpacity<.02,'Shell settles back after release without latched geometry or glow');
  return {milliseconds:Date.now()-start,maxResidualPx:displacement.maximum};
 }
@@ -319,13 +335,13 @@ async function checkShell(page,url,mobile,reduced,cdp){
  await page.locator('.signal').scrollIntoViewIfNeeded();
  await page.locator('.signal').evaluate(host=>{const b=host.getBoundingClientRect();scrollBy({top:b.top+b.height*.5-innerHeight*.55,behavior:'instant'});});
  if(!mobile)await page.mouse.move(0,0);
- await pause(200);const base=await shellState(page,mobile),result={};report.currentCase.shell=result;
+ await frames(page,200);const base=await shellState(page,mobile),result={};report.currentCase.shell=result;
  assert.equal(base.pointerEvents,'none','Decorative shell SVG must not intercept its research links');
  const a=await shellPoint(page,.05),b=await shellPoint(page,.95);
  await reset(page);
  if(mobile){
   const scrollBefore=await page.evaluate(()=>scrollY);
-  await touch(cdp,'touchStart',[a]);await pause(160);
+  await touch(cdp,'touchStart',[a]);await frames(page,160);
   const pressed=await shellState(page,mobile);result.press=shellDisplacement(base,pressed);
   assert.ok(pressed.active,'A finger press gives visible shell feedback');
   if(reduced){
@@ -383,15 +399,15 @@ async function checkShell(page,url,mobile,reduced,cdp){
   await touch(cdp,'touchEnd',[]);await pause(180);
   result.outsideScrollPx=await page.evaluate(()=>scrollY)-outside.scrollY;assert.ok(result.outsideScrollPx>35,'A finger outside the cocoon still scrolls the page');
  }else{
-  await page.mouse.move(a.x,a.y);await pause(220);const hovered=await shellState(page,mobile);
+  await page.mouse.move(a.x,a.y);await frames(page,220);const hovered=await shellState(page,mobile);
   result.hover=shellDisplacement(base,hovered);
   assert.ok(result.hover.maximum>.25&&result.hover.moved>2,'Mouse hover deforms actual SVG mesh coordinates');
   assert.ok(result.hover.still>result.hover.total*.25,'Shell reaction remains local instead of moving the entire mesh');
   assert.ok(hovered.responseOpacity>base.responseOpacity+.02,'Hover produces a visible localized glow');
-  await page.mouse.down();await pause(160);const pressed=await shellState(page,mobile);result.press=shellDisplacement(base,pressed);
+  await page.mouse.down();await frames(page,160);const pressed=await shellState(page,mobile);result.press=shellDisplacement(base,pressed);
   assert.ok(pressed.active&&result.press.maximum>.25);
-  for(let i=1;i<=8;i++){await page.mouse.move(a.x+(b.x-a.x)*i/8,a.y+(b.y-a.y)*i/8);await pause(25);}
-  await pause(160);const dragged=await shellState(page,mobile);result.drag=shellDisplacement(pressed,dragged);
+  for(let i=1;i<=8;i++){await page.mouse.move(a.x+(b.x-a.x)*i/8,a.y+(b.y-a.y)*i/8);await frames(page,25);}
+  await frames(page,160);const dragged=await shellState(page,mobile);result.drag=shellDisplacement(pressed,dragged);
   assert.ok(result.drag.maximum>.25,'Dragging to another part changes which shell vertices move');
   assert.notEqual(dragged.gradient,pressed.gradient,'Localized glow follows the mouse drag');
   const raw=await snapshot(page);assert.ok(raw.events.length&&raw.events.every(e=>e.trusted));
@@ -649,4 +665,4 @@ if(require.main===module)(async()=>{
  catch(e){report.pass=false;report.error=e.stack;process.exitCode=1;console.error(e.stack);}
  finally{console.log(JSON.stringify(report,null,2));if(process.env.HOMEPAGE_INTERACTIONS_REPORT)fs.writeFileSync(process.env.HOMEPAGE_INTERACTIONS_REPORT,JSON.stringify(report,null,2)+'\n');if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e.stack);process.exitCode=1;});
-module.exports={openHome,contextLost,report};
+module.exports={openHome,contextLost,frames,report};

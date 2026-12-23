@@ -16,7 +16,8 @@ Source of truth
 ---------------
 The agent page's data-scale-* stamp (agent-infrastructure/index.html), which check_scale_figures.py holds to the
 shipped resumes and to the commit chart, and the chart's own JSON (agent-infrastructure/commits-per-3-days.json) for
-its bins, series counts and dates. script.js follows them. This tool never measures the fleet.
+its bins, series counts, peak and dates. The day the hard gates were read through is in the agent page's figure-group
+note ("hard gates 2026-12-20"). script.js follows them. This tool never measures the fleet.
 
 Each FIGURES row is one phrase shape, the reference values its numbers carry, and the least number of times script.js
 carries the shape. A shape found fewer times is reported UNCHECKED and fails the check, so rewording a phrase cannot
@@ -50,6 +51,8 @@ STAMP_KEYS = ("commits-floored", "concurrency-p75", "concurrency-peak", "advisor
               "hard-gate-deny", "hard-gate-bypass")
 N = r"(?<![\d,.])\d{1,3}(?:,\d{3})*"  # a count with thousands separators, never the tail of a longer number
 PCT = r"(?<![\d.])\d{2,3}\.\d{2}"     # a two-decimal percentage
+DAY = r"\d{4}-\d{2}-\d{2}"
+GATES_DAY = re.compile(rf"[,:] hard gates ({DAY})\b")     # the figure group's note on the agent page dates each figure
 
 # (the shape, its pattern, the least number of times script.js carries it). Each named group is a reference value:
 # a name ending in _plain prints without thousands separators, every other number prints with them, and the hold rate
@@ -63,13 +66,16 @@ FIGURES = [
      rf"fleet-wide total now (?P<firings>{N}) across (?P<classes>\d+) classes", 1),
     ("typical and peak concurrent sessions", r"\b(?P<p75>\d+) typical / (?P<peak>\d+) peak\b", 3),
     ("the commit chart card's bins", r"\((?P<bins>\d+) 3-Day Bins, ", 1),
+    ("the search index's commit chart words", r"\bcommit chart (?P<bins>\d+) bins (?P<chart_peak_plain>\d+) peak\b", 1),
     ("the commit series feed card's bins", r"\b(?P<bins>\d+) 3d bins \+ (?P<bins_1d>\d+) 1d bins\b", 1),
     ("the commit series feed card's counts and dates",
      rf"(?P<series>{N}) commits in series \((?P<on_ref>{N}) on ref\) from (?P<start>[A-Z][a-z]+ \d{{1,2}}) "
      r"through (?P<through>[A-Z][a-z]+ \d{1,2}, \d{4})", 1),
     ("the gates explorer's hold-rate stat",
      rf'hard-gate hold rate</span><span class="b4-stat__val">(?P<hold>{PCT})%</span><span class="b4-stat__sub">'
-     rf"(?P<deny>{N}) stopped of (?P<attempts>{N}) attempts", 1),
+     rf"(?P<deny>{N}) stopped of (?P<attempts>{N}) attempts through (?P<gates_through>{DAY}); "
+     rf"(?P<bypass>{N}) documented overrides\b", 1),
+    ("the gates explorer's kinds stat", rf"Every action type with an armed hard gate, through (?P<gates_through>{DAY})", 1),
     ("a hold rate with stopped of attempts", rf"(?P<hold>{PCT})%, (?P<deny>{N}) of (?P<attempts>{N}) stopped\b", 1),
     ("a hold rate with stopped/attempts", rf"(?P<hold>{PCT})% \((?P<deny>{N})/(?P<attempts>{N})\)", 1),
     ("gate attempts refused", rf"(?P<deny>{N}) of (?P<attempts>{N}) gate attempts refused\b", 1),
@@ -101,9 +107,14 @@ def reference(root: Path) -> dict:
         through = dt.datetime.strptime(chart["captions"]["through"], "%d %B %Y").date()
         bins, bins_1d = int(chart["bins"]), len(chart["series_1d"])
         series, on_ref = int(chart["commits_in_series"]), int(chart["commits_on_ref"])
+        chart_peak = int(chart["captions"]["peak_value"])
     except (KeyError, TypeError, ValueError) as e:
         raise ValueError("the commit chart's JSON no longer carries what script.js quotes (%s: %s)"
                          % (type(e).__name__, e)) from e
+    days = set(GATES_DAY.findall(raw))
+    if len(days) != 1:
+        raise ValueError("the agent page's figure note dates the hard gates %d ways (it says 'hard gates YYYY-MM-DD' once)"
+                         % len(days))
     deny, bypass = int(stamp["hard-gate-deny"]), int(stamp["hard-gate-bypass"])
     if deny + bypass <= 0:
         raise ValueError("the stamp's hard-gate figures sum to no attempts")
@@ -115,9 +126,12 @@ def reference(root: Path) -> dict:
         "peak": int(stamp["concurrency-peak"]),
         "deny": deny,
         "attempts": deny + bypass,
+        "bypass": bypass,
+        "gates_through": days.pop(),
         "hold": floor_pct(deny, deny + bypass),
         "bins": bins,
         "bins_1d": bins_1d,
+        "chart_peak": chart_peak,
         "series": series,
         "on_ref": on_ref,
         "start": "%s %d" % (start.strftime("%B"), start.day),

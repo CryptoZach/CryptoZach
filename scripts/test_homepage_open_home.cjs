@@ -23,6 +23,11 @@
 //   O6  a homepage URL that ends on another URL (a server redirect): openHome fails on its URL check.
 //   O7  a page that rewrites only its #fragment on load (as script.js does for jump links) passes.
 //
+// frames(), the gate's wait between an input and the read of an animation (2026-12-22):
+//   F1  a page whose frames take 120 ms: the old 160 ms pause sees under 10 steps, frames(160) sees 10.
+//   F2  a page that never paints a frame: frames() gives up at its cap and reports none.
+//   F3  a page at full speed: frames(300) still waits the whole 300 ms.
+//
 // Run: node scripts/test_homepage_open_home.cjs
 // (Playwright's chromium as the gate uses it; CHROME_EXECUTABLE_PATH and PLAYWRIGHT_PACKAGE_ROOT work
 // the same way here as in the gate.)
@@ -115,9 +120,25 @@ const losses=()=>gate.report.contextLosses||[];
    gate.report.contextLosses=[];await gate.openHome(page,at('hash'),0);
    assert.ok(page.url().endsWith('#top'),'the fixture really rewrote its fragment: '+page.url());assert.equal(losses().length,0);
   }));
+  // One step per frame, as the shell animates; each frame holds the page's thread for "busy" ms.
+  const steps=(page,busy)=>page.evaluate(busy=>{window.steps=0;(function step(){requestAnimationFrame(()=>{window.steps++;const end=performance.now()+busy;while(performance.now()<end);step();});})();},busy);
+  await arm('F1 slow frames: a fixed pause ends early, frames() waits for the animation',()=>inPage(browser,async page=>{
+   await page.goto(at('plain'));await steps(page,120);
+   const start=await page.evaluate(()=>steps);await pause(160);
+   const paused=await page.evaluate(()=>steps)-start;assert.ok(paused<10,'control: the fixed pause saw '+paused+' steps');
+   const before=await page.evaluate(()=>steps);await gate.frames(page,160);
+   const waited=await page.evaluate(()=>steps)-before;assert.ok(waited>=10,'frames(160) saw '+waited+' steps');
+  }));
+  await arm('F2 no frames: frames() gives up at its cap',()=>inPage(browser,async page=>{
+   await page.goto(at('plain'));await page.evaluate(()=>{window.requestAnimationFrame=()=>0;});
+   assert.equal(await gate.frames(page,160,400),0);
+  }));
+  await arm('F3 full speed: the clock still holds',()=>inPage(browser,async page=>{
+   await page.goto(at('plain'));const start=Date.now();await gate.frames(page,300);assert.ok(Date.now()-start>=295);
+  }));
  }finally{
   await browser.close();await new Promise(resolve=>server.close(resolve));fs.rmSync(tmp,{recursive:true,force:true});
  }
- console.log(failed?failed+' arm(s) FAILED':'all 8 arms passed');
+ console.log(failed?failed+' arm(s) FAILED':'all 11 arms passed');
  process.exitCode=failed?1:0;
 })().catch(e=>{console.error(e.stack);process.exitCode=1;});
