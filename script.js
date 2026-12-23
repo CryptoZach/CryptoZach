@@ -8990,42 +8990,42 @@
 (function(){
   'use strict';
 
-  /* Helium S2R series: monthly values from Table 3; trailing windows from Table 3a for Oct 2025 to Feb 2026, and for earlier months recomputed the same way (burns summed over issuance) from the monthly series of record */
+  /* Helium S2R series: HNT burn and mint events by calendar month (Table B1 of version 21); each trailing window is the burns summed over the issuance of its months, and the first windows are shorter because the series starts in May 2023 */
   var B3_HNT_POINTS = [
-    { label: 'May 23', monthly: 0.013, t3m: 0.013, t6m: 0.013, ttm: 0.013, burned: '37.2K', issued: '2.88M' },
-    { label: 'Sep 23', monthly: 0.119, t3m: 0.053, t6m: 0.037, ttm: 0.037, burned: '138.7K', issued: '1.17M' },
-    { label: 'Jan 24', monthly: 0.052, t3m: 0.038, t6m: 0.056, ttm: 0.039, burned: '75.6K', issued: '1.46M' },
-    { label: 'Jun 24', monthly: 0.024, t3m: 0.031, t6m: 0.036, ttm: 0.042, burned: '28.2K', issued: '1.16M' },
-    { label: 'Nov 24', monthly: 0.137, t3m: 0.063, t6m: 0.044, ttm: 0.041, burned: '159.5K', issued: '1.16M' },
-    { label: 'Mar 25', monthly: 0.107, t3m: 0.074, t6m: 0.054, ttm: 0.044, burned: '200.4K', issued: '1.88M' },
-    { label: 'Jun 25', monthly: 0.376, t3m: 0.156, t6m: 0.115, ttm: 0.075, burned: '708.9K', issued: '1.88M' },
-    { label: 'Aug 25', monthly: 0.869, t3m: 0.341, t6m: 0.181, ttm: 0.107, burned: '532.9K', issued: '613.5K' },
-    { label: 'Sep 25', monthly: 0.587, t3m: 0.384, t6m: 0.240, ttm: 0.134, burned: '456.2K', issued: '776.7K' },
-    { label: 'Oct 25', monthly: 1.570, t3m: 0.980, t6m: 0.410, ttm: 0.190, burned: '975.3K', issued: '621.4K' },
-    { label: 'Nov 25', monthly: 0.880, t3m: 0.980, t6m: 0.560, ttm: 0.220, burned: '545.1K', issued: '621.4K' },
-    { label: 'Dec 25', monthly: 1.552, t3m: 1.350, t6m: 0.780, ttm: 0.340, burned: '1.21M', issued: '776.7K' },
-    { label: 'Jan 26', monthly: 1.100, t3m: 1.210, t6m: 1.090, ttm: 0.410, burned: '685.2K', issued: '621.4K' },
-    { label: 'Feb 26', monthly: 1.841, t3m: 1.500, t6m: 1.240, ttm: 0.510, burned: '1.14M', issued: '621.4K' }
+    { label: 'May 23', monthly: 0.013, t3m: 0.013, t6m: 0.013, ttm: 0.013, burned: '32.1K', issued: '2.55M' },
+    { label: 'Sep 23', monthly: 0.112, t3m: 0.052, t6m: 0.037, ttm: 0.037, burned: '140.3K', issued: '1.25M' },
+    { label: 'Jan 24', monthly: 0.045, t3m: 0.034, t6m: 0.055, ttm: 0.039, burned: '58.4K', issued: '1.29M' },
+    { label: 'Jun 24', monthly: 0.023, t3m: 0.031, t6m: 0.036, ttm: 0.042, burned: '29.1K', issued: '1.25M' },
+    { label: 'Nov 24', monthly: 0.129, t3m: 0.063, t6m: 0.044, ttm: 0.041, burned: '160.3K', issued: '1.25M' },
+    { label: 'Mar 25', monthly: 0.084, t3m: 0.037, t6m: 0.038, ttm: 0.034, burned: '140.2K', issued: '1.66M' },
+    { label: 'Jun 25', monthly: 0.429, t3m: 0.190, t6m: 0.114, ttm: 0.075, burned: '691.9K', issued: '1.61M' },
+    { label: 'Aug 25', monthly: 0.760, t3m: 0.336, t6m: 0.193, ttm: 0.107, burned: '540.8K', issued: '711.5K' },
+    { label: 'Sep 25', monthly: 0.616, t3m: 0.348, t6m: 0.251, ttm: 0.131, burned: '410.3K', issued: '665.8K' },
+    { label: 'Oct 25', monthly: 1.482, t3m: 0.954, t6m: 0.401, ttm: 0.191, burned: '1.02M', issued: '687.9K' },
+    { label: 'Nov 25', monthly: 0.821, t3m: 0.979, t6m: 0.551, ttm: 0.220, burned: '546.4K', issued: '665.8K' },
+    { label: 'Dec 25', monthly: 1.600, t3m: 1.306, t6m: 0.731, ttm: 0.327, burned: '1.10M', issued: '687.9K' },
+    { label: 'Jan 26', monthly: 1.088, t3m: 1.173, t6m: 1.063, ttm: 0.403, burned: '748.4K', issued: '687.9K' },
+    { label: 'Feb 26', monthly: 1.812, t3m: 1.490, t6m: 1.233, ttm: 0.515, burned: '1.13M', issued: '621.4K' }
   ];
 
   var B3_WIN_META = {
     monthly: {
-      feb: '1.84x (net deflationary)',
-      febSub: '1,144,240 HNT burned vs 621,370 HNT issued; crossed S2R = 1.0 parity in October 2025 (1.57x)',
+      feb: '1.81x (net deflationary)',
+      febSub: '1,126,178 HNT burned vs 621,370 HNT issued; crossed S2R = 1.0 parity in October 2025 (1.48x)',
       col: '#10b981'
     },
     t3m: {
-      feb: '1.50x (trailing 3-month)',
-      febSub: 'Crossed S2R = 1.0 parity in December 2025 (1.35x) and held above parity through February 2026 (1.50x)',
+      feb: '1.49x (trailing 3-month)',
+      febSub: 'Crossed S2R = 1.0 parity in December 2025 (1.31x) and held above parity through February 2026 (1.49x)',
       col: '#0ea5e9'
     },
     t6m: {
-      feb: '1.24x (trailing 6-month)',
-      febSub: 'Crossed S2R = 1.0 parity in January 2026 (1.09x) as post-halving carrier burns compounded',
+      feb: '1.23x (trailing 6-month)',
+      febSub: 'Crossed S2R = 1.0 parity in January 2026 (1.06x)',
       col: '#d97706'
     },
     ttm: {
-      feb: '0.51x (trailing 12-month)',
+      feb: '0.52x (trailing 12-month)',
       febSub: 'Remains below 1.0 parity over a full 12-month window because pre-August 2025 issuance is included',
       col: '#94a3b8'
     }
@@ -9033,19 +9033,19 @@
 
   /* Exact 13-protocol cohort from Sections 4.2, 5.3, and 6.3 */
   var B3_COHORT = [
-    { name: 'Helium (HNT)', arch: 'direct', cat: 'GeoDePIN', sink: 'Direct DC burn', s2r: 1.841, s2rTxt: '1.84 peak (0.51 TTM)', demHHI: '0.27 (Top-5 ~90%)', govHHI: '0.099 post-PCA' },
+    { name: 'Helium (HNT)', arch: 'direct', cat: 'GeoDePIN', sink: 'Direct DC burn', s2r: 1.812, s2rTxt: '1.81 peak (0.52 TTM)', demHHI: '0.27 (Top-5 ~90%)', govHHI: '0.099 post-PCA' },
     { name: 'Livepeer (LPT)', arch: 'direct', cat: 'DeVIN', sink: 'Direct ETH fee', s2r: 0.010, s2rTxt: '~0 (ETH fee routing)', demHHI: '0.31 (Top-2 75%)', govHHI: '0.199 (0.033 unif.)' },
-    { name: 'GEODNET (GEOD)', arch: 'intermediated', cat: 'GeoDePIN', sink: 'Foundation buy-burn', s2r: 0.219, s2rTxt: '0.219 (52.5% Oct peak)', demHHI: 'Off-chain (treasury signer)', govHHI: '0.14 Polygon (0.061 PCA)' },
+    { name: 'GEODNET (GEOD)', arch: 'intermediated', cat: 'GeoDePIN', sink: 'Foundation buy-burn', s2r: 0.219, s2rTxt: '0.219 (52.5% Oct peak)', demHHI: 'Off-chain (treasury signer)', govHHI: '0.060 (0.140 raw)' },
     { name: 'Hivemapper (HONEY)', arch: 'intermediated', cat: 'GeoDePIN', sink: 'Single relayer burn', s2r: 0.183, s2rTxt: '0.183 (Feb 2026)', demHHI: 'Off-axis (96% 1 relayer)', govHHI: '0.020 post-PCA' },
-    { name: 'DIMO (DIMO)', arch: 'intermediated', cat: 'GeoDePIN', sink: 'Prepaid DCX credit', s2r: null, s2rTxt: 'Not reported (bridge transfers)', demHHI: 'Unmeasured (series is bridge traffic)', govHHI: '0.025 post-PCA (0.305 raw)' },
-    { name: 'Filecoin (FIL)', arch: 'low', cat: 'DeVIN', sink: 'Base fee + collateral', s2r: 0.045, s2rTxt: '~0.045 (0.14-0.41 w/ lock)', demHHI: 'Unmeasured', govHHI: '0.022 post-PCA' },
-    { name: 'Render (RENDER)', arch: 'low', cat: 'DeVIN', sink: 'BME fee burn', s2r: 0.020, s2rTxt: 'Low (DeVIN benchmark)', demHHI: 'Unmeasured', govHHI: '0.027 post-PCA' },
-    { name: 'WeatherXM (WXM)', arch: 'low', cat: 'GeoDePIN', sink: 'Subscription burn', s2r: 0.010, s2rTxt: 'Active (volume small)', demHHI: 'Unmeasured', govHHI: '0.148 post-PCA' },
-    { name: 'Anyone Protocol', arch: 'low', cat: 'GeoDePIN', sink: 'Stake / lock', s2r: 0.005, s2rTxt: '~0 (staking lock)', demHHI: 'Unmeasured', govHHI: '0.034 (0.013 post-PCA)' },
-    { name: 'Grass (GRASS)', arch: 'low', cat: 'GeoDePIN*', sink: 'None yet (staking)', s2r: 0.005, s2rTxt: '~0 (no burn)', demHHI: 'None', govHHI: '0.119 (0.035 post-PCA)' },
-    { name: 'UpRock', arch: 'low', cat: 'GeoDePIN*', sink: 'None yet', s2r: 0.005, s2rTxt: '~0 (pre-revenue)', demHHI: 'None', govHHI: 'Data-insufficient' },
-    { name: 'Wayru / WiFiDabba', arch: 'low', cat: 'GeoDePIN', sink: 'Micro-payments', s2r: 0.005, s2rTxt: 'Data-insufficient', demHHI: 'Unmeasured', govHHI: 'Data-insufficient' },
-    { name: 'CUDIS', arch: 'low', cat: 'GeoDePIN', sink: 'Data marketplace', s2r: 0.005, s2rTxt: 'Data-insufficient', demHHI: 'Unmeasured', govHHI: 'Data-insufficient' }
+    { name: 'DIMO (DIMO)', arch: 'intermediated', cat: 'GeoDePIN', sink: 'Prepaid DCX credit', s2r: null, s2rTxt: 'Not reported (bridge transfers)', demHHI: 'None (bridge traffic)', govHHI: '0.025 (0.282 raw)' },
+    { name: 'Filecoin (FIL)', arch: 'low', cat: 'DeVIN', sink: 'Base fee + collateral', s2r: 0.025, s2rTxt: '0.025 (Apr 25 to Mar 26)', demHHI: 'Unmeasured', govHHI: '0.022 post-PCA' },
+    { name: 'Render (RENDER)', arch: 'low', cat: 'DeVIN', sink: 'BME fee burn', s2r: null, s2rTxt: 'Not computed', demHHI: 'Unmeasured', govHHI: '0.027 post-PCA' },
+    { name: 'WeatherXM (WXM)', arch: 'low', cat: 'GeoDePIN', sink: 'No burn documented', s2r: null, s2rTxt: 'Not computed', demHHI: 'Unmeasured', govHHI: '0.148 post-PCA' },
+    { name: 'Anyone Protocol', arch: 'low', cat: 'GeoDePIN', sink: 'Stake / lock', s2r: 0.005, s2rTxt: '~0 (staking lock)', demHHI: 'Unmeasured', govHHI: '0.013 (0.040 raw)' },
+    { name: 'Grass (GRASS)', arch: 'low', cat: 'GeoDePIN*', sink: 'None yet (staking)', s2r: 0.005, s2rTxt: '~0 (no burn)', demHHI: 'None', govHHI: '0.023 (0.103 raw)' },
+    { name: 'UpRock', arch: 'low', cat: 'GeoDePIN*', sink: 'None yet', s2r: null, s2rTxt: 'Not computed', demHHI: 'None', govHHI: 'Data-insufficient' },
+    { name: 'Wayru / WiFiDabba', arch: 'low', cat: 'GeoDePIN', sink: 'Micro-payments', s2r: null, s2rTxt: 'Not computed', demHHI: 'Unmeasured', govHHI: 'Data-insufficient' },
+    { name: 'CUDIS', arch: 'low', cat: 'GeoDePIN', sink: 'Data marketplace', s2r: null, s2rTxt: 'Not computed', demHHI: 'Unmeasured', govHHI: 'Data-insufficient' }
   ];
 
   function initB3Explorer(){
@@ -9080,7 +9080,7 @@
         svg += '<text x="' + (padL - 8) + '" y="' + (parseFloat(y) + 4) + '" text-anchor="end" font-size="11" font-weight="' + (isParity ? '700' : '400') + '" fill="' + (isParity ? '#dc2626' : 'currentColor') + '" opacity="' + (isParity ? '0.95' : '0.65') + '">' + gv.toFixed(1) + '</text>';
       });
 
-      svg += '<text x="' + (W - padR - 6) + '" y="' + (yOf(1.0) - 6).toFixed(1) + '" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">S2R = 1.0 Fiscal Parity (burns = emissions)</text>';
+      svg += '<text x="' + (padL + 6) + '" y="' + (yOf(1.0) - 6).toFixed(1) + '" text-anchor="start" font-size="11" font-weight="700" fill="#dc2626">S2R = 1.0 Fiscal Parity (burns = emissions)</text>';
 
       /* Draw ghost monthly line when another window is active */
       if(curWin !== 'monthly'){
@@ -9129,7 +9129,7 @@
         { label: 'Category', w: 92 },
         { label: 'Payment / sink architecture', w: 175 },
         { label: 'Operating S2R', w: 165 },
-        { label: 'Demand-HHI observability', w: 155 },
+        { label: 'Payer HHI', w: 155 },
         { label: 'Governance HHI', w: 135 }
       ];
 
