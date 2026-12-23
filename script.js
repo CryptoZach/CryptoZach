@@ -11420,7 +11420,7 @@
           audience: 'Policy teams, stablecoin issuers, bank strategy groups & clearinghouses',
           timeline: 'Retained advisory or docket-specific sprint',
           deliverable: 'Decision memos, comment-letter drafting, operating gates & TDRC signposts',
-          proof: '59 federal comment letters across 11 agencies (296 recommendations) + FSB AI response',
+          proof: '62 federal comment letters across 11 agencies (303 recommendations) + FSB AI response',
           bars: [
             { name: '1. GENIUS & CLARITY Rulemaking Translation (14 tracked GENIUS rulemakings)', pct: 95, val: 'Docket-to-product mapping', note: 'Translates OCC, FDIC, FinCEN, Treasury, Federal Reserve, SEC, and CFTC proposals into engineering and compliance gates' },
             { name: '2. Control-Layer & Yield-Boundary Positioning (OUSD / TDRC / 3CRD / MGCPT)', pct: 90, val: 'Equilibrium & revenue modeling', note: 'Maps two-hop yield boundaries, pass-through insurance gating, and router vs issuer value capture' },
@@ -11499,10 +11499,10 @@
           url: '/resume/policy/',
           pdf: '/resumes/Zukowski_Resume_Policy.pdf?v=20261009',
           mandate: 'Central banks, regulatory agencies, clearinghouses & financial-stability teams',
-          proof: 'Paper prepared for the FRBNY Dollar Conference + 59 federal letters (296 recs across 11 agencies)',
+          proof: 'Paper prepared for the FRBNY Dollar Conference + 62 federal letters (303 recs across 11 agencies)',
           frameworks: 'CLII, MVEP, 3CRD, MGCPT & TDRC',
           bars: [
-            { name: 'Regulatory rulemaking & supervisory comment architecture', pct: 98, val: '59 federal letters + FSB AI response', note: 'Covers OCC, FDIC, FinCEN, Treasury, Federal Reserve Board, SEC, CFTC, and NCUA dockets' },
+            { name: 'Regulatory rulemaking & supervisory comment architecture', pct: 98, val: '62 federal letters + FSB AI response', note: 'Covers OCC, FDIC, FinCEN, Treasury, Federal Reserve Board, SEC, CFTC, and NCUA dockets' },
             { name: 'Monetary-policy transmission & gateway concentration econometrics', pct: 95, val: '$60.6T 9-chain panel · 19 gateways', note: 'Johansen cointegration under conditional randomization null, SVB/BUSD stress rotation, and CLII scoring' },
             { name: 'Clearing, CSD & settlement-finality market structure', pct: 92, val: 'Three Strategies + Seven Dollars', note: 'Analyzes three tokenization strategies (Regulated Collateral Circuit, Multi-Issuer Yield Stack, Tokenized Equity Rails) plus 20-regime insolvency law' }
           ]
@@ -11635,13 +11635,13 @@
         if(curLens === 'agency'){
           /* letters:explorer-agencies START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) */
           sumEl.innerHTML =
-            '<div class="b4-stat"><span class="b4-stat__label">Federal comment letters</span><span class="b4-stat__val">59 letters (+4 international)</span><span class="b4-stat__sub">Filed April 10 to December 20, 2026 across 52 dockets</span></div>' +
+            '<div class="b4-stat"><span class="b4-stat__label">Federal comment letters</span><span class="b4-stat__val">62 letters (+4 international)</span><span class="b4-stat__sub">Filed April 10 to December 22, 2026 across 55 dockets</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">Recipient agencies</span><span class="b4-stat__val">11 federal agencies</span><span class="b4-stat__sub">SEC, FDIC, OCC, FinCEN, CFTC, Federal Reserve, NCUA, Treasury, OFAC, CFPB, IRS</span></div>' +
-            '<div class="b4-stat"><span class="b4-stat__label">Numbered recommendations</span><span class="b4-stat__val">296 concrete asks</span><span class="b4-stat__sub">Every ask indexed with statutory &amp; empirical citations</span></div>' +
+            '<div class="b4-stat"><span class="b4-stat__label">Numbered recommendations</span><span class="b4-stat__val">303 concrete asks</span><span class="b4-stat__sub">Every ask indexed with statutory &amp; empirical citations</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">Initial 10-day sprint</span><span class="b4-stat__val">8 letters (Apr 10 to 20)</span><span class="b4-stat__sub">7 rulemakings across 6 docket IDs and 6 agencies</span></div>';
           var aRows = [
-            { name: 'SEC (16 letters: strategic plan, Regulation Crypto Assets and its paperwork, tokenized stock, transfer agents, custody, broker-dealers, audit trail, interval funds, cross trades, tokenized share disclosure, and exchange and clearing agency filings)', val: '16 letters · 76 recommendations', note: 'Asks for tests that a reader can check against the public ledger: who controls a crypto asset, which record governs a tokenized security, and what a client owns if a custodian fails' },
-            { name: 'FDIC (9 letters: stablecoin issuer standards, subsidiary applications, resolution submissions, deposit insurance assessments, Bank Secrecy Act and sanctions standards, confidential information disclosure, bank mergers, IT examinations, custodial deposits)', val: '9 letters · 48 recommendations', note: 'Asks for conditional pass-through deposit insurance for stablecoin reserve deposits (issuer standards letter, Recommendation 7), and for resolution submissions to keep the information that predicts a run' },
+            { name: 'SEC (18 letters: strategic plan, Regulation Crypto Assets and its paperwork, tokenized stock, transfer agents, custody, broker-dealers, audit trail, interval funds, cross trades, tokenized share disclosure, and exchange and clearing agency filings)', val: '18 letters · 82 recommendations', note: 'Asks for tests that a reader can check against the public ledger: who controls a crypto asset, which record governs a tokenized security, and what a client owns if a custodian fails' },
+            { name: 'FDIC (10 letters: stablecoin issuer standards, subsidiary applications, resolution submissions, deposit insurance assessments, Bank Secrecy Act and sanctions standards, confidential information disclosure, bank mergers, IT examinations, custodial deposits)', val: '10 letters · 49 recommendations', note: 'Asks for conditional pass-through deposit insurance for stablecoin reserve deposits (issuer standards letter, Recommendation 7), and for resolution submissions to keep the information that predicts a run' },
             { name: 'FinCEN and OFAC (7 letters: anti-money-laundering program rewrite and supplement, stablecoin issuer sanctions rule and supplement, joint customer identification rule for issuers, customer due diligence, A7 Network special measure)', val: '7 letters · 35 recommendations', note: 'Asks for independent tests of an issuer\'s capability to block, freeze and reject, and for observable hallmarks of the formal relationship behind customer identification' },
             { name: 'CFTC (6 letters: clearing organization reporting and its correction, crypto asset markets, product submissions, security futures, direct clearing)', val: '6 letters · 25 recommendations', note: 'Asks clearing organizations to record, for each tokenized instrument, how it was found equivalent to the traditional asset and which liquidation paths survive stress' },
             { name: 'U.S. Department of the Treasury (5 letters: State similarity principles, issuance, offer and sale rule and supplement, State certification forms, digital asset intake form)', val: '5 letters · 25 recommendations', note: 'Asks that the issuer\'s capability to comply with a lawful order be checked in its deployed contract, and that State certifications show whether each requirement operates in practice' },
@@ -11658,14 +11658,14 @@
         } else {
           /* letters:explorer-frameworks START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) */
           sumEl.innerHTML =
-            '<div class="b4-stat"><span class="b4-stat__label">CLII applied in</span><span class="b4-stat__val">19 of 59 letters</span><span class="b4-stat__sub">5-dimension operator regulatory intensity &amp; drift index</span></div>' +
-            '<div class="b4-stat"><span class="b4-stat__label">MVEP applied in</span><span class="b4-stat__val">17 of 59 letters</span><span class="b4-stat__sub">10-category non-compensatory product equivalence standard</span></div>' +
-            '<div class="b4-stat"><span class="b4-stat__label">Control-layer frame</span><span class="b4-stat__val">17 of 59 letters</span><span class="b4-stat__sub">Holds, routing defaults &amp; PCA exclusion</span></div>' +
+            '<div class="b4-stat"><span class="b4-stat__label">CLII applied in</span><span class="b4-stat__val">19 of 62 letters</span><span class="b4-stat__sub">5-dimension operator regulatory intensity &amp; drift index</span></div>' +
+            '<div class="b4-stat"><span class="b4-stat__label">MVEP applied in</span><span class="b4-stat__val">17 of 62 letters</span><span class="b4-stat__sub">10-category non-compensatory product equivalence standard</span></div>' +
+            '<div class="b4-stat"><span class="b4-stat__label">Control-layer frame</span><span class="b4-stat__val">17 of 62 letters</span><span class="b4-stat__sub">Holds, routing defaults &amp; PCA exclusion</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">AI extension (CLII-AI / MVEP-AI)</span><span class="b4-stat__val">FSB response</span><span class="b4-stat__sub">Autonomous agent fleets &amp; x402 facilitator concentration</span></div>';
           var fRows = [
-            { name: 'CLII (Control Layer Intensity Index): 0-to-1 gateway & operator scoring across 5 dimensions', val: '19 of 59 federal letters, plus the FSB response', note: 'Scores where regulatory obligations attach: licensing, transparency, freeze, compliance, and geography. Stress retention is its own reading.' },
-            { name: 'MVEP (Minimum Viable Equivalence Pack): 10-category buyer-side diligence gate', val: '17 of 59 federal letters, plus the FSB response and the open letter', note: 'Tests Legal, Operational, and Economic equivalence; applied in the program\'s OCC, FDIC, FinCEN, Treasury, NCUA, SEC and CFTC letters' },
-            { name: 'Control-Layer Mandate & On-Chain Measurement (Holds, routing defaults, PCA exclusion)', val: '17 of 59 federal letters', note: 'Grounds supervisory triggers in directly observable contract state and PCA-corrected holder concentration' },
+            { name: 'CLII (Control Layer Intensity Index): 0-to-1 gateway & operator scoring across 5 dimensions', val: '19 of 62 federal letters, plus the FSB response', note: 'Scores where regulatory obligations attach: licensing, transparency, freeze, compliance, and geography. Stress retention is its own reading.' },
+            { name: 'MVEP (Minimum Viable Equivalence Pack): 10-category buyer-side diligence gate', val: '17 of 62 federal letters, plus the FSB response and the open letter', note: 'Tests Legal, Operational, and Economic equivalence; applied in the program\'s OCC, FDIC, FinCEN, Treasury, NCUA, SEC and CFTC letters' },
+            { name: 'Control-Layer Mandate & On-Chain Measurement (Holds, routing defaults, PCA exclusion)', val: '17 of 62 federal letters', note: 'Grounds supervisory triggers in directly observable contract state and PCA-corrected holder concentration' },
             { name: '3CRD (Three-Category Reserve Disclosure) & MGCPT (MVEP-Gated Conditional Pass-Through)', val: 'OCC, Treasury & FDIC issuer standards core asks', note: 'Surfaces legal claim, reserve composition, and custody location at point of use; gates FDIC pass-through on 6 MVEP categories' }
           ];
           /* letters:explorer-frameworks END */
@@ -11679,16 +11679,16 @@
         if(!sumEl || !barsEl) return;
         /* letters:explorer-cycles START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) */
         sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">GENIUS implementation cycle</span><span class="b4-stat__val">21 letters (118 recs)</span><span class="b4-stat__sub">Spans OCC, FDIC, FinCEN and OFAC, Treasury, NCUA and the Federal Reserve</span></div>' + /* count-guard-ignore: a part of the total */
+          '<div class="b4-stat"><span class="b4-stat__label">GENIUS implementation cycle</span><span class="b4-stat__val">22 letters (119 recs)</span><span class="b4-stat__sub">Spans OCC, FDIC, FinCEN and OFAC, Treasury, NCUA and the Federal Reserve</span></div>' + /* count-guard-ignore: a part of the total */
           '<div class="b4-stat"><span class="b4-stat__label">AML/CFT program reform</span><span class="b4-stat__val">5 letters (28 recs)</span><span class="b4-stat__sub">FinCEN, the joint banking agencies, and the Federal Reserve</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">FDIC resolution, mergers and deposits</span><span class="b4-stat__val">6 letters (26 recs)</span><span class="b4-stat__sub">Resolution submissions, assessments, disclosure, merger review, custodial deposits and IT examinations</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">SEC and CFTC market structure</span><span class="b4-stat__val">19 letters (89 recs)</span><span class="b4-stat__sub">Crypto asset and tokenized securities rules, exchange filings, clearing, and crypto asset markets</span></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">SEC and CFTC market structure</span><span class="b4-stat__val">21 letters (95 recs)</span><span class="b4-stat__sub">Crypto asset and tokenized securities rules, exchange filings, clearing, and crypto asset markets</span></div>';
         var cRows = [
-          { name: 'GENIUS Act implementation', val: '21 letters · 118 recommendations', note: 'Prudential, AML, sanctions and customer-identification rules implementing the GENIUS Act for permitted payment stablecoin issuers.' }, /* count-guard-ignore: a part of the total */
+          { name: 'GENIUS Act implementation', val: '22 letters · 119 recommendations', note: 'Prudential, AML, sanctions and customer-identification rules implementing the GENIUS Act for permitted payment stablecoin issuers.' }, /* count-guard-ignore: a part of the total */
           { name: 'AML/CFT program reform', val: '5 letters · 28 recommendations', note: 'The 2026 rewrite of the Bank Secrecy Act program rules by FinCEN, the banking agencies and the Board of Governors.' },
           { name: 'FDIC resolution, assessments, disclosure', val: '3 letters · 14 recommendations', note: 'FDIC proposals on resolution submissions, deposit insurance assessments and the disclosure of supervisory information.' },
           { name: 'SEC strategic plan', val: '1 letter · 4 recommendations', note: 'The SEC Draft Strategic Plan for fiscal years 2026 through 2030.' },
-          { name: 'SEC crypto and tokenization', val: '9 letters · 51 recommendations', note: 'SEC rulemaking on crypto assets and tokenized securities: Regulation Crypto Assets and the conditional exemptions for tokenized NMS stock.' },
+          { name: 'SEC crypto and tokenization', val: '10 letters · 55 recommendations', note: 'SEC rulemaking on crypto assets and tokenized securities: Regulation Crypto Assets and the conditional exemptions for tokenized NMS stock.' },
           { name: 'CFTC clearing', val: '3 letters · 9 recommendations', note: 'The CFTC information collection for derivatives clearing organizations, and its proposal for direct clearing and the protection of clearing member property.' },
           { name: 'International', val: '4 responses', note: 'Responses to authorities outside the United States: the Financial Stability Board, the European Securities and Markets Authority, the Department of Finance Canada and the Bank of England.' },
           { name: 'FinCEN special measure', val: '1 letter · 5 recommendations', note: 'FinCEN\'s proposed special measure prohibiting transmittals of funds involving the A7 Network\'s Sub-Agents.' },
@@ -11696,7 +11696,7 @@
           { name: 'IRS digital asset reporting', val: '1 letter · 7 recommendations', note: 'The IRS information returns collection, read for its burden estimate for the return brokers file on digital asset sales.' },
           { name: 'CFTC crypto asset markets', val: '1 letter · 9 recommendations', note: 'The CFTC\'s advance notice on leveraged retail crypto asset transactions and the crypto asset markets that would list them.' },
           { name: 'Paperwork collections', val: '6 letters · 23 recommendations', note: 'Paperwork Reduction Act notices on collections that touch tokenized money and markets: the CFPB\'s electronic fund transfer collection, the banking agencies\' Call Report, the CFTC\'s product and security futures filings, Treasury\'s intake form for digital asset firms, and the forms of the SEC\'s proposed Regulation Crypto Assets.' },
-          { name: 'SEC exchange and clearing agency filings', val: '5 letters · 16 recommendations', note: 'Comments on rule filings by exchanges and a clearing agency: binary options, perpetual and stablecoin-margined security futures, and the Depository Trust Company\'s direct registration modernization.' },
+          { name: 'SEC exchange and clearing agency filings', val: '6 letters · 18 recommendations', note: 'Comments on rule filings by exchanges and a clearing agency: binary options, perpetual and stablecoin-margined security futures, and the Depository Trust Company\'s direct registration modernization.' },
           { name: 'FDIC custodial deposits and IT exams', val: '2 letters · 7 recommendations', note: 'The FDIC\'s proposal on custodial deposits under the 21st Century ROAD to Housing Act and its request for information on how it examines information technology.' }
         ];
         /* letters:explorer-cycles END */
@@ -11925,7 +11925,7 @@
           { name: 'Agent Infrastructure page: problem ' + agentAreas, pct: 96, val: agentN + ' filings', note: 'Implements per-session staging isolation, time-bounded task leases, checkers tested on known-false cases, and hard gates observed before they are armed' },
           { name: 'Auditing Governance Concentration (paper): Area 8', pct: 90, val: '3 filings', note: 'Formalizes the five-class rule for excluding protocol-controlled addresses and a typed outcome for when control of pseudonymous wallets cannot be determined' },
           { name: 'Operational Risk in Token Economies (paper): Area 8', pct: 88, val: '2 filings', note: 'Formalizes the self-calibrating reputation-recovery threshold that keeps governance from collapsing when validators go offline' },
-          { name: 'MVEP & 59-Letter Regulatory Program: Areas 2 & 3', pct: 85, val: '3 filings', note: 'Grounds every cited legal or empirical value in its source and detects stale counts across 140+ letter mentions' }
+          { name: 'MVEP & 62-Letter Regulatory Program: Areas 2 & 3', pct: 85, val: '3 filings', note: 'Grounds every cited legal or empirical value in its source and detects stale counts across 140+ letter mentions' }
         ];
         barsEl.innerHTML = readingList(ppRows);
       }
@@ -11955,13 +11955,13 @@
     if(datRoot){
       var curDat = 'all';
       var datItems = [
-        { cat: 'feeds', pct: 100, name: 'Letters registry (/letters/letters.json)', badge: 'JSON · 59 federal + 4 international + 1 open letter · 52 dockets', note: 'Complete machine-readable record of dockets, agencies, frameworks, 296 recommendations, and proceeding outcomes' },
-        { cat: 'feeds', pct: 96, name: 'Recommendation index (/letters/recommendations.csv)', badge: 'CSV · 324 rows', note: 'Flat one-row-per-ask export with letter number, agency, filing date, ask summary, full text, topics, and status' },
-        { cat: 'feeds', pct: 92, name: 'GENIUS Act rulemaking tracker (/trackers/genius-act/genius-act.json)', badge: 'JSON · 18 rulemakings', note: 'Every implementing rulemaking under the GENIUS Act with regulation ID number, Federal Register citation, comment window, and status' },
+        { cat: 'feeds', pct: 100, name: 'Letters registry (/letters/letters.json)', badge: 'JSON · 62 federal + 4 international + 1 open letter · 55 dockets', note: 'Complete machine-readable record of dockets, agencies, frameworks, 303 recommendations, and proceeding outcomes' },
+        { cat: 'feeds', pct: 96, name: 'Recommendation index (/letters/recommendations.csv)', badge: 'CSV · 331 rows', note: 'Flat one-row-per-ask export with letter number, agency, filing date, ask summary, full text, topics, and status' },
+        { cat: 'feeds', pct: 92, name: 'GENIUS Act rulemaking tracker (/trackers/genius-act/genius-act.json)', badge: 'JSON · 19 rulemakings', note: 'Every implementing rulemaking under the GENIUS Act with regulation ID number, Federal Register citation, comment window, and status' },
         { cat: 'feeds', pct: 95, name: 'MVEP scorecard & composite rating (/data/mvep/*.csv)', badge: '2 CSVs · 154 cells + 14 ratings', note: 'Exhibit 1 (11 rows x 14 products) and Exhibit 3 non-compensatory composite ratings mirrored from mvep-replication' },
         { cat: 'feeds', pct: 90, name: 'Patent portfolio registry (/patents/patents.json)', badge: 'JSON · 149 filings · 139 families', note: 'All 149 USPTO provisional serial numbers and descriptions grouped across the 8 technical problem areas' },
         { cat: 'feeds', pct: 94, name: 'Fleet commit series (/agent-infrastructure/commits-per-3-days.json)', badge: 'JSON · 98 3d bins + 294 1d bins', note: '144,966 commits in series (148,149 on ref) from March 2 through December 20, 2026 in America/New_York time' },
-        { cat: 'feeds', pct: 85, name: 'Compiled comment letters packet (/letters/all-letters.pdf)', badge: 'PDF · Bookmarked compilation', note: 'All 59 federal comment letters assembled in filing order with cover table of contents and PDF outline bookmarks' },
+        { cat: 'feeds', pct: 85, name: 'Compiled comment letters packet (/letters/all-letters.pdf)', badge: 'PDF · Bookmarked compilation', note: 'All 62 federal comment letters assembled in filing order with cover table of contents and PDF outline bookmarks' },
         { cat: 'feeds', pct: 82, name: 'Syndication feeds (/letters/feed.xml & /notes/feed.xml)', badge: 'Atom XML · 2 feeds', note: 'Subscribe to new regulatory filings and dated status/event notes' },
         { cat: 'tracka', pct: 100, name: 'Routing the Dollar replication (GitHub v43-post-conference + #a1-routing-explorer)', badge: 'SSRN 6267698 · $60.6T panel', note: '157-week 9-chain panel, 51-address Ethereum gateway registry, Johansen conditional randomization null, and SVB/BUSD scripts' },
         { cat: 'tracka', pct: 98, name: 'Minimum Viable Equivalence Pack replication (GitHub mvep-replication + #a2-mvep-explorer)', badge: 'SSRN 6363138 · 14 products · 20 regimes', note: 'Exhibit 1 scorecard, Exhibit 2 20-regime Category 5 insolvency matrix (140 primary-source cells), and Exhibit 3 rating generator' },
@@ -12030,24 +12030,24 @@
         if(!sumEl || !barsEl) return;
         /* letters:explorer-topics START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) */
         sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">Total numbered asks</span><span class="b4-stat__val">296 recommendations</span><span class="b4-stat__sub">Across 53 principal letters and 6 supplements</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Most common subjects</span><span class="b4-stat__val">Disclosure and reporting (87) · Measurement and data (86)</span><span class="b4-stat__sub">Followed by Custody and collateral (56) and Supervision (53)</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Total numbered asks</span><span class="b4-stat__val">303 recommendations</span><span class="b4-stat__sub">Across 56 principal letters and 6 supplements</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Most common subjects</span><span class="b4-stat__val">Disclosure and reporting (94) · Measurement and data (87)</span><span class="b4-stat__sub">Followed by Custody and collateral (59) and Supervision (56)</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Prudential &amp; risk tags</span><span class="b4-stat__val">Redemption (27) · Insolvency and resolution (17)</span><span class="b4-stat__sub">Deposit insurance (15) and Capital (4)</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Machine-readable export</span><span class="b4-stat__val"><a href="/letters/recommendations.csv" download="tokenization-systems-recommendations.csv" style="color:inherit;text-decoration:underline;">recommendations.csv</a></span><span class="b4-stat__sub">One row per ask with letter, agency, date, and anchor link</span></div>';
         var tRows = [
-          { name: '1. Disclosure and reporting', val: '87 recommendations (29.4%)', note: 'What an issuer, a custodian or an agency form should show: holder rights, reserve composition, and where reserves are held' },
-          { name: '2. Measurement and data', val: '86 recommendations (29.1%)', note: 'Tests that a second reader can repeat from the public ledger, and burden estimates that show their basis' },
-          { name: '3. Custody and collateral', val: '56 recommendations (18.9%)', note: 'Who holds reserves, client assets and margin collateral, and on what terms' },
-          { name: '4. Supervision', val: '53 recommendations (17.9%)', note: 'What examiners should ask for, how often, and which changes should prompt a new look' },
-          { name: '5. Reserves', val: '42 recommendations (14.2%)', note: 'Composition, concentration at one institution, and custody. The FDIC and NCUA letters cite the Silicon Valley Bank record' },
-          { name: '6. Interagency coordination', val: '32 recommendations (10.8%)', note: 'Asks the Board to add the FinCEN consultation provisions to its proposed anti-money-laundering program rule, and asks sibling rules to align' },
-          { name: '7. AML/CFT', val: '30 recommendations (10.1%)', note: 'Program criteria, customer identification and due diligence, and coordination between a parent bank\'s program and its issuer subsidiary\'s program' },
-          { name: '8. Redemption', val: '27 recommendations (9.1%)', note: 'Who may redeem, at what fee, and through how many paths in stress' },
-          { name: '9. Other', val: '21 recommendations (7.1%)', note: 'Asks that fit no other tag, such as access for independent researchers and corrections to an agency\'s text' },
-          { name: '10. Sanctions compliance', val: '21 recommendations (7.1%)', note: 'Tests of the capability to block, freeze and reject, and on-chain checks of a foreign issuer\'s representations' },
-          { name: '11. Insolvency and resolution', val: '17 recommendations (5.7%)', note: 'What holders and clients own if an issuer, a custodian or a bank fails' },
-          { name: '12. Deposit insurance', val: '15 recommendations (5.1%)', note: 'Conditional pass-through insurance for reserve deposits, and how the caps count stablecoin balances' },
-          { name: '13. Capital', val: '4 recommendations (1.4%)', note: 'A floor scaled to outstanding issuance, and a common calibration across the federal regulators' }
+          { name: '1. Disclosure and reporting', val: '94 recommendations (31.0%)', note: 'What an issuer, a custodian or an agency form should show: holder rights, reserve composition, and where reserves are held' },
+          { name: '2. Measurement and data', val: '87 recommendations (28.7%)', note: 'Tests that a second reader can repeat from the public ledger, and burden estimates that show their basis' },
+          { name: '3. Custody and collateral', val: '59 recommendations (19.5%)', note: 'Who holds reserves, client assets and margin collateral, and on what terms' },
+          { name: '4. Supervision', val: '56 recommendations (18.5%)', note: 'What examiners should ask for, how often, and which changes should prompt a new look' },
+          { name: '5. Reserves', val: '43 recommendations (14.2%)', note: 'Composition, concentration at one institution, and custody. The FDIC and NCUA letters cite the Silicon Valley Bank record' },
+          { name: '6. Interagency coordination', val: '32 recommendations (10.6%)', note: 'Asks the Board to add the FinCEN consultation provisions to its proposed anti-money-laundering program rule, and asks sibling rules to align' },
+          { name: '7. AML/CFT', val: '30 recommendations (9.9%)', note: 'Program criteria, customer identification and due diligence, and coordination between a parent bank\'s program and its issuer subsidiary\'s program' },
+          { name: '8. Redemption', val: '27 recommendations (8.9%)', note: 'Who may redeem, at what fee, and through how many paths in stress' },
+          { name: '9. Other', val: '21 recommendations (6.9%)', note: 'Asks that fit no other tag, such as access for independent researchers and corrections to an agency\'s text' },
+          { name: '10. Sanctions compliance', val: '21 recommendations (6.9%)', note: 'Tests of the capability to block, freeze and reject, and on-chain checks of a foreign issuer\'s representations' },
+          { name: '11. Insolvency and resolution', val: '17 recommendations (5.6%)', note: 'What holders and clients own if an issuer, a custodian or a bank fails' },
+          { name: '12. Deposit insurance', val: '15 recommendations (5.0%)', note: 'Conditional pass-through insurance for reserve deposits, and how the caps count stablecoin balances' },
+          { name: '13. Capital', val: '4 recommendations (1.3%)', note: 'A floor scaled to outstanding issuance, and a common calibration across the federal regulators' }
         ];
         /* letters:explorer-topics END */
         barsEl.innerHTML = readingList(tRows);
@@ -12059,21 +12059,21 @@
         if(!sumEl || !barsEl) return;
         /* letters:explorer-recs-agencies START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) */
         sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">Most asks to one agency</span><span class="b4-stat__val">SEC (76 asks)</span><span class="b4-stat__sub">Across 16 letters</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Most asks to one agency</span><span class="b4-stat__val">SEC (82 asks)</span><span class="b4-stat__sub">Across 18 letters</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Illicit finance and customer identification</span><span class="b4-stat__val">FinCEN and OFAC (35)</span><span class="b4-stat__sub">Programs, sanctions, customer identification and due diligence, and the A7 Network special measure</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Banking and credit union supervisors</span><span class="b4-stat__val">FDIC (48) · Federal Reserve (25) · OCC (24) · NCUA (17)</span><span class="b4-stat__sub">Counted by the agency each letter went to</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Banking and credit union supervisors</span><span class="b4-stat__val">FDIC (49) · Federal Reserve (25) · OCC (24) · NCUA (17)</span><span class="b4-stat__sub">Counted by the agency each letter went to</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Treasury, derivatives, tax and consumer</span><span class="b4-stat__val">Treasury (25) · CFTC (25) · IRS (7) · CFPB (3)</span><span class="b4-stat__sub">State certification, clearing, broker returns and electronic transfers</span></div>';
         var agRows = [
-          { name: 'SEC (16 letters: strategic plan, Regulation Crypto Assets and its paperwork, tokenized stock, transfer agents, custody, broker-dealers, audit trail, interval funds, cross trades, tokenized share disclosure, and exchange and clearing agency filings)', val: '76 recommendations (25.7%)', note: 'Asks for tests that a reader can check against the public ledger: who controls a crypto asset, which record governs a tokenized security, and what a client owns if a custodian fails' },
-          { name: 'FDIC (9 letters: stablecoin issuer standards, subsidiary applications, resolution submissions, deposit insurance assessments, Bank Secrecy Act and sanctions standards, confidential information disclosure, bank mergers, IT examinations, custodial deposits)', val: '48 recommendations (16.2%)', note: 'Asks for conditional pass-through deposit insurance for stablecoin reserve deposits (issuer standards letter, Recommendation 7), and for resolution submissions to keep the information that predicts a run' },
-          { name: 'FinCEN and OFAC (7 letters: anti-money-laundering program rewrite and supplement, stablecoin issuer sanctions rule and supplement, joint customer identification rule for issuers, customer due diligence, A7 Network special measure)', val: '35 recommendations (11.8%)', note: 'Asks for independent tests of an issuer\'s capability to block, freeze and reject, and for observable hallmarks of the formal relationship behind customer identification' },
-          { name: 'CFTC (6 letters: clearing organization reporting and its correction, crypto asset markets, product submissions, security futures, direct clearing)', val: '25 recommendations (8.4%)', note: 'Asks clearing organizations to record, for each tokenized instrument, how it was found equivalent to the traditional asset and which liquidation paths survive stress' },
-          { name: 'U.S. Department of the Treasury (5 letters: State similarity principles, issuance, offer and sale rule and supplement, State certification forms, digital asset intake form)', val: '25 recommendations (8.4%)', note: 'Asks that the issuer\'s capability to comply with a lawful order be checked in its deployed contract, and that State certifications show whether each requirement operates in practice' },
-          { name: 'Federal Reserve Board (3 letters: anti-money-laundering program rule, stablecoin issuer standards, stablecoin subsidiary applications)', val: '25 recommendations (8.4%)', note: 'Asks the Board to add the FinCEN consultation provisions that its sibling rules contain, and to ask applicants who holds the keys and where the reserves would sit' },
-          { name: 'OCC (6 letters: stablecoin issuer rule and its supplemental, Bank Secrecy Act and sanctions standards, application forms, reporting forms, final rule collection)', val: '24 recommendations (8.1%)', note: 'The first filing in the program (Letter No. 1). The comment on the final rule\'s collection asks each issuer to name every institution that holds more than 5 percent of its reserves' },
-          { name: 'NCUA (3 letters: stablecoin issuer standards and supplemental, Call Report stablecoin schedule)', val: '17 recommendations (5.7%)', note: 'Asks for the core diversification standards as requirements, not an optional safe harbor, and for Call Report custody figures for each issuer' },
-          { name: 'Joint banking agencies (2 letters: bank anti-money-laundering program rule, Call Report reciprocal deposits)', val: '11 recommendations (3.7%)', note: 'Asks that bank risk assessments address reserve custody relationships with stablecoin issuers' },
-          { name: 'IRS (1 letter: digital asset broker return)', val: '7 recommendations (2.4%)', note: 'Asks for the basis of the 1.1 billion form count, where the approved inventory counted customers' },
+          { name: 'SEC (18 letters: strategic plan, Regulation Crypto Assets and its paperwork, tokenized stock, transfer agents, custody, broker-dealers, audit trail, interval funds, cross trades, tokenized share disclosure, and exchange and clearing agency filings)', val: '82 recommendations (27.1%)', note: 'Asks for tests that a reader can check against the public ledger: who controls a crypto asset, which record governs a tokenized security, and what a client owns if a custodian fails' },
+          { name: 'FDIC (10 letters: stablecoin issuer standards, subsidiary applications, resolution submissions, deposit insurance assessments, Bank Secrecy Act and sanctions standards, confidential information disclosure, bank mergers, IT examinations, custodial deposits)', val: '49 recommendations (16.2%)', note: 'Asks for conditional pass-through deposit insurance for stablecoin reserve deposits (issuer standards letter, Recommendation 7), and for resolution submissions to keep the information that predicts a run' },
+          { name: 'FinCEN and OFAC (7 letters: anti-money-laundering program rewrite and supplement, stablecoin issuer sanctions rule and supplement, joint customer identification rule for issuers, customer due diligence, A7 Network special measure)', val: '35 recommendations (11.6%)', note: 'Asks for independent tests of an issuer\'s capability to block, freeze and reject, and for observable hallmarks of the formal relationship behind customer identification' },
+          { name: 'CFTC (6 letters: clearing organization reporting and its correction, crypto asset markets, product submissions, security futures, direct clearing)', val: '25 recommendations (8.3%)', note: 'Asks clearing organizations to record, for each tokenized instrument, how it was found equivalent to the traditional asset and which liquidation paths survive stress' },
+          { name: 'U.S. Department of the Treasury (5 letters: State similarity principles, issuance, offer and sale rule and supplement, State certification forms, digital asset intake form)', val: '25 recommendations (8.3%)', note: 'Asks that the issuer\'s capability to comply with a lawful order be checked in its deployed contract, and that State certifications show whether each requirement operates in practice' },
+          { name: 'Federal Reserve Board (3 letters: anti-money-laundering program rule, stablecoin issuer standards, stablecoin subsidiary applications)', val: '25 recommendations (8.3%)', note: 'Asks the Board to add the FinCEN consultation provisions that its sibling rules contain, and to ask applicants who holds the keys and where the reserves would sit' },
+          { name: 'OCC (6 letters: stablecoin issuer rule and its supplemental, Bank Secrecy Act and sanctions standards, application forms, reporting forms, final rule collection)', val: '24 recommendations (7.9%)', note: 'The first filing in the program (Letter No. 1). The comment on the final rule\'s collection asks each issuer to name every institution that holds more than 5 percent of its reserves' },
+          { name: 'NCUA (3 letters: stablecoin issuer standards and supplemental, Call Report stablecoin schedule)', val: '17 recommendations (5.6%)', note: 'Asks for the core diversification standards as requirements, not an optional safe harbor, and for Call Report custody figures for each issuer' },
+          { name: 'Joint banking agencies (2 letters: bank anti-money-laundering program rule, Call Report reciprocal deposits)', val: '11 recommendations (3.6%)', note: 'Asks that bank risk assessments address reserve custody relationships with stablecoin issuers' },
+          { name: 'IRS (1 letter: digital asset broker return)', val: '7 recommendations (2.3%)', note: 'Asks for the basis of the 1.1 billion form count, where the approved inventory counted customers' },
           { name: 'CFPB (1 letter: electronic fund transfer collection)', val: '3 recommendations (1.0%)', note: 'Asks who the counted respondents are, and whether stablecoin accounts are among them' }
         ];
         /* letters:explorer-recs-agencies END */
@@ -12212,9 +12212,9 @@
     { cat: 'Hub', title: 'Field Guide: How to Evaluate a Tokenized Product', url: '/overview/', kw: 'start here overview 4 dollar objects 6 step decision map classify trace map compare stress decide' },
     { cat: 'Hub', title: 'Frameworks Directory (MVEP, CLII, TDRC, 3CRD, MGCPT, CLII-AI, MVEP-AI)', url: '/frameworks/', kw: 'frameworks scorecard clii mvep tdrc 3crd mgcpt valos nors s2r' },
     { cat: 'Hub', title: 'Research Library (9 SSRN Papers, 1 Memo, 6 Briefings)', url: '/research/', kw: 'papers ssrn frontiers track a track b tokenomics depin' },
-    { cat: 'Hub', title: 'Federal Comment Letter Program (59 Letters, 52 Dockets, 296 Asks)', url: '/letters/', kw: 'letters occ fdic fincen ofac treasury sec cftc ncua fed fsb' },
-    { cat: 'Hub', title: '296-Recommendation Index (Filterable Table & CSV Export)', url: '/letters/recommendations/', kw: 'recommendations asks table csv filter topic agency' },
-    { cat: 'Tracker', title: 'GENIUS Act Rulemaking Tracker (18 Implementing Actions)', url: '/trackers/genius-act/', kw: 'genius act s 1582 pub l 119-27 january 18 2027 effective date tracker' },
+    { cat: 'Hub', title: 'Federal Comment Letter Program (62 Letters, 55 Dockets, 303 Asks)', url: '/letters/', kw: 'letters occ fdic fincen ofac treasury sec cftc ncua fed fsb' },
+    { cat: 'Hub', title: '303-Recommendation Index (Filterable Table & CSV Export)', url: '/letters/recommendations/', kw: 'recommendations asks table csv filter topic agency' },
+    { cat: 'Tracker', title: 'GENIUS Act Rulemaking Tracker (19 Implementing Actions)', url: '/trackers/genius-act/', kw: 'genius act s 1582 pub l 119-27 january 18 2027 effective date tracker' },
     { cat: 'Hub', title: 'Agent Infrastructure: Operating Layer for Concurrent AI Fleets', url: '/agent-infrastructure/', kw: 'ai agents fleet 148000 commits 30056 hard gates 140043 advisories worktrees leases' },
     { cat: 'Hub', title: 'Patent-Pending Systems (149 USPTO Applications across 139 Families)', url: '/patents/', kw: 'patents uspto 149 applications 139 families 64/180,865 leases provenance' },
     { cat: 'Hub', title: 'Data & Code Catalog (JSON/CSV Feeds & Replication Repositories)', url: '/data/', kw: 'data code github replication json csv atom feeds' },
@@ -12507,7 +12507,7 @@
           preread: '/trackers/genius-act/#genius-timeline-explorer',
           prereadLabel: 'GENIUS Act 14-Rulemaking Explorer',
           deliverables: [
-            { name: '1. Statutory & Proposed-Rule Provision-to-Product Translation', pct: 96, val: '18 GENIUS rulemakings', note: 'Maps OCC, FDIC, Treasury, FinCEN, Federal Reserve, SEC, and CFTC proposals onto product and compliance gates' },
+            { name: '1. Statutory & Proposed-Rule Provision-to-Product Translation', pct: 96, val: '19 GENIUS rulemakings', note: 'Maps OCC, FDIC, Treasury, FinCEN, Federal Reserve, SEC, and CFTC proposals onto product and compliance gates' },
             { name: '2. Two-Hop Yield Boundary & TDRC Equilibrium Assessment', pct: 92, val: 'GENIUS & CLARITY yield bans', note: 'Evaluates issuer reserve carry vs 1-hop partner revenue share (OUSD) vs 2-hop customer rewards (USDC)' },
             { name: '3. Comment-Letter Strategy & Administrative-Record Evidence Pack', pct: 88, val: '27-letter benchmark', note: 'Grounds policy positions in reproducible on-chain data and statutory text' }
           ]
@@ -12667,7 +12667,7 @@
           doi: '10.2139/ssrn.6352118', url: 'https://tokenization.systems/papers/operational-risk/', key: 'zukowski2026oprisk'
         },
         letters: {
-          title: 'Tokenization Systems Federal Comment Letter Registry and 296-Recommendation Index [Data set]',
+          title: 'Tokenization Systems Federal Comment Letter Registry and 303-Recommendation Index [Data set]',
           year: '2026', venue: 'Tokenization Systems',
           doi: '', url: 'https://tokenization.systems/letters/letters.json', key: 'zukowski2026letters'
         }
@@ -12680,12 +12680,12 @@
         sumEl.innerHTML =
           '<div class="b4-stat"><span class="b4-stat__label">1. Research program</span><span class="b4-stat__val">9 SSRN papers</span><span class="b4-stat__sub">One also peer-reviewed (Frontiers in Blockchain), plus 1 memo &amp; 6 briefings</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">2. Diligence frameworks</span><span class="b4-stat__val">13 frameworks</span><span class="b4-stat__sub">MVEP, CLII, TDRC, 3CRD, MGCPT, and eight more, plus the CLII-AI and MVEP-AI extensions</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">3. Regulatory engagement</span><span class="b4-stat__val">59 federal letters (+FSB)</span><span class="b4-stat__sub">296 recommendations across 52 dockets and 11 federal agencies</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">3. Regulatory engagement</span><span class="b4-stat__val">62 federal letters (+FSB)</span><span class="b4-stat__sub">303 recommendations across 55 dockets and 11 federal agencies</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">4. Agent fleet &amp; IP</span><span class="b4-stat__val">149 USPTO applications</span><span class="b4-stat__sub">Across 139 patent families · 148,000+ commits · 99.73% gate hold</span></div>';
         var pRows = [
           { name: 'Pillar 1: Empirical Research (/research/): Track A (Programmable Money) & Track B (Tokenomics & DePIN)', pct: 100, val: '9 SSRN papers + 1 memo & 6 briefings', note: 'Covers $60.6T stablecoin transfers across 9 chains, 14 tokenized dollar products, 20 insolvency regimes, x402 facilitators, and 52 DAO protocols' },
           { name: 'Pillar 2: Buyer-Side Diagnostic Frameworks (/frameworks/ & /overview/)', pct: 94, val: '13 frameworks', note: 'CLII scores where regulatory obligations attach. MVEP grades whether the product stays equivalent under stress' },
-          { name: 'Pillar 3: Federal & International Rulemaking Program (/letters/ & /trackers/genius-act/)', pct: 92, val: '59 federal comment letters · 296 asks', note: 'Applies MVEP, CLII, 3CRD, and MGCPT across OCC, FDIC, FinCEN, Treasury, Federal Reserve, SEC, CFTC, NCUA, and FSB dockets' },
+          { name: 'Pillar 3: Federal & International Rulemaking Program (/letters/ & /trackers/genius-act/)', pct: 92, val: '62 federal comment letters · 303 asks', note: 'Applies MVEP, CLII, 3CRD, and MGCPT across OCC, FDIC, FinCEN, Treasury, Federal Reserve, SEC, CFTC, NCUA, and FSB dockets' },
           { name: 'Pillar 4: Multi-Agent Runtime & Patent Portfolio (/agent-infrastructure/ & /patents/)', pct: 96, val: '149 USPTO filings across 139 families', note: 'Production coordination layer validated across 148,000+ commits, 140,043 advisory firings, and 30,056 hard-gate stops' }
         ];
         barsEl.innerHTML = readingList(pRows);
