@@ -8525,7 +8525,7 @@
 
   /* Exact 8-product collateral eligibility & operator CLII scores from Sections 3, 7.2, and 7.3 */
   var A3_PRODUCTS = [
-    { name: 'USDC (Circle)', clii: 0.92, published: 0.777, rolling3y: 0.777, mechanical: 0.923, tier: 'A', tier3y: 'A', tierMech: 'A', limiter: 'Single redemption path; 10.4% SVB DEX depeg' },
+    { name: 'USDC (Circle)', clii: 0.92, published: 0.777, rolling3y: 0.81, rolling3yText: '~0.81 to 0.82', mechanical: 0.923, tier: 'A', tier3y: 'A', tierMech: 'A', limiter: 'Single redemption path; 10.4% SVB DEX depeg' },
     { name: 'PYUSD (Paxos)', clii: null, published: 0.753, rolling3y: 0.753, mechanical: 0.859, tier: 'A', tier3y: 'A', tierMech: 'A', limiter: 'Absolute secondary depth; Oct 2025 overmint test' },
     { name: 'USDS (Sky / Maker)', clii: 0.15, published: 0.657, rolling3y: 0.657, mechanical: 0.637, tier: 'B', tier3y: 'B', tierMech: 'B', limiter: 'USDC contagion via PSM; on-chain data only' },
     { name: 'USDT (Tether)', clii: 0.52, published: 0.657, rolling3y: 0.800, mechanical: 0.674, tier: 'B', tier3y: 'A', tierMech: 'B', limiter: '42.7% historical 2018 depeg (0.80 Tier A on 3y window)' },
@@ -8545,8 +8545,8 @@
       contagionSub: 'SVB (Mar 2023): USDC depeg hit DAI via $4.1B PSM; Circle BUIDL pool (Mar 2025): 23h limit hit OUSG'
     },
     rolling3y: {
-      top: 'USDT (~0.80) \u00b7 USDC (0.777)',
-      topSub: 'Excluding the 2018 banking depeg lifts USDT from 0.657 (Tier B) to ~0.80 (Tier A) alongside USDC and PYUSD. The paper reports this window for USDT only, so the other seven keep their published scores',
+      top: 'USDC (~0.81 to 0.82) \u00b7 USDT (~0.80) \u00b7 PYUSD (0.753)',
+      topSub: 'A window ending March 31, 2026 drops the 2018 depeg of USDT and the March 2023 depeg of USDC. USDT rises from 0.657 (Tier B) to ~0.80 (Tier A) and USDC from 0.777 to ~0.81 to 0.82, so USDC stays ahead if neither slipped inside the window, which the paper did not measure. The window would also drop the March 2023 depeg of DAI and lift it above USDe, but the paper prints no score for that. The other bars are the published scores',
       div: 'USDT ~0.80 at CLII 0.52',
       divSub: 'Widens the divergence between operator regulatory score (CLII) and secondary-market collateral eligibility',
       contagion: 'Held peg in SVB Mar 2023',
@@ -8558,7 +8558,7 @@
       div: 'USDT 0.674 vs USDG 0.552',
       divSub: 'Weights: Depth 0.20, Redemption 0.15, Max depeg 0.15, Paths 0.10, Hours 0.10, Restrictions 0.10, Transparency 0.10, Independence 0.10',
       contagion: 'OUSG 0.288 (3 paths, Tier D)',
-      contagionSub: 'Inverts path-count intuition: 3 paths sharing 1 Circle BUIDL redemption pool score lowest on independence'
+      contagionSub: 'Inverts path-count intuition: 3 paths, each of limited availability, still give the lowest score'
     }
   };
 
@@ -8641,7 +8641,7 @@
         svg += '<rect x="' + padL + '" y="' + (y + 4) + '" width="' + bw + '" height="16" rx="4" fill="' + col + '" fill-opacity="0.82"/>';
         if(hasClii) svg += '<circle cx="' + cx + '" cy="' + (y + 12) + '" r="5" fill="var(--bg)" stroke="currentColor" stroke-width="2.2"/>';
 
-        svg += '<text x="' + (W - padR + 10) + '" y="' + (y + 16) + '" font-size="11" fill="currentColor"><tspan font-weight="700">' + (curSpec === 'rolling3y' && r.rolling3y !== r.published ? '~' + val.toFixed(2) : val.toFixed(3)) + ' (Tier ' + tier + ')</tspan> \u00b7 ' + (hasClii ? 'CLII ' + r.clii.toFixed(2) : 'CLII not scored') + '</text>';
+        svg += '<text x="' + (W - padR + 10) + '" y="' + (y + 16) + '" font-size="11" fill="currentColor"><tspan font-weight="700">' + (curSpec === 'rolling3y' && r.rolling3y !== r.published ? (r.rolling3yText || '~' + val.toFixed(2)) : val.toFixed(3)) + ' (Tier ' + tier + ')</tspan> \u00b7 ' + (hasClii ? 'CLII ' + r.clii.toFixed(2) : 'CLII not scored') + '</text>';
       });
 
       eligSvg.innerHTML = svg;
@@ -10650,18 +10650,18 @@
           bars: [
             { text: 'GENIUS Act ban on issuers paying holders yield (Enacted statute)', pct: 15, badge: 'Outside facially', note: 'Statute bars issuer-to-holder yield; OUSD pays distribution partners, unless partner omnibus wallet is deemed the holder' },
             { text: 'OCC Proposed Rule for its stablecoin issuers (2-prong presumption)', pct: 10, badge: 'Prong 2 unmet (Safe side)', note: 'Presumption requires both issuer-to-partner AND partner-to-holder payment; preamble protects white-label profit sharing' },
-            { text: 'FDIC Proposed Rule for its stablecoin issuers (3rd-party arrangements)', pct: 40, badge: 'Contested only if balance-calibrated', note: 'Broader third-party phrasing still requires characterizing B2B partner revenue share as yield on stablecoins' },
+            { text: 'FDIC Proposed Rule for its stablecoin issuers (the same 2-prong presumption)', pct: 10, badge: 'Prong 2 unmet', note: 'Proposes the OCC presumption in the same words; its preamble does not carry the OCC sentence on white-label profit sharing' },
             { text: 'CLARITY Act service-provider yield ban (Senate-stage print)', pct: 10, badge: 'Outside (Targets Hop 2 only)', note: 'Bars digital-asset service providers from paying customer yield; does not bar receiving issuer revenue share' }
           ]
         },
         usdc: {
           hops: '2 Hops ($907.9M Circle -> Coinbase -> Customer Rewards)',
           holderPay: 'Yes (Advertised platform rewards on held USDC)',
-          exposure: 'Directly targeted by OCC 2-prong presumption & the CLARITY yield ban',
+          exposure: 'Directly targeted by the 2-prong presumption of the OCC and FDIC proposals & the CLARITY yield ban',
           bars: [
             { text: 'GENIUS Act ban on issuers paying holders yield (Enacted statute)', pct: 65, badge: 'Contested (Reiners custody theory)', note: 'If exchange omnibus wallet is the statutory holder, balance-proportional revenue share faces direct statutory tension' },
             { text: 'OCC Proposed Rule for its stablecoin issuers (2-prong presumption)', pct: 95, badge: 'Facially triggers both prongs', note: 'Issuer pays related party (Prong 1) and party pays holder rewards (Prong 2); shifts rebuttal burden to issuer' },
-            { text: 'FDIC Proposed Rule for its stablecoin issuers (3rd-party arrangements)', pct: 90, badge: 'Directly in scope', note: 'Two-hop customer reward structure is the core third-party arrangement the proposal targets' },
+            { text: 'FDIC Proposed Rule for its stablecoin issuers (the same 2-prong presumption)', pct: 95, badge: 'Facially triggers both prongs', note: 'The same trigger as the OCC proposal: the issuer pays a related party, and that party pays holder rewards' },
             { text: 'CLARITY Act service-provider yield ban (Senate-stage print)', pct: 95, badge: 'Prohibits Hop 2 customer rewards', note: 'Expressly bars service providers from paying yield to US customers solely for holding stablecoin balances' }
           ]
         },
@@ -10709,7 +10709,7 @@
           shift: 'Forces OUSD consortium agreements to calibrate on transaction flow or flat tiers',
           bars: [
             { label: 'OUSD viability under volume- or tier-calibrated partner share', pct: 85, val: 'Survives', note: 'Originating transaction volume or governance tier is not a balance-held interest payment' },
-            { label: 'OUSD viability under partner-custodied balance calibration', pct: 25, val: 'Reached by broadened rule', note: 'FDIC third-party formulation would treat balance-proportional payments to custodying partners as indirect yield' },
+            { label: 'OUSD viability under partner-custodied balance calibration', pct: 25, val: 'Reached by broadened rule', note: 'A broadened trigger would treat balance-proportional payments to custodying partners as indirect yield; neither proposal does so as written' },
             { label: 'Administrative-law & statutory-authority defensibility', pct: 35, val: 'Vulnerable to APA challenge', note: 'Extends by agency rule what the Senate floor record explicitly considered and declined to enact' }
           ]
         },
@@ -10728,11 +10728,11 @@
           title: 'Move 4: Track statute & refer third-party gap to Congress',
           ousdStatus: 'SURVIVES COMPLETELY',
           usdcStatus: 'Governed by the CLARITY yield ban if enacted',
-          shift: 'Preserves 3-of-4-move survival asymmetry for consortium distribution',
+          shift: 'Leaves consortium distribution open federally and refers the third-party question to Congress',
           bars: [
             { label: 'Announced OUSD 1-hop revenue share viability', pct: 96, val: 'Undisturbed federally', note: 'Even if Congress later enacts the CLARITY yield ban, that ban closes Hop 2 (customer rewards), not Hop 1' },
             { label: 'Distribution-layer capture of Treasury reserve float', pct: 90, val: 'High (TDRC ControlScore shift)', note: 'Confirms briefings core theorem: holders are excluded while reserve carry flows to distribution partners' },
-            { label: 'Survival rate across all 4 plausible rulemaking moves', pct: 75, val: 'Survives 3 of 4 moves', note: 'Only a broad Move 2 or control-based Move 3 reaches OUSD, and only if its undisclosed calibration is balance-based' }
+            { label: 'Moves that could reach the announced design', pct: 50, val: 'Move 2 and Move 3, each in one version', note: 'Only a broad Move 2 or control-based Move 3 reaches OUSD, and only if its undisclosed calibration is balance-based' }
           ]
         }
       };
