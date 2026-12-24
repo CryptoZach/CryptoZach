@@ -1,8 +1,8 @@
 {
   "_generated": "check_patent_count.py from patents/index.html; do not edit by hand",
   "site": "https://tokenization.systems/patents/",
-  "applications_count": 149,
-  "families_count": 139,
+  "applications_count": 154,
+  "families_count": 144,
   "areas_count": 8,
   "areas": [
     {
@@ -112,7 +112,7 @@
       "key": "provenance-and-artifact-coherence",
       "name": "Provenance and artifact coherence",
       "description": "Once a record is machine-written and machine-updated, nothing in the record itself shows who wrote it, when, or whether it still matches the data it was derived from.",
-      "filing_count": 14,
+      "filing_count": 15,
       "filings": [
         {
           "title": "Tamper-evident coordination-proof logging and governance-oracle consumption",
@@ -169,6 +169,10 @@
         {
           "title": "Interval-valued currency verdicts for artifacts bearing reduced-precision timestamps, with a same-period rule and direction-aware narrowing by trusted reference timestamps",
           "application_number": "64/225,374"
+        },
+        {
+          "title": "Pre-interpreter closure verification for a privileged runtime, with a signed inventory as the authority for host bytes, a recovery decision by classes kept apart, a protected writable layout around a read-only image, rollback recipes issued once from a committed transition, and proof-licensed storage maintenance operations",
+          "application_number": "64/227,909"
         }
       ]
     },
@@ -177,7 +181,7 @@
       "key": "coordination",
       "name": "Coordination",
       "description": "Many agents share one repository and one queue of work. Without a shared rule for who holds a task and when a change may land, two of them take the same work, or land changes that undo each other.",
-      "filing_count": 27,
+      "filing_count": 28,
       "filings": [
         {
           "title": "Role-routed coordination and self-describing verification registries",
@@ -286,6 +290,10 @@
         {
           "title": "Reputation-gated work arcs with evidence-verified acceptance on a canonical repository, staged bounty settlement, and gates that preserve patent rights, for contributor networks of developers and autonomous agents",
           "application_number": "64/225,380"
+        },
+        {
+          "title": "Sharing one execution of a repeated read-only query among separate processes, admitted by a persisted start count so that no requester receives an answer older than its request, with a direct run when sharing fails",
+          "application_number": "64/227,952"
         }
       ]
     },
@@ -294,7 +302,7 @@
       "key": "fleet-governance",
       "name": "Fleet governance",
       "description": "A fleet of agents acts with its operator's account, keys and budget, so what any one session may publish, send, spend or run has to follow the operator's rules rather than the judgment of the session that wants to act.",
-      "filing_count": 49,
+      "filing_count": 52,
       "filings": [
         {
           "title": "Multi-axis pre-launch admission governance with a shared-directory de-arm sentinel and telemetry-stream isolation",
@@ -491,6 +499,18 @@
         {
           "title": "Evidence-conditioned authority for unattended regeneration, repair, and enforcement in a shared repository, with a certified read set, witnessed perturbation, rehearsed undo, and proven-live exposure",
           "application_number": "64/226,637"
+        },
+        {
+          "title": "Outside-model withholding, live-file replacement, cross-machine coordination, preserve-first removal, and event-driven record controls for fleets of autonomous agents sharing an operator's account and repository",
+          "application_number": "64/227,901"
+        },
+        {
+          "title": "Command-refusal, local-model admission, session-preservation, and check-integrity controls for fleets of autonomous agents sharing an operator's account and repository",
+          "application_number": "64/227,905"
+        },
+        {
+          "title": "Agent-account, container, and credential containment, operator-instruction, and struck-text controls for fleets of autonomous agents sharing an operator's account and repository",
+          "application_number": "64/227,906"
         }
       ]
     },
@@ -921,6 +941,13 @@
       "status": "Pending before the USPTO"
     },
     {
+      "application_number": "64/227,909",
+      "title": "Pre-interpreter closure verification for a privileged runtime, with a signed inventory as the authority for host bytes, a recovery decision by classes kept apart, a protected writable layout around a read-only image, rollback recipes issued once from a committed transition, and proof-licensed storage maintenance operations",
+      "area": "Provenance and artifact coherence",
+      "area_key": "provenance-and-artifact-coherence",
+      "status": "Pending before the USPTO"
+    },
+    {
       "application_number": "64/231,533",
       "title": "Role-routed coordination and self-describing verification registries",
       "area": "Coordination",
@@ -1105,6 +1132,13 @@
     {
       "application_number": "64/225,380",
       "title": "Reputation-gated work arcs with evidence-verified acceptance on a canonical repository, staged bounty settlement, and gates that preserve patent rights, for contributor networks of developers and autonomous agents",
+      "area": "Coordination",
+      "area_key": "coordination",
+      "status": "Pending before the USPTO"
+    },
+    {
+      "application_number": "64/227,952",
+      "title": "Sharing one execution of a repeated read-only query among separate processes, admitted by a persisted start count so that no requester receives an answer older than its request, with a direct run when sharing fails",
       "area": "Coordination",
       "area_key": "coordination",
       "status": "Pending before the USPTO"
@@ -1448,6 +1482,27 @@
     {
       "application_number": "64/226,637",
       "title": "Evidence-conditioned authority for unattended regeneration, repair, and enforcement in a shared repository, with a certified read set, witnessed perturbation, rehearsed undo, and proven-live exposure",
+      "area": "Fleet governance",
+      "area_key": "fleet-governance",
+      "status": "Pending before the USPTO"
+    },
+    {
+      "application_number": "64/227,901",
+      "title": "Outside-model withholding, live-file replacement, cross-machine coordination, preserve-first removal, and event-driven record controls for fleets of autonomous agents sharing an operator's account and repository",
+      "area": "Fleet governance",
+      "area_key": "fleet-governance",
+      "status": "Pending before the USPTO"
+    },
+    {
+      "application_number": "64/227,905",
+      "title": "Command-refusal, local-model admission, session-preservation, and check-integrity controls for fleets of autonomous agents sharing an operator's account and repository",
+      "area": "Fleet governance",
+      "area_key": "fleet-governance",
+      "status": "Pending before the USPTO"
+    },
+    {
+      "application_number": "64/227,906",
+      "title": "Agent-account, container, and credential containment, operator-instruction, and struck-text controls for fleets of autonomous agents sharing an operator's account and repository",
       "area": "Fleet governance",
       "area_key": "fleet-governance",
       "status": "Pending before the USPTO"

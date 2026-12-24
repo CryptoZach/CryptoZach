@@ -342,7 +342,7 @@
         {
           "@type": "DefinedTerm",
           "name": "Governance-Concentration Diagnostic",
-          "description": "Analytical framework for token governance power concentration. Applies five philosophical lenses (Kantian, contractarian, etc.) plus quantitative concentration measures.",
+          "description": "Analytical framework for token governance power concentration. Leaves protocol-controlled addresses out by five classes, then measures how concentrated the holdings are and, apart from them, the votes.",
           "url": "https://tokenization.systems/frameworks/#governance-concentration",
           "inDefinedTermSet": "https://tokenization.systems/frameworks/",
           "mainEntityOfPage": "https://tokenization.systems/papers/governance-concentration/"
@@ -988,7 +988,7 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
               <span class="stack-step-num" aria-hidden="true">4</span>
               <div class="stack-step-body">
                 <h4 class="stack-step-title">Diagnose realized governance concentration</h4>
-                <p class="stack-step-desc"><a href="/papers/governance-concentration/"><strong>Governance-Concentration Diagnostic</strong></a>. Sector and insider retention are associated with post-launch concentration, delegation can amplify voting power beyond holdings, and initial allocation is uninformative.</p>
+                <p class="stack-step-desc"><a href="/papers/governance-concentration/"><strong>Governance-Concentration Diagnostic</strong></a>. Voting power is more concentrated than holdings in most protocols with governance data, raw holder lists overstate concentration, and launch allocation explains too little to stand in for an audit of current holdings.</p>
               </div>
             </li>
           </ol>
@@ -1453,9 +1453,9 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
         <article class="card card--polished card--accent-c" id="governance-concentration-diagnostic">
           <h3>Governance-Concentration Diagnostic</h3>
           <p class="card-eyebrow">Diagnostic &middot; Governance design</p>
-          <p><strong>What it does.</strong> Tests whether initial token allocation predicts realized governance concentration using a 52-protocol cross-section corrected for protocol-controlled addresses (PCAs) across DePIN, DeFi (decentralized finance), L1/L2 (Layer 1 and Layer 2) infrastructure, and social tokens. Lead correlation is a bounded null (insider allocation Pearson r = 0.09, p = 0.55, N = 50).</p>
-          <p><strong>Why it matters.</strong> Sector membership predicts concentration (DePIN more concentrated than DeFi after correction, Mann-Whitney p = 0.028, Cohen's d = 0.65); insider-wallet retention is the operating mechanism (Spearman rho = 0.44, p = 0.005); delegation amplifies voting concentration above holdings in 13 of 18 protocols. The methodological core is a generalizable five-class protocol-controlled-address exclusion typology that removes 133 addresses across 38 protocols and corrects a median 2.3x (maximum roughly 18x) inflation in prior holder-list studies.</p>
-          <p><strong>What triggers re-evaluation.</strong> A sector-membership shift, a change in insider retention, a delegation-pattern change, or a new dataset that revises the institutional-design controls.</p>
+          <p><strong>What it does.</strong> Tests whether initial token allocation predicts realized governance concentration using a 52-protocol cross-section corrected for protocol-controlled addresses (PCAs) across DePIN, DeFi (decentralized finance), L1/L2 (Layer 1 and Layer 2) infrastructure, and social tokens. On HHI, the paper's main measure, the association is not statistically significant (insider allocation, Pearson r = 0.11, p = 0.43, N = 51).</p>
+          <p><strong>Why it matters.</strong> An allocation table cannot stand in for an audit of current holdings, and holdings alone do not show who decides: voting power is more concentrated than holdings in 15 of 18 protocols. The methodological core is a generalizable five-class protocol-controlled-address exclusion typology. Without it, raw holder lists overstate concentration by a median factor of 2.4 (17.9 at most). DePIN is more concentrated than DeFi on average in this sample, but not significantly on HHI, the paper's main measure (Mann-Whitney p = 0.16, Cohen's d = 0.33).</p>
+          <p><strong>What triggers re-evaluation.</strong> A new holder snapshot or new exchange labels, a change in insider holdings, a delegation-pattern change, or a new dataset that revises the institutional-design controls.</p>
           <p class="framework-card-action"><a class="action secondary" href="/papers/governance-concentration/">Open Governance Concentration <span aria-hidden="true">→</span></a></p>
         </article>
         <article class="card card--polished card--accent-d" id="adaptive-tokenomics">

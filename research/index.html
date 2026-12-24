@@ -272,17 +272,17 @@
 
       <section id="best-first-read" class="featured-research reveal" aria-labelledby="best-first-read-title">
         <h2 id="best-first-read-title" class="visually-hidden">Featured papers</h2>
-        <article id="institutional-design" class="writing-item writing-card research-card research-card--featured featured-paper-card writing-card--has-actions" data-audience="protocol-design policy" data-track="track-b" data-status="accepted" data-key="52 protocols; 133 protocol-controlled-address exclusions">
+        <article id="institutional-design" class="writing-item writing-card research-card research-card--featured featured-paper-card writing-card--has-actions" data-audience="protocol-design policy" data-track="track-b" data-status="accepted" data-key="52 protocols, 18 of them with voting data">
           <a class="writing-link writing-link--thumb" href="/papers/governance-concentration/">
             
-            <img class="writing-thumb thumb-square" src="/Publication-Images/B2_Sector_Concentration_N52.webp" width="2643" height="2400" alt="Boxplots of post-exclusion governance HHI by architecture across 52 protocols: DePIN is more concentrated than DeFi and L1/Infrastructure (Kruskal-Wallis p = 0.005)" loading="eager" />
+            <img class="writing-thumb thumb-square" src="/Publication-Images/B2_Voting_Above_Holding.webp" width="2643" height="2400" alt="Bar chart of 18 token protocols: the concentration of votes divided by the concentration of holdings. In 15 protocols votes are more concentrated, from Livepeer (1.2x) to Polkadot (25.9x). In three they are less concentrated: GMX, ENS and Jupiter" loading="eager" />
 
             <div class="writing-copy">
               <h3 class="writing-title">Auditing Governance Concentration Beyond Token Allocation</h3>
-              <p class="writing-thesis"><strong>Launch allocation is not informative about governance concentration; post-distribution structure is.</strong></p>
-              <p class="writing-teaser">A 52-protocol PCA-corrected cross-section: allocation null, sector significant, delegation amplifies.</p>
+              <p class="writing-thesis"><strong>Who controls a protocol today has to be audited, not read off an allocation table.</strong></p>
+              <p class="writing-teaser">A 52-protocol PCA-corrected cross-section: voting power is more concentrated than holdings in 15 of 18, and raw holder lists overstate concentration.</p>
               <p class="writing-excerpt">
-                A protocol-controlled-address-corrected cross-section of 52 protocols (DePIN, DeFi, L1/L2 infrastructure, social tokens). Launch allocation is uninformative about post-distribution concentration (insider allocation Pearson r = 0.09, p = 0.55, N = 50); insider-wallet retention is the operating mechanism (Spearman rho = 0.44, p = 0.005); DePIN governance is more concentrated than DeFi after correction (Mann-Whitney p = 0.028, Cohen's d = 0.65); the subsidy correlation is a single Livepeer outlier; delegation amplifies voting concentration above holdings in 13 of 18 protocols. The methodological core is a generalizable five-class protocol-controlled-address exclusion typology that removes 133 addresses across 38 protocols and corrects a median 2.3x (maximum roughly 18x) inflation in prior holder-list studies.
+                A protocol-controlled-address-corrected cross-section of 52 protocols (DePIN, DeFi, L1/L2 infrastructure, social tokens). Voting power is more concentrated than holdings in 15 of 18 protocols. Raw holder lists overstate concentration by a median factor of 2.4 (17.9 at most), which a generalizable five-class protocol-controlled-address exclusion typology corrects. On HHI, its main measure, launch allocation is not significantly associated with current concentration (insider allocation, Pearson r = 0.11, p = 0.43, N = 51). DePIN is more concentrated than DeFi on average in this sample, but not significantly on HHI either (Mann-Whitney p = 0.16, Cohen's d = 0.33). Subsidy shows no detectable association with concentration.
               </p>
             </div>
 
@@ -834,7 +834,7 @@
                 <div class="card-badges">
                   <span class="badge badge-access-code">Code available</span>
                 </div>
-                <span class="writing-meta-line">Apr 2026 · SSRN · Submitted to Blockchain: Research and Applications (Elsevier)</span>
+                <span class="writing-meta-line">Apr 2026 · SSRN</span>
                 <p class="writing-evidence-type">Evidence type: 34-month Helium panel + 13-protocol cross-section + on-chain concentration measurements</p>
               </div>
 </a>
@@ -983,7 +983,7 @@
               <tr>
                 <th scope="row">Where control concentrates</th>
                 <td><strong>Three gateways account for 84% of identified network volume.</strong> A single market maker (Wintermute) grew from 1.4% to 19.9% of counterparty volume over 35 months; Cumberland fell from 3.3% to 0.1%. Counterparties connecting multiple gateways fell from 5.8% to 2.6% while total volume doubled. Entity-level HHI averages 2,742, above the 1,800 highly-concentrated threshold under the 2023 DOJ/FTC Merger Guidelines. <em>Control concentrates at the intermediary layer, not the issuance layer.</em></td>
-                <td><strong>Governance concentration varies by an order of magnitude, and launch design does not predict where a protocol lands.</strong> Holding inequality is near-universal (Gini 0.52 to 0.99) across 52 protocol-token systems, and post-exclusion holding HHI spans 0.0052 (Polkadot) to 0.199 (Livepeer). Launch allocation (insider r = 0.09, p = 0.55), revenue, subsidy intensity, and maturity all fail to predict it. Insider-wallet retention is the operating correlate (Spearman rho = 0.44, p = 0.005); concentration is a post-distribution outcome, not a launch-design one. <em>Control concentrates in governance voting power through dynamics that launch token design does not reliably predict.</em></td>
+                <td><strong>Governance concentration varies by more than an order of magnitude, and launch design explains little of it.</strong> Holding inequality is near-universal (Gini 0.65 to 0.96) across 52 protocol-token systems, and post-exclusion holding HHI spans 0.0052 (Polkadot) to 0.148 (WeatherXM). Launch allocation is not a statistically significant correlate on HHI (insider allocation, Pearson r = 0.11, p = 0.43). Voting power is more concentrated than holdings in 15 of 18 protocols. Neither sector nor insider presence among today's top holders is a statistically significant correlate on HHI, and subsidies show no detectable association. <em>Control concentrates in governance voting power to a degree that a launch table does not show.</em></td>
               </tr>
               <tr>
                 <th scope="row">What happens under stress</th>

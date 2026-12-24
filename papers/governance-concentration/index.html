@@ -40,19 +40,19 @@
   <meta name="theme-color" content="#0a0c10" />
 
   <title>Governance Concentration Beyond Token Allocation | Tokenization Systems</title>
-  <meta name="description" content="A live-governance audit of 52 token protocols: launch allocation says little about governance concentration; insider retention, sector, and delegation do." />
+  <meta name="description" content="A live-governance audit of 52 token protocols: voting power is more concentrated than holdings in 15 of 18, and raw holder lists overstate concentration." />
   <meta name="author" content="Zach Zukowski" />
-  <meta name="keywords" content="governance concentration, live-governance audit, DePIN, DeFi, protocol-controlled addresses, PCA exclusion, token allocation, delegation amplification, vote-escrow, insider retention, Herfindahl-Hirschman Index, voting power, republican non-domination" />
+  <meta name="keywords" content="governance concentration, live-governance audit, DePIN, DeFi, protocol-controlled addresses, PCA exclusion, token allocation, delegation amplification, vote-escrow, insider holdings, Herfindahl-Hirschman Index, voting power, republican non-domination" />
 
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Auditing Governance Concentration Beyond Token Allocation" />
-  <meta property="og:description" content="A live-governance audit of 52 token protocols: launch allocation says little about governance concentration; insider retention, sector, and delegation do." />
+  <meta property="og:description" content="A live-governance audit of 52 token protocols: voting power is more concentrated than holdings in 15 of 18, and raw holder lists overstate concentration." />
   <meta property="og:url" content="https://tokenization.systems/papers/governance-concentration/" />
-  <meta property="og:image" content="https://tokenization.systems/Publication-Images/B2_Sector_Concentration_N52.png" />
+  <meta property="og:image" content="https://tokenization.systems/Publication-Images/B2_Voting_Above_Holding.png" />
   <meta property="og:image:width" content="2643" />
   <meta property="og:image:height" content="2400" />
   <meta property="og:site_name" content="Tokenization Systems" />
-  <meta property="og:image:alt" content="Governance concentration by architecture across the 52-protocol cross-section: post-exclusion governance HHI is higher for DePIN (mean 0.067) than for DeFi (0.026) and L1/Infra, shown as boxplots with protocol points overlaid (Kruskal-Wallis p = 0.005)" />
+  <meta property="og:image:alt" content="Bar chart of 18 token protocols: the concentration of votes divided by the concentration of holdings. In 15 protocols votes are more concentrated, from Livepeer (1.2x) to Polkadot (25.9x). In three they are less concentrated: GMX, ENS and Jupiter" />
   <link rel="canonical" href="https://tokenization.systems/papers/governance-concentration/" />
   <meta name="citation_title" content="Auditing Governance Concentration Beyond Token Allocation: A Live-Governance Study of 52 Token Protocols" />
   <meta name="citation_author" content="Zach Zukowski" />
@@ -68,9 +68,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@CryptoZach" />
   <meta name="twitter:title" content="Auditing Governance Concentration Beyond Token Allocation" />
-  <meta name="twitter:description" content="A live-governance audit of 52 token protocols: launch allocation says little about governance concentration; insider retention, sector, and delegation do." />
-  <meta name="twitter:image" content="https://tokenization.systems/Publication-Images/B2_Sector_Concentration_N52.png" />
-  <meta name="twitter:image:alt" content="Governance concentration by architecture across the 52-protocol cross-section: post-exclusion governance HHI is higher for DePIN (mean 0.067) than for DeFi (0.026) and L1/Infra (Kruskal-Wallis p = 0.005)" />
+  <meta name="twitter:description" content="A live-governance audit of 52 token protocols: voting power is more concentrated than holdings in 15 of 18, and raw holder lists overstate concentration." />
+  <meta name="twitter:image" content="https://tokenization.systems/Publication-Images/B2_Voting_Above_Holding.png" />
+  <meta name="twitter:image:alt" content="Bar chart of 18 token protocols: the concentration of votes divided by the concentration of holdings. In 15 protocols votes are more concentrated, from Livepeer (1.2x) to Polkadot (25.9x). In three they are less concentrated: GMX, ENS and Jupiter" />
   <meta name="twitter:creator" content="@CryptoZach" />
 
   <link rel="icon" href="/Publication-Images/Zachcoin-32.png" type="image/png" sizes="32x32" />
@@ -114,8 +114,8 @@
       "headline": "Auditing Governance Concentration Beyond Token Allocation",
       "author": { "@id": "https://tokenization.systems/#person" },
       "datePublished": "2026-08-05",
-      "dateModified": "2026-12-22",
-      "description": "Live-governance audit of 52 protocols spanning DePIN, DeFi, L1/L2 infrastructure, and social tokens (holder snapshots collected March to May 2026, top-1,000 holders). Launch allocation is uninformative about post-distribution governance concentration (insider allocation Pearson r = 0.09, p = 0.55, N = 50); post-distribution insider retention (Spearman rho = 0.44), sector (DePIN > DeFi, Mann-Whitney p = 0.028, Cohen's d = 0.65), and delegation design are the operative correlates. Methodological contribution: a generalizable five-class protocol-controlled-address (PCA) exclusion typology correcting median 2.3x (maximum approximately 18x) inflation in prior holder-list studies; 133 PCA exclusions across 38 protocols plus 64 centralized-exchange custody wallets across 21. Powered multivariate model N = 50; voting-HHI for 18 protocols.",
+      "dateModified": "2026-12-23",
+      "description": "Live-governance audit of 52 protocols spanning DePIN, DeFi, L1/L2 infrastructure, and social tokens (holder snapshots of March to May 2026, top-1,000 holders). Voting power is more concentrated than token holdings in 15 of 18 protocols with sufficient governance data. On the 33 lists logged for the first publication, raw holder lists overstate concentration by a median factor of 2.4 (at most 17.9), which a generalizable five-class protocol-controlled-address (PCA) exclusion typology corrects: 588 entries, 428 different addresses, on 50 of 53 holder lists. Launch allocation is not significantly associated with current concentration on HHI (insider allocation, Pearson r = 0.11, p = 0.43, N = 51), so a launch table cannot stand in for an audit of current holdings. DePIN is more concentrated than DeFi on average in this sample, but the difference is not statistically significant on HHI, the paper's main measure (Mann-Whitney p = 0.16, Cohen's d = 0.33). Nor is the association with insider presence among today's top holders (Spearman rho = 0.30, p = 0.07, N = 39).",
       "url": "https://tokenization.systems/papers/governance-concentration/",
       "mainEntityOfPage": { "@type": "WebPage", "@id": "https://tokenization.systems/papers/governance-concentration/" },
       "isBasedOn": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6599278",
@@ -146,7 +146,7 @@
       ],
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "isAccessibleForFree": true,
-      "image": "https://tokenization.systems/Publication-Images/B2_Sector_Concentration_N52.png",
+      "image": "https://tokenization.systems/Publication-Images/B2_Voting_Above_Holding.png",
       "publisher": { "@type": "Organization", "name": "Tokenization Systems" },
       "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["#paper-title", ".paper-thesis"] },
     "isPartOf": [
@@ -154,7 +154,7 @@
       { "@type": "PublicationVolume", "volumeNumber": "9", "isPartOf": { "@type": "Periodical", "name": "Frontiers in Blockchain", "publisher": { "@type": "Organization", "name": "Frontiers Media SA" } } }
     ],
     "about": ["Tokenomics", "DePIN", "Governance concentration", "Protocol-controlled address exclusion"],
-    "mentions": ["protocol-controlled addresses", "Herfindahl-Hirschman Index", "delegation amplification", "vote-escrow governance", "insider retention", "governance power concentration", "DAO governance"]
+    "mentions": ["protocol-controlled addresses", "Herfindahl-Hirschman Index", "delegation amplification", "vote-escrow governance", "insider holdings", "governance power concentration", "DAO governance"]
     }
   </script>
   <script type="application/ld+json">
@@ -176,7 +176,7 @@
           "name": "Does initial token allocation predict where governance ends up concentrated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Initial insider allocation is uninformative about post-distribution concentration: Pearson r = 0.09, p = 0.55, N = 50, and no launch-design or financial covariate (team or investor allocation, maturity, circulating float, valuation ratios) is associated with it. What concentrates governance power is post-distribution institutional structure, not the launch allocation table."
+            "text": "Not on the paper's main measure. The insider share at launch is not significantly associated with today's concentration on HHI (Pearson r = 0.11, p = 0.43, N = 51). A weak rank correlation with HHI appears only under the two treatments of staked tokens (0.31, p = 0.03) and is fragile. On the Gini coefficient, a secondary measure, the association is significant (r = 0.38, p = 0.006). So an allocation table cannot stand in for an audit of current holdings. On Table 1's measure the other launch-design and financial covariates (team share, investor share, maturity, valuation ratio) show no detectable association."
           }
         },
         {
@@ -184,7 +184,7 @@
           "name": "What is a protocol-controlled-address (PCA) exclusion?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A protocol-controlled address holds tokens but cannot vote as an independent governance actor: burn destinations, foundation and treasury custody, staking-aggregation contracts, bridge and migration custody, and centralized-exchange custody. Including them inflates measured concentration. The paper develops a generalizable five-class PCA exclusion typology and removes 133 such addresses across 38 protocols; naive holder lists overstate HHI by a median factor of 2.3x and up to roughly 18x."
+            "text": "A protocol-controlled address holds tokens but cannot vote as an independent governance actor: burn destinations, foundation and treasury custody, staking-aggregation contracts, bridge and migration custody, and centralized-exchange custody. Including them inflates measured concentration. The paper develops a generalizable five-class PCA exclusion typology and leaves out 588 entries (428 different addresses) on 50 of its 53 holder lists. On the 33 lists logged for the first publication, raw holder lists overstate HHI by a median factor of 2.4, and by 17.9 at most."
           }
         },
         {
@@ -192,7 +192,7 @@
           "name": "What is delegation amplification?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "When token holders delegate their votes, a small number of delegates can aggregate voting weight, so concentration in delegated voting power exceeds concentration in the underlying token holdings. Across 18 protocols with sufficient governance data, delegation amplifies concentration in 13, by roughly 2.4x to 25.9x; five protocols (ENS, GMX, HNT, JUP, LPT) instead disperse it. Delegate-program design, not sector, governs the direction and magnitude."
+            "text": "When token holders delegate their votes, a small number of delegates can aggregate voting weight, so concentration in delegated voting power exceeds concentration in the underlying token holdings. Across 18 protocols with sufficient governance data, voting power is more concentrated than holdings in 15, by 1.2x to 25.9x. In three protocols (ENS, GMX, JUP) it is less concentrated. Direction and size differ from protocol to protocol."
           }
         },
         {
@@ -200,15 +200,23 @@
           "name": "What is the policy implication of the findings?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A serious decentralization audit should start from PCA-corrected current holder concentration and then add insider-retention checks, a voting-HHI to holding-HHI comparison, and delegation or vote-escrow adjustment, rather than reasoning from launch allocation tables. Governance concentration is a live institutional state set after launch, not locked in by the initial token distribution."
+            "text": "A serious decentralization audit should start from PCA-corrected current holder concentration and then add a check of insider wallets among today's top holders, a voting-HHI to holding-HHI comparison, and delegation or vote-escrow adjustment, rather than reasoning from launch allocation tables. Governance concentration is a live institutional state, and on HHI the insider share at launch is not significantly associated with it (Pearson r = 0.11, p = 0.43)."
           }
         },
         {
           "@type": "Question",
-          "name": "How strong is the allocation null?",
+          "name": "How strong is the link between launch allocation and concentration?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is a bounded null, not a mere failure to reject. At N = 50 the test has roughly 80 percent power to detect a correlation of about |r| = 0.38, and a two-one-sided-tests equivalence procedure shows the observed correlation is statistically equivalent to zero within that envelope (TOST p = 0.02). A joint launch-design block (team, investor, maturity) explains 4.2 percent of HHI variance (F(3, 41) = 0.60, p = 0.62), and an initial 24-month temporal endpoint correlation is descriptively consistent with the null (r = -0.14, N = 13)."
+            "text": "It is not statistically significant on HHI, the paper's main measure. On Table 1's measure the Pearson correlation is 0.11 (p = 0.43, N = 51) and the rank correlation is 0.15 (p = 0.29). When staked tokens count for the voters who staked them, the two are 0.17 (p = 0.22) and 0.31 (p = 0.03). When staking contracts are left out, they are 0.12 (p = 0.40) and 0.31 (p = 0.03). That weak rank correlation is fragile, because it depends on how a few launch tables are read. A joint block of team share, investor share and maturity explains 1.7 percent and is not statistically significant (F(3, 42) = 0.25, p = 0.86)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is DePIN governance more concentrated than DeFi governance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On average in this sample, yes: mean HHI is 0.048 for DePIN and 0.024 for the 15 DeFi protocols of the sector test on Table 1's measure, a factor of 2.0, and 0.039 and 0.027 in the main test, a factor of 1.5. That test does not find the difference statistically significant on HHI, the paper's main measure (Mann-Whitney p = 0.16, Cohen's d = 0.33), and the result depends on how a few wallets are classified (p from 0.06 to 0.21). It describes this sample and does not establish a difference between the two sectors."
           }
         }
       ]
@@ -317,31 +325,80 @@
 
 
       <div class="paper-thesis">
-        <p>How a token launches does not predict who controls its governance later. Across 52 protocols, what concentrates governance power is post-launch structure (who keeps insider holdings, the protocol's architectural sector, and how delegation is designed), not the initial allocation table.</p>
+        <p>Who controls a protocol today has to be measured, not inferred from its launch. Across 52 protocols, voting power is more concentrated than token holdings in 15 of the 18 with sufficient governance data (16 when staked tokens are counted the same way on both sides), raw holder lists overstate concentration by a median factor of 2.4, and the insider share at launch is not significantly associated with today's concentration on HHI, the paper's main measure.</p>
         <p>Token allocation is a launch document. Governance concentration is a live institutional state, and it has to be audited after protocol-controlled addresses are removed, not read off the cap table.</p>
       </div>
+
+      <section class="paper-artifact" id="corrected-results" aria-labelledby="corrected-results-heading">
+        <h2 id="corrected-results-heading">Corrected results</h2>
+        <p class="artifact-intro">This page gives corrected values. The article as printed on August 5, 2026 used wrong or incomplete holder lists for 13 of its 52 protocols and counted Livepeer's treasury as a holder, its list of exchange wallets was incomplete, three of its 18 voting values were wrong (Aave, Drift, and Helium), and so were 18 of its 50 insider shares at launch. The results were computed again in December 2026. The two sector tests now leave out every exchange wallet known then, while Table 1 still counts some of them. Three conclusions of the printed article change.</p>
+        <div class="convergence-table-wrap">
+        <table class="convergence-table convergence-table--data-labels" style="margin:0">
+          <thead>
+            <tr>
+              <th scope="col" style="width:25%">Question</th>
+              <th scope="col" style="width:32%">Printed article</th>
+              <th scope="col">Corrected</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" style="white-space:normal">Is launch allocation linked to concentration today?</th>
+              <td data-label="Printed article">No. The article called it uninformative. Pearson r = 0.09 (p = 0.55), Spearman rho = 0.19 (p = 0.18). With staked tokens counted for their voters it printed r = 0.30 (p = 0.04) and called that fragile.</td>
+              <td data-label="Corrected">Not significantly on HHI, as printed. Pearson r = 0.11 (p = 0.43), Spearman rho = 0.15 (p = 0.29). With staked tokens counted for their voters, r = 0.17 (p = 0.22) and rho = 0.31 (p = 0.03). With staking contracts left out, r = 0.12 (p = 0.40) and rho = 0.31 (p = 0.03). That weak rank correlation is fragile. 18 of the 50 insider shares at launch were corrected.</td>
+            </tr>
+            <tr>
+              <th scope="row" style="white-space:normal">Is DePIN more concentrated than DeFi?</th>
+              <td data-label="Printed article">Yes, and the difference was statistically significant. Mann-Whitney p = 0.028, Cohen's d = 0.65.</td>
+              <td data-label="Corrected">On average in this sample, but the difference is not statistically significant on HHI, the paper's main measure. Mann-Whitney p = 0.16, Cohen's d = 0.33. Depending on how a few wallets are classified, p lies between 0.06 and 0.21.</td>
+            </tr>
+            <tr>
+              <th scope="row" style="white-space:normal">Do more insiders among today's top holders go with more concentration?</th>
+              <td data-label="Printed article">Yes, and the link was statistically significant. Spearman rho = 0.44, p = 0.005.</td>
+              <td data-label="Corrected">The link is not statistically significant on HHI. Spearman rho = 0.30, p = 0.07.</td>
+            </tr>
+          <tr>
+            <th scope="row" style="white-space:normal">Are token subsidies linked to concentration?</th>
+            <td data-label="Printed article">Strongly (r = 0.62), through Livepeer alone (0.07 without it).</td>
+            <td data-label="Corrected">No link was found. r = 0.16 (p = 0.46). The printed one came from counting Livepeer's treasury as a holder.</td>
+          </tr>
+            <tr>
+              <th scope="row" style="white-space:normal">Is voting power more concentrated than holdings?</th>
+              <td data-label="Printed article">In 13 of 18 protocols.</td>
+              <td data-label="Corrected">In 15 of 18 protocols. Helium and Livepeer join them. When staked tokens are counted the same way on both sides, in 16 of 18.</td>
+            </tr>
+            <tr>
+              <th scope="row" style="white-space:normal">Do raw holder lists overstate concentration?</th>
+              <td data-label="Printed article">By a median factor of 2.3, and about 18 at most.</td>
+              <td data-label="Corrected">By a median factor of 2.4, and 17.9 at most.</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="artifact-note">The last two results stand. So do the exclusion method and the advice to audit current holdings instead of reading an allocation table. The article's two panels of 14 protocols over time are withdrawn, because of errors in their holder data. A correction is in preparation. The replication package linked below (tag v1.0.4) holds the data of the printed article, not the corrected lists.</p>
+      </section>
 
       <aside class="brief-at-a-glance" aria-labelledby="at-a-glance-heading">
         <h2 id="at-a-glance-heading">At a glance</h2>
         <p><strong>Question</strong><br />Does a token's initial allocation table, who received what at launch, predict who controls its governance today?</p>
-        <p><strong>Answer</strong><br />No. Initial allocation is uninformative (insider allocation r = 0.09, p = 0.55, N = 50). What concentrates governance power is post-launch structure: insider retention (Spearman rho = 0.44), architectural sector (DePIN more concentrated than DeFi, Cohen's d = 0.65), and delegation design (13 of 18 protocols amplify it). These are descriptive associations, not causal estimates.</p>
-        <p><strong>Evidence base</strong><br />A cross-section of 52 protocols (DePIN, DeFi, L1/L2 infrastructure, social tokens), top-1,000 holders, snapshots collected March to May 2026, after removing 133 protocol-controlled addresses across 38 protocols that hold tokens but structurally cannot vote (a five-class exclusion typology).</p>
+        <p><strong>Answer</strong><br />Not on the paper's main measure, the Herfindahl-Hirschman Index (HHI). There the insider share at launch is not significantly associated with today's concentration (Pearson r = 0.11, p = 0.43, N = 51), so a launch table cannot stand in for an audit of current holdings. The audit also has to cover votes, because voting power is more concentrated than holdings in 15 of 18 protocols. On Table 1's measure DePIN is on average twice as concentrated as the 15 DeFi protocols of the sector test, and 1.7 times as concentrated as all 24. On HHI, neither the sector difference (p = 0.16 in the main test) nor the link with insiders among today's top holders (p = 0.07) is statistically significant. These are descriptive associations, not causal estimates.</p>
+        <p><strong>Evidence base</strong><br />A cross-section of 52 protocols (DePIN, DeFi, L1/L2 infrastructure, social tokens), top-1,000 holders, snapshots of March to May 2026. A five-class exclusion typology leaves out 428 different addresses that hold tokens but are not independent holders, on 50 of the 53 holder lists.</p>
       </aside>
 
       <div class="paper-key-numbers">
         <h2>The findings in four numbers</h2>
-        <p><span class="key-num" aria-hidden="true">1</span><span class="key-num-copy"><strong>Launch allocation does not predict concentration</strong><br />Insider allocation r = 0.09 (p = 0.55, N = 50); no launch-design or financial covariate is associated with it</span></p>
-        <p><span class="key-num" aria-hidden="true">2</span><span class="key-num-copy"><strong>DePIN governance is more concentrated than DeFi</strong><br />Mann-Whitney p = 0.028, Cohen's d = 0.65, after correcting for addresses that hold tokens but cannot vote</span></p>
-        <p><span class="key-num" aria-hidden="true">3</span><span class="key-num-copy"><strong>Delegation usually amplifies voting power</strong><br />In 13 of 18 protocols, by 2.4x to 25.9x (median 4.5x)</span></p>
-        <p><span class="key-num" aria-hidden="true">4</span><span class="key-num-copy"><strong>Holder lists overstate concentration</strong><br />By a median 2.3x (maximum roughly 18x) until 133 protocol-controlled addresses are removed</span></p>
+        <p><span class="key-num" aria-hidden="true">1</span><span class="key-num-copy"><strong>Voting power is more concentrated than holdings</strong><br />In 15 of 18 protocols, by 1.2x to 25.9x (median 4.6x). When staked tokens are counted the same way on both sides, in 16 of 18</span></p>
+        <p><span class="key-num" aria-hidden="true">2</span><span class="key-num-copy"><strong>Raw holder lists overstate concentration</strong><br />By a median factor of 2.4 (17.9 at most) until protocol-controlled addresses are left out</span></p>
+        <p><span class="key-num" aria-hidden="true">3</span><span class="key-num-copy"><strong>Launch allocation is not a significant correlate of today's concentration</strong><br />On HHI, the paper's main measure (insider allocation, Pearson r = 0.11, p = 0.43, N = 51)</span></p>
+        <p><span class="key-num" aria-hidden="true">4</span><span class="key-num-copy"><strong>The sector difference is not significant on HHI</strong><br />On Table 1's measure DePIN is on average twice as high as the 15 DeFi protocols of the sector test. The main test gives Mann-Whitney p = 0.16 and Cohen's d = 0.33</span></p>
       </div>
 
       <figure class="paper-cover brief-figure" aria-labelledby="brief-governance-concentration-caption">
         <picture>
-          <source type="image/webp" srcset="/Publication-Images/B2_Sector_Concentration_N52.webp" />
-          <img src="/Publication-Images/B2_Sector_Concentration_N52.png" width="2643" height="2400" alt="Boxplots of post-exclusion governance HHI by architecture across the 52-protocol cross-section. DePIN protocols (N=15, mean 0.067) are more concentrated than DeFi (N=18, mean 0.027) and L1/Infrastructure (N=11, mean 0.022). Kruskal-Wallis p = 0.005; DePIN distinguishable from both DeFi and L1, which are not distinguishable from each other." loading="eager" fetchpriority="high" />
+          <source type="image/webp" srcset="/Publication-Images/B2_Voting_Above_Holding.webp" />
+          <img src="/Publication-Images/B2_Voting_Above_Holding.png" width="2643" height="2400" alt="Bar chart on a logarithmic axis: the concentration of votes divided by the concentration of holdings in 18 protocols. Above 1: Polkadot 25.9x, Helium 11.2x, Compound 10.3x, Bittensor 9.6x, DIMO 9.1x, Lido 6.5x, Drift 4.7x, Synthetix 4.6x, Aave 4.1x, WeatherXM 3.8x, Optimism 3.5x, Arbitrum 3.0x, Uniswap 2.7x, Gnosis 2.4x, Livepeer 1.2x. Below 1: GMX 0.87x, ENS 0.48x, Jupiter 0.18x." loading="eager" fetchpriority="high" />
         </picture>
-        <figcaption id="brief-governance-concentration-caption">Governance concentration by architecture across the 52-protocol cross-section (44 governance-token-measured protocols shown; 2 social tokens excluded from the contrast). Post-PCA-exclusion holding HHI: DePIN (N=15, mean 0.067) is more concentrated than DeFi (N=18, mean 0.027) and L1/Infrastructure (N=11, mean 0.022). Kruskal-Wallis p = 0.005; DePIN is distinguishable from both DeFi and L1, which are not distinguishable from each other. Diamonds mark means; horizontal lines mark medians; individual protocols overlaid.</figcaption>
+        <figcaption id="brief-governance-concentration-caption">Voting power against holdings in the 18 protocols with sufficient governance data. Each bar is the Herfindahl-Hirschman Index (HHI) of voting power divided by the HHI of holdings without protocol-controlled addresses. In 15 protocols votes are more concentrated than holdings, and in three they are less concentrated.</figcaption>
       </figure>
 
       <section class="brief-findings brief-findings--cards" aria-labelledby="brief-findings-heading">
@@ -351,44 +408,44 @@
           <span class="brief-finding-num" aria-hidden="true">1</span>
           <div class="brief-finding-copy">
             <h3>PCA correction is the load-bearing instrument</h3>
-            <p>Naive holder lists include addresses that cannot vote as independent governance actors: staking contracts, exchange custodians, vesting locks, bridges, and treasuries. A five-class protocol-controlled-address (PCA) exclusion removes <strong>133 such addresses across 38 protocols</strong> and corrects a median 2.3x (maximum roughly 18x, the RENDER case) inflation.</p>
-            <p class="brief-what-this-means"><strong>What this means:</strong> Uncorrected, prior holder-list studies measure protocol architecture, not governance control. Every downstream finding depends on cleaning the list first.</p>
+            <p>Raw holder lists include addresses that cannot vote as independent governance actors: staking contracts, exchange custodians, vesting locks, bridges, and treasuries. A five-class protocol-controlled-address (PCA) exclusion leaves out <strong>588 entries, 428 different addresses, on 50 of 53 holder lists</strong>. On the 33 lists logged for the first publication, raw lists overstate concentration by a median factor of 2.4, and by 17.9 at most (the RENDER case).</p>
+            <p class="brief-what-this-means"><strong>What this means:</strong> Uncorrected, a raw holder list measures protocol architecture, not governance control. Every downstream finding depends on cleaning the list first.</p>
           </div>
         </div>
 
         <div class="brief-finding">
           <span class="brief-finding-num" aria-hidden="true">2</span>
           <div class="brief-finding-copy">
-            <h3>Launch allocation is uninformative about concentration</h3>
-            <p>Insider allocation is not associated with post-distribution concentration: <strong>Pearson r = 0.09, p = 0.55, N = 50</strong>. The same holds for every launch-design and financial covariate (team r = -0.03, investor r = 0.19, maturity r = 0.10, float r = 0.03, valuation r = 0.21). This is a bounded null, not a mere failure to find an effect (TOST equivalence p = 0.02 within the powered range).</p>
-            <p class="brief-what-this-means"><strong>What this means:</strong> Initial tokenomics is metadata about a launch, not evidence about who holds governance power today.</p>
+            <h3>Voting power is usually more concentrated than holdings</h3>
+            <p>Voting power is more concentrated than the holdings behind it in <strong>15 of 18 protocols</strong> (1.2x to 25.9x, median 4.6x). When staked tokens are counted the same way on both sides, it is 16 of 18. This is consistent with delegates who gather the votes of many holders and, in some protocols, with a small active electorate. Three protocols go the other way (ENS, GMX, JUP). Vote-escrow systems, which weight votes by lock duration, form a separate class (Frax, Curve, and Balancer).</p>
+            <p class="brief-what-this-means"><strong>What this means:</strong> A delegate program is itself a governance instrument that concentrates or disperses power by design, so it needs its own concentration audit rather than a presumption that delegation deconcentrates.</p>
           </div>
         </div>
 
         <div class="brief-finding">
           <span class="brief-finding-num" aria-hidden="true">3</span>
           <div class="brief-finding-copy">
-            <h3>Insider-wallet retention is the operating mechanism</h3>
-            <p>Protocols with more insider wallets among their post-exclusion top holders are more concentrated: <strong>Spearman rho = 0.44</strong> (p = 0.005, N = 39), robust across all 39 leave-one-out iterations and surviving a non-insider-HHI tautology check (rho = 0.54).</p>
-            <p class="brief-what-this-means"><strong>What this means:</strong> What concentrates voting power over time is which insiders keep and exercise their holdings, not who received tokens at launch. This is the mechanism behind the allocation null.</p>
+            <h3>Launch allocation is not significantly associated with concentration on HHI</h3>
+            <p><strong>Pearson r = 0.11, p = 0.43, N = 51</strong> on Table 1's measure (rank correlation 0.15, p = 0.29). The printed article found the same, although 18 of its 50 insider shares at launch were wrong. A weak rank correlation with HHI appears only under the two treatments of staked tokens (0.31, p = 0.03 in both). It is fragile, because it depends on how a few launch tables are read. On the Gini coefficient, a secondary measure, the association is significant (r = 0.38, p = 0.006). On Table 1's measure the other launch-design and financial covariates (team share, investor share, maturity, valuation ratio) show no detectable association.</p>
+            <p class="brief-what-this-means"><strong>What this means:</strong> An allocation table says a little about who holds governance power today. It is far too weak a guide to stand in for an audit of current holdings.</p>
           </div>
         </div>
 
         <div class="brief-finding">
           <span class="brief-finding-num" aria-hidden="true">4</span>
           <div class="brief-finding-copy">
-            <h3>Sector membership matters, after correction</h3>
-            <p>DePIN governance is more concentrated than DeFi (mean HHI 0.067 vs 0.026, where a higher HHI means more concentrated holdings): <strong>Mann-Whitney p = 0.028, Cohen's d = 0.65</strong> on the balanced contrast (uniform-exclusion robustness d = 0.75 at p = 0.018; powered model N = 50, log-HHI p = 0.0107). Retaining exchange-custody wallets attenuates the contrast (p approximately 0.03 to 0.05, Cohen's d approximately 0.62), but does not collapse it; the sector result is treatment-sensitive in magnitude, not an artifact of the exchange-custody exclusion.</p>
-            <p class="brief-what-this-means"><strong>What this means:</strong> Architecture, not launch design, is the structural correlate of where governance concentration lands. It is design-tractable, not destiny: Anyone Protocol and Hivemapper are low-concentration DePIN counterexamples.</p>
+            <h3>The difference between DePIN and DeFi is not significant on HHI</h3>
+            <p>DePIN holdings are more concentrated on average in this sample (mean HHI 0.048 vs 0.024 for the 15 DeFi protocols of the sector test on Table 1's measure, and 0.039 vs 0.027 in the main test, where a higher HHI means more concentrated holdings), but the main test does not find the difference statistically significant: <strong>Mann-Whitney p = 0.16, Cohen's d = 0.33</strong>. The result depends on how a few wallets are classified. Across seven readings of those wallets p runs from 0.06 to 0.21. The multivariate model does not find a significant difference either (p = 0.09, N = 51). In three simpler models p is 0.07, 0.12, and 0.08. On the 45 rows measured by governance tokens the multivariate model does find a significant difference on Table 1's measure (p = 0.014), so this result depends on which protocols are in the sample.</p>
+            <p class="brief-what-this-means"><strong>What this means:</strong> Sector is no shortcut for an audit. In Table 1, 12 of the 16 DePIN holder lists lie within the range of the 15 DeFi protocols in the test, and Helium and Anyone Protocol stand in the less concentrated half of the whole sample.</p>
           </div>
         </div>
 
         <div class="brief-finding">
           <span class="brief-finding-num" aria-hidden="true">5</span>
           <div class="brief-finding-copy">
-            <h3>Delegation usually amplifies concentration, by design</h3>
-            <p>Delegated voting power is more concentrated than underlying holdings in <strong>13 of 18 protocols</strong> (2.4x to 25.9x, median 4.5x), because delegates aggregate weight from many holders. Five protocols disperse instead (ENS, GMX, HNT, JUP, LPT), and vote-escrow systems that weight votes by lock duration (Curve, Balancer, Frax) amplify far more, roughly 11x to 22x.</p>
-            <p class="brief-what-this-means"><strong>What this means:</strong> A delegate program is itself a governance instrument that concentrates or disperses power by design, so it needs its own concentration audit rather than a presumption that delegation deconcentrates.</p>
+            <h3>Insider presence among today's top holders is not significant on HHI</h3>
+            <p>Protocols with more insider wallets among their 10 largest holders are somewhat more concentrated, but the association is not statistically significant on HHI: <strong>Spearman rho = 0.30, p = 0.07, N = 39</strong>.</p>
+            <p class="brief-what-this-means"><strong>What this means:</strong> The sample does not settle whether insiders who keep their tokens make a protocol more concentrated. An audit should still check insider wallets among the current top holders, rather than read the insider share off the launch table.</p>
           </div>
         </div>
       </section>
@@ -427,12 +484,12 @@
             <tr>
               <td><strong>1. Burn destinations</strong></td>
               <td>Canonical and protocol-specific burn addresses (0x0, 0xdead)</td>
-              <td>Tokens are inert by construction (e.g. Uniswap 0xdead, 102.5M UNI)</td>
+              <td>Tokens are inert by construction (e.g. the 0xdead address on Uniswap's list)</td>
             </tr>
             <tr>
               <td><strong>2. Foundation and treasury custody</strong></td>
               <td>Foundation multisigs, protocol treasuries, vesting locks</td>
-              <td>Institutional, not community, holdings (the highest-yield class: 61% of exclusions)</td>
+              <td>Institutional, not community, holdings</td>
             </tr>
             <tr>
               <td><strong>3. Staking-aggregation contracts</strong></td>
@@ -447,202 +504,204 @@
             <tr>
               <td><strong>5. Centralized-exchange custody</strong></td>
               <td>CEX hot and cold wallets holding customer deposits</td>
-              <td>Custodied for many customers; exchanges abstain from governance</td>
+              <td>Held for many customers, and assumed not to vote (the largest class by number of addresses)</td>
             </tr>
           </tbody>
         </table>
         </div>
-        <p class="artifact-note">133 PCA exclusions across 38 protocols (125 unique addresses; some recur, such as a Binance hot wallet across four tokens). Class 3 versus Class 5 is disambiguated by transaction-pattern signatures where entity labels are unavailable. Median HHI inflation 2.3x; maximum roughly 18x (the RENDER case).</p>
+        <p class="artifact-note">The exclusion leaves out 588 entries, 428 different addresses, on 50 of 53 holder lists (68 of the addresses stand on more than one list). Another 127 entries are left out on the lists of Algorand and Polkadot. Class 3 versus Class 5 is disambiguated by transaction-pattern signatures where entity labels are unavailable. On the 33 lists logged for the first publication, raw lists overstate HHI by a median factor of 2.4, and by 17.9 at most (the RENDER case).</p>
       </section>
 
       <figure class="b4-explorer" id="b2-gov-explorer" aria-labelledby="b2-exp-title">
         <div class="b4-exp__head">
           <div>
             <p class="kicker kicker--subpage"><span class="kicker-dot" aria-hidden="true"></span> Interactive Live-Governance Audit Explorer</p>
-            <h4 id="b2-exp-title">Inspect PCA exclusion sensitivity across 52 protocols and delegation amplification across 18 governance surfaces</h4>
+            <h4 id="b2-exp-title">Compare holding concentration on three measures, and voting power against holdings in 18 protocols</h4>
           </div>
           <div class="b4-exp__tabs" role="tablist" aria-label="Governance concentration explorer views">
-            <button type="button" class="b4-exp__tab is-active" role="tab" aria-selected="true" data-b2-tab="sector">1. PCA exclusion &amp; sector audit (N = 52)</button>
-            <button type="button" class="b4-exp__tab" role="tab" aria-selected="false" data-b2-tab="delegation">2. Delegation &amp; vote-escrow amplification (N = 18 + 3 ve)</button>
+            <button type="button" class="b4-exp__tab is-active" role="tab" aria-selected="true" data-b2-tab="sector">1. Holding concentration &amp; the sector test</button>
+            <button type="button" class="b4-exp__tab" role="tab" aria-selected="false" data-b2-tab="delegation">2. Voting power against holdings (18 protocols)</button>
           </div>
         </div>
 
         <div class="b4-exp__panel" id="b2-panel-sector" role="tabpanel">
           <div class="b4-exp__controls">
             <div class="b4-exp__control">
-              <label>Address-exclusion treatment:</label>
-              <div class="b4-exp__scen-group" role="group" aria-label="PCA exclusion treatment">
-                <button type="button" class="b4-exp__scen is-active" aria-pressed="true" data-b2-treat="pca">Post-PCA of record (133 PCAs + 64 CEX)</button>
-                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-treat="uniform">Uniform staking exclusion</button>
-                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-treat="nocex">Retain CEX custody (drop Class 5)</button>
-                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-treat="raw">Uncorrected raw holder list</button>
+              <label>Measure of holding concentration:</label>
+              <div class="b4-exp__scen-group" role="group" aria-label="Measure of holding concentration">
+                <button type="button" class="b4-exp__scen is-active" aria-pressed="true" data-b2-treat="t1">Table 1, after exclusions</button>
+                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-treat="pass">Main sector test: staked tokens count for their voters</button>
+                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-treat="uni">Second sector test: staking contracts left out</button>
               </div>
             </div>
             <div class="b4-exp__control">
-              <label>Filter cross-section by sector:</label>
+              <label>Filter by sector:</label>
               <div class="b4-exp__scen-group" role="group" aria-label="Protocol sector filter">
-                <button type="button" class="b4-exp__scen is-active" aria-pressed="true" data-b2-sec="all">Representative cross-section (15)</button>
-                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-sec="DePIN">DePIN (N = 15)</button>
-                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-sec="DeFi">DeFi (15 of 24 shown)</button>
-                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-sec="Infra">L1/L2 Infra (N = 11)</button>
+                <button type="button" class="b4-exp__scen is-active" aria-pressed="true" data-b2-sec="all">15 examples across sectors</button>
+                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-sec="DePIN">DePIN (16 rows)</button>
+                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-sec="DeFi">DeFi (24)</button>
+                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-sec="Infra">L1/L2 infrastructure (11)</button>
               </div>
             </div>
           </div>
 
           <div class="b4-exp__metrics">
             <div class="b4-exp__card">
-              <span class="b4-exp__label">DePIN vs DeFi holding HHI</span>
-              <strong class="b4-exp__val" id="b2-m-sector">0.067 vs 0.026</strong>
-              <span class="b4-exp__sub" id="b2-m-sector-sub">2.6x higher in DePIN · L1/L2 Infra mean 0.022 · Kruskal-Wallis p = 0.005 (N = 44)</span>
+              <span class="b4-exp__label">DePIN vs DeFi, mean holding HHI</span>
+              <strong class="b4-exp__val" id="b2-m-sector">0.048 vs 0.024</strong>
+              <span class="b4-exp__sub" id="b2-m-sector-sub">2.0x higher on average in DePIN · 16 DePIN rows (Render on each of its two chains) and 15 DeFi protocols</span>
             </div>
             <div class="b4-exp__card">
               <span class="b4-exp__label">Sector test &amp; effect size</span>
-              <strong class="b4-exp__val" id="b2-m-test">d = 0.65 (p = 0.028)</strong>
-              <span class="b4-exp__sub" id="b2-m-test-sub">Voter-inclusive pass-through (15 vs 15) · Powered Model 4 (N = 50) log-HHI p = 0.0107</span>
+              <strong class="b4-exp__val" id="b2-m-test">d = 0.81 (p = 0.060)</strong>
+              <span class="b4-exp__sub" id="b2-m-test-sub">Mann-Whitney test · not statistically significant · 12 of 31 leave-one-out checks below 0.05 · permutation p = 0.028</span>
             </div>
             <div class="b4-exp__card">
-              <span class="b4-exp__label">Allocation null vs insider retention</span>
-              <strong class="b4-exp__val" id="b2-m-mech">r = 0.09 vs &rho; = 0.44</strong>
-              <span class="b4-exp__sub" id="b2-m-mech-sub">Launch insider share null (p = 0.55, TOST p = 0.02) · Top-holder insider retention &rho; = 0.44 (p = 0.005)</span>
+              <span class="b4-exp__label">Insider share at launch vs HHI today</span>
+              <strong class="b4-exp__val" id="b2-m-mech">&rho; = 0.15 (p = 0.285)</strong>
+              <span class="b4-exp__sub" id="b2-m-mech-sub">Not statistically significant · Insiders among today&rsquo;s 10 largest holders: &rho; = 0.30 (p = 0.065), not significant</span>
             </div>
           </div>
 
-                    <p class="fg-route-key"><strong>How to read this.</strong> Bar length is holding HHI. The raw-holder axis runs to 0.52. The axis after PCA exclusion runs to 0.26. The red mark is 0.25, an antitrust benchmark from the 2010 DOJ/FTC Horizontal Merger Guidelines, shown for descriptive reference. Switching the treatment changes the score and the ceiling. The number beside the bar is the HHI.</p>
+                    <p class="fg-route-key"><strong>How to read this.</strong> Bar length is holding HHI, and the number beside the bar is its value. The axis runs to 0.26, and to 0.35 when staking contracts are left out. The red mark is 0.25, an antitrust benchmark from the 2010 DOJ/FTC Horizontal Merger Guidelines, shown for descriptive reference. In the two sector tests the thin line marks the protocol's value in Table 1.</p>
 <div class="b4-exp__chart-wrap">
-            <svg id="b2-sector-svg" viewBox="0 0 880 390" width="880" height="390" role="img" aria-label="Holding HHI across protocols by sector and PCA exclusion treatment"></svg>
+            <svg id="b2-sector-svg" viewBox="0 0 880 390" width="880" height="390" role="img" aria-label="Holding HHI by protocol and sector, after protocol-controlled addresses are left out"></svg>
           </div>
-          <p class="b4-exp__note">Source: Table 3 and the robustness check on how strictly protocol-controlled addresses are excluded, in <em>Frontiers in Blockchain</em> 9:1853465 (March to May 2026 top-1,000 snapshots; replication tag <code>v1.0.4</code>). Dashed line at 0.25 (2,500) marks the &ldquo;highly concentrated&rdquo; cutoff of the 2010 DOJ/FTC Horizontal Merger Guidelines, shown for descriptive reference; the 2023 Merger Guidelines use 0.18 (1,800).</p>
+          <p class="b4-exp__note">Source: Table 1 of the paper and the data of its sector test, with the corrected holder lists (top-1,000 snapshots of March to May 2026). The two sector tests use 16 DePIN rows, Render on each of its two chains, and 15 DeFi protocols. Dashed line at 0.25 (2,500) marks the &ldquo;highly concentrated&rdquo; cutoff of the 2010 DOJ/FTC Horizontal Merger Guidelines, shown for descriptive reference; the 2023 Merger Guidelines use 0.18 (1,800).</p>
         </div>
 
         <div class="b4-exp__panel" id="b2-panel-delegation" role="tabpanel" hidden>
           <div class="b4-exp__controls">
             <div class="b4-exp__control">
-              <label>Filter by governance mechanism behavior:</label>
-              <div class="b4-exp__scen-group" role="group" aria-label="Delegation behavior filter">
-                <button type="button" class="b4-exp__scen is-active" aria-pressed="true" data-b2-del="all">All 18 delegate + 3 vote-escrow</button>
-                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-del="amplify">13 Delegate amplifiers (2.4x to 25.9x)</button>
-                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-del="disperse">5 Dispersers (0.12x to 0.87x)</button>
-                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-del="ve">3 Vote-escrow locks (11.4x to ~22x)</button>
+              <label>Show:</label>
+              <div class="b4-exp__scen-group" role="group" aria-label="Voting power filter">
+                <button type="button" class="b4-exp__scen is-active" aria-pressed="true" data-b2-del="all">All 18 protocols</button>
+                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-del="above">15 above holdings (1.2x to 25.9x)</button>
+                <button type="button" class="b4-exp__scen" aria-pressed="false" data-b2-del="below">3 below holdings (0.18x to 0.87x)</button>
               </div>
             </div>
           </div>
 
           <div class="b4-exp__metrics">
             <div class="b4-exp__card">
-              <span class="b4-exp__label">Delegate amplification rate</span>
-              <strong class="b4-exp__val" id="b2-d-rate">13 of 18 (72%)</strong>
-              <span class="b4-exp__sub" id="b2-d-rate-sub">Amplify voting HHI above post-PCA holding HHI · Median amplification 4.5x (Aave)</span>
+              <span class="b4-exp__label">Votes more concentrated than holdings</span>
+              <strong class="b4-exp__val" id="b2-d-rate">15 of 18 protocols</strong>
+              <span class="b4-exp__sub" id="b2-d-rate-sub">Voting HHI above holding HHI · median 4.6x among the 15</span>
             </div>
             <div class="b4-exp__card">
-              <span class="b4-exp__label">Amplification range</span>
-              <strong class="b4-exp__val" id="b2-d-range">2.4x to 25.9x</strong>
-              <span class="b4-exp__sub" id="b2-d-range-sub">Gnosis (2.4x), Arbitrum (3.0x), Optimism (3.5x) up to Compound (10.3x) and Polkadot (25.9x)</span>
+              <span class="b4-exp__label">Range of the 14</span>
+              <strong class="b4-exp__val" id="b2-d-range">1.2x to 25.9x</strong>
+              <span class="b4-exp__sub" id="b2-d-range-sub">Livepeer (1.2x) and Gnosis (2.4x) up to Helium (11.2x) and Polkadot (25.9x)</span>
             </div>
             <div class="b4-exp__card">
-              <span class="b4-exp__label">Dispersers &amp; vote-escrow locks</span>
-              <strong class="b4-exp__val" id="b2-d-ve">5 disperse · 3 ve-locks</strong>
-              <span class="b4-exp__sub" id="b2-d-ve-sub">ENS (0.48x), GMX (0.87x), HNT (0.33x), LPT (0.27x), JUP (0.12x) · ve: Frax 11.4x, Curve ~18x, Balancer ~22x</span>
+              <span class="b4-exp__label">Votes less concentrated than holdings</span>
+              <strong class="b4-exp__val" id="b2-d-ve">3 of 18 protocols</strong>
+              <span class="b4-exp__sub" id="b2-d-ve-sub">GMX (0.87x), ENS (0.48x) and Jupiter (0.18x)</span>
             </div>
           </div>
 
-                    <p class="fg-route-key"><strong>How to read this.</strong> The open circle is holding HHI. The filled circle is voting HHI. The bar between them is the gap. The axis runs from 0 to 0.65. The red mark at 0.25 is an antitrust benchmark from the 2010 DOJ/FTC Horizontal Merger Guidelines, shown for descriptive reference.</p>
+                    <p class="fg-route-key"><strong>How to read this.</strong> Each bar is voting HHI divided by holding HHI, on a logarithmic axis. A bar to the right of 1x means that votes are more concentrated than holdings, and a bar to the left means that they are less concentrated. A vote cast by a proxy counts for the proxy. Counted for the owners of the locked tokens, Helium's value is 2.3x. On a wide screen the column on the right gives the holding HHI.</p>
 <div class="b4-exp__chart-wrap">
-            <svg id="b2-del-svg" viewBox="0 0 880 410" width="880" height="410" role="img" aria-label="Comparison of post-exclusion holding HHI and delegated or vote-escrowed voting HHI"></svg>
+            <svg id="b2-del-svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-label="Voting HHI divided by holding HHI in 18 protocols: 15 above 1, from Livepeer (1.2x) to Polkadot (25.9x), and three below 1, GMX, ENS and Jupiter"></svg>
           </div>
-          <p class="b4-exp__note">Source: Table 5 and the secondary extension on vote-escrowed governance, in <em>Frontiers in Blockchain</em> 9:1853465 (Snapshot, Tally, Solana VSR/del-vote, Taostats, Subscan, and ve-lock registries). Ratios recomputed after publication. Ratios above 1.0x indicate delegation concentrates voting power relative to post-PCA token holdings.</p>
+          <p class="b4-exp__note">Source: Table 2 of the paper, with the corrected holder lists (votes from Snapshot, Tally, Solana VSR/del-vote, Bittensor's own chain, Subscan, and Livepeer's protocol subgraph). Vote-escrow systems (Curve, Balancer, Frax) weight votes by lock duration. They form a separate class and are not drawn here.</p>
         </div>
       </figure>
 
       <div class="paper-abstract">
         <h2>What this paper changes</h2>
         <p>Most empirical work on token-protocol governance reasons from two objects: the launch allocation table and the raw holder list. Both are the wrong object for live governance power. Token allocation is a launch document; governance concentration is a live institutional state. The contrast tracks the distinction comparative political economy draws between de jure power (authority on paper) and de facto power (authority in practice): the formally specified allocation of authority differs from the power groups actually exercise once a system is live.</p>
-        <p>This paper builds a 52-protocol cross-section and corrects it first. The measurement instrument that makes every downstream result credible is the protocol-controlled-address (PCA) exclusion: before any covariate can be tested, the holder list is cleaned of addresses that hold tokens but structurally cannot vote. On the corrected data, launch allocation turns out to be uninformative about current concentration, while post-distribution structure (insider retention, architectural sector, and delegate-program design) does the work. The practical implication is a changed audit default. A serious decentralization audit should start from PCA-corrected current holder concentration, then add insider-retention, voting-HHI, and delegation or vote-escrow adjustment. It should not reason from launch allocation tables.</p>
+        <p>This paper builds a 52-protocol cross-section and corrects it first. The measurement instrument that makes every downstream result credible is the protocol-controlled-address (PCA) exclusion: before any covariate can be tested, the holder list is cleaned of addresses that hold tokens but structurally cannot vote. On the cleaned lists, voting power is more concentrated than holdings in 15 of 18 protocols. On HHI, neither launch allocation, nor the difference between DePIN and DeFi, nor the link with insiders among today's top holders is statistically significant. The practical implication is a changed audit default. A serious decentralization audit should start from PCA-corrected current holder concentration, then check insider wallets among the top holders, voting HHI against holding HHI, and delegation or vote-escrow adjustment. It should not reason from launch allocation tables.</p>
 
         <h2>Core findings</h2>
 
-        <h3>1. PCA correction changes what prior holder-list studies measure</h3>
-        <p>Naive token holder lists include addresses that cannot vote as independent governance actors: staking contracts, exchange custodians, vesting locks, bridges, and protocol treasuries. Across 38 protocols, 133 such protocol-controlled-address exclusions (125 unique addresses; some recur, such as a Binance hot wallet across four tokens) inflated affected protocols' HHI in prior measurements. The overstatement reached up to roughly 18x for RENDER, where Wormhole bridge custody dominated the naive top-1,000, with a median inflation factor of 2.3x across the 32 protocols that have complete pre-exclusion and post-exclusion data. The correction is not a refinement of prior estimates; it changes what they measure, from protocol architecture to governance control.</p>
+        <h3>1. PCA correction changes what a holder list measures</h3>
+        <p>Naive token holder lists include addresses that cannot vote as independent governance actors: staking contracts, exchange custodians, vesting locks, bridges, and protocol treasuries. The exclusion leaves out 588 such entries (428 different addresses) on 50 of 53 holder lists. Across the 33 lists logged for the first publication, the raw list overstates HHI by a median factor of 2.4. The largest overstatement is 17.9 for RENDER, where Wormhole bridge custody dominated the naive top-1,000. The correction is not a refinement of the estimate. It changes what a holder list measures, from protocol architecture to governance control.</p>
 
-        <h3>2. Launch allocation is uninformative about concentration</h3>
-        <p>Initial insider allocation is not associated with post-distribution concentration: Pearson r = 0.09, p = 0.55, N = 50 (Spearman rho = 0.19, p = 0.18). The result is not specific to one measure. Team allocation (r = -0.03), investor allocation (r = 0.19), protocol maturity (r = 0.10), circulating-to-total supply (r = 0.03), and market-cap-to-fully-diluted-valuation (FDV) (r = 0.21) are each uninformative as well. The allocation battery runs on the N = 50 sectors-only sample (the full insider-populated set is N = 51). This is a bounded null, not a mere failure to find an effect: a two-one-sided-tests (TOST) equivalence procedure shows the correlation is statistically equivalent to zero within the range the sample is powered to detect (TOST p = 0.02 within |r| = 0.38). A joint launch-design block (team, investor, maturity) explains 4.2 percent of HHI variance (F(3, 41) = 0.60, p = 0.62). An initial 24-month temporal endpoint correlation is also descriptively consistent with the null (r = -0.14, N = 13). Initial tokenomics is metadata about a launch, not evidence about who holds governance power today.</p>
+        <h3>2. Voting power is usually more concentrated than holdings</h3>
+        <p>Across the 18 protocols with sufficient governance data, voting power is more concentrated than holdings in 15, by 1.2x (Livepeer) to 25.9x (Polkadot), with a median of 4.6x. This is consistent with a small number of delegates who aggregate voting authority from many holders and, in some protocols, with a small active electorate. Infrastructure protocols were framed in earlier work as dispersers, but they amplify once non-voting addresses are excluded consistently (Optimism 3.5x, Arbitrum 3.0x).</p>
+        <p>Three protocols go the other way on Table 1's holdings (ENS 0.48x, GMX 0.87x, JUP 0.18x). GMX changes sides when staked tokens are counted the same way on both sides, as votes or not at all, because Table 1 still counts contracts on its list as holders, above all a bridge. Votes are then more concentrated than holdings in 16 of the 18. The other two ratios rest on one large holder each. Without the largest ENS holder, who delegates to nobody, ENS is at 1.80x. So the sample does not show that a delegate program spreads votes. Vote-escrow systems, which weight votes by lock duration, form a separate class (Frax, Curve, and Balancer). A delegate program is itself a governance instrument that concentrates or disperses power by design, so it needs a concentration audit of its own rather than a presumption that delegation deconcentrates.</p>
 
-        <h3>3. Insider-wallet retention is the operating mechanism</h3>
-        <p>Protocols with more insider wallets among their post-exclusion top holders are more concentrated: Spearman rho = 0.44, p = 0.005, N = 39, significant in all 39 leave-one-out iterations. A non-insider HHI tautology check indicates the relationship is more than mechanical (count-based rho = 0.54, p = 0.001, N = 34), and a within-sector partial rank correlation (r = 0.47, p = 0.005, N = 34) shows the retention signal is not absorbed by the sector dummy. This is the mechanism that explains the allocation null: what concentrates voting power over time is which insiders keep and exercise their holdings, not who received tokens at launch.</p>
+        <h3>3. Launch allocation is not significantly associated with concentration on HHI</h3>
+        <p>On Table 1's measure the Pearson correlation between the insider share at launch and today's concentration is r = 0.11, p = 0.43, N = 51, and the rank correlation is Spearman rho = 0.15, p = 0.29. Neither is statistically significant. The printed article found the same, although 18 of its 50 insider shares at launch were wrong. Under the two treatments of staked tokens the rank correlation is 0.31 (p = 0.03 in both), while the Pearson correlations, 0.17 and 0.12, are not significant. That weak rank correlation is fragile, because it depends on how a few launch tables are read. With 51 rows the test can rule out a large association, not a small one. For an audit it means that an allocation table cannot stand in for a look at current holdings.</p>
+        <p>The result on Table 1's measure does not hang on single protocols or readings. It is not significant after the removal of any one of the 51 rows (p from 0.16 to 0.47), nor under any of 27 other readings of a launch table that can be read in more than one way (p from 0.18 to 0.47). The weak rank correlation under the two treatments of staked tokens is not that firm: with a second, independent coding of the same sources it is 0.25 under both (p = 0.08 and 0.07). On Table 1's measure the other covariates show no detectable association: team allocation (r = 0.12), investor allocation (r = -0.04), protocol maturity (r = -0.11), and market cap over fully diluted value (r = -0.18). A joint launch-design block (team, investor, maturity) explains 1.7 percent of HHI variance and is not statistically significant (F(3, 42) = 0.25, p = 0.86). The 51 rows count Render once on each of its two chains.</p>
 
-        <h3>4. Sector membership matters, with treatment-dependent magnitude</h3>
-        <p>DePIN governance is more concentrated than DeFi after correction (mean HHI 0.067 vs 0.026): Mann-Whitney p = 0.028, Cohen's d = 0.65 on the balanced 15-vs-15 contrast under the voter-inclusive staking pass-through treatment of record; the uniform staking-aggregation exclusion robustness check gives d = 0.75 at p = 0.018, significant on every test. The direction is robust across all 30 leave-one-out iterations, a 100,000-reassignment permutation test (p = 0.009 under the uniform exclusion), bootstrap intervals that exclude zero, the directionally consistent full-frame contrast (15 DePIN vs 24 DeFi; significance there is sensitive to the staking-aggregation treatment), and a powered multivariate model (N = 50, log-HHI p = 0.0107).</p>
-        <p>The paper is candid about treatment dependence: the direction of the result holds across specifications, while magnitude and test strength vary with custody and staking treatment. Retaining centralized-exchange custody wallets (dropping Class 5) attenuates the balanced contrast to a medium effect (Cohen's d of approximately 0.62) with p approximately 0.03 to 0.05 across reproduced variants. Exchange-deposit concentration is sector-similar, so removing it clarifies the underlying governance-holder difference. The result is reported as a medium, treatment-sensitive effect rather than a large, unconditional one.</p>
+        <h3>4. The difference between DePIN and DeFi is not significant on HHI</h3>
+        <p>DePIN holdings are more concentrated than DeFi holdings on average in this sample. Against the 15 DeFi protocols of the sector test, mean HHI is 0.048 vs 0.024 on Table 1's measure, a factor of 2.0, and 0.039 vs 0.027 on the measure of the main test, a factor of 1.5. Against all 24 DeFi protocols the factor on Table 1's measure is 1.7. The main test counts staked tokens for the voters who staked them and compares 16 DePIN rows (Render on each of its two chains) with 15 DeFi protocols. It does not find the difference statistically significant: Mann-Whitney p = 0.16, Cohen's d = 0.33, with none of the 31 leave-one-out checks below 0.05. With staking contracts left out, p = 0.17 and d = 0.53. On Table 1's own measure, p = 0.060 and d = 0.81. Against all 24 DeFi protocols the three p values are 0.84, 0.53, and 0.15. The three-sector test on all 51 rows (p = 0.059) and the multivariate model (p = 0.09, N = 51) are not significant either. In three simpler models p is 0.07, 0.12, and 0.08. On the 45 rows measured by governance tokens the multivariate model does find a significant difference on Table 1's measure (p = 0.014), and the three-sector test has p = 0.044, with no pair of sectors apart after correction for multiple tests. So the result depends on which protocols are in the sample.</p>
+        <p>The result also depends on how a few wallets are classified: whether investors' wallets count as holders, whether an exchange's custody wallets for institutional clients count as those clients' holdings, and when a multisig wallet belongs to the project. Across seven readings of these cases p runs from 0.06 to 0.21. Read the difference as a description of this sample, not as a finding about the two sectors. The two groups also overlap: in Table 1, 12 of the 16 DePIN rows lie within the range of those 15 DeFi protocols, and Helium (0.011) and Anyone Protocol (0.013) are low-concentration DePIN examples.</p>
 
-        <h3>5. The subsidy correlation is a single Livepeer outlier</h3>
-        <p>One financial covariate does show a raw association: subsidy intensity, the rate at which a protocol funds operations from token issuance rather than revenue. The levels correlation between subsidy intensity and concentration is Pearson r = 0.62, p = 0.002, N = 23. It vanishes once Livepeer is excluded. Livepeer sits at 88.5x subsidy intensity, a 3.5-sigma outlier far above any other protocol: without it, r falls to 0.07, p = 0.76, N = 22. A Token Terminal robustness sample returns r = 0.12, p = 0.61, and relaxing the non-zero filter to include twelve genuine-zero-subsidy protocols (N = 35) reproduces the same pattern (r = 0.61 with Livepeer, r = 0.09 without). The paper treats subsidy as a non-generalizing single-observation association, not a population pattern. Financial sustainability is neither necessary nor sufficient for governance decentralization.</p>
+        <h3>5. Insider presence among today's top holders is not significant on HHI</h3>
+        <p>Protocols with more insider wallets among their 10 largest holders after exclusions are somewhat more concentrated, but the association is not statistically significant on HHI: Spearman rho = 0.30, p = 0.07, N = 39. When each insider label has to rest on recorded evidence, rho is 0.20 (p = 0.23). The sample does not settle whether insiders who keep their tokens make a protocol more concentrated. An audit should still check insider wallets among the current top holders, rather than read the insider share off the launch table.</p>
+        <p>Findings 3, 4 and 5 are stated for HHI, the paper's main measure, and they depend on it. On the Theil index the sector difference is significant (p = 0.03). Insider presence is significant on Gini and on Theil (p = 0.02 and 0.01). The rank correlation of launch allocation is significant on Gini (0.32, p = 0.02), but not on Theil (0.26, p = 0.07). None of the paper's four associations is significant on every measure.</p>
 
-        <h3>6. Delegation usually amplifies concentration, and the magnitude is a design choice</h3>
-        <p>Where token holdings are concentrated, delegated voting power is usually more concentrated still, because a small number of delegates aggregate voting authority from many holders. Across the 18 protocols with sufficient governance data, delegation amplifies concentration in 13, by 2.4x (Gnosis) to 25.9x (Polkadot), with a median near 4.5x. Infrastructure protocols were framed in earlier work as dispersers, but they amplify once non-voting addresses are excluded consistently (Optimism 3.5x, Arbitrum 3.0x).</p>
-        <p>Five protocols disperse instead of amplify (ENS, GMX, HNT, JUP, LPT), reflecting mature-delegate-program, vote-weight-mechanism, or bonded-stake-delegation designs that push voting power below the holding baseline. Vote-escrow systems form a separate, more extreme class: Curve, Balancer, and Frax amplify by roughly 18x, 22x, and 11.4x through lock-duration weighting. A delegate program is itself a governance instrument that concentrates or disperses power by design, so it needs a concentration audit of its own rather than a presumption that delegation deconcentrates.</p>
+        <h3>6. Subsidy shows no detectable link to concentration</h3>
+        <p>Subsidy intensity, the rate at which a protocol funds operations from token issuance rather than revenue, shows no detectable association with concentration: Pearson r = 0.16, p = 0.46, N = 24. The printed article reported a strong correlation (r = 0.62) that Livepeer alone carried. It came from the holder side. The largest wallet kept on Livepeer's list had been taken for a staking pool, and it is Livepeer's on-chain treasury. Without it Livepeer's HHI is 0.046, not 0.199. Livepeer still has the highest subsidy intensity (88.5x), and without Livepeer r is 0.14 (p = 0.53, N = 23). When staked tokens count for the voters who staked them, r is -0.17 (p = 0.41). The Token Terminal sample returns r = 0.16, p = 0.51, N = 20, and adding 12 protocols with a genuine zero subsidy to the 24 (N = 36) gives r = 0.14 (p = 0.40). Financial sustainability is neither necessary nor sufficient for governance decentralization.</p>
 
-        <h3>7. Concentration spans two orders of magnitude</h3>
-        <p>Post-exclusion holding HHI ranges from 0.0052 (Polkadot) to 0.199 (Livepeer), with a median near 0.04. The highest concentrations cluster in DePIN (Livepeer 0.199, WeatherXM 0.148, Aethir 0.100, Helium 0.099); DeFi and L1/L2 protocols sit predominantly below 0.05. No protocol exceeds the 0.25 HHI antitrust benchmark (DOJ Horizontal Merger Guidelines), reported here for descriptive interpretation only: a market-concentration threshold is not a democratic-legitimacy threshold. Low-concentration DePIN counterexamples (Anyone Protocol, Hivemapper) make the sector pattern design-tractable rather than sector destiny.</p>
+        <h3>7. Concentration spans more than an order of magnitude</h3>
+        <p>Post-exclusion holding HHI ranges from 0.0052 (Polkadot) to 0.148 (WeatherXM), with a median of 0.026. The three highest values belong to DePIN protocols (WeatherXM 0.148, Aethir 0.100, Pokt Network 0.090), and DeFi and L1/L2 protocols sit predominantly below 0.05. Table 1 still counts staking pools and some reward pools as holders. With them left out, WeatherXM is at 0.056 and Pokt Network at 0.044. On Table 1's measure no protocol exceeds the 0.25 HHI antitrust benchmark (DOJ Horizontal Merger Guidelines), reported here for descriptive interpretation only: a market-concentration threshold is not a democratic-legitimacy threshold. Low-concentration DePIN protocols (Helium, Anyone Protocol) show that the high values are not a property of the sector.</p>
 
         <h3>8. Measuring DePIN revenue on-chain</h3>
-        <p>A measurement consideration surfaced during validation. Aggregator revenue coverage is most fully developed for DeFi, where Token Terminal's standardized pipelines capture essentially the full sector; DePIN is a younger category where some protocols earn revenue directly on-chain in native or ETH-denominated forms that aggregator pipelines are still incorporating. Livepeer is the worked case: its revenue arrives as ETH-denominated TicketBroker transcoding fees, so the paper measures it on-chain at approximately $839K (cross-validated against Messari's trailing-twelve-month estimate of $1.17M to $1.43M). The 88.5x Livepeer subsidy ratio behind finding 5 rests on this on-chain figure, reflecting completeness for an emerging sector rather than a correction of any single data source.</p>
+        <p>A measurement consideration surfaced during validation. Aggregator revenue coverage is most fully developed for DeFi, where Token Terminal's standardized pipelines capture essentially the full sector; DePIN is a younger category where some protocols earn revenue directly on-chain in native or ETH-denominated forms that aggregator pipelines are still incorporating. Livepeer is the worked case: its revenue arrives as ETH-denominated TicketBroker transcoding fees, so the paper measures it on-chain at approximately $839K. The 88.5x Livepeer subsidy ratio in finding 6 rests on this on-chain figure, reflecting completeness for an emerging sector rather than a correction of any single data source.</p>
 
         <h2>Methods and data</h2>
 
         <h3>Sample</h3>
-        <p><strong>52 protocols</strong> spanning DePIN, DeFi, L1/L2 infrastructure, and social-token categories (holder snapshots collected March to May 2026; top-1,000 holders per protocol; concentration computed from Dune Analytics and the Helius DAS API for Solana SPL tokens). Governance HHI by architecture is measured on the 44 governance-token-measured protocols (15 DePIN, 18 DeFi, 11 L1/L2 infrastructure; 2 social tokens excluded from the contrast). The headline DePIN-vs-DeFi test uses a balanced 15-vs-15 draw; the unbalanced full-frame contrast is 15 DePIN vs 24 DeFi; the powered multivariate model uses 50 covariate-complete protocols; voting-HHI is available for 18 protocols with delegate-program data.</p>
+        <p><strong>52 protocols</strong> spanning DePIN, DeFi, L1/L2 infrastructure, and social-token categories (holder snapshots of March to May 2026, 14 of them drawn again in December 2026 for dates in that window, top-1,000 holders per protocol, concentration computed from Dune Analytics and the Helius DAS API for Solana SPL tokens). Render counts once on each of its two chains, so the cross-section has 53 holder lists: 16 DePIN, 24 DeFi, 11 L1/L2 infrastructure, and two social tokens. The main DePIN and DeFi test uses the 16 DePIN rows and 15 of the 24 DeFi protocols. The multivariate model uses 51 covariate-complete rows. Voting HHI is available for 18 protocols with delegate-program data.</p>
 
         <h3>Concentration measures</h3>
         <p><strong>Herfindahl-Hirschman Index (HHI):</strong> a concentration measure summing squared participant shares; higher values indicate more concentrated control. The primary outcome, computed on the post-exclusion holder distribution.</p>
-        <p><strong>Gini coefficient:</strong> a measure of distributional inequality from 0 (perfect equality) to 1 (maximal inequality). A secondary outcome. HHI and Gini capture distinct properties of the same holder set (Pearson r = 0.52, N = 48), so inequality metrics cannot substitute for direct concentration measurement.</p>
+        <p><strong>Gini coefficient:</strong> a measure of distributional inequality from 0 (perfect equality) to 1 (maximal inequality). A secondary outcome. HHI and Gini capture distinct properties of the same holder set (Pearson r = 0.56, N = 47), so inequality metrics cannot substitute for direct concentration measurement.</p>
         <p><strong>Delegation amplification:</strong> the ratio of HHI on delegated voting power to HHI on post-exclusion token holdings. Ratios above 1.0 mean delegation concentrates voting power above the holding baseline; ratios below 1.0 mean it disperses.</p>
 
         <h3>PCA exclusion methodology</h3>
         <p><strong>Protocol-controlled addresses are excluded before any concentration metric is computed.</strong> These addresses (burn destinations, foundation and treasury custody, staking-aggregation contracts, bridge and migration custody, and centralized-exchange custody) hold tokens without exercising independent governance, and including them inflates measured concentration.</p>
-        <p>The paper applies 133 PCA exclusions across 38 protocols via the generalizable five-class typology, identified through Blockscout and Etherscan verification, Nansen entity labels, and transaction-pattern signatures. A separate exchange-custody completion audit removes a further 64 Nansen-labeled centralized-exchange deposit wallets across 21 protocols. Exclusion corrects a median 2.3x (maximum roughly 18x) inflation in affected protocols. The methodology is sample-independent and is also inherited by the companion paper <a href="/papers/who-burns-the-tokens/">Who Burns the Tokens?</a> for its GeoDePIN deep-dive.</p>
-        <p>The exclusion discipline extends to the voting layer. Across 13 Snapshot-sourced protocols, holder-side PCA exclusion detects zero PCA voters, because the off-chain accounts that sign Snapshot votes do not overlap with the on-chain holder addresses the typology screens. The voting layer needs its own screen. Four signer-side actors hold substantial voting weight and are registered in a separate signer-side exclusions log: the Compound Foundation (25.01 percent of COMP voting weight), the Balancer DAO multisig (51.95 percent of BAL), the Gitcoin maintainer (27.93 percent of GTC), and a vested WeatherXM insider position (74.04 percent of WXM).</p>
+        <p>The paper leaves out 588 entries (428 different addresses) on 50 of 53 holder lists via the generalizable five-class typology, identified through Blockscout and Etherscan verification, Nansen entity labels, and transaction-pattern signatures. On the 33 lists logged for the first publication, raw lists overstate HHI by a median factor of 2.4, and by 17.9 at most. The two sector tests apply one rule to every list alike: exchange wallets, the projects' own wallets, staking pools, bridges, and burn addresses are left out, and investors' wallets stay in as holders. For that rule 1,514 wallets were looked up in December 2026, every remaining holder of 1 percent or more among them, and 31,298 wallets on the Ethereum-type lists were tested for control by the project. Table 1 keeps the exclusions of the printed article, except for the six tokens whose exclusions had to be made anew (Grass, Helium, Jupiter, Wormhole, MakerDAO, and Algorand), one more burn address on Synthetix's list, and Livepeer's treasury. So it still counts exchange wallets that the sector tests leave out. They hold 139 of the 520 top-ten places. Two programs written separately give the same HHI in all 156 cells compared. The methodology is sample-independent and is also inherited by the companion paper <a href="/papers/who-burns-the-tokens/">Who Burns the Tokens?</a> for its GeoDePIN deep-dive.</p>
+        <p>The exclusion discipline extends to the voting layer. It needs its own screen there, because the off-chain accounts that sign Snapshot votes are not the on-chain holder addresses the typology screens. Four signers hold substantial voting weight and are registered in a separate signer-side exclusions log. Three are on the side of their protocol: the Compound Foundation, the Gitcoin maintainer, and a vested WeatherXM insider position. The fourth is Aura Finance's voting wallet on Balancer, which belongs to a third party. The ratios here still count their votes. Without them WeatherXM falls from 3.8x to 0.80x, and the count from 15 to 14 of 18.</p>
 
         <h3>Normative framing and companion papers</h3>
         <p>The empirical paper is explicitly descriptive: it supplies concentration measurements, not normative adjudication. It frames why those measurements matter through two traditions: republican non-domination (freedom as the absence of subjection to another's arbitrary power) and the Neo-Brandeisian tradition associated with Khan (2017) and Wu (2018). That tradition treats structural power over shared infrastructure as a harm worth scrutiny, independent of whether any single decision has visibly harmed participants. Concentration measured after correction is therefore the object of scrutiny regardless of how holders have so far chosen to use their weight. Concentration of this kind bears on the legitimacy of decentralized governance, not only its efficiency: where a small set of holders or delegates commands decisive voting weight, the broad participation in rule modification that the commons self-governance ideal presumes is nominal rather than operative.</p>
         <p>Two companion papers (in preparation) carry the theory the empirical work supports. A theoretical companion develops a Polanyian interpretation: in Karl Polanyi's account, treating land, labor, and money as ordinary tradable goods is a fiction with social costs, and governance rights packaged as transferable tokens function as a candidate fourth such fictitious commodity, and concentration is consistent with the commodification of constitutive political authority rather than a transient failure to finish decentralizing. A normative companion develops the standard by which a given distribution counts as legitimate self-governance, operationalized through Ostrom's design principles for enduring commons and constrained by allocative justice.</p>
 
         <h3>Position in the literature</h3>
-        <p>Prior holder-list concentration studies (Barbereau et al. 2023; Feichtinger et al. 2023; Cong et al. 2025) document token inequality, voter concentration, participation gaps, and the decentralization illusion, but they measure a contaminated object: raw holder lists inflate HHI by a median factor of 2.3x and up to roughly 18x once protocol-controlled addresses are removed. The delegation literature (Fritsch, Müller, and Wattenhofer 2024) applies Nakamoto and Gini measures to Compound, Uniswap, and ENS delegate voting power; this paper extends it with delegation-adjusted HHI across 18 protocols. The DePIN scoping literature (Alshater 2026; Nabben et al. 2024) maps the tokenomics design space and identifies the absence of rigorous quantitative empirical work as the field's most pressing gap, which the 52-protocol measurement here responds to directly.</p>
+        <p>Prior holder-list concentration studies (Barbereau et al. 2023; Feichtinger et al. 2023; Cong et al. 2025) document token inequality, voter concentration, participation gaps, and the decentralization illusion, but where they rest on raw holder lists they can measure a contaminated object: on the 33 lists of this paper that were logged for the first publication, raw lists overstate HHI by a median factor of 2.4, and by 17.9 at most. This paper does not re-estimate those studies. The delegation literature (Fritsch, Müller, and Wattenhofer 2024) applies Nakamoto and Gini measures to Compound, Uniswap, and ENS delegate voting power; this paper extends it with delegation-adjusted HHI across 18 protocols. The DePIN scoping literature (Alshater 2026; Nabben et al. 2024) maps the tokenomics design space and identifies the absence of rigorous quantitative empirical work as the field's most pressing gap, which the 52-protocol measurement here responds to directly.</p>
 
         <h3>Five forward predictions, pre-registered before extension</h3>
-        <p>The single-snapshot boundary is treated as a design choice rather than a defect: the paper converts the descriptive cross-section into a falsifiable forward agenda. Each prediction carries an explicit falsification threshold, so a future panel can confirm or refute it. (1) Sector persistence: DePIN protocols launching in 2026-2027 will exhibit higher post-distribution holding HHI than same-period DeFi launches. (2) Delegation-amplification universality: any protocol introducing a formal delegate program will produce voting HHI above holding HHI within twelve months. (3) Insider-retention persistence: within-protocol changes in insider fraction will track changes in holding HHI. (4) Delegate-program design as moderator: broad-community-delegate designs will show lower amplification ratios. (5) Chain architecture as trajectory moderator: a maturity-matched Solana-vs-EVM cohort discriminates ecosystem effects from age effects. Hypothesis specifications, statistical tests, and falsification thresholds will be deposited on the Open Science Framework before any panel-data or event-study extension.</p>
+        <p>The single-snapshot boundary is treated as a design choice rather than a defect: the paper converts the descriptive cross-section into a falsifiable forward agenda. Each prediction carries an explicit falsification threshold, so a future panel can confirm or refute it. (1) Sector persistence: DePIN protocols launching in 2026-2027 will exhibit higher post-distribution holding HHI than same-period DeFi launches. (2) Delegation-amplification universality: any protocol introducing a formal delegate program will produce voting HHI above holding HHI within twelve months. (3) Insider-retention persistence: within-protocol changes in insider fraction will track changes in holding HHI. (4) Delegate-program design as moderator: broad-community-delegate designs will show lower amplification ratios. (5) Chain architecture as trajectory moderator: a maturity-matched Solana-vs-EVM cohort discriminates ecosystem effects from age effects. Predictions 1 and 3 are open questions, because neither the sector difference nor the insider association is statistically significant on HHI in the current cross-section. Hypothesis specifications, statistical tests, and falsification thresholds will be deposited on the Open Science Framework before any panel-data or event-study extension.</p>
 
         <div class="paper-key-numbers">
           <h2>Key numbers</h2>
           <p><span class="key-num" aria-hidden="true">1</span><span class="key-num-copy"><strong>Sample</strong><br>
-          52 protocols: 15 DePIN + 24 DeFi + 11 L1/L2 infrastructure + 2 social · sector contrast on 44 governance-token-measured (balanced 15 vs 15 draw) · powered multivariate model N = 50 · voting-HHI for 18 protocols · holder snapshots collected March to May 2026, top-1,000 holders</span></p>
+          52 protocols: 15 DePIN + 24 DeFi + 11 L1/L2 infrastructure + 2 social · 53 holder lists (Render on each of its two chains) · sector test on 16 DePIN rows and 15 DeFi protocols · multivariate model N = 51 · voting-HHI for 18 protocols · holder snapshots of March to May 2026, top-1,000 holders</span></p>
           <p><span class="key-num" aria-hidden="true">2</span><span class="key-num-copy"><strong>PCA correction (the measurement instrument)</strong><br>
-          133 protocol-controlled-address exclusions across 38 protocols (125 unique; five-class typology) + a further 64 centralized-exchange deposit wallets across 21 protocols · median HHI inflation 2.3x, maximum roughly 18x (the RENDER case)</span></p>
-          <p><span class="key-num" aria-hidden="true">3</span><span class="key-num-copy"><strong>Allocation null (lead finding)</strong><br>
-          Insider allocation Pearson r = 0.09, p = 0.55, N = 50 (Spearman rho = 0.19) · team r = -0.03 · investor r = 0.19 · maturity r = 0.10 · float r = 0.03 · valuation r = 0.21 · joint launch-design block F(3, 41) = 0.60, p = 0.62 (4.2% of HHI variance) · TOST equivalence p = 0.02 within the powered |r| = 0.38 envelope · none associated with concentration</span></p>
-          <p><span class="key-num" aria-hidden="true">4</span><span class="key-num-copy"><strong>Insider retention (the mechanism)</strong><br>
-          Spearman rho = 0.44, p = 0.005, N = 39 · LOO robust 39 of 39 · non-insider HHI tautology check rho = 0.54, p = 0.001, N = 34</span></p>
-          <p><span class="key-num" aria-hidden="true">5</span><span class="key-num-copy"><strong>Sector effect (significant after correction)</strong><br>
-          DePIN mean HHI 0.067 vs DeFi 0.026 · Mann-Whitney p = 0.028, Cohen's d = 0.65 (voter-inclusive pass-through headline) · uniform-exclusion robustness d = 0.75, p = 0.018 · LOO 30 of 30 · powered Model 4 (N = 50) log-HHI p = 0.0107 · retaining exchange-custody wallets attenuates the contrast to d approximately 0.62, p approximately 0.03 to 0.05</span></p>
-          <p><span class="key-num" aria-hidden="true">6</span><span class="key-num-copy"><strong>Subsidy correlation (single Livepeer outlier)</strong><br>
-          With Livepeer: Pearson r = 0.62, p = 0.002, N = 23 · excluding Livepeer (88.5x outlier): r = 0.07, p = 0.76, N = 22 · zero-inclusive robustness (N = 35): r = 0.61 with, r = 0.09 without</span></p>
-          <p><span class="key-num" aria-hidden="true">7</span><span class="key-num-copy"><strong>Delegation amplification</strong><br>
-          13 of 18 protocols amplify, 2.4x to 25.9x (median 4.5x) · five dispersers: ENS, GMX, HNT, JUP, LPT · separate vote-escrow class: Curve ~18x, Balancer ~22x, Frax ~11x</span></p>
+          588 entries left out, 428 different addresses, on 50 of 53 holder lists (five-class typology) · on the 33 lists logged for the first publication, raw lists overstate HHI by a median factor of 2.4, 17.9 at most (the RENDER case)</span></p>
+          <p><span class="key-num" aria-hidden="true">3</span><span class="key-num-copy"><strong>Voting power against holdings</strong><br>
+          More concentrated in 15 of 18 protocols, by 1.2x to 25.9x (median 4.6x), and in 16 when staked tokens are counted the same way on both sides · less concentrated in three: GMX 0.87x, ENS 0.48x, JUP 0.18x · vote-escrow systems (Frax, Curve, Balancer) form a separate class</span></p>
+          <p><span class="key-num" aria-hidden="true">4</span><span class="key-num-copy"><strong>Launch allocation (not significant on HHI)</strong><br>
+          Insider allocation Pearson r = 0.11, p = 0.43, N = 51 (Spearman rho = 0.15, p = 0.29) · weak and fragile rho = 0.31 (p = 0.03) under each of the two treatments of staked tokens · team r = 0.12 · investor r = -0.04 · maturity r = -0.11 · market cap over fully diluted value r = -0.18 · joint launch-design block F(3, 42) = 0.25, p = 0.86 (1.7% of HHI variance)</span></p>
+          <p><span class="key-num" aria-hidden="true">5</span><span class="key-num-copy"><strong>Sector difference (not significant on HHI)</strong><br>
+          DePIN mean HHI 0.048 vs 0.024 for the 15 DeFi protocols of the sector test on Table 1's measure (0.029 for all 24) · main test 0.039 vs 0.027, Mann-Whitney p = 0.16, Cohen's d = 0.33 · staking contracts left out p = 0.17, d = 0.53 · 0 of 31 leave-one-out checks below 0.05 in both · multivariate model (N = 51) p = 0.09 · p from 0.06 to 0.21 across seven readings of a few wallets</span></p>
+          <p><span class="key-num" aria-hidden="true">6</span><span class="key-num-copy"><strong>Insider presence among the 10 largest holders (not significant on HHI)</strong><br>
+          Spearman rho = 0.30, p = 0.07, N = 39 · with insider labels that rest on recorded evidence: rho = 0.20, p = 0.23</span></p>
+          <p><span class="key-num" aria-hidden="true">7</span><span class="key-num-copy"><strong>Subsidy (no detectable association)</strong><br>
+          Pearson r = 0.16, p = 0.46, N = 24 · without Livepeer (88.5x, an outlier in subsidy): r = 0.14, p = 0.53, N = 23 · with zero-subsidy protocols added (N = 36): r = 0.14, p = 0.40 · the printed r = 0.62 came from counting Livepeer's treasury as a holder</span></p>
           <p><span class="key-num" aria-hidden="true">8</span><span class="key-num-copy"><strong>Concentration range</strong><br>
-          Post-exclusion holding HHI 0.0052 (Polkadot) to 0.199 (Livepeer), median near 0.04 · DePIN clusters upper half; DeFi and L1/L2 predominantly below 0.05 · none exceed the 0.25 antitrust benchmark</span></p>
+          Post-exclusion holding HHI in Table 1: 0.0052 (Polkadot) to 0.148 (WeatherXM), median 0.026 · DeFi and L1/L2 predominantly below 0.05 · none exceed the 0.25 antitrust benchmark there (Aethir reaches 0.33 when staking contracts are left out)</span></p>
           <p><span class="key-num" aria-hidden="true">9</span><span class="key-num-copy"><strong>Measurement finding</strong><br>
-          Aggregator revenue coverage is most developed for DeFi; for DePIN protocols whose revenue accrues on-chain (e.g. Livepeer's ETH-denominated TicketBroker fees), the paper supplements with direct on-chain measurement, using an on-chain Livepeer figure (~$839K, cross-validated against Messari's $1.17M to $1.43M) where the series diverge; the 88.5x subsidy ratio behind finding 5 rests on it</span></p>
+          Aggregator revenue coverage is most developed for DeFi; for DePIN protocols whose revenue accrues on-chain (e.g. Livepeer's ETH-denominated TicketBroker fees), the paper supplements with direct on-chain measurement, using an on-chain Livepeer figure (~$839K) where the series diverge · the 88.5x subsidy ratio in finding 6 rests on it</span></p>
           <p><span class="key-num" aria-hidden="true">10</span><span class="key-num-copy"><strong>Forward agenda</strong><br>
-          Five falsifiable predictions with explicit thresholds (Supplementary File S17) · OSF pre-registration committed before any panel or event-study extension · initial 14-protocol quarterly panel: 11 of 14 monotonic HHI decay; 24-month endpoint r = -0.14 (N = 13)</span></p>
+          Five falsifiable predictions with explicit thresholds (Supplementary File S17) · OSF pre-registration committed before any panel or event-study extension</span></p>
         </div>
 
         <h2>Limitations</h2>
         <ul>
-          <li>A single 2026 cross-section (holder snapshots collected March to May 2026) supports descriptive association, not causal or trajectory claims. An initial 14-protocol quarterly panel (11 of 14 monotonic HHI decay) is reported as supplementary; a full 52-protocol monthly panel remains future work.</li>
-          <li>The sector contrast is treatment-sensitive in magnitude: retaining exchange-custody wallets attenuates the balanced contrast to approximately d = 0.62, p approximately 0.03 to 0.05, while staking-aggregation treatment affects the headline and robustness estimates. A reader should treat the sector result as a medium, treatment-sensitive association rather than a large, unconditional effect.</li>
-          <li>Sector assignment at the DePIN / DeFi / infrastructure-L1 boundary is a researcher judgment call (most visibly Bittensor and Filecoin), and the balanced 15-vs-15 draw is itself a measurement choice; the unbalanced full-frame contrast and the powered N = 50 model reproduce a significant DePIN coefficient without the balanced draw.</li>
-          <li>The hand-classified layers (the five-class PCA typology, the behavioral-signature exchange-custody attribution, and the sector assignment) were coded by a single research team without a formal second-coder inter-rater-reliability statistic, mitigated by external entity-label grounding (Nansen, Etherscan, Blockscout), leave-one-out and permutation checks, and two published sensitivity sweeps.</li>
-          <li>Operator-attribution coverage is asymmetric across chain architectures: roughly 95% on EVM, 80% on Solana, and 53% on Substrate (Polkadot), so cross-protocol attribution findings are reported as lower bounds for Substrate protocols.</li>
-          <li>The sample covers roughly one-third of DeFi and one-fifth to one-quarter of DePIN category market capitalization, skewing toward larger, better-capitalized protocols; voting-HHI is available for only 18 protocols, and the subsidy result rests on a single observation.</li>
+          <li>A single 2026 cross-section (holder snapshots of March to May 2026) supports descriptive association, not causal or trajectory claims. A full 52-protocol monthly panel remains future work.</li>
+          <li>The sector contrast depends on the treatment of staked tokens (p = 0.16 in the main test, 0.17 with staking contracts left out, and 0.060 on Table 1's measure) and on how a few wallets are classified (p from 0.06 to 0.21). A reader should treat it as a description of this sample, not as an established difference between the two sectors.</li>
+          <li>The launch allocations were read again at their sources in December 2026. 18 of the 50 insider shares were wrong, and a few launch tables can be read in more than one way. With 51 rows the test can rule out a large association, not a small one. The p values on this page are not adjusted for multiple testing.</li>
+          <li>Exchange labels are incomplete and keep changing. In December 2026 Nansen identified 167 more of the large holders as exchange wallets than in June, and a later label can move a result. The lists of Filecoin, Pokt Network, Polkadot, Bittensor, and Algorand were compared with their own blockchains in December 2026. Hyperliquid's list was not checked against a second source. The voting records of all 18 protocols were read again at their sources in December 2026. Fourteen were confirmed. The values of Aave, Drift, and Helium were wrong and are corrected here. Bittensor's rested on a stake record of February 2025. The stakes of May 2026 give the same value.</li>
+          <li>Sector assignment at the DePIN / DeFi / infrastructure-L1 boundary is a researcher judgment call (most visibly Bittensor and Filecoin), and the draw of 15 DeFi protocols from the 24 in the sample is itself a measurement choice. Against all 24 the difference is smaller, with p from 0.15 to 0.84.</li>
+          <li>The hand-classified layers (the five-class PCA typology, the behavioral-signature exchange-custody attribution, the sector assignment, and the insider classification) were coded by a single research team without a formal second-coder inter-rater-reliability statistic. External entity labels (Nansen, Etherscan, Blockscout) ground the coding, but the corrected sector result still depends on it: p runs from 0.06 to 0.21 across seven readings of a few wallets.</li>
+          <li>Operator-attribution coverage is asymmetric across chain architectures, highest on EVM, lower on Solana, and lowest on Substrate (Polkadot), so cross-protocol attribution findings are reported as lower bounds for Substrate protocols.</li>
+          <li>The sample skews toward larger, better-capitalized protocols. Voting HHI is available for only 18 protocols, and the subsidy sample has only 24 rows.</li>
         </ul>
 
         <h2>Related role profiles</h2>
@@ -682,7 +741,7 @@
         </div>
       </section>
 
-      <p class="paper-contact-strip">Want to discuss the allocation-null finding, the PCA exclusion methodology, or DePIN delegation amplification? <a href="mailto:Zach@Tokenization.Systems?subject=Governance%20Concentration%20Beyond%20Token%20Allocation%20-%20Discussion">Zach@Tokenization.Systems</a></p>
+      <p class="paper-contact-strip">Want to discuss the corrected results, the PCA exclusion methodology, or voting power against holdings? <a href="mailto:Zach@Tokenization.Systems?subject=Governance%20Concentration%20Beyond%20Token%20Allocation%20-%20Discussion">Zach@Tokenization.Systems</a></p>
     </article>
 
   </main>

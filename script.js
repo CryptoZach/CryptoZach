@@ -7713,321 +7713,292 @@
 })();
 
 /* ==========================================================================
-   Governance Concentration & Delegation Explorer (/papers/governance-concentration/)
+   Governance Concentration & Voting Power Explorer (/papers/governance-concentration/)
    ========================================================================== */
 (function(){
   'use strict';
 
-  /* Exact protocol holding HHI values from Table 3 & Section 4.6.2 (Frontiers in Blockchain 9:1853465) */
+  /* Written by make_b2_explorer_final.py from the corrected tables of December 2026, never by hand. t1: holding HHI in Table 1, after exclusions.
+     pass and uni: the two versions of the sector test, with staked tokens counted for the voters who staked them, and with staking contracts left out.
+     null: not a row of that test. top10: share of the 10 largest holders. */
   var B2_PROTOCOLS = [
-    { name: 'Livepeer (LPT)', sec: 'DePIN', pca: 0.1989, uniform: 0.0330, nocex: 0.1989, raw: 0.2450, top10: '73.7%', note: 'Pass-through staking 0.199 vs uniform 0.033' },
-    { name: 'WeatherXM (WXM)', sec: 'DePIN', pca: 0.1479, uniform: 0.1479, nocex: 0.1540, raw: 0.2180, top10: '77.9%', note: 'Top-1 holder 35.0% post-PCA' },
-    { name: 'Aethir (ATH)', sec: 'DePIN', pca: 0.1001, uniform: 0.1001, nocex: 0.1120, raw: 0.2640, top10: '60.1%', note: '8 PCA + 3 CEX exclusions' },
-    { name: 'Helium (HNT)', sec: 'DePIN', pca: 0.0988, uniform: 0.0988, nocex: 0.1080, raw: 0.1890, top10: '75.3%', note: 'Solana SPL via Helius DAS' },
-    { name: 'Pokt Network (POKT)', sec: 'DePIN', pca: 0.0899, uniform: 0.0899, nocex: 0.0940, raw: 0.1620, top10: '66.7%', note: 'DePIN RPC infrastructure' },
-    { name: 'IoTeX (IOTX)', sec: 'DePIN', pca: 0.0810, uniform: 0.0810, nocex: 0.0890, raw: 0.1750, top10: '80.9%', note: '8 PCA exclusions' },
-    { name: 'GEODNET (GEOD)', sec: 'DePIN', pca: 0.0605, uniform: 0.0605, nocex: 0.0640, raw: 0.1280, top10: '62.3%', note: '4 PCA exclusions; S2R companion' },
-    { name: 'Morpheus AI (MOR)', sec: 'DePIN', pca: 0.0464, uniform: 0.0464, nocex: 0.0490, raw: 0.1140, top10: '55.4%', note: '3 PCA exclusions' },
-    { name: 'io.net (IO)', sec: 'DePIN', pca: 0.0402, uniform: 0.0402, nocex: 0.0480, raw: 0.1190, top10: '54.1%', note: 'Solana GPU network' },
-    { name: 'Grass (GRASS)', sec: 'DePIN', pca: 0.0352, uniform: 0.0352, nocex: 0.0420, raw: 0.1320, top10: '38.2%', note: 'Raw 0.132 -> 0.035 post-PCA (3.8x)' },
-    { name: 'Render (RENDER)', sec: 'DePIN', pca: 0.0273, uniform: 0.0273, nocex: 0.0390, raw: 0.4910, top10: '43.3%', note: 'Max ~18x raw inflation (Wormhole bridge)' },
-    { name: 'DIMO (DIMO)', sec: 'DePIN', pca: 0.0249, uniform: 0.0249, nocex: 0.0290, raw: 0.3050, top10: '39.3%', note: 'Raw 0.305 -> 0.025 post-PCA (12.2x)' },
-    { name: 'Filecoin (FIL)', sec: 'DePIN', pca: 0.0221, uniform: 0.0221, nocex: 0.0280, raw: 0.0640, top10: '35.6%', note: 'Decentralized storage network' },
-    { name: 'Hivemapper (HONEY)', sec: 'DePIN', pca: 0.0200, uniform: 0.0200, nocex: 0.0240, raw: 0.0720, top10: '32.7%', note: 'Low-HHI DePIN counterexample' },
-    { name: 'Anyone Protocol', sec: 'DePIN', pca: 0.0130, uniform: 0.0130, nocex: 0.0160, raw: 0.0480, top10: '30.2%', note: 'Lowest DePIN HHI (0.013)' },
-    { name: 'GMX (GMX)', sec: 'DeFi', pca: 0.0647, uniform: 0.0520, nocex: 0.0690, raw: 0.1480, top10: '59.3%', note: 'Highest governance DeFi HHI' },
-    { name: 'Jupiter (JUP)', sec: 'DeFi', pca: 0.0450, uniform: 0.0450, nocex: 0.0540, raw: 0.1650, top10: '58.3%', note: 'Solana DeFi aggregator' },
-    { name: 'Gnosis (GNO)', sec: 'DeFi', pca: 0.0425, uniform: 0.0425, nocex: 0.0460, raw: 0.1120, top10: '51.7%', note: 'EVM DAO treasury & infra' },
-    { name: 'Rocket Pool (RPL)', sec: 'DeFi', pca: 0.0406, uniform: 0.0360, nocex: 0.0440, raw: 0.0920, top10: '52.6%', note: 'Liquid staking governance' },
-    { name: 'MakerDAO (MKR)', sec: 'DeFi', pca: 0.0404, uniform: 0.0404, nocex: 0.0470, raw: 0.0980, top10: '50.6%', note: '2017 launch; mature DeFi' },
-    { name: 'Frax Finance (FXS)', sec: 'DeFi', pca: 0.0324, uniform: 0.0310, nocex: 0.0380, raw: 0.1180, top10: '50.3%', note: 'veFXS lockup 11.4x amplification' },
-    { name: 'Balancer (BAL)', sec: 'DeFi', pca: 0.0290, uniform: 0.0290, nocex: 0.0340, raw: 0.0880, top10: '35.2%', note: 'veBAL lockup ~22x amplification' },
-    { name: 'Drift (DRIFT)', sec: 'DeFi', pca: 0.0265, uniform: 0.0265, nocex: 0.0330, raw: 0.4190, top10: '37.5%', note: 'Raw 0.419 -> 0.026 post-PCA (16.1x)' },
-    { name: 'Synthetix (SNX)', sec: 'DeFi', pca: 0.0171, uniform: 0.0171, nocex: 0.0230, raw: 0.0740, top10: '36.5%', note: 'EVM derivatives governance' },
-    { name: 'Curve (CRV)', sec: 'DeFi', pca: 0.0146, uniform: 0.0146, nocex: 0.0210, raw: 0.1420, top10: '31.5%', note: 'Post-Convex raw CRV; veCRV ~0.26' },
-    { name: 'Aave (AAVE)', sec: 'DeFi', pca: 0.0128, uniform: 0.0115, nocex: 0.0190, raw: 0.0840, top10: '27.5%', note: 'stkAAVE pass-through treated' },
-    { name: 'Uniswap (UNI)', sec: 'DeFi', pca: 0.0100, uniform: 0.0100, nocex: 0.0160, raw: 0.0620, top10: '22.9%', note: 'Post 0xdead burn exclusion (11.3%)' },
-    { name: 'Compound (COMP)', sec: 'DeFi', pca: 0.0086, uniform: 0.0086, nocex: 0.0140, raw: 0.0540, top10: '19.4%', note: '2018 launch; HHI 0.009' },
-    { name: 'Lido (LDO)', sec: 'DeFi', pca: 0.0077, uniform: 0.0077, nocex: 0.0130, raw: 0.0490, top10: '18.3%', note: '9 PCA exclusions' },
-    { name: 'Hyperliquid (HYPE)', sec: 'DeFi', pca: 0.0066, uniform: 0.0066, nocex: 0.0090, raw: 0.0950, top10: '18.2%', note: 'Post Assistance Fund exclusion' },
-    { name: 'Algorand (ALGO)', sec: 'Infra', pca: 0.0591, uniform: 0.0591, nocex: 0.0680, raw: 0.1340, top10: '54.6%', note: 'GP1 to GP15 governance series' },
-    { name: 'ENS (ENS)', sec: 'Infra', pca: 0.0463, uniform: 0.0463, nocex: 0.0510, raw: 0.1290, top10: '38.6%', note: 'Dispersing delegate design (0.48x)' },
-    { name: 'Polygon (POL)', sec: 'Infra', pca: 0.0358, uniform: 0.0320, nocex: 0.0430, raw: 0.1150, top10: '49.4%', note: 'L2 / ecosystem staking' },
-    { name: 'Axelar (AXL)', sec: 'Infra', pca: 0.0231, uniform: 0.0231, nocex: 0.0290, raw: 0.0820, top10: '38.6%', note: 'Cross-chain infrastructure' },
-    { name: 'The Graph (GRT)', sec: 'Infra', pca: 0.0214, uniform: 0.0195, nocex: 0.0270, raw: 0.0790, top10: '32.9%', note: 'Indexing protocol' },
-    { name: 'LayerZero (ZRO)', sec: 'Infra', pca: 0.0143, uniform: 0.0143, nocex: 0.0190, raw: 0.0680, top10: '29.9%', note: 'Omnichain messaging' },
-    { name: 'Arbitrum (ARB)', sec: 'Infra', pca: 0.0122, uniform: 0.0122, nocex: 0.0180, raw: 0.0760, top10: '22.4%', note: '7 PCA exclusions; 3.0x delegation' },
-    { name: 'Wormhole (W)', sec: 'Infra', pca: 0.0119, uniform: 0.0119, nocex: 0.0170, raw: 0.1260, top10: '18.5%', note: 'Raw 0.126 -> 0.012 post-PCA (10.5x)' },
-    { name: 'Optimism (OP)', sec: 'Infra', pca: 0.0094, uniform: 0.0094, nocex: 0.0150, raw: 0.0690, top10: '21.1%', note: '7 PCA exclusions; 3.5x delegation' },
-    { name: 'Bittensor (TAO)', sec: 'Infra', pca: 0.0075, uniform: 0.0075, nocex: 0.0110, raw: 0.0380, top10: '25.9%', note: '9.6x validator delegation ratio' },
-    { name: 'Polkadot (DOT)', sec: 'Infra', pca: 0.0052, uniform: 0.0052, nocex: 0.0095, raw: 0.0310, top10: '21.0%', note: 'Lowest holding HHI (0.0052); 25.9x vote' }
+    { id: 'WXM', name: 'WeatherXM', tick: 'WXM', sec: 'DePIN', t1: 0.147854, pass: 0.056592, uni: 0.056592, top10: '77.9%' },
+    { id: 'ATH', name: 'Aethir', tick: 'ATH', sec: 'DePIN', t1: 0.100101, pass: 0.178886, uni: 0.334527, top10: '60.1%' },
+    { id: 'POKT', name: 'Pokt Network', tick: 'POKT', sec: 'DePIN', t1: 0.089859, pass: 0.02204, uni: 0.044035, top10: '66.7%' },
+    { id: 'IOTX', name: 'IoTeX', tick: 'IOTX', sec: 'DePIN', t1: 0.080958, pass: 0.019637, uni: 0.125881, top10: '80.9%' },
+    { id: 'GEOD', name: 'GEODNET', tick: 'GEOD', sec: 'DePIN', t1: 0.060457, pass: 0.06662, uni: 0.071275, top10: '62.3%' },
+    { id: 'MOR', name: 'Morpheus AI', tick: 'MOR', sec: 'DePIN', t1: 0.046366, pass: 0.013357, uni: 0.017713, top10: '55.4%' },
+    { id: 'LPT', name: 'Livepeer', tick: 'LPT', sec: 'DePIN', t1: 0.046229, pass: 0.024223, uni: 0.033561, top10: '56.0%' },
+    { id: 'IO', name: 'io.net', tick: 'IO', sec: 'DePIN', t1: 0.040248, pass: 0.067058, uni: 0.067058, top10: '54.1%' },
+    { id: 'RENDER', name: 'Render, Ethereum', tick: 'RENDER', sec: 'DePIN', t1: 0.027335, pass: 0.036197, uni: 0.036197, top10: '38.7%' },
+    { id: 'DIMO', name: 'DIMO', tick: 'DIMO', sec: 'DePIN', t1: 0.024943, pass: 0.027951, uni: 0.027951, top10: '39.3%' },
+    { id: 'RENDER-SOL', name: 'Render, Solana', tick: 'RENDER', sec: 'DePIN', t1: 0.023676, pass: 0.025143, uni: 0.026531, top10: '41.0%' },
+    { id: 'GRASS', name: 'Grass', tick: 'GRASS', sec: 'DePIN', t1: 0.023109, pass: 0.015864, uni: 0.023109, top10: '40.0%' },
+    { id: 'FIL', name: 'Filecoin', tick: 'FIL', sec: 'DePIN', t1: 0.022086, pass: 0.024696, uni: 0.024696, top10: '35.6%' },
+    { id: 'HONEY', name: 'Hivemapper', tick: 'HONEY', sec: 'DePIN', t1: 0.01696, pass: 0.026835, uni: 0.026835, top10: '30.9%' },
+    { id: 'ANYONE', name: 'Anyone Protocol', tick: 'ANYONE', sec: 'DePIN', t1: 0.012999, pass: 0.004224, uni: 0.004829, top10: '30.2%' },
+    { id: 'HNT', name: 'Helium', tick: 'HNT', sec: 'DePIN', t1: 0.010858, pass: 0.010858, uni: 0.010858, top10: '25.1%' },
+    { id: 'WLFI', name: 'World Liberty', tick: 'WLFI', sec: 'DeFi', t1: 0.082436, pass: null, uni: null, top10: '54.4%' },
+    { id: 'GMX', name: 'GMX', tick: 'GMX', sec: 'DeFi', t1: 0.064722, pass: 0.007242, uni: 0.01921, top10: '59.3%' },
+    { id: 'ENA', name: 'Ethena', tick: 'ENA', sec: 'DeFi', t1: 0.043966, pass: null, uni: null, top10: '48.1%' },
+    { id: 'GNO', name: 'Gnosis', tick: 'GNO', sec: 'DeFi', t1: 0.043938, pass: null, uni: null, top10: '52.6%' },
+    { id: 'ETHFI', name: 'Ether.Fi', tick: 'ETHFI', sec: 'DeFi', t1: 0.041725, pass: 0.05339, uni: 0.075508, top10: '47.8%' },
+    { id: 'RPL', name: 'Rocket Pool', tick: 'RPL', sec: 'DeFi', t1: 0.040643, pass: 0.01751, uni: 0.061164, top10: '52.6%' },
+    { id: 'MKR', name: 'MakerDAO', tick: 'MKR', sec: 'DeFi', t1: 0.033966, pass: 0.033576, uni: 0.036262, top10: '46.4%' },
+    { id: 'PUMP', name: 'Pump.fun', tick: 'PUMP', sec: 'DeFi', t1: 0.031642, pass: null, uni: null, top10: '47.9%' },
+    { id: 'JUP', name: 'Jupiter', tick: 'JUP', sec: 'DeFi', t1: 0.030375, pass: 0.029521, uni: 0.030375, top10: '37.6%' },
+    { id: 'BAL', name: 'Balancer', tick: 'BAL', sec: 'DeFi', t1: 0.029037, pass: 0.01264, uni: 0.01264, top10: '35.2%' },
+    { id: 'FXS', name: 'Frax Finance', tick: 'FXS', sec: 'DeFi', t1: 0.027328, pass: null, uni: null, top10: '43.7%' },
+    { id: 'KMNO', name: 'Kamino Finance', tick: 'KMNO', sec: 'DeFi', t1: 0.026914, pass: null, uni: null, top10: '44.2%' },
+    { id: 'JTO', name: 'Jito', tick: 'JTO', sec: 'DeFi', t1: 0.026567, pass: null, uni: null, top10: '41.2%' },
+    { id: 'DRIFT', name: 'Drift', tick: 'DRIFT', sec: 'DeFi', t1: 0.026458, pass: 0.040949, uni: 0.040949, top10: '37.5%' },
+    { id: 'MPL_SYRUP', name: 'Maple Finance', tick: 'SYRUP', sec: 'DeFi', t1: 0.02369, pass: 0.024228, uni: 0.040676, top10: '39.0%' },
+    { id: 'BONK', name: 'Bonk', tick: 'BONK', sec: 'DeFi', t1: 0.022611, pass: null, uni: null, top10: '40.8%' },
+    { id: 'SNX', name: 'Synthetix', tick: 'SNX', sec: 'DeFi', t1: 0.020685, pass: null, uni: null, top10: '35.6%' },
+    { id: 'META', name: 'MetaDAO', tick: 'META', sec: 'DeFi', t1: 0.015176, pass: 0.013852, uni: 0.013852, top10: '28.6%' },
+    { id: 'CRV', name: 'Curve', tick: 'CRV', sec: 'DeFi', t1: 0.014628, pass: 0.123917, uni: 0.027021, top10: '31.5%' },
+    { id: 'AAVE', name: 'Aave', tick: 'AAVE', sec: 'DeFi', t1: 0.012821, pass: 0.010295, uni: 0.016084, top10: '27.5%' },
+    { id: 'UNI', name: 'Uniswap', tick: 'UNI', sec: 'DeFi', t1: 0.009784, pass: 0.007863, uni: 0.008034, top10: '22.9%' },
+    { id: 'COMP', name: 'Compound', tick: 'COMP', sec: 'DeFi', t1: 0.008642, pass: 0.011375, uni: 0.013139, top10: '19.4%' },
+    { id: 'LDO', name: 'Lido', tick: 'LDO', sec: 'DeFi', t1: 0.007669, pass: 0.008214, uni: 0.008214, top10: '18.3%' },
+    { id: 'HYPE', name: 'Hyperliquid', tick: 'HYPE', sec: 'DeFi', t1: 0.005282, pass: 0.005282, uni: 0.005282, top10: '15.7%' },
+    { id: 'ENS', name: 'ENS', tick: 'ENS', sec: 'Infra', t1: 0.046292, pass: null, uni: null, top10: '38.6%' },
+    { id: 'ALGO', name: 'Algorand', tick: 'ALGO', sec: 'Infra', t1: 0.044362, pass: null, uni: null, top10: '43.7%' },
+    { id: 'POL', name: 'Polygon', tick: 'POL', sec: 'Infra', t1: 0.035779, pass: null, uni: null, top10: '49.4%' },
+    { id: 'AXL', name: 'Axelar', tick: 'AXL', sec: 'Infra', t1: 0.02307, pass: null, uni: null, top10: '38.6%' },
+    { id: 'GRT', name: 'The Graph', tick: 'GRT', sec: 'Infra', t1: 0.021357, pass: null, uni: null, top10: '32.9%' },
+    { id: 'W', name: 'Wormhole', tick: 'W', sec: 'Infra', t1: 0.020318, pass: null, uni: null, top10: '27.9%' },
+    { id: 'ZRO', name: 'LayerZero', tick: 'ZRO', sec: 'Infra', t1: 0.014321, pass: null, uni: null, top10: '29.9%' },
+    { id: 'ARB', name: 'Arbitrum', tick: 'ARB', sec: 'Infra', t1: 0.012181, pass: null, uni: null, top10: '22.4%' },
+    { id: 'OP', name: 'Optimism', tick: 'OP', sec: 'Infra', t1: 0.009362, pass: null, uni: null, top10: '21.1%' },
+    { id: 'TAO', name: 'Bittensor', tick: 'TAO', sec: 'Infra', t1: 0.007486, pass: null, uni: null, top10: '20.8%' },
+    { id: 'DOT', name: 'Polkadot', tick: 'DOT', sec: 'Infra', t1: 0.005156, pass: null, uni: null, top10: '12.9%' }
   ];
 
-  var B2_TREAT_META = {
-    pca: {
-      sector: '0.067 vs 0.026',
-      sectorSub: '2.6x higher in DePIN than DeFi (balanced 15 vs 15) · L1/L2 Infra mean 0.022 · Kruskal-Wallis p = 0.005',
-      test: 'd = 0.65 (p = 0.028)',
-      testSub: 'Voter-inclusive pass-through of record (15 vs 15) · Powered Model 4 (N = 50) log-HHI p = 0.0107',
-      mech: 'r = 0.09 vs \u03c1 = 0.44',
-      mechSub: 'Launch insider share null (p = 0.55, TOST p = 0.02) · Top-holder insider retention \u03c1 = 0.44 (p = 0.005)'
+  var B2_EXAMPLES = ['LPT', 'WXM', 'ATH', 'HNT', 'GMX', 'ALGO', 'ENS', 'JUP', 'RENDER', 'DRIFT', 'DIMO', 'ANYONE', 'ARB', 'UNI', 'DOT'];
+
+  var B2_VIEWS = {
+    t1: {
+      sector: '0.048 vs 0.024',
+      sectorSub: '2.0x higher on average in DePIN \u00b7 16 DePIN rows (Render on each of its two chains) and 15 DeFi protocols',
+      test: 'd = 0.81 (p = 0.060)',
+      testSub: 'Mann-Whitney test \u00b7 not statistically significant \u00b7 12 of 31 leave-one-out checks below 0.05 \u00b7 permutation p = 0.028',
+      link: '\u03c1 = 0.15 (p = 0.285)',
+      linkSub: 'Not statistically significant \u00b7 Insiders among today\u2019s 10 largest holders: \u03c1 = 0.30 (p = 0.065), not significant'
     },
-    uniform: {
-      sector: '0.056 vs 0.025',
-      sectorSub: 'Uniform staking-contract exclusion shifts Livepeer from 0.199 to 0.033 and removes outlier leverage',
-      test: 'd = 0.75 (p = 0.018)',
-      testSub: 'Stronger parametric & rank separation · 100,000-draw permutation p = 0.009 · LOO 30 of 30',
-      mech: 'r = 0.09 vs \u03c1 = 0.44',
-      mechSub: 'Sector ordering holds across both staking rules; DePIN remains significantly above DeFi'
+    pass: {
+      sector: '0.039 vs 0.027',
+      sectorSub: '1.5x higher on average in DePIN \u00b7 staked tokens count for the voters who staked them',
+      test: 'd = 0.33 (p = 0.161)',
+      testSub: 'The main test, Mann-Whitney \u00b7 not statistically significant \u00b7 0 of 31 leave-one-out checks below 0.05 \u00b7 permutation p = 0.41',
+      link: '\u03c1 = 0.31 (p = 0.025)',
+      linkSub: 'Weak and fragile \u00b7 Insiders among today\u2019s 10 largest holders: \u03c1 = 0.20 (p = 0.233), not significant'
     },
-    nocex: {
-      sector: '0.072 vs 0.032',
-      sectorSub: 'Retaining 64 Nansen-labeled exchange wallets across 21 protocols adds sector-similar deposit noise',
-      test: 'd \u2248 0.62 (p \u2248 0.04)',
-      testSub: 'Attenuates effect size from 0.65 to ~0.62 (p \u2248 0.03 to 0.05) without reversing direction',
-      mech: '64 CEX wallets in 21 tokens',
-      mechSub: 'Centralized exchanges custody customer deposits and abstain from DAO governance'
-    },
-    raw: {
-      sector: 'Median 2.3x inflation',
-      sectorSub: 'Uncorrected top-1,000 holder lists conflate protocol architecture (bridges, treasuries, staking) with control',
-      test: 'Up to ~18x (RENDER)',
-      testSub: 'DRIFT 0.419 raw vs 0.026 post-PCA (16.1x) · DIMO 0.305 vs 0.025 (12.2x) · Wormhole 0.126 vs 0.012 (10.5x)',
-      mech: '133 PCAs across 38 tokens',
-      mechSub: 'Five-class PCA typology removes non-voting contracts before any governance metric is computed'
+    uni: {
+      sector: '0.058 vs 0.027',
+      sectorSub: '2.1x higher on average in DePIN \u00b7 every staking contract is left out, in both sectors',
+      test: 'd = 0.53 (p = 0.173)',
+      testSub: 'Mann-Whitney test \u00b7 not statistically significant \u00b7 0 of 31 leave-one-out checks below 0.05 \u00b7 permutation p = 0.115',
+      link: '\u03c1 = 0.31 (p = 0.026)',
+      linkSub: 'Weak and fragile \u00b7 Insiders among today\u2019s 10 largest holders: \u03c1 = 0.19 (p = 0.241), not significant'
     }
   };
 
-  /* Exact 18-protocol delegation + 3 vote-escrow dataset from Table 5 & Section 4.5.2 */
-  var B2_DELEGATION = [
-    { name: 'Polkadot (DOT)', group: 'amplify', hold: 0.0052, vote: 0.1330, ratio: 25.9, src: 'Subscan (239)' },
-    { name: 'Balancer (veBAL)', group: 've', hold: 0.0290, vote: 0.6260, ratio: 21.6, src: 'veBAL lock (~22x)' },
-    { name: 'Curve (veCRV)', group: 've', hold: 0.0146, vote: 0.2600, ratio: 18.0, src: 'veCRV top-50 (Convex 48%)' },
-    { name: 'Frax (veFXS)', group: 've', hold: 0.0324, vote: 0.3690, ratio: 11.4, src: 'veFXS lock (11.4x)' },
-    { name: 'Compound (COMP)', group: 'amplify', hold: 0.0086, vote: 0.0890, ratio: 10.3, src: 'Snapshot (138)' },
-    { name: 'Bittensor (TAO)', group: 'amplify', hold: 0.0075, vote: 0.0720, ratio: 9.6, src: 'Taostats (75)' },
-    { name: 'DIMO (DIMO)', group: 'amplify', hold: 0.0249, vote: 0.2280, ratio: 9.1, src: 'Snapshot (10)' },
-    { name: 'Lido (LDO)', group: 'amplify', hold: 0.0077, vote: 0.0500, ratio: 6.5, src: 'Snapshot (333)' },
-    { name: 'Synthetix (SNX)', group: 'amplify', hold: 0.0171, vote: 0.0950, ratio: 5.5, src: 'Snapshot (30)' },
-    { name: 'Aave (AAVE)', group: 'amplify', hold: 0.0128, vote: 0.0580, ratio: 4.5, src: 'Tally (150,911)' },
-    { name: 'WeatherXM (WXM)', group: 'amplify', hold: 0.1479, vote: 0.5560, ratio: 3.8, src: 'Snapshot (73)' },
-    { name: 'Optimism (OP)', group: 'amplify', hold: 0.0094, vote: 0.0330, ratio: 3.5, src: 'Tally (1,000)' },
-    { name: 'Drift (DRIFT)', group: 'amplify', hold: 0.0265, vote: 0.0830, ratio: 3.1, src: 'Solana VSR (641)' },
-    { name: 'Arbitrum (ARB)', group: 'amplify', hold: 0.0122, vote: 0.0370, ratio: 3.0, src: 'Snapshot (7,252)' },
-    { name: 'Uniswap (UNI)', group: 'amplify', hold: 0.0100, vote: 0.0270, ratio: 2.7, src: 'Tally (1,000)' },
-    { name: 'Gnosis (GNO)', group: 'amplify', hold: 0.0425, vote: 0.1040, ratio: 2.4, src: 'Snapshot (481)' },
-    { name: 'GMX (GMX)', group: 'disperse', hold: 0.0647, vote: 0.0570, ratio: 0.87, src: 'Tally (1,000)' },
-    { name: 'ENS (ENS)', group: 'disperse', hold: 0.0463, vote: 0.0220, ratio: 0.48, src: 'Tally (1,000)' },
-    { name: 'Helium (HNT)', group: 'disperse', hold: 0.0988, vote: 0.0325, ratio: 0.33, src: 'Solana VSR (1,835)' },
-    { name: 'Livepeer (LPT)', group: 'disperse', hold: 0.1989, vote: 0.0540, ratio: 0.27, src: 'Orchestrators (100)' },
-    { name: 'Jupiter (JUP)', group: 'disperse', hold: 0.0450, vote: 0.0055, ratio: 0.12, src: 'Solana del-vote (128,476)' }
+  /* Voting HHI divided by holding HHI for the 18 protocols of Table 2. hold: holding HHI in Table 1. */
+  var B2_VOTING = [
+    { name: 'Polkadot', tick: 'DOT', ratio: 25.8728, hold: 0.005156 },
+    { name: 'Helium', tick: 'HNT', ratio: 11.2073, hold: 0.010858 },
+    { name: 'Compound', tick: 'COMP', ratio: 10.2873, hold: 0.008642 },
+    { name: 'Bittensor', tick: 'TAO', ratio: 9.6117, hold: 0.007486 },
+    { name: 'DIMO', tick: 'DIMO', ratio: 9.1408, hold: 0.024943 },
+    { name: 'Lido', tick: 'LDO', ratio: 6.5179, hold: 0.007669 },
+    { name: 'Drift', tick: 'DRIFT', ratio: 4.7128, hold: 0.026458 },
+    { name: 'Synthetix', tick: 'SNX', ratio: 4.5782, hold: 0.020685 },
+    { name: 'Aave', tick: 'AAVE', ratio: 4.0828, hold: 0.012821 },
+    { name: 'WeatherXM', tick: 'WXM', ratio: 3.7612, hold: 0.147854 },
+    { name: 'Optimism', tick: 'OP', ratio: 3.4937, hold: 0.009362 },
+    { name: 'Arbitrum', tick: 'ARB', ratio: 3.047, hold: 0.012181 },
+    { name: 'Uniswap', tick: 'UNI', ratio: 2.7342, hold: 0.009784 },
+    { name: 'Gnosis', tick: 'GNO', ratio: 2.3647, hold: 0.043938 },
+    { name: 'Livepeer', tick: 'LPT', ratio: 1.1577, hold: 0.046229 },
+    { name: 'GMX', tick: 'GMX', ratio: 0.87, hold: 0.064722 },
+    { name: 'ENS', tick: 'ENS', ratio: 0.48, hold: 0.046292 },
+    { name: 'Jupiter', tick: 'JUP', ratio: 0.1798, hold: 0.030375 }
   ];
 
   function initB2Explorer(){
     var root = document.getElementById('b2-gov-explorer');
     if(!root) return;
 
-    var curTreat = 'pca';
+    var curView = 't1';
     var curSec = 'all';
     var curDel = 'all';
 
     var secSvg = document.getElementById('b2-sector-svg');
     var delSvg = document.getElementById('b2-del-svg');
 
+    /* A phone gets a drawing of its own width, so the words keep a readable size. */
+    function widthOf(svg){
+      var room = svg.parentNode.clientWidth - 16;
+      var narrow = room > 0 && room < 640;
+      svg.style.minWidth = narrow ? '0' : '';
+      return narrow ? Math.max(240, room) : 880;
+    }
+    function sizeTo(svg, w, h){
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      svg.setAttribute('width', String(w));
+      svg.setAttribute('height', String(h));
+    }
+    function label(r, narrow){ return narrow || r.name === r.tick ? r.name : r.name + ' (' + r.tick + ')'; }
+    function text(x, y, anchor, size, weight, opacity, words){
+      return '<text x="' + x.toFixed(1) + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + size + '" font-weight="' + weight + '" fill="currentColor" opacity="' + opacity + '">' + words + '</text>';
+    }
+    /* a value beside a bar, with a rim in the ground's color, so no grid line runs through it */
+    function valueText(x, y, words){
+      return '<text x="' + x.toFixed(1) + '" y="' + y + '" font-size="11" font-weight="600" fill="currentColor" stroke="var(--bg)" stroke-width="3" paint-order="stroke">' + words + '</text>';
+    }
+    function colorOf(sec){ return sec === 'DePIN' ? '#0ea5e9' : sec === 'DeFi' ? '#d97706' : '#10b981'; }
+    function nameOf(sec){ return sec === 'Infra' ? 'L1/L2' : sec; }
+    function line(x, y1, y2, extra){
+      return '<line x1="' + x.toFixed(1) + '" y1="' + y1 + '" x2="' + x.toFixed(1) + '" y2="' + y2 + '" ' + extra + '/>';
+    }
+
     function renderSector(){
-      var meta = B2_TREAT_META[curTreat] || B2_TREAT_META.pca;
-      var mSec = document.getElementById('b2-m-sector');
-      var mSecSub = document.getElementById('b2-m-sector-sub');
-      var mTest = document.getElementById('b2-m-test');
-      var mTestSub = document.getElementById('b2-m-test-sub');
-      var mMech = document.getElementById('b2-m-mech');
-      var mMechSub = document.getElementById('b2-m-mech-sub');
-
-      if(mSec) mSec.textContent = meta.sector;
-      if(mSecSub) mSecSub.textContent = meta.sectorSub;
-      if(mTest) mTest.textContent = meta.test;
-      if(mTestSub) mTestSub.textContent = meta.testSub;
-      if(mMech) mMech.textContent = meta.mech;
-      if(mMechSub) mMechSub.textContent = meta.mechSub;
-
+      var meta = B2_VIEWS[curView];
+      [['b2-m-sector', meta.sector], ['b2-m-sector-sub', meta.sectorSub], ['b2-m-test', meta.test], ['b2-m-test-sub', meta.testSub],
+       ['b2-m-mech', meta.link], ['b2-m-mech-sub', meta.linkSub]].forEach(function(p){
+        var el = document.getElementById(p[0]);
+        if(el) el.textContent = p[1];
+      });
+      /* the sector buttons say how many rows the chosen measure has */
+      root.querySelectorAll('button[data-b2-sec]').forEach(function(b){
+        var s = b.getAttribute('data-b2-sec');
+        var n = B2_PROTOCOLS.filter(function(r){ return r[curView] !== null && (s === 'all' || r.sec === s); }).length;
+        b.textContent = s === 'all' ? (curView === 't1' ? B2_EXAMPLES.length + ' examples across sectors' : 'All ' + n + ' rows of the test')
+          : s === 'DePIN' ? 'DePIN (' + n + ' rows)' : (s === 'DeFi' ? 'DeFi (' : 'L1/L2 infrastructure (') + n + ')';
+      });
       if(!secSvg) return;
 
+      var W = widthOf(secSvg), narrow = W < 640;
       var rows = B2_PROTOCOLS.filter(function(r){
-        if(curSec === 'all') return true;
-        return r.sec === curSec;
-      }).slice();
-
-      rows.sort(function(a, b){ return (b[curTreat] || 0) - (a[curTreat] || 0); });
-      if(curSec === 'all'){
-        /* Pick 15 representative protocols spanning top DePIN, DeFi, Infra, and counterexamples */
-        var pickNames = {
-          'Livepeer (LPT)': 1, 'WeatherXM (WXM)': 1, 'Aethir (ATH)': 1, 'Helium (HNT)': 1,
-          'GMX (GMX)': 1, 'Algorand (ALGO)': 1, 'ENS (ENS)': 1, 'Jupiter (JUP)': 1,
-          'Render (RENDER)': 1, 'Drift (DRIFT)': 1, 'DIMO (DIMO)': 1, 'Anyone Protocol': 1,
-          'Arbitrum (ARB)': 1, 'Uniswap (UNI)': 1, 'Polkadot (DOT)': 1
-        };
-        rows = rows.filter(function(r){ return pickNames[r.name]; });
-      } else {
-        rows = rows.slice(0, 15);
+        if(r[curView] === null) return false;                       /* not a row of this test */
+        if(curSec !== 'all') return r.sec === curSec;
+        return curView !== 't1' || B2_EXAMPLES.indexOf(r.id) > -1;  /* a test shows every row it uses */
+      }).sort(function(a, b){ return b[curView] - a[curView]; });
+      if(!rows.length){
+        sizeTo(secSvg, W, 60);
+        secSvg.innerHTML = text(8, 24, 'start', 12, 400, 0.88, 'The sector test covers DePIN and DeFi.') + text(8, 42, 'start', 12, 400, 0.88, 'Choose Table 1 to see infrastructure.');
+        return;
       }
 
-      var maxHHI = curTreat === 'raw' ? 0.52 : 0.26;
-      var rowH = 22;
-      var padT = 30, padB = 24, padL = 168, padR = 195;
-      var W = 880, H = padT + rows.length * rowH + padB;
-      var plotW = W - padL - padR;
-      secSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      secSvg.setAttribute('height', String(H));
-
-      function xOf(v){ return padL + (Math.min(maxHHI, v) / maxHHI) * plotW; }
-      function colorForSec(s){
-        if(s === 'DePIN') return '#0ea5e9';
-        if(s === 'DeFi') return '#d97706';
-        return '#10b981';
-      }
+      var maxHHI = curView === 'uni' ? 0.35 : 0.26;
+      var key = narrow && curSec === 'all';                         /* a phone has no room for the sector column, so it gets a key */
+      var rowH = 22, padT = key ? 52 : 30, padB = 14, padL = narrow ? 104 : 168, padR = narrow ? 42 : 240;
+      var H = padT + rows.length * rowH + padB, plotW = W - padL - padR;
+      sizeTo(secSvg, W, H);
+      function xOf(v){ return padL + Math.min(maxHHI, v) / maxHHI * plotW; }
 
       var svg = '';
-      /* Grid ticks */
-      var ticks = curTreat === 'raw' ? [0, 0.10, 0.25, 0.40, 0.50] : [0, 0.05, 0.10, 0.15, 0.20, 0.25];
-      ticks.forEach(function(tv){
-        var x = xOf(tv).toFixed(1);
-        var isDoj = Math.abs(tv - 0.25) < 0.001;
-        svg += '<line x1="' + x + '" y1="' + (padT - 6) + '" x2="' + x + '" y2="' + (H - padB) + '" stroke="' + (isDoj ? '#dc2626' : 'currentColor') + '" stroke-opacity="' + (isDoj ? '0.55' : '0.12') + '" stroke-dasharray="' + (isDoj ? '4 3' : '2 3') + '"/>';
-        svg += '<text x="' + x + '" y="' + (padT - 11) + '" text-anchor="middle" font-size="10.5" fill="' + (isDoj ? '#dc2626' : 'currentColor') + '" opacity="' + (isDoj ? '0.9' : '0.65') + '">' + (isDoj ? '0.25 DOJ' : tv.toFixed(2)) + '</text>';
+      if(key) ['DePIN', 'DeFi', 'Infra'].forEach(function(s, i){
+        if(!rows.some(function(r){ return r.sec === s; })) return;
+        svg += '<rect x="' + (12 + i * 72) + '" y="6" width="10" height="10" rx="2" fill="' + colorOf(s) + '"/>' + text(26 + i * 72, 15, 'start', 11, 400, 0.9, nameOf(s));
       });
+      var ticks = narrow ? [0, 0.1, 0.25] : curView === 'uni' ? [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35] : [0, 0.05, 0.1, 0.15, 0.2, 0.25];
+      ticks.forEach(function(t){
+        var mark = t === 0.25;
+        svg += line(xOf(t), padT - 6, H - padB, mark ? 'stroke="#dc2626" stroke-opacity="0.55" stroke-dasharray="4 3"' : 'stroke="currentColor" stroke-opacity="0.12"');
+        svg += '<text x="' + xOf(t).toFixed(1) + '" y="' + (padT - 11) + '" text-anchor="middle" font-size="10.5" fill="' + (mark ? '#dc2626' : 'currentColor') + '" opacity="' + (mark ? '0.9' : '0.65') + '">' + (mark && !narrow ? '0.25 DOJ' : t.toFixed(2)) + '</text>';
+      });
+      if(!narrow) svg += text(W - padR + 74, padT - 11, 'start', 10.5, 400, 0.65, curView === 't1' ? 'Sector \u00b7 held by the top 10' : 'Sector \u00b7 value in Table 1');
 
-      rows.forEach(function(r, idx){
-        var y = padT + idx * rowH;
-        var val = r[curTreat] || 0;
-        var pcaVal = r.pca;
-        var bw = Math.max(3, xOf(val) - padL).toFixed(1);
-        var col = colorForSec(r.sec);
-
-        svg += '<text x="' + (padL - 10) + '" y="' + (y + 14) + '" text-anchor="end" font-size="11.5" font-weight="600" fill="currentColor">' + r.name + '</text>';
+      rows.forEach(function(r, i){
+        var y = padT + i * rowH, v = r[curView], end = Math.max(padL + 3, xOf(v));
+        svg += text(padL - 10, y + 14, 'end', narrow ? 10.5 : 11.5, 600, 1, label(r, narrow));
         svg += '<rect x="' + padL + '" y="' + (y + 3) + '" width="' + plotW + '" height="14" rx="3" fill="currentColor" fill-opacity="0.05"/>';
-        svg += '<rect x="' + padL + '" y="' + (y + 3) + '" width="' + bw + '" height="14" rx="3" fill="' + col + '"/>';
-
-        /* If not pca treatment, show ghost marker of canonical post-PCA HHI */
-        if(curTreat !== 'pca'){
-          var gx = xOf(pcaVal).toFixed(1);
-          svg += '<line x1="' + gx + '" y1="' + (y + 1) + '" x2="' + gx + '" y2="' + (y + 19) + '" stroke="currentColor" stroke-width="2" stroke-opacity="0.75"/>';
+        svg += '<rect x="' + padL + '" y="' + (y + 3) + '" width="' + (end - padL).toFixed(1) + '" height="14" rx="3" fill="' + colorOf(r.sec) + '"/>';
+        /* in a test view the thin line is the protocol's Table 1 value: the number stands beside the bar, or past the line where the line is too near */
+        if(curView !== 't1'){
+          var mark = xOf(r.t1);
+          svg += line(mark, y + 1, y + 19, 'stroke="currentColor" stroke-width="2" stroke-opacity="0.75"');
+          if(mark > end && mark < end + 44) end = mark;
         }
-
-        var labelTxt = val.toFixed(3) + ' (' + r.sec + ' · Top-10: ' + r.top10 + ')';
-        if(curTreat === 'raw' && pcaVal > 0){
-          labelTxt = val.toFixed(3) + ' raw vs ' + pcaVal.toFixed(3) + ' PCA (' + (val / pcaVal).toFixed(1) + 'x)';
-        }
-        svg += '<text x="' + (padL + parseFloat(bw) + 8) + '" y="' + (y + 14) + '" font-size="11" fill="currentColor" opacity="0.88">' + labelTxt + '</text>';
+        svg += valueText(end + 6, y + 14, v.toFixed(3));
+        if(!narrow) svg += text(W - padR + 74, y + 14, 'start', 11, 400, 0.8, nameOf(r.sec) + ' \u00b7 ' + (curView === 't1' ? r.top10 : r.t1.toFixed(3)));
       });
-
       secSvg.innerHTML = svg;
     }
 
-    function renderDelegation(){
+    function renderVoting(){
       if(!delSvg) return;
-      var rows = B2_DELEGATION.filter(function(r){
-        if(curDel === 'all') return true;
-        return r.group === curDel;
-      });
+      var W = widthOf(delSvg), narrow = W < 640;
+      var rows = B2_VOTING.filter(function(r){ return curDel === 'all' || (curDel === 'above') === (r.ratio > 1); });
+      var rowH = 22, padT = 30, padB = 14, padL = narrow ? 84 : 168, padR = narrow ? 52 : 180;
+      var H = padT + rows.length * rowH + padB, plotW = W - padL - padR;
+      sizeTo(delSvg, W, H);
 
-      var rowH = 21;
-      var padT = 30, padB = 22, padL = 155, padR = 205;
-      var W = 880, H = padT + rows.length * rowH + padB;
-      var plotW = W - padL - padR;
-      var maxV = 0.65;
-      delSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      delSvg.setAttribute('height', String(H));
-
-      function xOf(v){ return padL + (Math.min(maxV, v) / maxV) * plotW; }
+      /* a logarithmic axis, so twice as much and half as much are equally long */
+      var from = 0.15, to = 30;
+      function xOf(v){ return padL + Math.log(v / from) / Math.log(to / from) * plotW; }
+      function words(q){ return (q >= 1 ? q.toFixed(1) : q.toFixed(2)) + 'x'; }
 
       var svg = '';
-      [0, 0.10, 0.25, 0.40, 0.60].forEach(function(tv){
-        var x = xOf(tv).toFixed(1);
-        var isDoj = Math.abs(tv - 0.25) < 0.001;
-        svg += '<line x1="' + x + '" y1="' + (padT - 6) + '" x2="' + x + '" y2="' + (H - padB) + '" stroke="' + (isDoj ? '#dc2626' : 'currentColor') + '" stroke-opacity="' + (isDoj ? '0.5' : '0.12') + '" stroke-dasharray="3 3"/>';
-        svg += '<text x="' + x + '" y="' + (padT - 11) + '" text-anchor="middle" font-size="10.5" fill="' + (isDoj ? '#dc2626' : 'currentColor') + '" opacity="0.75">' + (isDoj ? '0.25 DOJ' : tv.toFixed(2)) + '</text>';
+      var ticks = narrow ? [0.2, 1, 5, 25] : [0.2, 0.5, 1, 2, 5, 10, 25];
+      ticks.forEach(function(t){
+        svg += line(xOf(t), padT - 6, H - padB, 'stroke="currentColor" stroke-opacity="' + (t === 1 ? '0.6' : '0.12') + '"' + (t === 1 ? ' stroke-width="1.5"' : ''));
+        svg += text(xOf(t), padT - 11, 'middle', 10.5, t === 1 ? 700 : 400, t === 1 ? 0.95 : 0.65, t + 'x');
       });
+      if(!narrow) svg += text(W - padR + 74, padT - 11, 'start', 10.5, 400, 0.65, 'Holding HHI');
 
-      rows.forEach(function(r, idx){
-        var y = padT + idx * rowH;
-        var xHold = xOf(r.hold);
-        var xVote = xOf(r.vote);
-        var xMin = Math.min(xHold, xVote).toFixed(1);
-        var spanW = Math.max(2, Math.abs(xVote - xHold)).toFixed(1);
-        var col = r.group === 've' ? '#dc2626' : (r.group === 'amplify' ? '#d97706' : '#10b981');
-
-        svg += '<text x="' + (padL - 10) + '" y="' + (y + 14) + '" text-anchor="end" font-size="11.5" font-weight="600" fill="currentColor">' + r.name + '</text>';
-        svg += '<rect x="' + padL + '" y="' + (y + 4) + '" width="' + plotW + '" height="12" rx="3" fill="currentColor" fill-opacity="0.04"/>';
-        /* Connector bar between holding HHI and voting HHI */
-        svg += '<rect x="' + xMin + '" y="' + (y + 7) + '" width="' + spanW + '" height="6" rx="2" fill="' + col + '" fill-opacity="0.45"/>';
-        /* Holding HHI circle (hollow) */
-        svg += '<circle cx="' + xHold.toFixed(1) + '" cy="' + (y + 10) + '" r="4.2" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>';
-        /* Voting HHI circle (solid) */
-        svg += '<circle cx="' + xVote.toFixed(1) + '" cy="' + (y + 10) + '" r="4.8" fill="' + col + '"/>';
-
-        var rightX = Math.max(xHold, xVote) + 9;
-        var ratioStr = r.ratio >= 1.0 ? (r.ratio.toFixed(1) + 'x amplify') : (r.ratio.toFixed(2) + 'x disperse');
-        svg += '<text x="' + rightX.toFixed(1) + '" y="' + (y + 14) + '" font-size="11" font-weight="600" fill="currentColor">' + ratioStr + ' (hold ' + r.hold.toFixed(3) + ' \u2192 vote ' + r.vote.toFixed(3) + ')</text>';
+      rows.forEach(function(r, i){
+        var y = padT + i * rowH, x1 = xOf(1), x = xOf(r.ratio), up = r.ratio > 1, end = up ? x : x1;
+        var color = up ? 'var(--accent)' : '#c2560a';
+        svg += text(padL - 10, y + 14, 'end', narrow ? 10.5 : 11.5, 600, 1, label(r, narrow));
+        svg += '<rect x="' + Math.min(x, x1).toFixed(1) + '" y="' + (y + 3) + '" width="' + Math.abs(x - x1).toFixed(1) + '" height="14" rx="3" fill="' + color + '"/>';
+        svg += valueText(end + 6, y + 14, words(r.ratio));
+        if(!narrow) svg += text(W - padR + 74, y + 14, 'start', 11, 400, 0.8, r.hold.toFixed(3));
       });
-
       delSvg.innerHTML = svg;
     }
 
+    function press(attr, btn, state){
+      root.querySelectorAll('button[' + attr + ']').forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute(state, on ? 'true' : 'false');
+      });
+      return btn.getAttribute(attr);
+    }
+
     root.addEventListener('click', function(e){
-      var tabBtn = e.target.closest('button[data-b2-tab]');
-      if(tabBtn){
-        var target = tabBtn.getAttribute('data-b2-tab');
-        root.querySelectorAll('button[data-b2-tab]').forEach(function(b){
-          var on = b === tabBtn;
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-        var pSec = document.getElementById('b2-panel-sector');
-        var pDel = document.getElementById('b2-panel-delegation');
-        if(pSec) pSec.hidden = target !== 'sector';
-        if(pDel) pDel.hidden = target !== 'delegation';
-        if(target === 'delegation') renderDelegation(); else renderSector();
-        return;
-      }
-
-      var treatBtn = e.target.closest('button[data-b2-treat]');
-      if(treatBtn){
-        curTreat = treatBtn.getAttribute('data-b2-treat') || 'pca';
-        root.querySelectorAll('button[data-b2-treat]').forEach(function(b){
-          var on = b === treatBtn;
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
+      var b = e.target.closest('button');
+      if(!b || !root.contains(b)) return;
+      if(b.hasAttribute('data-b2-tab')){
+        var target = press('data-b2-tab', b, 'aria-selected');
+        document.getElementById('b2-panel-sector').hidden = target !== 'sector';
+        document.getElementById('b2-panel-delegation').hidden = target !== 'delegation';
+        if(target === 'delegation') renderVoting(); else renderSector();
+      } else if(b.hasAttribute('data-b2-treat')){
+        curView = press('data-b2-treat', b, 'aria-pressed');
         renderSector();
-        return;
-      }
-
-      var secBtn = e.target.closest('button[data-b2-sec]');
-      if(secBtn){
-        curSec = secBtn.getAttribute('data-b2-sec') || 'all';
-        root.querySelectorAll('button[data-b2-sec]').forEach(function(b){
-          var on = b === secBtn;
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
+      } else if(b.hasAttribute('data-b2-sec')){
+        curSec = press('data-b2-sec', b, 'aria-pressed');
         renderSector();
-        return;
-      }
-
-      var delBtn = e.target.closest('button[data-b2-del]');
-      if(delBtn){
-        curDel = delBtn.getAttribute('data-b2-del') || 'all';
-        root.querySelectorAll('button[data-b2-del]').forEach(function(b){
-          var on = b === delBtn;
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        renderDelegation();
+      } else if(b.hasAttribute('data-b2-del')){
+        curDel = press('data-b2-del', b, 'aria-pressed');
+        renderVoting();
       }
     });
 
+    var lastRoom = root.clientWidth;
+    window.addEventListener('resize', function(){
+      if(root.clientWidth === lastRoom) return;
+      lastRoom = root.clientWidth;
+      renderSector();
+      renderVoting();
+    }, { passive: true });
+
     renderSector();
-    renderDelegation();
+    renderVoting();
   }
 
   if(document.readyState === 'loading'){
@@ -9033,13 +9004,13 @@
 
   /* Exact 13-protocol cohort from Sections 4.2, 5.3, and 6.3 */
   var B3_COHORT = [
-    { name: 'Helium (HNT)', arch: 'direct', cat: 'GeoDePIN', sink: 'Direct DC burn', s2r: 1.812, s2rTxt: '1.81 peak (0.52 TTM)', demHHI: '0.27 (Top-5 ~90%)', govHHI: '0.099 post-PCA' },
-    { name: 'Livepeer (LPT)', arch: 'direct', cat: 'DeVIN', sink: 'Direct ETH fee', s2r: 0.010, s2rTxt: '~0 (ETH fee routing)', demHHI: '0.31 (Top-2 75%)', govHHI: '0.199 (0.033 unif.)' },
+    { name: 'Helium (HNT)', arch: 'direct', cat: 'GeoDePIN', sink: 'Direct DC burn', s2r: 1.812, s2rTxt: '1.81 peak (0.52 TTM)', demHHI: '0.27 (Top-5 ~90%)', govHHI: '0.011 post-PCA' },
+    { name: 'Livepeer (LPT)', arch: 'direct', cat: 'DeVIN', sink: 'Direct ETH fee', s2r: 0.010, s2rTxt: '~0 (ETH fee routing)', demHHI: '0.31 (Top-2 75%)', govHHI: '0.046 (0.034 unif.)' },
     { name: 'GEODNET (GEOD)', arch: 'intermediated', cat: 'GeoDePIN', sink: 'Foundation buy-burn', s2r: 0.219, s2rTxt: '0.219 (52.5% Oct peak)', demHHI: 'Off-chain (treasury signer)', govHHI: '0.060 (0.140 raw)' },
-    { name: 'Hivemapper (HONEY)', arch: 'intermediated', cat: 'GeoDePIN', sink: 'Single relayer burn', s2r: 0.183, s2rTxt: '0.183 (Feb 2026)', demHHI: 'Off-axis (96% 1 relayer)', govHHI: '0.020 post-PCA' },
+    { name: 'Hivemapper (HONEY)', arch: 'intermediated', cat: 'GeoDePIN', sink: 'Single relayer burn', s2r: 0.183, s2rTxt: '0.183 (Feb 2026)', demHHI: 'Off-axis (96% 1 relayer)', govHHI: '0.017 post-PCA' },
     { name: 'DIMO (DIMO)', arch: 'intermediated', cat: 'GeoDePIN', sink: 'Prepaid DCX credit', s2r: null, s2rTxt: 'Not reported (bridge transfers)', demHHI: 'None (bridge traffic)', govHHI: '0.025 (0.282 raw)' },
     { name: 'Filecoin (FIL)', arch: 'low', cat: 'DeVIN', sink: 'Base fee + collateral', s2r: 0.025, s2rTxt: '0.025 (Apr 25 to Mar 26)', demHHI: 'Unmeasured', govHHI: '0.022 post-PCA' },
-    { name: 'Render (RENDER)', arch: 'low', cat: 'DeVIN', sink: 'BME fee burn', s2r: null, s2rTxt: 'Not computed', demHHI: 'Unmeasured', govHHI: '0.027 post-PCA' },
+    { name: 'Render (RENDER)', arch: 'low', cat: 'DeVIN', sink: 'BME fee burn', s2r: null, s2rTxt: 'Not computed', demHHI: 'Unmeasured', govHHI: '0.027 ETH, 0.024 SOL' },
     { name: 'WeatherXM (WXM)', arch: 'low', cat: 'GeoDePIN', sink: 'No burn documented', s2r: null, s2rTxt: 'Not computed', demHHI: 'Unmeasured', govHHI: '0.148 post-PCA' },
     { name: 'Anyone Protocol', arch: 'low', cat: 'GeoDePIN', sink: 'Stake / lock', s2r: 0.005, s2rTxt: '~0 (staking lock)', demHHI: 'Unmeasured', govHHI: '0.013 (0.040 raw)' },
     { name: 'Grass (GRASS)', arch: 'low', cat: 'GeoDePIN*', sink: 'None yet (staking)', s2r: 0.005, s2rTxt: '~0 (no burn)', demHHI: 'None', govHHI: '0.023 (0.103 raw)' },
@@ -10320,8 +10291,8 @@
         focus: 'Fiscal sustainability (S2R > 1), payer concentration, and threshold-induced reputation collapse',
         steps: [
           { step: '1. Classify', pct: 100, tool: 'Burn Mechanism Classification (Who Burns the Tokens?)', action: 'Classify payment architecture: Direct burn (Helium), Direct fee (Livepeer), Buy-and-burn (GEODNET), or Relayer.' },
-          { step: '2. Trace', pct: 90, tool: 'Five-Class PCA Exclusion Typology (Governance Concentration)', action: 'Strip burn, locker, bridge, foundation, and treasury addresses before computing holder concentration (2.3x median bias).' },
-          { step: '3. Map', pct: 85, tool: 'Delegation Amplification & Insider Retention Diagnostic', action: 'Check whether delegation amplifies voting HHI above holdings (13 of 18 protocols) and track insider wallet retention.' },
+          { step: '2. Trace', pct: 90, tool: 'Five-Class PCA Exclusion Typology (Governance Concentration)', action: 'Strip burn, locker, bridge, foundation, and treasury addresses before computing holder concentration (2.4x median bias).' },
+          { step: '3. Map', pct: 85, tool: 'Voting Power Against Holdings & Insider Wallet Check', action: 'Check whether voting HHI stands above holding HHI (15 of 18 protocols) and list insider wallets among the top holders.' },
           { step: '4. Compare', pct: 82, tool: 'Subsidy-to-Revenue (S2R) & Demand-Payer HHI Matrix', action: 'Pair trailing S2R trajectory with on-chain burn-signer HHI (Helium 0.27; Top-5 payers = 90% of burn).' },
           { step: '5. Stress', pct: 92, tool: '624-Config ValOS/NORS Operational Risk & 240-Run PID Battery', action: 'Test 14-day PID emission cadence and verify reputation recovery threshold sits below realistic operator uptime (95% vs 99%).' },
           { step: '6. Decide', pct: 75, tool: 'Constitutional Parameter & Treasury Covenant Gate', action: 'Bound emission responsiveness, set multi-source demand disclosures, and enforce timelocked parameter governance.' }
@@ -10570,7 +10541,7 @@
       sumEl.innerHTML =
         '<div class="b4-stat"><span class="b4-stat__label">Categories shown</span><span class="b4-stat__val">' + filtered.length + ' of 11</span><span class="b4-stat__sub">10 MVEP-AI categories + recursive dependency companion</span></div>' +
         '<div class="b4-stat"><span class="b4-stat__label">Core analytical invariance</span><span class="b4-stat__val">1-to-1 structural map</span><span class="b4-stat__sub">Token label : Gateway gate :: Prompt rule : Armed harness gate</span></div>' +
-        '<div class="b4-stat"><span class="b4-stat__label">Patent-pending coverage</span><span class="b4-stat__val">149 USPTO filings</span><span class="b4-stat__sub">139 patent families across staging, provenance, leases &amp; verifiers</span></div>' +
+        '<div class="b4-stat"><span class="b4-stat__label">Patent-pending coverage</span><span class="b4-stat__val">154 USPTO filings</span><span class="b4-stat__sub">144 patent families across staging, provenance, leases &amp; verifiers</span></div>' +
         '<div class="b4-stat"><span class="b4-stat__label">Regulatory application</span><span class="b4-stat__val">FSB AI Sound Practices</span><span class="b4-stat__sub">Submitted July 2026; paired with x402 SSRN working paper</span></div>';
 
       barsEl.innerHTML = pairList(filtered);
@@ -11413,7 +11384,7 @@
           bars: [
             { name: 'Phase 1: Burn Architecture & Fiscal Sustainability Audit (Who Burns the Tokens?)', pct: 92, val: 'Week 1 to 2', note: 'Models S2R trajectory, burn-mint parity timing, and on-chain vs off-chain payer concentration (HHI)' },
             { name: 'Phase 2: 240-Run PID Emission & 624-Config Operational Risk Stress Battery', pct: 96, val: 'Week 3 to 5', note: 'Tests 14-day evaluation cadence, supply-cap invariants, and reputation recovery thresholds (95% vs 99%)' },
-            { name: 'Phase 3: Governance Concentration & PCA-Exclusion Hardening (52-Protocol Benchmark)', pct: 88, val: 'Week 6 to 8', note: 'Designs delegation caps, insider-retention disclosures, and constitutional parameter boundaries' }
+            { name: 'Phase 3: Governance Concentration & PCA-Exclusion Hardening (52-Protocol Benchmark)', pct: 88, val: 'Week 6 to 8', note: 'Designs delegation caps, insider-holding disclosures, and constitutional parameter boundaries' }
           ]
         },
         policy: {
@@ -11551,12 +11522,12 @@
           url: '/resume/ai-governance-infrastructure/',
           pdf: '/resumes/Zukowski_Resume_AI_Governance_Infrastructure.pdf?v=20261009',
           mandate: 'AI safety/governance teams, multi-agent runtime builders & enterprise AI risk leads',
-          proof: '149 USPTO patent applications (139 families) · 148,000+ fleet commits · 99.73% gate hold',
+          proof: '154 USPTO patent applications (144 families) · 148,000+ fleet commits · 99.73% gate hold',
           frameworks: 'CLII-AI, MVEP-AI, Lease Coordination & Outcome-Graded Safeguards',
           bars: [
             { name: 'Multi-agent runtime coordination, staging isolation & lease recovery', pct: 98, val: '25 typical / 68 peak concurrent agents', note: 'Built production operating layer across 148,000+ commits, 292 pre-commit checks, and 33 canonical state files' },
             { name: 'Outcome measurement of advisories vs armed hard gates', pct: 96, val: '140,043 advisory firings · 30,056 of 30,136 gate attempts refused', note: 'Measured an 84% workspace repeat rate on the top advisory warning vs a 99.73% hold rate on armed hard gates' },
-            { name: 'Intellectual property & international AI supervisory policy', pct: 94, val: '149 USPTO filings · FSB AI consultation', note: '139 patent families covering provenance, verifiers, and fleet governance; Frontiers in Blockchain publication' }
+            { name: 'Intellectual property & international AI supervisory policy', pct: 94, val: '154 USPTO filings · FSB AI consultation', note: '144 patent families covering provenance, verifiers, and fleet governance; Frontiers in Blockchain publication' }
           ]
         },
         risk: {
@@ -11959,7 +11930,7 @@
         { cat: 'feeds', pct: 96, name: 'Recommendation index (/letters/recommendations.csv)', badge: 'CSV · 331 rows', note: 'Flat one-row-per-ask export with letter number, agency, filing date, ask summary, full text, topics, and status' },
         { cat: 'feeds', pct: 92, name: 'GENIUS Act rulemaking tracker (/trackers/genius-act/genius-act.json)', badge: 'JSON · 19 rulemakings', note: 'Every implementing rulemaking under the GENIUS Act with regulation ID number, Federal Register citation, comment window, and status' },
         { cat: 'feeds', pct: 95, name: 'MVEP scorecard & composite rating (/data/mvep/*.csv)', badge: '2 CSVs · 154 cells + 14 ratings', note: 'Exhibit 1 (11 rows x 14 products) and Exhibit 3 non-compensatory composite ratings mirrored from mvep-replication' },
-        { cat: 'feeds', pct: 90, name: 'Patent portfolio registry (/patents/patents.json)', badge: 'JSON · 149 filings · 139 families', note: 'All 149 USPTO provisional serial numbers and descriptions grouped across the 8 technical problem areas' },
+        { cat: 'feeds', pct: 90, name: 'Patent portfolio registry (/patents/patents.json)', badge: 'JSON · 154 filings · 144 families', note: 'All 154 USPTO provisional serial numbers and descriptions grouped across the 8 technical problem areas' },
         { cat: 'feeds', pct: 94, name: 'Fleet commit series (/agent-infrastructure/commits-per-3-days.json)', badge: 'JSON · 98 3d bins + 294 1d bins', note: '144,966 commits in series (148,149 on ref) from March 2 through December 20, 2026 in America/New_York time' },
         { cat: 'feeds', pct: 85, name: 'Compiled comment letters packet (/letters/all-letters.pdf)', badge: 'PDF · Bookmarked compilation', note: 'All 62 federal comment letters assembled in filing order with cover table of contents and PDF outline bookmarks' },
         { cat: 'feeds', pct: 82, name: 'Syndication feeds (/letters/feed.xml & /notes/feed.xml)', badge: 'Atom XML · 2 feeds', note: 'Subscribe to new regulatory filings and dated status/event notes' },
@@ -11968,7 +11939,7 @@
         { cat: 'tracka', pct: 92, name: 'Seven Dollars replication (GitHub v1.0 + #a3-dollars-explorer)', badge: 'SSRN 6483118 · 8-metric eligibility + 11-product US-holder', note: 'Collateral eligibility scoring across published, 3-year rolling, and mechanical specs plus 5-marker US-holder classification' },
         { cat: 'tracka', pct: 86, name: 'Three Tokenization Strategies explorer (#a4-strategy-explorer)', badge: 'SSRN 6483198 · 10-entity dependency matrix', note: 'Interactive shared-operator outage simulator (Securitize, BNY, Canton Network, Chainlink) and corporate-actions cutoff matrix' },
         { cat: 'tracka', pct: 90, name: 'Who Controls Agentic Payments? explorer (#c4-x402-explorer & #x402-memo-explorer)', badge: 'SSRN 7396241 · 138 facilitator addresses', note: 'Base, Solana, and Polygon facilitator HHI (count vs value monopolists), buyer-cardinality classifier, and Meridian 2-hop reconciliation' },
-        { cat: 'trackb', pct: 100, name: 'Governance Concentration replication (GitHub v1.0.4 + #b2-gov-explorer)', badge: 'Frontiers 9:1853465 · 52 protocols', note: '133 PCA exclusions across 38 protocols, 50-protocol allocation null (r = 0.09), and 18-protocol Snapshot/Tally delegation dataset' },
+        { cat: 'trackb', pct: 100, name: 'Governance Concentration replication (GitHub v1.0.4 + #b2-gov-explorer)', badge: 'Frontiers 9:1853465 · 52 protocols', note: 'The package holds the data of the printed article. The explorer shows holding concentration in 50 protocols and voting power against holdings in 18' },
         { cat: 'trackb', pct: 94, name: 'Who Burns the Tokens? replication (GitHub + #b3-burns-explorer)', badge: 'SSRN 6483619 · 34m Helium S2R + 13 protocols', note: 'Helium 34-month burn-to-emission series, Top-5 payer HHI (0.27), and 13-protocol payment-architecture observability matrix' },
         { cat: 'trackb', pct: 96, name: 'Adaptive Tokenomics simulation (GitHub + #b1-meshnet-explorer)', badge: 'SSRN 6364158 · 240-run 30-seed ensemble', note: '5-year MeshNet Monte Carlo comparing PID vs static emissions across Competitor, Regulatory, Bear, and Bull shocks' },
         { cat: 'trackb', pct: 96, name: 'Operational Risk simulation (GitHub meshnet-depin-simulation + #b4-oprisk-explorer)', badge: 'SSRN 6352118 · 624 configs · 1,126 runs', note: '74 ValOS risk vectors and 36 NORS objectives mapped to 7 simulatable parameters; reputation-threshold phase transition (95% vs 99%)' }
@@ -12216,7 +12187,7 @@
     { cat: 'Hub', title: '303-Recommendation Index (Filterable Table & CSV Export)', url: '/letters/recommendations/', kw: 'recommendations asks table csv filter topic agency' },
     { cat: 'Tracker', title: 'GENIUS Act Rulemaking Tracker (19 Implementing Actions)', url: '/trackers/genius-act/', kw: 'genius act s 1582 pub l 119-27 january 18 2027 effective date tracker' },
     { cat: 'Hub', title: 'Agent Infrastructure: Operating Layer for Concurrent AI Fleets', url: '/agent-infrastructure/', kw: 'ai agents fleet 148000 commits 30056 hard gates 140043 advisories worktrees leases' },
-    { cat: 'Hub', title: 'Patent-Pending Systems (149 USPTO Applications across 139 Families)', url: '/patents/', kw: 'patents uspto 149 applications 139 families 64/180,865 leases provenance' },
+    { cat: 'Hub', title: 'Patent-Pending Systems (154 USPTO Applications across 144 Families)', url: '/patents/', kw: 'patents uspto 154 applications 144 families 64/180,865 leases provenance' },
     { cat: 'Hub', title: 'Data & Code Catalog (JSON/CSV Feeds & Replication Repositories)', url: '/data/', kw: 'data code github replication json csv atom feeds' },
     { cat: 'Hub', title: 'Notes (Dated Rulemaking & Market-Structure Dispatches)', url: '/notes/', kw: 'notes october 2026 sec treasury genius act status' },
     { cat: 'Hub', title: 'Advisory, Consulting & Speaking Formats', url: '/speaker-and-advisory/', kw: 'advisory consulting speaking workshops diligence structuring' },
@@ -12515,7 +12486,7 @@
         'ai-fleet': {
           subject: 'AI agent fleet governance & x402 payment control partnership',
           timeline: 'Design partnership or architecture review',
-          framework: 'CLII-AI + MVEP-AI + Outcome-Graded Hard Gates (149 USPTO filings)',
+          framework: 'CLII-AI + MVEP-AI + Outcome-Graded Hard Gates (154 USPTO filings)',
           preread: '/agent-infrastructure/#ai-control-explorer',
           prereadLabel: 'Fleet Advisory vs Hard-Gate Explorer',
           deliverables: [
@@ -12681,12 +12652,12 @@
           '<div class="b4-stat"><span class="b4-stat__label">1. Research program</span><span class="b4-stat__val">9 SSRN papers</span><span class="b4-stat__sub">One also peer-reviewed (Frontiers in Blockchain), plus 1 memo &amp; 6 briefings</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">2. Diligence frameworks</span><span class="b4-stat__val">13 frameworks</span><span class="b4-stat__sub">MVEP, CLII, TDRC, 3CRD, MGCPT, and eight more, plus the CLII-AI and MVEP-AI extensions</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">3. Regulatory engagement</span><span class="b4-stat__val">62 federal letters (+FSB)</span><span class="b4-stat__sub">303 recommendations across 55 dockets and 11 federal agencies</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">4. Agent fleet &amp; IP</span><span class="b4-stat__val">149 USPTO applications</span><span class="b4-stat__sub">Across 139 patent families · 148,000+ commits · 99.73% gate hold</span></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">4. Agent fleet &amp; IP</span><span class="b4-stat__val">154 USPTO applications</span><span class="b4-stat__sub">Across 144 patent families · 148,000+ commits · 99.73% gate hold</span></div>';
         var pRows = [
           { name: 'Pillar 1: Empirical Research (/research/): Track A (Programmable Money) & Track B (Tokenomics & DePIN)', pct: 100, val: '9 SSRN papers + 1 memo & 6 briefings', note: 'Covers $60.6T stablecoin transfers across 9 chains, 14 tokenized dollar products, 20 insolvency regimes, x402 facilitators, and 52 DAO protocols' },
           { name: 'Pillar 2: Buyer-Side Diagnostic Frameworks (/frameworks/ & /overview/)', pct: 94, val: '13 frameworks', note: 'CLII scores where regulatory obligations attach. MVEP grades whether the product stays equivalent under stress' },
           { name: 'Pillar 3: Federal & International Rulemaking Program (/letters/ & /trackers/genius-act/)', pct: 92, val: '62 federal comment letters · 303 asks', note: 'Applies MVEP, CLII, 3CRD, and MGCPT across OCC, FDIC, FinCEN, Treasury, Federal Reserve, SEC, CFTC, NCUA, and FSB dockets' },
-          { name: 'Pillar 4: Multi-Agent Runtime & Patent Portfolio (/agent-infrastructure/ & /patents/)', pct: 96, val: '149 USPTO filings across 139 families', note: 'Production coordination layer validated across 148,000+ commits, 140,043 advisory firings, and 30,056 hard-gate stops' }
+          { name: 'Pillar 4: Multi-Agent Runtime & Patent Portfolio (/agent-infrastructure/ & /patents/)', pct: 96, val: '154 USPTO filings across 144 families', note: 'Production coordination layer validated across 148,000+ commits, 140,043 advisory firings, and 30,056 hard-gate stops' }
         ];
         barsEl.innerHTML = readingList(pRows);
       }
