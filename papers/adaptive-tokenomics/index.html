@@ -295,32 +295,33 @@
       <aside class="brief-at-a-glance" aria-labelledby="at-a-glance-heading">
         <h2 id="at-a-glance-heading">At a glance</h2>
         <p><strong>Question</strong><br />When a token economy is stress-tested as an engineered system rather than evaluated mechanism by mechanism, which design choices actually earn their complexity under adverse conditions?</p>
-        <p><strong>Answer</strong><br />Adaptive emissions behave like insurance: PID control compresses the coefficient of variation of final node counts by about 6x (from 0.544 to 0.087 under competitor shock) and sustains 8,880 nodes at the 5th percentile versus 1,049 under a static schedule. The advantage is conditional, since bull markets produce identical node counts under both approaches, and under sustained demand contraction PID pays its largest issuance premium (about 51% more tokens than a static schedule across 30 seeds) while still finishing with more nodes on average; the paper's single simulated comparison shows the static schedule ahead. These are mechanism demonstrations under stated assumptions, not deployment forecasts.</p>
-        <p><strong>Evidence base</strong><br />A five-year agent-based simulation of MeshNet's full token economy across four scenarios (bull, bear, competitor entry, regulatory shock), built on a 240-run core ensemble (30 seeds across 8 configurations) with token price modeled as an Ornstein-Uhlenbeck process fitted to HNT daily returns from May 2023 to February 2026.</p>
+        <p><strong>Answer</strong><br />Adaptive emissions behave like insurance: PID control compresses the coefficient of variation of final node counts by about 6x (from 0.544 to 0.087 under competitor shock) and sustains 8,880 nodes at the 5th percentile versus 1,049 under a static schedule. The advantage is conditional: in bull markets both approaches end at the model's entry ceiling of 11,934 nodes, so those runs cannot show a difference, and under sustained demand contraction PID pays its largest issuance premium (about 51% more tokens than a static schedule across 30 seeds) while still finishing with more nodes on average, a lead that cannot be told from zero when operator yield is computed as the paper specifies; the paper's single simulated comparison shows the static schedule ahead. These are mechanism demonstrations under stated assumptions, not deployment forecasts.</p>
+        <p><strong>Evidence base</strong><br />A five-year agent-based simulation of MeshNet's full token economy across four scenarios (bull, bear, competitor entry, regulatory shock), built on a 240-run core ensemble (30 seeds across 8 configurations) with token price modeled as an Ornstein-Uhlenbeck process with parameters scaled from HNT daily returns, May 2023 to February 2026.</p>
       </aside>
 
       <section class="brief-findings brief-findings--cards" aria-labelledby="brief-findings-heading">
+      <p class="artifact-note" style="margin-bottom: var(--space-md)"><strong>Corrected in December 2026.</strong> Earlier versions of this page said that reputation weighting lowers the Gini coefficient of voting power from 0.89 to 0.72, and that a holder of 20 percent of the tokens has about 8 percent of the vote. No run of the model gives these figures, and the recomputed Gini coefficient rises. Version 2.5 of the paper prints them too. The next version corrects them, and this page states its other findings as that version does.</p>
       <h2 id="brief-findings-heading" class="brief-findings-section-title">Three findings</h2>
       <div class="brief-finding">
         <span class="brief-finding-num" aria-hidden="true">1</span>
         <div class="brief-finding-copy">
           <h3>Adaptive emissions function as insurance</h3>
-          <p>PID compresses the coefficient of variation of final node counts by about 6x (from 0.544 to 0.087 under competitor shock), sustaining <strong>8,880 nodes</strong> at the 5th percentile versus 1,049 under static emission. The advantage is conditional: bull markets produce identical node counts under both approaches.</p>
+          <p>PID compresses the coefficient of variation of final node counts by about 6x (from 0.544 to 0.087 under competitor shock), sustaining <strong>8,880 nodes</strong> at the 5th percentile versus 1,049 under static emission. The advantage is conditional: in bull markets both approaches end at the model's entry ceiling of 11,934 nodes, so those runs cannot show a difference.</p>
           <p class="brief-what-this-means"><strong>What this means:</strong> Designers should justify adaptive control by the tail risk it removes under stress, not by any gain it promises in calm or rising markets.</p>
         </div>
       </div>
       <div class="brief-finding">
         <span class="brief-finding-num" aria-hidden="true">2</span>
         <div class="brief-finding-copy">
-          <h3>Under sustained demand contraction, integral wind-up costs issuance, while PID still finishes ahead on average</h3>
-          <p>The controller applies a supply-side lever to a demand-side problem: integral wind-up raises emissions, emissions dilute price, and lower token-denominated yield accelerates operator exit. On the paper's single simulated bear path that leaves PID behind a static schedule (5,536 against 7,401 nodes); across 30 seeds PID finishes ahead on average (6,306 against 3,900) and the wind-up's measurable cost is issuance (about 51% more tokens). The paper identifies anti-windup clamping with regime-change detection as the engineering fix. No tested PID parameterization collapses the network in the simulated scenarios (no PID run in the ensemble or the sensitivity sweeps ends below 3,173 nodes).</p>
-          <p class="brief-what-this-means"><strong>What this means:</strong> A controller that cannot tell a supply shortfall from a demand collapse needs guardrails, so teams should ship anti-windup and regime detection before relying on adaptive emissions in a downturn.</p>
+          <h3>Under sustained demand contraction, PID costs more issuance, and its average lead in nodes is not firm</h3>
+          <p>The controller applies a supply-side lever to a demand-side problem: integral wind-up raises emissions, and once slashing falls below emission the new tokens lower the price and offset part of the added reward, so the gap stays open. On the paper's single simulated bear path that leaves PID behind a static schedule (5,536 against 7,401 nodes); across 30 seeds PID finishes ahead on average (6,306 against 3,900), a lead that cannot be told from zero when operator yield is computed as the paper specifies. PID's measurable cost is issuance (about 51% more tokens). The paper names anti-windup clamping with regime-change detection as a candidate remedy that it did not test. No tested PID parameterization collapses the network in the simulated scenarios (no PID run in the ensemble or the sensitivity sweeps ends below 3,173 nodes).</p>
+          <p class="brief-what-this-means"><strong>What this means:</strong> A controller that cannot tell a supply shortfall from a demand collapse needs guardrails. Anti-windup clamping and regime detection are candidates, and teams should test them before relying on adaptive emissions in a downturn.</p>
         </div>
       </div>
       <div class="brief-finding">
         <span class="brief-finding-num" aria-hidden="true">3</span>
         <div class="brief-finding-copy">
-          <h3>During bootstrapping, slashing dominates supply dynamics</h3>
+          <h3>During bootstrapping, slashing is the main drain on circulating supply</h3>
           <p>Burns remain negligible (burn-mint equilibrium peaks at 0.0061 over the five-year horizon) while 269M to 354M tokens move to the treasury through slashing penalties on the single-seed runs (184M to 341M on the 30-seed ensemble means). Burn-mint equilibrium is the right long-run framework, but the model does not reach that horizon within five years. The 240-run ensemble (30 seeds across 8 configurations) reveals path dependence that single-seed results mask.</p>
           <p class="brief-what-this-means"><strong>What this means:</strong> Early-stage protocols should treat burn-mint equilibrium as a maturity target rather than a health gauge, and read economic behavior from the full seed ensemble instead of any single run.</p>
         </div>
@@ -345,7 +346,7 @@
 
       <section class="paper-artifact">
         <h2>Parameter calibration: MeshNet vs. real DePIN networks</h2>
-        <p class="artifact-note">MeshNet is fictional; its parameterization is drawn from operational DePIN networks. Source: Zukowski (2026), Adaptive Tokenomics, Appendix A.</p>
+        <p class="artifact-note">MeshNet is fictional. Its price parameters are scaled from Helium's price history, and the rest are assumed. Source: Zukowski (2026), Adaptive Tokenomics, Appendix A.</p>
         <div class="structure-table-wrap" tabindex="0" role="region" aria-label="Parameter calibration: MeshNet vs real DePIN networks">
         <table class="artifact-table">
           <thead>
@@ -363,7 +364,7 @@
               <td>Network contraction</td>
               <td>Behavioral exit probabilities</td>
               <td>~76% decline from peak (Q1 2023 to late 2025)</td>
-              <td>~8-15% annual provider attrition</td>
+              <td>~8-15% annual provider attrition (estimated)</td>
               <td>Messari; ByteTree 2025</td>
             </tr>
             <tr>
@@ -376,27 +377,27 @@
             <tr>
               <td>Governance participation</td>
               <td>Reputation-weighted</td>
-              <td>~2-5% of HNT holders vote</td>
-              <td>~1-3% of FIL holders participate</td>
+              <td>roughly 2-5% of HNT holders vote (portal readings)</td>
+              <td>roughly 1-3% of FIL holders participate (portal readings)</td>
               <td>Governance portal data</td>
             </tr>
             <tr>
               <td>Token concentration (Gini)</td>
-              <td>0.89 (token-weighted)</td>
-              <td>0.91 (HNT)</td>
-              <td>0.88 (FIL)</td>
+              <td>0.89 (benchmark: mean of 12 real protocols)</td>
+              <td>0.71 (HNT, after exclusions)</td>
+              <td>0.74 (FIL, after exclusions)</td>
               <td>Dune Analytics, Jan 2026</td>
             </tr>
             <tr>
               <td>OU mean reversion (kappa)</td>
               <td>2.82</td>
-              <td colspan="2">Fitted: HNT daily returns, May 2023 to Feb 2026</td>
+              <td colspan="2">Scaled from HNT daily returns, May 2023 to Feb 2026</td>
               <td>calibration.py</td>
             </tr>
             <tr>
               <td>OU volatility (sigma)</td>
               <td>0.049</td>
-              <td colspan="2">Fitted: HNT daily returns, May 2023 to Feb 2026</td>
+              <td colspan="2">Scaled from HNT daily returns, May 2023 to Feb 2026</td>
               <td>calibration.py</td>
             </tr>
           </tbody>
@@ -458,7 +459,7 @@
             <div class="b4-exp__card">
               <span class="b4-exp__label">5th-percentile tail floor</span>
               <strong class="b4-exp__val" id="b1-m-p5">8,880 vs 1,049 nodes</strong>
-              <span class="b4-exp__sub" id="b1-m-p5-sub">PID preserves a viable network on worst-case paths while static collapses (5th-pct price $1.09 vs $0.04)</span>
+              <span class="b4-exp__sub" id="b1-m-p5-sub">PID keeps 8,880 nodes at the 5th percentile against 1,049 under static (5th-pct price $1.09 vs $0.04)</span>
             </div>
             <div class="b4-exp__card">
               <span class="b4-exp__label">5-year supply &amp; slashing</span>
@@ -494,16 +495,16 @@
             <div class="b4-exp__card">
               <span class="b4-exp__label">Bootstrapping supply driver</span>
               <strong class="b4-exp__val">234M to 354M slashed</strong>
-              <span class="b4-exp__sub">Slashing dominates across all 40 penalty settings while burns remain &lt;0.05% of supply (peak BME 0.0061)</span>
+              <span class="b4-exp__sub">Slashing stays the main drain on circulating supply in all 40 penalty runs, at more than 400 times the tokens burned (peak BME 0.0061 in the single-seed runs)</span>
             </div>
             <div class="b4-exp__card">
               <span class="b4-exp__label">PoC &amp; reputation defense</span>
-              <strong class="b4-exp__val">0.09% fraud &middot; Gini 0.72</strong>
-              <span class="b4-exp__sub">Proof-of-Coverage cuts wash-trading capture from 3.0% to 0.09%; quadratic reputation compresses Gini 0.89 &rarr; 0.72</span>
+              <strong class="b4-exp__val">0.09% fraud</strong>
+              <span class="b4-exp__sub">Proof-of-Coverage cuts wash-trading capture from 3.0% to 0.09% at the assumed catch rate of 97%</span>
             </div>
           </div>
 
-                    <p class="fg-route-key"><strong>How to read this.</strong> On the cadence view, bar length is percent deviation from target, drawn against a 26 percent ceiling. The deviation is written beside the bar. On the mechanism view, each line states its own quantity. Treasury inflow, burn-mint equilibrium, reward capture, and voting Gini are different instruments.</p>
+                    <p class="fg-route-key"><strong>How to read this.</strong> On the cadence view, bar length is percent deviation from target, drawn against a 26 percent ceiling. The deviation is written beside the bar. On the mechanism view, each line states its own quantity. Treasury inflow, burn-mint equilibrium, reward capture, and voting power are different instruments.</p>
 <div class="b4-exp__chart-wrap">
             <svg id="b1-cad-svg" viewBox="0 0 880 260" width="880" height="260" role="img" aria-label="PID evaluation cadence sweep and mechanism battery comparison"></svg>
           </div>
@@ -513,7 +514,7 @@
 
       <div class="paper-abstract">
         <h2>What problem it solves</h2>
-        <p>Most token models are built by precedent and pattern-matching. This paper treats token design as an integrated engineering problem: how to coordinate autonomous agents under uncertainty, distribute ownership to contributors without centralized enforcement, and test whether the combined mechanism stack still works once it is exposed to adversarial conditions and macro shocks. MeshNet is the design laboratory: a fictional DePIN network whose parameters are drawn from operational networks (Helium, Filecoin, GEODNET) and whose results identify reusable failure modes and design patterns with no single mandated configuration across runs.</p>
+        <p>Most token models are built by precedent and pattern-matching. This paper treats token design as an integrated engineering problem: how to coordinate autonomous agents under uncertainty, distribute ownership to contributors without centralized enforcement, and test whether the combined mechanism stack still works once it is exposed to adversarial conditions and macro shocks. MeshNet is the design laboratory: a fictional DePIN network. Its price parameters are scaled from Helium's price history, and the rest are assumed. Its results identify reusable failure modes and design patterns with no single mandated configuration across runs.</p>
 
         <h2>What this paper changes</h2>
         <p>Most tokenomics analysis evaluates mechanisms one at a time: staking, emissions, burns, or governance. This paper shifts the unit of analysis to the full system. MeshNet combines five mechanism layers (productive staking, reputation-weighted governance, burn-mint value capture, constitutional governance, and adaptive emissions) and measures what happens when they interact under stress.</p>
@@ -521,37 +522,37 @@
         <ul>
           <li>Controller design shapes governance timing: bounded automation can outrun governance voice, creating a tension between speed of response and legitimacy of decision.</li>
           <li>Successful defense weakens treasury inflow: when slashing deters bad behavior, the penalty revenue that funds the treasury declines, creating a funding paradox for protocol sustainability.</li>
-          <li>Constitutional protections affect economic resilience: the operator veto creates a deliberate split between constitutional authority and controller discretion, and the interaction between governance structure and economic mechanism is visible only in the combined system.</li>
+          <li>Constitutional protections affect economic resilience: the operator veto creates a deliberate split between constitutional authority and controller discretion, and the interaction between governance structure and economic mechanism shows when the design is reviewed as a whole.</li>
         </ul>
-        <p>These compound findings do not appear when mechanisms are analyzed in isolation.</p>
+        <p>The paper's own component-level analysis missed these compound findings.</p>
 
         <h2>Core findings</h2>
         <h3>1. Adaptive emissions cut tail risk before they chase average performance</h3>
         <p>Single-seed trajectories are misleading. Under competitor shock, static emission's single-seed result of 11,934 nodes is its median outcome, but its unfavorable paths pull the 30-seed mean to 8,610 nodes and the 5th percentile to 1,049. PID's contribution is a materially safer worst case, not a better best case. That is why the paper frames adaptive emissions as monetary-policy insurance, with average-path optimization a secondary read.</p>
-        <p>The insurance premium is real: PID compresses the coefficient of variation from 0.544 to 0.087 under competitor shock and raises the 5th-percentile outcome from 1,049 nodes to 8,880. In bull markets, PID and static schedules produce identical node counts (their price distributions still differ), so the node-count value appears under stress, not in rising markets.</p>
+        <p>The insurance premium is real: PID compresses the coefficient of variation from 0.544 to 0.087 under competitor shock and raises the 5th-percentile outcome from 1,049 nodes to 8,880. In bull markets, PID and static schedules both end at the model's entry ceiling of 11,934 nodes (their price distributions still differ). So those runs cannot show whether PID adds nodes in rising markets.</p>
 
         <h3>2. The controller's key failure is channel mismatch</h3>
-        <p>In the bear scenario, the PID controller acts on supply while the binding constraint is demand. Higher emissions can attract operators, but operators without users still face weak real economics as the token price falls. The result is integral wind-up: the controller's accumulated error term drives emissions higher, which dilutes price further, which weakens operator yield, which accelerates exit.</p>
-        <p>The paper is careful here: it identifies a dilution feedback loop and recommends anti-windup clamping with regime-change detection as the engineering fix. No tested PID parameterization collapses the network in the simulated scenarios (no PID run in the ensemble or the sensitivity sweeps ends below 3,173 nodes). On the paper's single simulated bear path PID finishes behind a static schedule (5,536 against 7,401 nodes), while across 30 seeds it finishes ahead on average (6,306 against 3,900) at about 51% more issuance; adaptive control is not universally superior, and its advantage is conditional on the type of shock.</p>
+        <p>In the bear scenario, the PID controller acts on supply while the binding constraint is demand. Higher emissions can attract operators, but operators without users still face weak real economics as the token price falls. The result is integral wind-up: the controller's accumulated error term drives emissions higher. Once slashing falls below emission, the new tokens lower the price and offset part of the added reward, so the gap stays open.</p>
+        <p>The paper is careful here: it infers a dilution feedback loop that no run isolates, and it names anti-windup clamping with regime-change detection as a candidate remedy that it did not test. No tested PID parameterization collapses the network in the simulated scenarios (no PID run in the ensemble or the sensitivity sweeps ends below 3,173 nodes). On the paper's single simulated bear path PID finishes behind a static schedule (5,536 against 7,401 nodes), while across 30 seeds it finishes ahead on average (6,306 against 3,900) at about 51% more issuance, a lead that cannot be told from zero when operator yield is computed as the paper specifies; adaptive control is not universally superior, and its advantage is conditional on the type of shock.</p>
 
-        <h3>3. Slashing dominates supply dynamics during bootstrapping</h3>
+        <h3>3. Slashing is the main drain on circulating supply during bootstrapping</h3>
         <p>The simulation reveals that the mechanism most designers market as long-run value capture (token burns) does not govern the first five years. Burns remain negligible relative to emissions across all scenarios; burn-mint equilibrium peaks at 0.0061. Meanwhile, 269 to 354 million tokens move to treasury through slashing penalties on the single-seed runs (184 to 341 million on the 30-seed ensemble means).</p>
         <p>Burn-mint equilibrium remains the correct long-run framework for understanding how fee revenue and token destruction converge toward supply stability. The model does not reach that horizon within five years. The paper therefore treats burn-mint equilibrium as a maturity metric: a measure of how far the protocol has progressed toward self-sustaining economics, not a short-run summary of protocol health.</p>
 
         <h3>4. Mechanism interaction is the real object of study</h3>
-        <p>The paper's systems-engineering claim is earned by compound findings that emerge only from the integrated system:</p>
+        <p>The paper's systems-engineering claim rests on compound findings that its own component-level analysis missed. The three below come from reviewing the design as a whole, not from simulation:</p>
         <ul>
           <li>Bounded automation can outrun governance voice: the controller adjusts emissions on a 14-day cycle while governance proposals take weeks to pass, creating windows where economic policy changes without governance approval.</li>
           <li>Treasury finance weakens as successful defense reduces slashing inflows: the better the network performs at deterring misconduct, the less revenue its enforcement mechanism generates.</li>
-          <li>The operator veto creates a deliberate split between constitutional authority and controller discretion: operators can block governance changes that threaten network stability, but that veto power also constrains the system's ability to adapt.</li>
+          <li>The operator veto creates a deliberate split between constitutional authority and controller discretion: operators can suspend changes to emission parameters for 90 days, and nothing else, but that veto power also constrains the system's ability to adapt.</li>
         </ul>
-        <p>These interactions are invisible when mechanisms are analyzed component by component.</p>
+        <p>The paper does not test whether another component-level method would have predicted them.</p>
 
         <h2>Methods / Data</h2>
         <p>Five-year agent-based simulation of MeshNet's full token economy across four scenarios: bull, bear, competitor entry, and regulatory shock.</p>
         <p><strong>Core ensemble:</strong> 240 runs (30 seeds x 8 configurations).</p>
         <p><strong>Additional simulation batteries:</strong> PID gain sensitivity (60 configurations across 5 Kp, 5 Ki, and 5 Kd values), slashing sensitivity (40 settings), cadence variation (16 evaluation-interval variants), Ki non-monotonicity analysis, Ki x Kd interaction tests, and a 200-run wash-trading Monte Carlo. In the released model, the Treasury Yield Stabilizer is evaluated only while the treasury holds over 2 percent of supply and is never paid into operator yield; it fires in none of the eight single-seed configurations, in 22 of the 240 ensemble runs (17 of the 30 bear/static runs) and in 11 of the 366 sensitivity runs that use the full economy.</p>
-        <p><strong>Empirical calibration:</strong> Token price modeled as an Ornstein-Uhlenbeck process (a mean-reverting random walk, meaning the price fluctuates but is pulled back toward a long-run level) fitted to HNT daily returns from May 2023 to February 2026 (kappa = 2.82, sigma = 0.049). Operator churn assumptions calibrated to Helium network contraction data. Cross-sectional governance concentration patterns referenced in this paper are addressed empirically in the companion paper <a href="/papers/governance-concentration/">Auditing Governance Concentration Beyond Token Allocation</a>, which uses a 52-protocol cross-section spanning DePIN, DeFi, L1/L2 infrastructure, and social tokens with a five-class exclusion typology that leaves out 428 protocol-controlled addresses on 50 of 53 holder lists.</p>
+        <p><strong>Empirical calibration:</strong> Token price modeled as an Ornstein-Uhlenbeck process (a mean-reverting random walk, meaning the price fluctuates but is pulled back toward a long-run level) with parameters scaled from HNT daily returns, May 2023 to February 2026 (kappa = 2.82, sigma = 0.049). The operator profiles are assumptions. Cross-sectional governance concentration patterns referenced in this paper are addressed empirically in the companion paper <a href="/papers/governance-concentration/">Auditing Governance Concentration Beyond Token Allocation</a>, which uses a 52-protocol cross-section spanning DePIN, DeFi, L1/L2 infrastructure, and social tokens with a five-class exclusion typology that leaves out 428 protocol-controlled addresses on 50 of 53 holder lists.</p>
 
         <div class="paper-key-numbers">
           <h2>Key numbers</h2>
@@ -563,17 +564,17 @@
           <p><span class="key-num" aria-hidden="true">3</span><span class="key-num-copy"><strong>Bear scenario (the tradeoff)</strong><br>
           PID: 5,536 nodes, 277.3M tokens emitted<br>
           Static: 7,401 nodes, 176.4M tokens emitted<br>
-          Single simulated path; across 30 seeds PID finishes ahead on average (6,306 against 3,900 nodes) at 51% more issuance</span></p>
+          Single simulated path; across 30 seeds PID finishes ahead on average (6,306 against 3,900 nodes) at 51% more issuance, a lead that cannot be told from zero when operator yield is computed as the paper specifies</span></p>
           <p><span class="key-num" aria-hidden="true">4</span><span class="key-num-copy"><strong>Bootstrapping supply dynamics</strong><br>
           Slashing: 269 to 354M tokens moved to treasury across scenarios on the single-seed runs (184 to 341M on the 30-seed ensemble means)<br>
-          Burns: less than 0.05% of supply dynamics<br>
+          Burns: less than 0.05% of the 1 billion total supply in each single-seed run<br>
           Burn-mint equilibrium peak: 0.0061 (long-run framework; model does not reach maturity horizon)</span></p>
           <p><span class="key-num" aria-hidden="true">5</span><span class="key-num-copy"><strong>Cadence</strong><br>
           21-day review interval achieves 15.5% mean deviation from target versus 22.0% for the default 14-day cadence on a single-seed sweep</span></p>
           <p><span class="key-num" aria-hidden="true">6</span><span class="key-num-copy"><strong>Adversarial defense</strong><br>
           Proof-of-coverage reduces modeled fraudulent reward capture from 3.0% to 0.09%</span></p>
           <p><span class="key-num" aria-hidden="true">7</span><span class="key-num-copy"><strong>Governance concentration (modeled setup)</strong><br>
-          Reputation weighting compresses effective voting-power inequality from Gini 0.89 to 0.72 in the simulated MeshNet setup. Cross-sectional empirical governance concentration patterns are addressed in the companion paper <a href="/papers/governance-concentration/">Auditing Governance Concentration Beyond Token Allocation</a>. That paper holds the 52-protocol cross-section, the comparison of DePIN and DeFi, and the exclusion methodology.</span></p>
+          Reputation weighting moves voting power from capital to contributors: in an illustrative population the top 1% of holders fall from 28% to 3% of it. It does not make power more equal (the Gini coefficient rises). Cross-sectional empirical governance concentration patterns are addressed in the companion paper <a href="/papers/governance-concentration/">Auditing Governance Concentration Beyond Token Allocation</a>. That paper holds the 52-protocol cross-section, the comparison of DePIN and DeFi, and the exclusion methodology.</span></p>
         </div>
 
         <h2>Related role profiles</h2>

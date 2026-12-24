@@ -9197,7 +9197,7 @@
       cv: '0.087 PID vs 0.544 Static',
       cvSub: '6.25x lower coefficient of variation across 30 seeds; PID price CV 0.532 vs Static 0.921',
       p5: '8,880 vs 1,049 nodes',
-      p5Sub: 'PID preserves a viable network on worst-case paths while static collapses (5th-pct price $1.09 vs $0.04)',
+      p5Sub: 'PID keeps 8,880 nodes at the 5th percentile against 1,049 under static (5th-pct price $1.09 vs $0.04)',
       sup: '341.3M vs 244.7M slashed',
       supSub: 'Higher operator retention under PID slashes 96.6M more tokens on average (-67.3% vs -34.3% mean circulating supply change; 8 of 30 static runs end inflationary)',
       pidMean: 10099, pidP5: 8880, pidP95: 11696,
@@ -9215,17 +9215,17 @@
     },
     bear: {
       cv: '0.219 PID vs 0.958 Static',
-      cvSub: '4.38x lower coefficient of variation; PID pays a dilution premium to bound worst-case collapse',
+      cvSub: '4.38x lower coefficient of variation; PID pays a dilution premium for it',
       p5: '4,429 vs 709 nodes',
       p5Sub: 'PID 5th-95th band [4,429, 8,194] (single-seed 5,536) vs Static [709, 11,028] (single-seed 7,401)',
       sup: '265.8M vs 176.4M emitted',
-      supSub: 'Integral wind-up emits 51% more tokens on average (57% on the single seed), and PID still ends ahead (mean 6,306 vs 3,900 nodes); the single-seed supply divergence (+3.9% vs -54.7%) is not representative (30-seed means -8.6% vs -4.0%); anti-windup clamp recommended',
+      supSub: 'PID emits 51% more tokens on average (57% on the single seed) and ends ahead (mean 6,306 vs 3,900 nodes), a lead that cannot be told from zero when operator yield is computed as the paper specifies; the single-seed supply divergence (+3.9% vs -54.7%) is not representative (30-seed means -8.6% vs -4.0%); an anti-windup clamp is a candidate remedy that was not tested',
       pidMean: 6306, pidP5: 4429, pidP95: 8194,
       statMean: 3900, statP5: 709, statP95: 11028
     },
     bull: {
       cv: 'Identical node counts (CV 0.000)',
-      cvSub: 'Strong demand economics drive operator entry regardless of emission schedule',
+      cvSub: 'Both end at the model\u2019s entry ceiling of 11,934 nodes, so these runs cannot show a difference',
       p5: '11,934 vs 11,934 nodes',
       p5Sub: 'Both arms converge ~19.3% above the 10,000-node target across all 30 seeds',
       sup: '175.6M vs 176.4M emitted',
@@ -9318,10 +9318,10 @@
 
       if(curBat === 'cadence'){
         var cads = [
-          { label: '7-day cadence (rapid)', dev: 16.0, col: '#d97706', note: '16.0% dev \u00b7 76.4K/d vol \u00b7 728 floor steps (overreacts)' },
-          { label: '14-day cadence (spec default)', dev: 22.0, col: '#94a3b8', note: '22.0% dev \u00b7 aligns with 14d governance window' },
+          { label: '7-day cadence (rapid)', dev: 16.0, col: '#d97706', note: '16.0% dev \u00b7 76.4K/d vol \u00b7 728 floor steps' },
+          { label: '14-day cadence (spec default)', dev: 22.0, col: '#94a3b8', note: '22.0% dev \u00b7 one seed per scenario' },
           { label: '21-day cadence (lowest, one seed)', dev: 15.5, col: '#10b981', note: '15.5% dev (lowest) \u00b7 62.7K/d vol \u00b7 146 floor steps' },
-          { label: '30-day cadence (slow)', dev: 21.0, col: '#94a3b8', note: '21.0% dev \u00b7 responds too slowly to regime shifts' }
+          { label: '30-day cadence (slow)', dev: 21.0, col: '#94a3b8', note: '21.0% dev \u00b7 one seed per scenario' }
         ];
         var mechHost = document.getElementById('b1-cad-list');
         if(mechHost) mechHost.hidden = true;
@@ -9346,11 +9346,11 @@
         if(mechHost){
           mechHost.hidden = false;
           mechHost.innerHTML = readingList([
-            { name: 'Slashing treasury inflow, five years', val: '269 million to 354 million MESH on the single-seed runs (184 million to 341 million on the 30-seed ensemble means)', note: 'This flow moves tokens into the treasury and dominates the five-year supply.' },
-            { name: 'Burn-mint equilibrium, five-year peak', val: 'Peak 0.0061', note: 'Burns contribute less than 0.05 percent of five-year supply dynamics.' },
+            { name: 'Slashing treasury inflow, five years', val: '269 million to 354 million MESH on the single-seed runs (184 million to 341 million on the 30-seed ensemble means)', note: 'This flow moves tokens into the treasury. It is the main drain on circulating supply.' },
+            { name: 'Burn-mint equilibrium, five-year peak', val: 'Peak 0.0061', note: 'Burns are less than 0.05 percent of the 1 billion total supply in each single-seed run.' },
             { name: 'Wash-trading capture, proof of coverage off', val: '3.00 percent of rewards', note: 'Reward capture when verification is absent.' },
-            { name: 'Wash-trading capture, proof of coverage on', val: '0.09 percent median', note: 'Across 200 Monte Carlo runs, capture falls by 97 percent once verification is on.' },
-            { name: 'Voting Gini under quadratic reputation', val: '0.89 holdings to 0.72 votes', note: 'A 20 percent whale share of tokens becomes about 8 percent of the vote.' }
+            { name: 'Wash-trading capture, proof of coverage on', val: '0.09 percent median', note: 'Across 200 Monte Carlo runs, capture falls by 97 percent once verification is on. That is the catch rate the model assumes.' },
+            { name: 'Voting power under quadratic reputation', val: 'Top 1 percent of holders: from 28 to 3 percent', note: 'In an illustrative population whose top holders have no reputation. Power is not more equal: the Gini coefficient rises.' }
           ]);
         }
       }
