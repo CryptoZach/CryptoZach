@@ -108,7 +108,7 @@
       "name": "Operational Risk in Token Economies: How Infrastructure Failures Strengthen Adaptive Controllers Under Sustained Shocks, Expose Reputation Design Defects, and Reveal What a Bolted-On Risk Layer Can Test",
       "author": { "@id": "https://tokenization.systems/#person" },
       "datePublished": "2026-03-05",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-24",
       "description": "A 624-configuration battery (1,126 runs) layering operational risk onto a DePIN token economy, calibrated to published Ethereum and Filecoin data with bounding estimates for Helium and GEODNET. The adaptive controller's dispersion advantage holds across every stress scenario and widens under sustained regulatory withdrawal; a threshold-gated reputation system collapses because its recovery threshold exceeds what the uptime process can sustain.",
       "url": "https://tokenization.systems/papers/operational-risk/",
       "mainEntityOfPage": { "@type": "WebPage", "@id": "https://tokenization.systems/papers/operational-risk/" },
@@ -292,6 +292,10 @@
 
 
       <p class="paper-thesis">Infrastructure failures change token-economy behavior in ways economic-only simulations miss. This paper extends a DePIN token simulation with an operational-risk layer calibrated from Ethereum, Helium, GEODNET, and Filecoin, using the emerging ValOS (Validator Operation Standard) and NORS (the Alluvial-led Node Operator Risk Standard working group, distinct from the paper&rsquo;s general reputation-system framework) standards as the taxonomy for what can go wrong in production. The result is a split finding: the adaptive controller&rsquo;s dispersion advantage over fixed-rate emission holds in every stress scenario and measurably widens under a sustained regulatory withdrawal (it is a null under a one-off competitor shock), while a threshold-gated reputation system is structurally nonfunctional because its recovery threshold sits above what the uptime process can sustain. Both findings turn out to be one methodological lesson: a risk layer bolted onto an existing simulation acts only through the state the base model already instruments, so what such an extension can test is legible by inspection before any run.</p>
+
+      <aside class="brief-at-a-glance" aria-label="Correction">
+        <p><strong>Correction, December 24, 2026.</strong> The first finding on this page does not hold. The paper reports that operational risk raises the adaptive controller's advantage under a sustained regulatory withdrawal, from 2.46x to 7.96x, on 30 simulations per group. With 300 simulations per group the change is +0.85 (95% CI -0.09 to 1.79), so no such effect can be shown. What holds is the advantage itself: the controller's outcomes are 3.7 to 6.2 times less dispersed than the fixed schedule's in every stress scenario. Under the regulatory and the competitor shock none of its 300 runs ended below half the node target, against 17 to 35 percent of the fixed schedule's. The page and the paper will be revised.</p>
+      </aside>
 
       <aside class="brief-at-a-glance" aria-labelledby="at-a-glance-heading">
         <h2 id="at-a-glance-heading">At a glance</h2>
