@@ -10023,7 +10023,7 @@
       if(curAdv === 'classes'){
         sumEl.innerHTML =
           '<div class="b4-stat"><span class="b4-stat__label">Six most frequent warnings</span><span class="b4-stat__val">21,698 of 24,166 (90%)</span><span class="b4-stat__sub">73-day study; fleet-wide total now 140,043 across 51 classes</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Repeat rate of the most frequent warning</span><span class="b4-stat__val">84% of workspaces</span><span class="b4-stat__sub">A failed command treated as success (13,975 firings across 2,260 workspaces)</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Repeat rate of the most frequent warning</span><span class="b4-stat__val">84% of its firings</span><span class="b4-stat__sub">A failed command treated as success (13,975 firings across 2,260 workspaces)</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Warning alone not enough</span><span class="b4-stat__val">3 of 6 (&gt;60% repeat)</span><span class="b4-stat__sub">Failed command treated as success (84%), running script edited (69%), broad delete (64%)</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Classes consistent with teaching</span><span class="b4-stat__val">2 of 6 (~30% repeat)</span><span class="b4-stat__sub">History used as proof of deployment (32%), delete safeguard tested unsafely (29%)</span></div>';
 
@@ -10031,8 +10031,8 @@
           { name: 'A failed command treated as success (internal label: pipe-exit misread)', rate: 84, badge: '84% repeat · 13,975 firings (2,260 workspaces)', note: 'Verdict: Warning alone not enough; the clear-cut cases now meet a hard gate (2,080 blocked, <1% override)' },
           { name: 'A running script edited in place', rate: 69, badge: '69% repeat · 1,674 firings (518 workspaces)', note: 'Verdict: Warning alone not enough; the warning by itself does not stop the mistake recurring' },
           { name: 'A recursive or broad delete command (such as rm -rf)', rate: 64, badge: '64% repeat · 2,143 firings (780 workspaces)', note: 'Verdict: Warning alone not enough; the destructive pattern is intercepted when the command runs' },
-          { name: 'Claiming something is absent without saying where it searched', rate: 50, badge: '50% repeat · 2,271 firings (1,128 workspaces)', note: 'Verdict: Borderline (returns in half of workspaces; fell from 64% to 48% over equal time windows)' },
-          { name: 'Treating a commit in the history as proof it is deployed', rate: 32, badge: '32% repeat · 994 firings (679 workspaces)', note: 'Verdict: Consistent with teaching; repeats in fewer than one-third of workspaces' },
+          { name: 'Claiming something is absent without saying where it searched', rate: 50, badge: '50% repeat · 2,271 firings (1,128 workspaces)', note: 'Verdict: Borderline (half of firings were repeats; fell from 64% to 48% over equal time windows)' },
+          { name: 'Treating a commit in the history as proof it is deployed', rate: 32, badge: '32% repeat · 994 firings (679 workspaces)', note: 'Verdict: Consistent with teaching; fewer than one-third of firings were repeats' },
           { name: 'A delete-protection safeguard tested unsafely', rate: 29, badge: '29% repeat · 641 firings (454 workspaces)', note: 'Verdict: Consistent with teaching; lowest repeat rate of the six' }
         ];
         barsEl.innerHTML = rows.map(function(r){
