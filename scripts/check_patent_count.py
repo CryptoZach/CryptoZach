@@ -669,6 +669,27 @@ def check_and_sync_resumes(n_apps, n_families, write_mode):
 
                     new_xml = decomp_pat.sub(_sub_decomp, new_xml)
 
+                # The rewrite above finds a number only when its noun stands in the same text run, and Word splits
+                # runs at will. So read the document again the way the check mode does, across runs, and report
+                # what is still stale. Without this --write claimed agreement and exited 0 (2026-12-24).
+                left = re.sub(r"<[^>]+>", "", new_xml)
+                stale = [m.group(0).strip() for m in app_pat.finditer(left)
+                         if token_to_int(m.group("n")) not in (None, n_apps)]
+                if n_families is not None:
+                    left_decomp = list(decomp_pat.finditer(left))
+                    stale += [m.group(0).strip() for m in fam_pat.finditer(left)
+                              if token_to_int(m.group("n")) not in (None, n_families)
+                              and not any(d.start() <= m.start() < d.end() for d in left_decomp)]
+                    for d in left_decomp:
+                        v1, v2 = token_to_int(d.group("f1")), token_to_int(d.group("f2"))
+                        if v1 is not None and v2 is not None and v1 + v2 != n_families:
+                            stale.append(f"{d.group('f1')} families ... the other {d.group('f2')} families")
+                for text in stale:
+                    problems.append(
+                        f"{rel}: still says '{text}' after --write, because the number and its noun stand in "
+                        f"two text runs; correct the document by hand"
+                    )
+
                 if new_xml != xml_text:
                     tmp_fd, tmp_path = tempfile.mkstemp(suffix=".docx", dir=str(resumes_dir))
                     os.close(tmp_fd)
