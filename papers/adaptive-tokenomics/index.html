@@ -40,13 +40,13 @@
   <meta name="theme-color" content="#0a0c10" />
 
   <title>Adaptive Tokenomics: Stress-Tested Token Design | Tokenization Systems</title>
-  <meta name="description" content="Static token emission risks collapse under contraction. PID-controlled adaptive emissions compress worst-case variance up to 6x across 240 simulations in four scenarios." />
+  <meta name="description" content="Static token emission risks collapse under contraction. PID-controlled adaptive emissions cut the coefficient of variation of final node counts up to about 6x across 240 simulations in four scenarios." />
   <meta name="author" content="Zach Zukowski" />
   <meta name="keywords" content="tokenomics, systems engineering, agent-based simulation, DePIN, PID control, burn-mint equilibrium, governance concentration, mechanism design, adaptive emissions" />
 
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Adaptive Tokenomics: Stress-Tested Token Design" />
-  <meta property="og:description" content="Static token emission risks collapse under contraction. PID-controlled adaptive emissions compress worst-case variance up to 6x across 240 simulations in four scenarios." />
+  <meta property="og:description" content="Static token emission risks collapse under contraction. PID-controlled adaptive emissions cut the coefficient of variation of final node counts up to about 6x across 240 simulations in four scenarios." />
   <meta property="og:url" content="https://tokenization.systems/papers/adaptive-tokenomics/" />
   <meta property="og:image" content="https://tokenization.systems/Publication-Images/exhibit_01_discipline_map.png" />
   <meta property="og:image:width" content="3129" />
@@ -65,7 +65,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@CryptoZach" />
   <meta name="twitter:title" content="Adaptive Tokenomics: Stress-Tested Token Design" />
-  <meta name="twitter:description" content="Static token emission risks collapse under contraction. PID-controlled adaptive emissions compress worst-case variance up to 6x across 240 simulations in four scenarios." />
+  <meta name="twitter:description" content="Static token emission risks collapse under contraction. PID-controlled adaptive emissions cut the coefficient of variation of final node counts up to about 6x across 240 simulations in four scenarios." />
   <meta name="twitter:image" content="https://tokenization.systems/Publication-Images/exhibit_01_discipline_map.png" />
   <meta name="twitter:image:alt" content="Adaptive Tokenomics discipline map" />
   <meta name="twitter:creator" content="@CryptoZach" />
@@ -295,7 +295,7 @@
       <aside class="brief-at-a-glance" aria-labelledby="at-a-glance-heading">
         <h2 id="at-a-glance-heading">At a glance</h2>
         <p><strong>Question</strong><br />When a token economy is stress-tested as an engineered system rather than evaluated mechanism by mechanism, which design choices actually earn their complexity under adverse conditions?</p>
-        <p><strong>Answer</strong><br />Adaptive emissions behave like insurance: PID control compresses worst-case node-count variance by 6x (coefficient of variation from 0.544 to 0.087 under competitor shock) and sustains 8,880 nodes at the 5th percentile versus 1,049 under a static schedule. The advantage is conditional, since bull markets produce identical node counts under both approaches, and under sustained demand contraction PID pays its largest issuance premium (about 51% more tokens than a static schedule across 30 seeds) while still finishing with more nodes on average; the paper's single simulated comparison shows the static schedule ahead. These are mechanism demonstrations under stated assumptions, not deployment forecasts.</p>
+        <p><strong>Answer</strong><br />Adaptive emissions behave like insurance: PID control compresses the coefficient of variation of final node counts by about 6x (from 0.544 to 0.087 under competitor shock) and sustains 8,880 nodes at the 5th percentile versus 1,049 under a static schedule. The advantage is conditional, since bull markets produce identical node counts under both approaches, and under sustained demand contraction PID pays its largest issuance premium (about 51% more tokens than a static schedule across 30 seeds) while still finishing with more nodes on average; the paper's single simulated comparison shows the static schedule ahead. These are mechanism demonstrations under stated assumptions, not deployment forecasts.</p>
         <p><strong>Evidence base</strong><br />A five-year agent-based simulation of MeshNet's full token economy across four scenarios (bull, bear, competitor entry, regulatory shock), built on a 240-run core ensemble (30 seeds across 8 configurations) with token price modeled as an Ornstein-Uhlenbeck process fitted to HNT daily returns from May 2023 to February 2026.</p>
       </aside>
 
@@ -305,7 +305,7 @@
         <span class="brief-finding-num" aria-hidden="true">1</span>
         <div class="brief-finding-copy">
           <h3>Adaptive emissions function as insurance</h3>
-          <p>PID compresses worst-case node-count variance by 6x (coefficient of variation from 0.544 to 0.087 under competitor shock), sustaining <strong>8,880 nodes</strong> at the 5th percentile versus 1,049 under static emission. The advantage is conditional: bull markets produce identical node counts under both approaches.</p>
+          <p>PID compresses the coefficient of variation of final node counts by about 6x (from 0.544 to 0.087 under competitor shock), sustaining <strong>8,880 nodes</strong> at the 5th percentile versus 1,049 under static emission. The advantage is conditional: bull markets produce identical node counts under both approaches.</p>
           <p class="brief-what-this-means"><strong>What this means:</strong> Designers should justify adaptive control by the tail risk it removes under stress, not by any gain it promises in calm or rising markets.</p>
         </div>
       </div>
@@ -453,7 +453,7 @@
             <div class="b4-exp__card">
               <span class="b4-exp__label">Node-count dispersion (CV)</span>
               <strong class="b4-exp__val" id="b1-m-cv">0.087 PID vs 0.544 Static</strong>
-              <span class="b4-exp__sub" id="b1-m-cv-sub">6.25x variance compression across 30 seeds; PID price CV 0.532 vs Static 0.921</span>
+              <span class="b4-exp__sub" id="b1-m-cv-sub">6.25x lower coefficient of variation across 30 seeds; PID price CV 0.532 vs Static 0.921</span>
             </div>
             <div class="b4-exp__card">
               <span class="b4-exp__label">5th-percentile tail floor</span>
@@ -558,7 +558,7 @@
           <p><span class="key-num" aria-hidden="true">1</span><span class="key-num-copy"><strong>Ensemble</strong><br>
           240 runs (30 seeds x 8 configurations), plus additional sensitivity and adversarial batteries</span></p>
           <p><span class="key-num" aria-hidden="true">2</span><span class="key-num-copy"><strong>Competitor shock (the insurance result)</strong><br>
-          Variance compression: coefficient of variation 0.544 to 0.087<br>
+          Coefficient of variation of final node counts: 0.544 to 0.087<br>
           5th-percentile outcome: 1,049 to 8,880 nodes</span></p>
           <p><span class="key-num" aria-hidden="true">3</span><span class="key-num-copy"><strong>Bear scenario (the tradeoff)</strong><br>
           PID: 5,536 nodes, 277.3M tokens emitted<br>

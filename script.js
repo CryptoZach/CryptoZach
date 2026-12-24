@@ -8040,10 +8040,10 @@
   var A4_ENTITIES = {
     securitize: {
       /* S1, S2: transfer agent (Fig. 1, Section 5). S3: 3C "Category 2 ... freezes", "Category 10 ... degrades". */
-      span: '3 of 3 strategies',
+      span: 'S2 and S3, and S1 with BUIDL',
       spanSub: 'Transfer agent for BUIDL (S1 & S2) and first digital TA on NYSE Digital Trading Platform (S3; NYSE: SECZ)',
       scen: 'Scenario 3C outage',
-      scenSub: 'A 72-hour outage halts minting, burning, and register updates on both exchanges (3C). The paper says a Securitize failure would degrade all three strategies at the same time',
+      scenSub: 'A 72-hour outage halts minting, burning, and register updates for the securities that rely on Securitize on the NYSE platform (3C). A Securitize failure would degrade Strategies 2 and 3 at the same time, and Strategy 1 wherever BUIDL is posted as collateral',
       mvep: 'Cat. 2 \u2192 Cat. 10',
       mvepSub: 'System of record (Cat. 2) freezes; collateral operability (Cat. 10) degrades; no fallback digital TA documented',
       s1: [0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -8139,7 +8139,7 @@
       span: '2 of 3 strategies',
       spanSub: 'SEC-approved tokenized equities trading (approval order of March 18, 2026) on the same order book (S3); secondary market in the paper\u2019s map (S1)',
       scen: 'Scenarios 3B & 3C',
-      scenSub: 'T+1 DTC settlement on Nasdaq vs T+0 instant settlement on NYSE leaves holder status unclear (3B). A Securitize outage hits both exchanges (3C)',
+      scenSub: 'T+1 DTC settlement on Nasdaq vs T+0 instant settlement on NYSE leaves holder status unclear (3B). A Securitize outage hits the securities that rely on it on NYSE (3C)',
       mvep: 'Cat. 6 (3B); Cat. 2 \u2192 Cat. 10 (3C)',
       mvepSub: 'Its approved framework implies Architecture C: DTC stays authoritative and the blockchain is the alternative record, which needs continuous reconciliation',
       s1: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -9195,7 +9195,7 @@
   var B1_SCENARIOS = {
     competitor: {
       cv: '0.087 PID vs 0.544 Static',
-      cvSub: '6.25x variance compression across 30 seeds; PID price CV 0.532 vs Static 0.921',
+      cvSub: '6.25x lower coefficient of variation across 30 seeds; PID price CV 0.532 vs Static 0.921',
       p5: '8,880 vs 1,049 nodes',
       p5Sub: 'PID preserves a viable network on worst-case paths while static collapses (5th-pct price $1.09 vs $0.04)',
       sup: '341.3M vs 244.7M slashed',
@@ -9215,7 +9215,7 @@
     },
     bear: {
       cv: '0.219 PID vs 0.958 Static',
-      cvSub: '4.38x variance compression; PID pays a dilution premium to bound worst-case collapse',
+      cvSub: '4.38x lower coefficient of variation; PID pays a dilution premium to bound worst-case collapse',
       p5: '4,429 vs 709 nodes',
       p5Sub: 'PID 5th-95th band [4,429, 8,194] (single-seed 5,536) vs Static [709, 11,028] (single-seed 7,401)',
       sup: '265.8M vs 176.4M emitted',
@@ -9605,11 +9605,11 @@
     var products = [
       { name: 'RLUSD (Ripple / NYDFS Trust)', overall: 3.5, legal: 3.0, legalGate: 'Non-Equivalent', op: 3.5, opGate: 'Non-Equivalent', econ: 4.3, econGate: 'Substantially Eq.', disc: 'Partial', bind: 'Legal / Rights Parity FAIL (sole product passing CSA companion test)' },
       { name: 'BENJI (Franklin Templeton registered money market fund)', overall: 3.4, legal: 3.7, legalGate: 'Non-Equivalent', op: 3.0, opGate: 'Non-Equivalent', econ: 3.0, econGate: 'Non-Equivalent', disc: 'Adequate', bind: 'Operational / Governance & Change Control FAIL' },
-      { name: 'JPMD (JPMorgan Deposit Token)', overall: 3.3, legal: 3.7, legalGate: 'Indeterminate', op: 3.0, opGate: 'Non-Equivalent', econ: 3.7, econGate: 'Indeterminate', disc: 'None published', bind: 'Operational / Governance & Change Control FAIL (sole non-fail on C1)' },
-      { name: 'BUIDL (BlackRock / BVI private placement fund)', overall: 3.2, legal: 3.0, legalGate: 'Non-Equivalent', op: 3.7, opGate: 'Non-Equivalent', econ: 3.3, econGate: 'Non-Equivalent', disc: 'Partial', bind: 'Legal / Rights Parity FAIL & recursive USDC CSA dependency' },
+      { name: 'JPMD (JPMorgan Deposit Token)', overall: 3.0, legal: 2.7, legalGate: 'Non-Equivalent', op: 3.0, opGate: 'Non-Equivalent', econ: 3.7, econGate: 'Indeterminate', disc: 'None published', bind: 'Legal / Rights Parity FAIL (retained pause and forced-transfer powers)' },
+      { name: 'BUIDL (BlackRock / BVI private placement fund)', overall: 3.0, legal: 2.7, legalGate: 'Non-Equivalent', op: 3.3, opGate: 'Non-Equivalent', econ: 3.0, econGate: 'Non-Equivalent', disc: 'Partial', bind: 'Legal / Rights Parity FAIL & recursive USDC CSA dependency' },
       { name: 'USDY (Ondo Tokenized Secured Note)', overall: 3.1, legal: 3.3, legalGate: 'Non-Equivalent', op: 3.3, opGate: 'Non-Equivalent', econ: 3.0, econGate: 'Non-Equivalent', disc: 'Partial', bind: 'Economic / Cash Settlement Asset FAIL & Legal / Rights Parity FAIL' },
       { name: 'USDG (Paxos / MAS & Global Dollar)', overall: 3.0, legal: 3.3, legalGate: 'Non-Equivalent', op: 3.2, opGate: 'Non-Equivalent', econ: 3.0, econGate: 'Non-Equivalent', disc: 'Partial', bind: 'Economic / Settlement Finality FAIL & Legal / Rights Parity FAIL' },
-      { name: 'DAI (MakerDAO No-Entity Protocol)', overall: 2.9, legal: 1.0, legalGate: 'Non-Equivalent', op: 3.3, opGate: 'Non-Equivalent', econ: 2.7, econGate: 'Non-Equivalent', disc: 'Adequate', bind: 'Legal / Rights Parity & Cat 5 FAIL* (no legal entity or debtor claim)' },
+      { name: 'DAI (MakerDAO No-Entity Protocol)', overall: 2.7, legal: 1.0, legalGate: 'Non-Equivalent', op: 3.2, opGate: 'Non-Equivalent', econ: 2.7, econGate: 'Non-Equivalent', disc: 'Partial', bind: 'Legal / Rights Parity & Cat 5 FAIL* (no legal entity or debtor claim)' },
       { name: 'PYUSD (PayPal / Paxos OCC Trust J3F)', overall: 2.8, legal: 2.7, legalGate: 'Non-Equivalent', op: 3.0, opGate: 'Non-Equivalent', econ: 3.0, econGate: 'Non-Equivalent', disc: 'Partial', bind: 'Legal / Rights Parity FAIL & J3F OCC trust insolvency ambiguity' },
       { name: 'USDC (Circle / State MTL + GENIUS J3)', overall: 2.7, legal: 3.3, legalGate: 'Non-Equivalent', op: 3.2, opGate: 'Non-Equivalent', econ: 2.0, econGate: 'Non-Equivalent', disc: 'Partial', bind: 'Economic / Settlement Finality FAIL (13% SVB par divergence)' },
       { name: 'OUSG (Ondo Delaware LP Wrapper)', overall: 2.6, legal: 2.3, legalGate: 'Non-Equivalent', op: 2.7, opGate: 'Non-Equivalent', econ: 2.7, econGate: 'Non-Equivalent', disc: 'Partial', bind: 'Legal / Rights Parity FAIL & composed BUIDL -> USDC settlement chain' },
@@ -9658,9 +9658,9 @@
 
       sumEl.innerHTML =
         '<div class="b4-stat"><span class="b4-stat__label">Headline equivalence rate</span><span class="b4-stat__val">0 of 14 Equivalent</span><span class="b4-stat__sub">Non-compensatory floor caps every product on its weakest dimension</span></div>' +
-        '<div class="b4-stat"><span class="b4-stat__label">Highest overall strength</span><span class="b4-stat__val">RLUSD (3.5)</span><span class="b4-stat__sub">Followed by BENJI (3.4), JPMD (3.3), BUIDL (3.2), and USDY (3.1)</span></div>' +
+        '<div class="b4-stat"><span class="b4-stat__label">Highest overall strength</span><span class="b4-stat__val">RLUSD (3.5)</span><span class="b4-stat__sub">Followed by BENJI (3.4), USDY (3.1), and USDG, BUIDL and JPMD (3.0 each)</span></div>' +
         '<div class="b4-stat"><span class="b4-stat__label">Sole dimension above Indeterminate</span><span class="b4-stat__val">RLUSD Economic (4.3)</span><span class="b4-stat__sub">Substantially Equivalent on Economic; sole CSA companion Pass</span></div>' +
-        '<div class="b4-stat"><span class="b4-stat__label">Universal legal ceiling</span><span class="b4-stat__val">Commercial-code take-free test (Subtest 1.1)</span><span class="b4-stat__sub">13 of 14 fail Cat 1 Rights Parity; JPMD alone is Indeterminate (3.7)</span></div>';
+        '<div class="b4-stat"><span class="b4-stat__label">Universal legal ceiling</span><span class="b4-stat__val">Commercial-code take-free test (Subtest 1.1)</span><span class="b4-stat__sub">All 14 fail Cat 1 Rights Parity; JPMD also fails it on its retained pause and forced-transfer powers</span></div>';
 
       barsEl.innerHTML = sorted.map(function(p){
         var score = curDim === 'legal' ? p.legal : (curDim === 'operational' ? p.op : (curDim === 'economic' ? p.econ : p.overall));
@@ -10220,7 +10220,7 @@
         stress2am: '24/7 transfer on the issuer\'s rail; settlement at other banks depends on a clearing layer',
         rows: [
           { q: 'What the holder owns', a: 'A bank deposit recorded on a ledger other banks can accept.', note: 'It is built to be fungible across institutions. JPMD is the example.' },
-          { q: 'If the issuer fails', a: 'Depositor preference if the issuing bank fails. On the MVEP scorecard, JPMD grades Indeterminate on legal and economic equivalence (3.7 each) and Non-Equivalent on operational equivalence (3.0).', note: 'Strength scores run from 1.0 to 5.0. JPMD holds the only Partial on rights parity (Category 1) in the 14-product sample.' },
+          { q: 'If the issuer fails', a: 'Depositor preference if the issuing bank fails. On the MVEP scorecard, JPMD grades Non-Equivalent on legal equivalence (2.7) and operational equivalence (3.0), and Indeterminate on economic equivalence (3.7).', note: 'Strength scores run from 1.0 to 5.0. All 14 products in the matrix fail rights parity (Category 1).' },
           { q: 'When banks are closed', a: 'Can settle around the clock among banks that accept the rail.', note: 'The weekend question is which banks have agreed to take it.' },
           { q: 'Can another institution settle it', a: 'Yes, at banks that have agreed to take it. The path being built includes JPMorgan, DBS, and BNY.', note: 'If one token becomes the default, settlement can concentrate in one bank. Several accepted tokens would be a network instead.' },
           { q: 'Does the holder receive the yield', a: 'The design answers who else will settle the deposit.', note: 'Interest on reserves stays its own question, beside which banks will accept the token.' }
@@ -10278,7 +10278,7 @@
         steps: [
           { step: '1. Classify', pct: 100, tool: 'Tokenization Infrastructure Map (Three Strategies)', action: 'Classify as Strategy 1 (Regulated Collateral Circuit), Strategy 2 (Multi-Issuer Yield Stack), or Strategy 3 (Tokenized Equity Rails).' },
           { step: '2. Trace', pct: 90, tool: ' Investor Claim & Custody Chain Audit', action: 'Separate direct registered ownership on a Delaware stock ledger from Jersey SPV tracker certificates (xStocks) or OTC derivatives (Robinhood).' },
-          { step: '3. Map', pct: 88, tool: '10-Entity Shared-Dependency Matrix', action: 'Audit cross-strategy chokepoints: Securitize (all 3 strategies), BNY, Canton Network, and Chainlink CCIP/oracles.' },
+          { step: '3. Map', pct: 88, tool: '10-Entity Shared-Dependency Matrix', action: 'Audit cross-strategy chokepoints: Securitize (S2 and S3, and S1 with BUIDL), BNY, Canton Network, and Chainlink CCIP/oracles.' },
           { step: '4. Compare', pct: 82, tool: 'MVEP Cat 2 (System of Record) & Cat 3 (Reconciliation)', action: 'Verify authoritative book hierarchy when 24/7 token transfers cross ex-dividend, split, or proxy-record cutoffs.' },
           { step: '5. Stress', pct: 80, tool: 'Shared-Operator Outage & Off-Hours Drift Simulator', action: 'Test a single-operator transfer-agent halt or weekend price divergence against closed cash equity markets.' },
           { step: '6. Decide', pct: 74, tool: 'Settlement & Corporate-Actions Sign-Off', action: 'Require explicit loss-allocation rules for record breaks and multi-issuer deposit-token clearing (Ubyx-style).' }

@@ -285,7 +285,7 @@ def build_json(products, verdicts, ratings):
         "source": {"paper": "Minimum Viable Equivalence Pack (MVEP), SSRN 6363138", "paper_url": "https://tokenization.systems/papers/mvep/",
                    "exhibits": "Exhibit 1 (scorecard) and Exhibit 3 (composite rating)",
                    "repository": "https://github.com/CryptoZach/mvep-replication", "mirror": "https://tokenization.systems/data/mvep/",
-                   "refreshed_on": "2026-12-22", "paper_version": "SSRN version of November 24, 2026"},
+                   "refreshed_on": "2026-12-23", "paper_version": "SSRN version of December 20, 2026"},
         "categories": [{"key": str(k), "name": n, "critical": c} for k, n, c in CATEGORIES],
         "verdicts": {k: {"label": VERDICT_LABEL[k], "meaning": VERDICT_MEANING[k]} for k in ["PASS", "PARTIAL", "AMBIGUOUS", "FAIL", "NOT_DISCLOSED", "UNASSESSED"]},
         "ladder": LADDER,
