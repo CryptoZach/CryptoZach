@@ -1041,10 +1041,10 @@ def gen_recommendations(m):
                     f'        <td data-label="No."><a href="#{rid}" class="rec-anchor">{l["number"]}.{r["n"]}</a></td>',
                     f'        <td data-label="Letter"><a href="/letters/{attr(l["slug"])}/">No. {l["number"]} {esc(l["short_title"])}</a><br>'
                     f'<span class="letters-outcome-id">{esc(l["agency_display"])} &middot; {esc(fmt_date(l["filed"]))}</span></td>',
-                    f'        <td data-label="Recommendation"><a href="/letters/{attr(l["slug"])}/#{attr(r["id"])}">{esc(r["ask"])}</a></td>',
+                    f'        <td data-label="Recommendation"><a href="/letters/{attr(l["slug"])}/#{attr(r["id"])}">{esc(r["ask"])}</a>'
+                    + (f'<br><span class="letters-outcome-id">Outcome: {esc(r["status_note"])}</span>' if r.get("status_note") else "") + "</td>",
                     f'        <td data-label="Topics">{esc(", ".join(r["topics"]))}</td>',
-                    f'        <td data-label="Status"><span class="rec-status rec-status--{attr(r["status"])}">{esc(REC_STATUS_LABEL[m.rec_status(l, r)])}</span>'
-                    + (f'<br><span class="letters-outcome-id">{esc(r["status_note"])}</span>' if r.get("status_note") else "") + "</td>",
+                    f'        <td data-label="Status"><span class="rec-status rec-status--{attr(r["status"])}">{esc(REC_STATUS_LABEL[m.rec_status(l, r)])}</span></td>',
                     "      </tr>"]
     out += ["    </tbody>", "  </table>", "</div>",
             f'<p class="letters-asof">{m.n_recs} recommendations across {len(letters)} letters. Status as of {esc(fmt_date(m.verified_on))}; topics are editorial tags for filtering, not the letters\' own headings.</p>']
