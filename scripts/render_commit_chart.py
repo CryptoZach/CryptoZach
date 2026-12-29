@@ -291,7 +291,7 @@ def render_png(svg_text: str, out_png: Path, font_path: Path):
       const face = `@font-face{{font-family:'JetBrains Mono';src:url(data:font/woff2;base64,${{b64}}) format('woff2');font-weight:100 800}}`;
       const svgBody = {json.dumps(svg_text.split("?>", 1)[-1])};
       const html = `<!doctype html><meta charset=utf-8><style>${{face}} html,body{{margin:0;background:transparent}}svg{{display:block}}</style>${{svgBody}}`;
-      const browser = await chromium.launch({{ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true }});
+      const browser = await chromium.launch({{ executablePath: "/Applications/Google Chrome Beta.app/Contents/MacOS/Google Chrome Beta", headless: true }});
       const page = await browser.newPage({{ viewport: {{ width: 960, height: 440 }}, deviceScaleFactor: 2 }});
       await page.setContent(html, {{ waitUntil: "load" }});
       await page.evaluate(() => document.fonts.ready);
