@@ -9,9 +9,9 @@ The live site is [tokenization.systems](https://tokenization.systems).
 
 ## Fleet commits
 
-Commits per three days, March through 20 December 2026. The series is fleet workload. Peak 7,480 from 18 December to 20 December.
+Commits per three days, March through 26 December 2026. The series is fleet workload. Peak 9,202 from 24 December to 26 December.
 
-[![Fleet commits per three days, March through 20 December 2026. Peak 7,480 from 18 December to 20 December.](agent-infrastructure/commits-per-3-days.png?v=2026-12-20)](https://tokenization.systems/agent-infrastructure/#ai-commit-chart)
+[![Fleet commits per three days, March through 26 December 2026. Peak 9,202 from 24 December to 26 December.](agent-infrastructure/commits-per-3-days.png?v=2026-12-26)](https://tokenization.systems/agent-infrastructure/#ai-commit-chart)
 
 The [live interactive chart](https://tokenization.systems/agent-infrastructure/#ai-commit-chart) (with 3-day, daily, and cumulative views, plus hover and keyboard scrubbing) is on the [agent infrastructure](https://tokenization.systems/agent-infrastructure/) page, under the system scale section.
 
