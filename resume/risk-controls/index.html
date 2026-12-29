@@ -247,7 +247,7 @@
       <div class="section-title">
         <h1 id="hero-title">Risk frameworks, control assessment, and settlement-infrastructure diligence for digital-asset products.</h1>
         <p class="hero-subhead">For risk committees, second-line oversight, market-infrastructure leads, and diligence partners who need named owners, artifacts, and pass/fail tests before and after launch.</p>
-        <p class="proof-strip-inline">74-vector risk taxonomy · 64 testable controls · 624-configuration simulation battery · Thorchain $200M insolvency modeled 13 months ahead · 9 SSRN papers · Patent-pending infrastructure for autonomous-agent repository coordination, coordination-proof logging, context routing, retrieval-quality gating, evidence-grounding, confidence-gated typed-judgment offload (Jev), and fleet-scale admission controls (154 USPTO patent applications across 144 families). The same program runs an agent fleet of over 162,000 commits, a commit gate of over 100 checks, and over 162,000 advisory firings across 54 classes (measured 2026-12-28), with a typical overlap of 25 concurrent sessions and a peak of 68.</p>
+        <p class="proof-strip-inline">74-vector risk taxonomy · 64 testable controls · 54,400 simulated runs without and with operational risk · Thorchain $200M insolvency modeled 13 months ahead · 9 SSRN papers · Patent-pending infrastructure for autonomous-agent repository coordination, coordination-proof logging, context routing, retrieval-quality gating, evidence-grounding, confidence-gated typed-judgment offload (Jev), and fleet-scale admission controls (154 USPTO patent applications across 144 families). The same program runs an agent fleet of over 162,000 commits, a commit gate of over 100 checks, and over 162,000 advisory firings across 54 classes (measured 2026-12-28), with a typical overlap of 25 concurrent sessions and a peak of 68.</p>
       </div>
       <div class="resume-downloads">
         <a class="action primary" href="/resumes/Zukowski_Resume_Risk.pdf?v=20261009" target="_blank" rel="noopener noreferrer">View resume (PDF)</a>
@@ -283,13 +283,13 @@
           <h3 class="resume-lens-subsection-title">CLII as the drift detector</h3>
           <p>The CLII classifies compliance posture at the gateway layer (custody segregation, reconciliation integrity, and concentration risk) and is distinct from resilience scoring: Circle and Coinbase had near-identical CLII scores but showed sharply different stress retention during SVB, consistent with entity-specific banking exposure driving outcomes. The CLII extends diligence after approval by tracking deterioration in the control layer and flagging when conditions warrant re-evaluation, conditional continuation, or suspension.</p>
           <h3 class="resume-lens-subsection-title">Operational-risk scope</h3>
-          <p>In the current Operational Risk paper, risk is assigned at the infrastructure-group level; operator-level heterogeneity (whether smaller operators face systematically higher risk) is one of three proposed extensions, not yet a finding.</p>
+          <p>In the current Operational Risk paper all operators have nearly the same failure rates. Infrastructure groups decide which operators fail together, not how often each one fails. Failure rates that differ between operators are one of three proposed extensions, not yet a finding.</p>
         </div>
         <h3 class="resume-lens-subsection-title">Feature blocks</h3>
         <div class="stack-list stack-list--in-preview">
           <article class="stack-item">
             <strong>Pre-event detection: predictive scenario modeling, validated.</strong>
-            <p>A December 2023 internal memo at Borderless Capital used 10-step scenario modeling to predict Thorchain's eventual $200M insolvency mechanism (a collateralized-lending death spiral) in a protocol whose token had peaked at $3.3B market cap. The predicted failure mode materialized on January 24, 2025, 13 months later; the firm held no exposure. The same methodology underpins the 74-vector operational-risk taxonomy mapped to 64 testable controls and 36 control objectives across a 624-configuration simulation battery (Operational Risk in Token Economies).</p>
+            <p>A December 2023 internal memo at Borderless Capital used 10-step scenario modeling to predict Thorchain's eventual $200M insolvency mechanism (a collateralized-lending death spiral) in a protocol whose token had peaked at $3.3B market cap. The predicted failure mode materialized on January 24, 2025, 13 months later; the firm held no exposure. The same methodology underpins the operational-risk study that maps 40 of the 74 ValOS risk vectors to simulation parameters and compares 54,400 simulated runs without and with operator failures (Operational Risk in Token Economies).</p>
           </article>
           <article class="stack-item">
             <strong>Governance-capture prevention via voting-path simulation.</strong>
@@ -313,7 +313,7 @@
           </article>
           <article class="stack-item">
             <strong>What should force a pause or redesign?</strong>
-            <p>Thresholds tied to concentration, routing dependency, and governance outcomes under infrastructure shock. In the Operational Risk simulations, reputation-weighted governance collapsed to an average score of 0.32 on a 5.0 scale before operational risk was even added, and to 0.18 with it, because the recovery threshold was set above what the operator base's uptime process can sustain. The fix is specific: lowering the uptime threshold from 0.99 to 0.90 lifts average reputation to about 2.0 in both of the paper's configurations.</p>
+            <p>Thresholds tied to concentration, routing dependency, and governance outcomes under infrastructure shock. In the Operational Risk simulations the average reputation score under the adaptive controller was only 0.30 to 0.34 in year five on a scale of 0 to 5 before operational risk was even added, and 0.17 to 0.18 with it. The recovery threshold was set above what the uptime process sustains, and no penalty setting repairs that. With operational risk, a threshold of 0.90 instead of 0.99 lifts the average from 0.18 to 1.94.</p>
           </article>
         </div>
         <div class="resume-downloads">
@@ -341,15 +341,15 @@
           <a class="research-card-action" href="/papers/routing-the-dollar/">Open paper summary <span aria-hidden="true">→</span></a>
         </article>
         <article class="card">
-          <img class="card-thumb thumb-wide" src="/Publication-Images/Table3_ValOS-NORS.png" width="2384" height="1630" alt="Operational Risk in Token Economies" loading="lazy" />
+          <img class="card-thumb thumb-wide" src="/Publication-Images/Operational_Risk_Compression_Ratio.webp" width="2400" height="1176" alt="Compression ratio in three stress scenarios, without and with operational risk. All lie between 2.60 and 4.97, above the level of 1 at which both policies would spread their outcomes equally" loading="lazy" />
           <h3>Operational Risk in Token Economies</h3>
-          <p>624-configuration simulation (1,126 runs): the adaptive controller's dispersion advantage over static emission holds in every stress scenario, while reputation-weighted governance collapses when the recovery threshold is set above what the uptime process can sustain. The fix is the recovery threshold (0.90 lifts average reputation to about 2.0), not the decay rate.</p>
+          <p>54,400 simulated runs: an adaptive controller keeps its advantage over a static schedule in all three stress scenarios when operators fail. The average reputation score collapses because its recovery threshold is set above what the uptime process sustains, and no penalty setting repairs that. In runs under the controller with operational risk, a threshold of 0.90 instead of 0.99 lifts the average from 0.18 to 1.94.</p>
           <a class="research-card-action" href="/papers/operational-risk/">Open paper summary <span aria-hidden="true">→</span></a>
         </article>
         <article class="card">
           <picture><source type="image/webp" srcset="/Publication-Images/exhibit_01_discipline_map.webp" /><img class="card-thumb card-thumb--contain" src="/Publication-Images/exhibit_01_discipline_map.png" width="1016" height="943" alt="Adaptive Tokenomics discipline map exhibit" loading="lazy" /></picture>
           <h3>Adaptive Tokenomics</h3>
-          <p>Industrial control engineering (PID controller) applied to token-supply emission as a programmable risk-control mechanism; 240-scenario Monte Carlo simulation. Adaptive emissions function as downside insurance: the coefficient of variation (CV) of final node counts falls from 0.544 (static emission) to 0.087 (PID) under competitor-shock attack.</p>
+          <p>Industrial control engineering (PID controller) applied to token-supply emission as a programmable risk-control mechanism; 58,800 Monte Carlo runs. Adaptive emissions function as downside insurance: under a competitor shock none of 300 PID networks fails, against 74 under static emission, and the coefficient of variation (CV) of final node counts is 0.113 against 0.486.</p>
           <a class="research-card-action" href="/papers/adaptive-tokenomics/">Open paper summary <span aria-hidden="true">&rarr;</span></a>
         </article>
         <article class="card">

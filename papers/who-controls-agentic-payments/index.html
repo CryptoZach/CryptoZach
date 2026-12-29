@@ -40,13 +40,13 @@
   <meta name="theme-color" content="#0a0c10" />
 
   <title>Who Controls Agentic Payments? | Tokenization Systems</title>
-  <meta name="description" content="Control-layer measurement of agentic payments: x402 facilitator concentration clears merger-guidelines thresholds on every chain; monopolists differ by layer." />
+  <meta name="description" content="Control-layer measurement of agentic payments: x402 facilitator concentration clears merger-guidelines thresholds on every chain; leaders can differ by layer." />
   <meta name="author" content="Zach Zukowski" />
   <meta name="keywords" content="agentic payments, x402, facilitator concentration, stablecoins, USDC, payment facilitators, market concentration, autonomous agents, consumer protection, settlement finality, buyer cardinality, subsidy pipeline, composition chain, accountability, Herfindahl-Hirschman Index, EIP-3009, Base, Solana, Polygon" />
 
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Who Controls Agentic Payments?" />
-  <meta property="og:description" content="Control-layer measurement of agentic payments: x402 facilitator concentration clears merger-guidelines thresholds on every chain; monopolists differ by layer." />
+  <meta property="og:description" content="Control-layer measurement of agentic payments: x402 facilitator concentration clears merger-guidelines thresholds on every chain; leaders can differ by layer." />
   <meta property="og:url" content="https://tokenization.systems/papers/who-controls-agentic-payments/" />
   <meta property="og:image" content="https://tokenization.systems/Publication-Images/Control_Layer.webp" />
   <meta property="og:image:width" content="1200" />
@@ -65,7 +65,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@CryptoZach" />
   <meta name="twitter:title" content="Who Controls Agentic Payments?" />
-  <meta name="twitter:description" content="Control-layer measurement of agentic payments: x402 facilitator concentration clears merger-guidelines thresholds on every chain; monopolists differ by layer." />
+  <meta name="twitter:description" content="Control-layer measurement of agentic payments: x402 facilitator concentration clears merger-guidelines thresholds on every chain; leaders can differ by layer." />
   <meta name="twitter:image" content="https://tokenization.systems/Publication-Images/Control_Layer.webp" />
   <meta name="twitter:image:alt" content="Control layer diagram for agentic payments: buyers authorize, facilitators settle, and the facilitator layer is where operational power sits." />
   <meta name="twitter:creator" content="@CryptoZach" />
@@ -120,7 +120,7 @@
       "inLanguage": "en",
       "image": "https://tokenization.systems/Publication-Images/Control_Layer.webp",
       "keywords": "agentic payments; x402; stablecoins; payment facilitators; market concentration; autonomous agents; consumer protection; financial measurement",
-      "abstract": "Agentic payments have a measurement literature and a leaderboard culture, but no one measures the control layer: the small set of facilitator operators through whom x402 settlement routes, and the accountability structure of the composition chain those operators sit in. This paper reports the first such measurement across the three chains carrying materially all x402 activity.",
+      "abstract": "Agentic payments have a measurement literature and a leaderboard culture, but when this paper was first drafted, in June 2026, no one measured the control layer: the small set of facilitator operators through whom x402 settlement routes, and the accountability structure of the composition chain those operators sit in. This paper reports the first such measurement across the three chains the x402scan facilitator registry covers (Base, Polygon, Solana).",
       "isBasedOn": "https://tokenization.systems/papers/agentic-payments-control-layer/"
     }
   </script>
@@ -135,7 +135,7 @@
           "name": "What is a facilitator, and why measure it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In x402, an autonomous agent signs a payment authorization off chain and never broadcasts it. A facilitator validates the authorization, submits the settlement transaction, and fronts the gas. It is the only party that touches every payment it carries, and it exercises discretion at each step: which authorizations to broadcast, when, on which chain, at what fee. No license, registration or capital requirement attaches to the role. Token-level statistics cannot see this layer, because they treat the network as a homogeneous pool rather than asking whose infrastructure each payment traversed."
+            "text": "In x402, an autonomous agent signs a payment authorization off chain and never broadcasts it. A facilitator validates the authorization, submits the settlement transaction, and fronts the gas. It is the only party that touches every payment it carries, and it exercises discretion at each step: which authorizations to broadcast, when, on which chain, at what fee. To the paper's knowledge, no license, registration or capital requirement attaches to the role as such. Token-level statistics cannot see this layer, because they treat the network as a homogeneous pool rather than asking whose infrastructure each payment traversed."
           }
         },
         {
@@ -143,7 +143,7 @@
           "name": "How concentrated is the facilitator layer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "July 2026 concentration measures at HHI 7,586 by payment count and 4,710 by corrected dollar volume on Base, 4,071 and 3,831 on Solana, and effective single-operator service on Polygon. Every reading clears both merger-guidelines thresholds for a highly concentrated market: 1,800 under the 2023 guidelines and 2,500 under the superseded 2010 edition. The settlement layer is more concentrated than the stablecoin gateway layer it sits on."
+            "text": "July 2026 concentration measures at HHI 9,267 by payment count and 4,803 by corrected dollar volume on Base, 4,071 and 3,831 on Solana, and effective single-operator service on Polygon. Every reading clears both merger-guidelines thresholds for a highly concentrated market: 1,800 under the 2023 guidelines and 2,500 under the superseded 2010 edition. The settlement layer is more concentrated than the stablecoin gateway layer it sits on."
           }
         },
         {
@@ -151,7 +151,7 @@
           "name": "Do the count layer and the value layer have the same leader?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No, and not on either chain where both layers can be measured. On Base, Coinbase's CDP facilitator carries 86.4 percent of July payment counts while Meridian, a proxy-settlement facilitator, carries 62.7 percent of corrected July dollars. On Solana, Dexter carries 52.2 percent of counts while payAI carries 56.2 percent of dollars. A measurement that reports only one layer names the wrong operator as dominant."
+            "text": "Often not. On Solana in July 2026, Dexter carries 52.2 percent of counts while payAI carries 56.2 percent of dollars. On Base, the two layers had different leaders in every month from January to June 2026. In July, Coinbase leads both, with 96.2 percent of payment counts and 60.0 percent of corrected dollars, against 34.5 percent for Meridian, a proxy-settlement facilitator. A measurement that reports only one layer can name the wrong operator as dominant."
           }
         },
         {
@@ -159,7 +159,7 @@
           "name": "What is the buyer-cardinality classifier?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is the paper's methodological contribution: events per distinct buyer per month, computed at submitter, facilitator or chain level. It separates organic usage from pipeline activity using only settlement data, with no wash-trading heuristic. Applied to July 2026, it shows the official Polygon Facilitator, a 24-address fleet run under a public one-million-dollar gas-rebate program, generating 5.61 million payments, 57.7 percent of all cross-chain counts, from 52 buyer wallets."
+            "text": "It is the paper's methodological contribution: events per distinct buyer per month, computed at submitter, facilitator or chain level. It flags candidate pipeline activity using only settlement data, with no wash-trading heuristic. Applied to July 2026, it shows the official Polygon Facilitator, a 24-address fleet run under a public one-million-dollar gas-rebate program, generating 5.61 million payments, 30.7 percent of all cross-chain counts, from 52 buyer wallets."
           }
         },
         {
@@ -167,7 +167,7 @@
           "name": "How large is the agentic-payments market at the value layer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Small, measured against its own settlement rails. Corrected cross-chain July volume is 583,050 dollars across 9.72 million payments: counts rose and dollars fell against May. In May, the payment-level-validated baseline month, that activity was 2.81 percent of all USDC transfer events on the three chains carrying materially all x402 traffic."
+            "text": "Small, measured against its own settlement rails. Corrected cross-chain July volume is 848,727 dollars across 18.30 million payments: counts rose and dollars fell against May. In May, the payment-level-validated baseline month, that activity was 2.81 percent of all USDC transfer events on the three chains the x402scan facilitator registry covers."
           }
         },
         {
@@ -175,7 +175,7 @@
           "name": "Where does accountability sit in an agentic payment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "At no layer that currently composes. Settlement is push-payment and irreversible at the protocol layer, so there is no chargeback path. The facilitator layer is unlicensed and unregistered, and on two of three chains is dominated by an operator with a direct economic interest in the measured volume. The sell-side endpoints are pseudonymous. The paper reports this as a composition-chain census rather than an assertion."
+            "text": "At no layer that currently composes. Under the default exact schemes, settlement is push-payment and irreversible at the protocol layer, so there is no chargeback path. The facilitator role carries, to the paper's knowledge, no license or registration of its own. On Polygon throughout, and on Base's value layer in May, the leading operator has a direct economic interest in the measured volume. The sell-side endpoints are pseudonymous. The paper reports this as a composition-chain census rather than an assertion."
           }
         },
         {
@@ -183,7 +183,7 @@
           "name": "Why do published x402 volume figures disagree so much?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The divergences reduce chiefly to attribution-set and filter choices, and the paper reconciles them rather than picking a favourite. Published 30-day estimates span an order of magnitude. The widely cited May 2026 community dashboard volume of 179,793 dollars reflects an address set that misses Meridian entirely; the same month recomputes to 1,030,242 dollars raw on Base. That reconciliation is itself a result: measurement infrastructure, not the underlying activity, explains most of the disagreement."
+            "text": "Where their windows can be matched, the divergences reduce chiefly to attribution-set and filter choices, and the paper reconciles them rather than picking a favourite. Published 30-day estimates span an order of magnitude. The widely cited May 2026 community dashboard volume of 179,793 dollars reflects an address set that misses Meridian entirely; the same month recomputes to 1,030,242 dollars raw on Base. That reconciliation is itself a result: measurement infrastructure, not the underlying activity, explains most of the disagreement."
           }
         }
       ]
@@ -292,22 +292,22 @@
 
       <div class="paper-thesis">
         <p>Agentic payments are usually described by their tokens and their throughput. The more consequential question is who routes them. When an agent pays over x402, the value moves as a familiar stablecoin, but the payment clears through a facilitator: the operator that verifies the authorization, submits settlement on chain, and pays the gas. The buyer never broadcasts.</p>
-        <p>That makes a small set of operators the locus of three questions token-level measurement cannot reach: how concentrated the settlement layer is, what happens to the agents depending on a facilitator when it fails or withdraws, and which supervisor holds it to account. This paper measures all three across the chains that carry materially all x402 activity.</p>
+        <p>That makes a small set of operators the locus of three questions token-level measurement cannot reach: how concentrated the settlement layer is, what happens to the agents depending on a facilitator when it fails or withdraws, and which supervisor holds it to account. This paper measures all three across the three chains the x402scan facilitator registry covers.</p>
       </div>
 
       <aside class="brief-at-a-glance" aria-labelledby="at-a-glance-heading">
         <h2 id="at-a-glance-heading">At a glance</h2>
         <p><strong>Question</strong><br />Who controls agentic payments: how concentrated is the facilitator layer that settles them, how much of the measured activity is organic, and where does accountability sit in the chain that delivers an agent-initiated payment?</p>
-        <p><strong>Answer</strong><br />The settlement layer is more concentrated than the stablecoin gateway layer beneath it, the count layer and the value layer have different monopolists, most headline activity is subsidized or self-referential, and no layer of the composition chain currently composes accountability.</p>
-        <p><strong>Evidence base</strong><br />A settlement census across Base, Polygon and Solana, built from the x402scan facilitator registry (138 address entries across 29 facilitators and 3 networks) merged with two curated attribution maps, validated at payment level. On Base the registry set accounts for 92.3 percent of trailing-30-day authorization events, a conservative lower bound on coverage.</p>
+        <p><strong>Answer</strong><br />The settlement layer is more concentrated than the stablecoin gateway layer beneath it, the count layer and the value layer can have different leaders, a subsidized pipeline carried most payments in May and almost a third in July, and no layer of the composition chain currently composes accountability.</p>
+        <p><strong>Evidence base</strong><br />A settlement census across Base, Polygon and Solana, built from the x402scan facilitator registry (138 address entries across 29 facilitators and 3 networks) merged with two curated attribution maps, validated at payment level. On Base the merged set accounts for 92.3 percent of the authorization events of the 30 days to the May 2026 census, a conservative lower bound on coverage. For June and July it also counts 15 Base addresses that the registry has listed under Coinbase since June 22.</p>
       </aside>
 
       <div class="paper-key-numbers">
         <h2>The findings in four numbers</h2>
-        <p><span class="key-num" aria-hidden="true">1</span><span class="key-num-copy"><strong>The settlement layer is highly concentrated on every chain</strong><br />July 2026 HHI 7,586 by count and 4,710 by corrected dollars on Base; 4,071 and 3,831 on Solana; effective single-operator service on Polygon. Every reading clears both merger-guidelines thresholds (1,800 under the 2023 guidelines, 2,500 under the superseded 2010 edition)</span></p>
-        <p><span class="key-num" aria-hidden="true">2</span><span class="key-num-copy"><strong>Counts and dollars have different monopolists</strong><br />On Base, Coinbase's CDP facilitator carries 86.4 percent of payment counts while Meridian carries 62.7 percent of corrected dollars; on Solana, Dexter carries 52.2 percent of counts against payAI's 56.2 percent of dollars</span></p>
-        <p><span class="key-num" aria-hidden="true">3</span><span class="key-num-copy"><strong>Most headline activity comes from 52 wallets</strong><br />The official Polygon Facilitator, a 24-address fleet under a public $1 million gas-rebate program, generated 5.61 million July payments, 57.7 percent of cross-chain counts, from 52 buyer wallets</span></p>
-        <p><span class="key-num" aria-hidden="true">4</span><span class="key-num-copy"><strong>Measured at the value layer, the market is tiny</strong><br />Corrected cross-chain July volume is $583,050 across 9.72 million payments; in the validated May baseline that activity was 2.81 percent of all USDC transfer events on the same three chains</span></p>
+        <p><span class="key-num" aria-hidden="true">1</span><span class="key-num-copy"><strong>The settlement layer is highly concentrated on every chain</strong><br />July 2026 HHI 9,267 by count and 4,803 by corrected dollars on Base; 4,071 and 3,831 on Solana; effective single-operator service on Polygon. Every reading clears both merger-guidelines thresholds (1,800 under the 2023 guidelines, 2,500 under the superseded 2010 edition)</span></p>
+        <p><span class="key-num" aria-hidden="true">2</span><span class="key-num-copy"><strong>Counts and dollars can have different leaders</strong><br />On Solana in July, Dexter carries 52.2 percent of counts against payAI's 56.2 percent of dollars. On Base the leaders differed in every month from January to June; in July Coinbase leads both, with 96.2 percent of counts and 60.0 percent of corrected dollars</span></p>
+        <p><span class="key-num" aria-hidden="true">3</span><span class="key-num-copy"><strong>Almost a third of July's payments come from 52 wallets</strong><br />The official Polygon Facilitator, a 24-address fleet under a public $1 million gas-rebate program, generated 5.61 million July payments, 30.7 percent of cross-chain counts, from 52 buyer wallets; in May it carried 57.2 percent</span></p>
+        <p><span class="key-num" aria-hidden="true">4</span><span class="key-num-copy"><strong>Measured at the value layer, the market is tiny</strong><br />Corrected cross-chain July volume is $848,727 across 18.30 million payments; in the validated May baseline that activity was 2.81 percent of all USDC transfer events on the same three chains</span></p>
       </div>
 
       <div class="paper-access-block access-block">
@@ -332,7 +332,7 @@
           <span class="brief-finding-num" aria-hidden="true">1</span>
           <div class="brief-finding-copy">
             <h3>Settlement is more concentrated than the gateway layer it sits on</h3>
-            <p>July 2026 facilitator concentration measures at <strong>HHI 7,586 by payment count and 4,710 by corrected dollar volume on Base</strong>, 4,071 and 3,831 on Solana, and effective single-operator service on Polygon. Every reading clears both merger-guidelines thresholds for a highly concentrated market.</p>
+            <p>July 2026 facilitator concentration measures at <strong>HHI 9,267 by payment count and 4,803 by corrected dollar volume on Base</strong>, 4,071 and 3,831 on Solana, and effective single-operator service on Polygon. July counts with Coinbase the 15 Base addresses that the x402scan registry has listed under it since June 22, 2026; without them the Base readings are 7,586 and 4,710. Every reading clears both merger-guidelines thresholds for a highly concentrated market.</p>
             <p class="brief-what-this-means"><strong>What this means:</strong> The layer that actually routes agentic payments is more concentrated than the stablecoin gateway infrastructure beneath it, which is already a supervised concern.</p>
           </div>
         </div>
@@ -340,9 +340,9 @@
         <div class="brief-finding">
           <span class="brief-finding-num" aria-hidden="true">2</span>
           <div class="brief-finding-copy">
-            <h3>The count layer and the value layer have different monopolists</h3>
-            <p>On Base, Coinbase's CDP facilitator carries <strong>86.4 percent of July payment counts</strong> while Meridian, a proxy-settlement facilitator, carries <strong>62.7 percent of corrected July dollars</strong>. On Solana the split repeats independently: Dexter 52.2 percent of counts, payAI 56.2 percent of dollars. The cast is not fixed across months.</p>
-            <p class="brief-what-this-means"><strong>What this means:</strong> A measurement that reports one layer names the wrong dominant operator. Supervisory attention aimed at the count leader misses where the money concentrates.</p>
+            <h3>The count layer and the value layer can have different leaders</h3>
+            <p>On Solana, Dexter carries <strong>52.2 percent of July payment counts</strong> while payAI carries <strong>56.2 percent of July dollars</strong>. On Base, the two layers had different leaders in every month from January to June 2026; Meridian, a proxy-settlement facilitator, led the corrected dollars in May and June. In July, Coinbase leads both, with 96.2 percent of counts and 60.0 percent of corrected dollars against Meridian's 34.5. The cast is not fixed across months.</p>
+            <p class="brief-what-this-means"><strong>What this means:</strong> A measurement that reports one layer can name the wrong dominant operator. Supervisory attention aimed at the count leader can miss where the money concentrates.</p>
           </div>
         </div>
 
@@ -350,8 +350,8 @@
           <span class="brief-finding-num" aria-hidden="true">3</span>
           <div class="brief-finding-copy">
             <h3>Buyer cardinality exposes subsidized pipelines without a wash-trading heuristic</h3>
-            <p>The paper's methodological contribution is events per distinct buyer per month, computable at submitter, facilitator or chain level from settlement data alone. Applied to July, the official Polygon Facilitator, a 24-address fleet under a public <strong>$1 million gas-rebate program</strong>, produced <strong>5.61 million payments, 57.7 percent of cross-chain counts, from 52 buyer wallets</strong>.</p>
-            <p class="brief-what-this-means"><strong>What this means:</strong> Headline transaction counts in this market are dominated by subsidized and self-referential flow, and the separation needs no judgment call about intent.</p>
+            <p>The paper's methodological contribution is events per distinct buyer per month, computable at submitter, facilitator or chain level from settlement data alone. Applied to July, the official Polygon Facilitator, a 24-address fleet under a public <strong>$1 million gas-rebate program</strong>, produced <strong>5.61 million payments, 30.7 percent of cross-chain counts, from 52 buyer wallets</strong>. In May it carried 57.2 percent.</p>
+            <p class="brief-what-this-means"><strong>What this means:</strong> Subsidized and self-referential flow can dominate headline transaction counts in this market, as it did in May, and the separation needs no judgment call about intent.</p>
           </div>
         </div>
 
@@ -359,7 +359,7 @@
           <span class="brief-finding-num" aria-hidden="true">4</span>
           <div class="brief-finding-copy">
             <h3>At the value layer the market is currently small</h3>
-            <p>Corrected cross-chain July volume is <strong>$583,050 across 9.72 million payments</strong>; counts rose while dollars fell against May. Measured against its own settlement rails in the validated May baseline, x402 activity was <strong>2.81 percent of all USDC transfer events</strong> on the three chains that carry materially all of it.</p>
+            <p>Corrected cross-chain July volume is <strong>$848,727 across 18.30 million payments</strong>; counts rose while dollars fell against May. Measured against its own settlement rails in the validated May baseline, x402 activity was <strong>2.81 percent of all USDC transfer events</strong> on the same three chains.</p>
             <p class="brief-what-this-means"><strong>What this means:</strong> The policy question is about the structure forming now rather than present systemic scale. Structure set at this size is what persists if the category grows.</p>
           </div>
         </div>
@@ -368,8 +368,8 @@
           <span class="brief-finding-num" aria-hidden="true">5</span>
           <div class="brief-finding-copy">
             <h3>No layer of the composition chain composes accountability</h3>
-            <p>Settlement is push-payment and irreversible at the protocol layer, so no chargeback path exists. The facilitator layer is unlicensed and unregistered, and on two of three chains is dominated by an operator with a direct economic interest in the measured volume. The sell-side endpoints are pseudonymous. In May, <strong>99.66 percent of the 110,727 distinct buyers</strong> authorizing on Base depended on a single facilitator.</p>
-            <p class="brief-what-this-means"><strong>What this means:</strong> Stranding exposure is measured rather than notional, and the composition chain currently lacks an operator layer where a harmed agent's principal can seek redress.</p>
+            <p>Under the default exact schemes, settlement is push-payment and irreversible at the protocol layer, so no chargeback path exists. The facilitator role carries, to the paper's knowledge, no license or registration of its own. On Polygon throughout, and on Base's value layer in May, the leading operator has a direct economic interest in the measured volume. The sell-side endpoints are pseudonymous. In May, <strong>99.66 percent of the 110,727 distinct buyers</strong> authorizing on Base used exactly one facilitator within the month.</p>
+            <p class="brief-what-this-means"><strong>What this means:</strong> The exposure to a single facilitator is measured, although one month's use does not show whether a buyer had a fallback. The composition chain currently lacks an operator layer where a harmed agent's principal can seek redress.</p>
           </div>
         </div>
       </section>
@@ -381,7 +381,7 @@
             <h4 id="c4-exp-title">Inspect count-layer vs value-layer facilitator concentration across chains and test the buyer-cardinality classifier</h4>
           </div>
           <div class="b4-exp__tabs" role="tablist" aria-label="Agentic payments explorer views">
-            <button type="button" class="b4-exp__tab is-active" role="tab" aria-selected="true" data-c4-tab="chains">1. Count vs value monopolists by chain</button>
+            <button type="button" class="b4-exp__tab is-active" role="tab" aria-selected="true" data-c4-tab="chains">1. Count vs value leaders by chain</button>
             <button type="button" class="b4-exp__tab" role="tab" aria-selected="false" data-c4-tab="cardinality">2. Buyer-cardinality &amp; proxy correction</button>
           </div>
         </div>
@@ -403,17 +403,17 @@
           <div class="b4-exp__metrics">
             <div class="b4-exp__card">
               <span class="b4-exp__label">Count-layer HHI &amp; leader</span>
-              <strong class="b4-exp__val" id="c4-m-count">HHI 7,586 &middot; CDP 86.4%</strong>
-              <span class="b4-exp__sub" id="c4-m-count-sub">4.2x the 1,800 DOJ/FTC merger-guidelines threshold; Coinbase CDP dominates payment counts</span>
+              <strong class="b4-exp__val" id="c4-m-count">HHI 9,267 &middot; CDP 96.2%</strong>
+              <span class="b4-exp__sub" id="c4-m-count-sub">5.1x the 1,800 DOJ/FTC merger-guidelines threshold; Coinbase CDP carries 96.2% of payment counts</span>
             </div>
             <div class="b4-exp__card">
               <span class="b4-exp__label">Value-layer HHI &amp; leader</span>
-              <strong class="b4-exp__val" id="c4-m-val">HHI 4,710 &middot; Meridian 62.7%</strong>
-              <span class="b4-exp__sub" id="c4-m-val-sub">After removing Meridian&rsquo;s internal hop and fluxa&rsquo;s forwarded transfers. The lead changes hands between counts and dollars</span>
+              <strong class="b4-exp__val" id="c4-m-val">HHI 4,803 &middot; CDP 60.0%</strong>
+              <span class="b4-exp__sub" id="c4-m-val-sub">After removing Meridian&rsquo;s internal hop and fluxa&rsquo;s forwarded transfers. Coinbase leads both layers in July; Meridian led the dollars in May and June</span>
             </div>
             <div class="b4-exp__card">
               <span class="b4-exp__label">Scale of this view</span>
-              <strong class="b4-exp__val" id="c4-m-scale">$583,050 / 9.72M tx</strong>
+              <strong class="b4-exp__val" id="c4-m-scale">$848,727 / 18.30M tx</strong>
               <span class="b4-exp__sub" id="c4-m-scale-sub">Message-significant (2.81% of USDC transfer events in May baseline) but value-pre-material</span>
             </div>
           </div>
@@ -468,17 +468,17 @@
         <p>Two structural properties of the protocol make the question answerable. Under the default per-payment schemes the buyer never broadcasts, so every payment settled that way passes through a facilitator and the facilitator layer is observable at per-payment granularity from public chain data. And settlement is a one-way authorization, so the payment is irreversible once submitted. The first property is what makes the measurement possible today; the paper discusses why that observability is likely temporary.</p>
 
         <h2>Core findings</h2>
-        <p>Five results organize the paper: concentration above both antitrust thresholds on every chain measured; different monopolists at the count and value layers, replicated independently on two chains; subsidized and proxy pipelines dominating headline counts, exposed by buyer cardinality; a value layer that is small measured against its own rails; and a composition chain with no accountable layer.</p>
-        <p>A sixth, methodological result conditions the rest: vendor and community measurements of this market diverge by an order of magnitude, and the divergences reduce chiefly to attribution-set and filter choices. The widely cited May 2026 community dashboard volume of $179,793 reflects an address set that misses Meridian entirely; the same month recomputes to $1,030,242 raw on Base. Reconciling those readings is itself a contribution, because it shows that measurement infrastructure rather than underlying activity explains most of the disagreement.</p>
+        <p>Five results organize the paper: concentration above both antitrust thresholds on every chain measured; count and value layers that can have different leaders, as on Solana and, until June, on Base; a subsidized pipeline that carried most cross-chain counts in May and almost a third in July, exposed by buyer cardinality; a value layer that is small measured against its own rails; and a composition chain with no accountable layer.</p>
+        <p>A sixth, methodological result conditions the rest: vendor and community measurements of this market diverge by an order of magnitude, and where their windows can be matched the divergences reduce chiefly to attribution-set and filter choices. The widely cited May 2026 community dashboard volume of $179,793 reflects an address set that misses Meridian entirely; the same month recomputes to $1,030,242 raw on Base. Reconciling those readings is itself a contribution, because it shows that measurement infrastructure rather than underlying activity explains most of the disagreement.</p>
 
         <h2>Methods and data</h2>
         <p><strong>Settlement fingerprint.</strong> The dominant exact-EVM scheme settles via <code>transferWithAuthorization()</code> on EIP-3009 tokens, in practice USDC: the buyer signs an EIP-712 authorization off chain and the facilitator submits it, which leaves a per-payment record attributable to the submitting operator.</p>
-        <p><strong>Census frame.</strong> Three merged sources: the machine-readable x402scan facilitator registry (138 address entries across 29 facilitators and 3 networks) plus two curated attribution maps. On Base the registry set accounts for 92.3 percent of trailing-30-day authorization events, which is a conservative lower bound on coverage because the denominator includes non-x402 EIP-3009 traffic.</p>
-        <p><strong>The buyer-cardinality classifier.</strong> Events per distinct buyer per month, computed at submitter, facilitator or chain level, separates organic usage from pipeline activity using settlement data only.</p>
+        <p><strong>Census frame.</strong> Three merged sources: the machine-readable x402scan facilitator registry (138 address entries across 29 facilitators and 3 networks) plus two curated attribution maps. On Base the merged set accounts for 92.3 percent of the authorization events of the 30 days to the May 2026 census, which is a conservative lower bound on coverage because the denominator includes non-x402 EIP-3009 traffic. For June and July the census also counts the 15 Base addresses that the registry added under Coinbase on June 22, because the chain ties them to Coinbase's pool.</p>
+        <p><strong>The buyer-cardinality classifier.</strong> Events per distinct buyer per month, computed at submitter, facilitator or chain level, flags candidate pipeline activity for investigation, using settlement data only.</p>
         <p><strong>Denominator discipline.</strong> Concentration claims are anchored to the July 2026 snapshot, with the payment-level-validated May 2026 snapshot retained throughout as the baseline, and the measured numbers reproduce from the committed artifacts listed in the paper's reproducibility appendix, with the exceptions it names.</p>
 
         <h2>Limitations</h2>
-        <p>The measurement rests on the current settlement fingerprint, and that fingerprint is not permanent: newer transfer methods and batching would reduce per-payment observability. Attribution depends on registry and curated address sets, which is precisely the dependency the reconciliation section quantifies. The concentration series is anchored to one snapshot month with a validated baseline, and external anchors in this market move weekly. The paper carries its own verification queue rather than treating any of these as closed.</p>
+        <p>The measurement rests on the current settlement fingerprint, and that fingerprint is not permanent: newer transfer methods and batching would reduce per-payment observability. Attribution depends on registry and curated address sets, which is precisely the dependency the reconciliation section quantifies. The census leaves out Circle's Gateway route, which settles in net batches. With that route added, Coinbase's July share of Base counts is 88.7 percent and the count HHI is 7,928, still above both thresholds. The concentration series is anchored to one snapshot month with a validated baseline, and external anchors in this market move weekly. The paper carries its own verification queue rather than treating any of these as closed.</p>
       </div>
 
       
@@ -493,7 +493,7 @@
         <div class="companion-cards">
           <a href="/papers/agentic-payments-control-layer/" class="companion-card">
             <strong>The Control Layer of Agentic Payments</strong>
-            <span>The companion measurement memo and the paper's empirical core: the monthly facilitator series, the concentration recompute, and the reproduction detail behind every number here.</span>
+            <span>The companion measurement memo and the paper's empirical core: the monthly facilitator series, the concentration recompute, and the reproduction detail behind the May figures. The July figures are later than the memo.</span>
           </a>
           <a href="/papers/routing-the-dollar/" class="companion-card">
             <strong>Routing the Dollar</strong>

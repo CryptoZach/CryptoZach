@@ -362,7 +362,7 @@
           <li><strong>If you are taking a tokenized product to committee →</strong> <a href="/papers/mvep/">Minimum Viable Equivalence Pack</a> <button type="button" class="start-here-filter" data-audience-filter="asset-management">Show all asset management papers</button></li>
           <li><strong>If you are designing a digital-dollar product or payment stack →</strong> <a href="/papers/dollar-v3/">Dollar v3</a> and <a href="/papers/control-layer-war/">The Control Layer War</a> <button type="button" class="start-here-filter" data-audience-filter="stablecoin">Show all stablecoin and payments papers</button></li>
           <li><strong>If you are designing incentives and token supply rules →</strong> <a href="/papers/adaptive-tokenomics/">Adaptive Tokenomics</a> <button type="button" class="start-here-filter" data-audience-filter="protocol-design">Show all protocol design papers</button></li>
-          <li><strong>If you are stress-testing governance under real infrastructure conditions →</strong> <a href="/papers/operational-risk/">Operational Risk in Token Economies</a></li>
+          <li><strong>If you are testing token issuance or a reputation score against infrastructure failures →</strong> <a href="/papers/operational-risk/">Operational Risk in Token Economies</a></li>
           <li><strong>If you are working on AI governance or infrastructure accountability →</strong> <a href="/papers/mvep/">Minimum Viable Equivalence Pack</a> (transferable control-layer instrument). See the <a href="/resume/ai-governance-infrastructure/">AI Governance &amp; Infrastructure profile</a>.</li>
         </ul>
       </section>
@@ -424,7 +424,7 @@
               <div class="writing-copy">
                 <p class="writing-teaser">The first control-layer measurement of x402: how concentrated the facilitator layer is, how much measured activity is subsidized rather than organic, and where accountability sits in the chain that delivers an agent-initiated payment.</p>
                 <p class="writing-excerpt">
-                  A settlement census across Base, Polygon and Solana, the three chains carrying materially all x402 activity. July 2026 facilitator concentration measures HHI 7,586 by count and 4,710 by corrected dollars on Base, clearing both merger-guidelines thresholds on every reading. The count layer and the value layer have different monopolists on two chains independently. A buyer-cardinality classifier, the paper&#39;s methodological contribution, separates organic usage from pipeline activity using settlement data alone: it shows 57.7 percent of cross-chain payment counts coming from 52 buyer wallets under a public gas-rebate program. Corrected cross-chain July volume is $583,050 across 9.72 million payments, so the structure is forming while the market is still small.
+                  A settlement census across Base, Polygon and Solana, the three chains the x402scan facilitator registry covers. July 2026 facilitator concentration measures HHI 9,267 by count and 4,803 by corrected dollars on Base, clearing both merger-guidelines thresholds on every reading. The count layer and the value layer can have different leaders: they do on Solana in July, and they did on Base in every month from January to June. A buyer-cardinality classifier, the paper&#39;s methodological contribution, flags candidate pipeline activity using settlement data alone: it shows 30.7 percent of July's cross-chain payment counts coming from 52 buyer wallets under a public gas-rebate program. Corrected cross-chain July volume is $848,727 across 18.30 million payments, so the structure is forming while the market is still small.
                 </p>
               </div>
             
@@ -450,7 +450,7 @@
               
               <div class="writing-copy">
                 <h3 class="writing-title">The Control Layer of Agentic Payments</h3>
-                <p class="writing-thesis"><strong>Nobody measures who agentic payments route through. Measured: settlement is more concentrated than the stablecoin gateway layer it sits on, and the count and value layers have different monopolists.</strong></p>
+                <p class="writing-thesis"><strong>Nobody measures who agentic payments route through. Measured: settlement is more concentrated than the stablecoin gateway layer it sits on, and the count and value layers can have different leaders.</strong></p>
                 <p class="writing-teaser">First facilitator-concentration measurement of x402 across Base, Polygon, and Solana: HHI 6,205 by count, subsidized and proxy pipelines exposed by buyer cardinality, irreversible settlement, and a composition chain with no accountable layer.</p>
                 <p class="writing-excerpt">
                   Control-layer measurement memo covering the facilitators that settle x402 agentic payments. May 2026 concentration exceeds the 2,500 highly-concentrated threshold on every reading (Base count HHI 6,205 / corrected volume HHI 4,045; Solana 4,203 / 4,915; Polygon effectively single-operator), and the dominant operator differs by layer on two chains independently. The largest count contributor is a chain operator's official facilitator under a public gas-rebate program (5.04 million May payments from 35 buyer wallets); the largest value contributor is a proxy facilitator with 17 buyers and a directly observable 0.99 percent fee. Corrected cross-chain May volume is $939,777 across 8.80 million payments: 2.81 percent of USDC transfer events and 0.0000375 percent of USDC transfer value on the same rails. Introduces buyer cardinality (payments per distinct buyer) as a structural classifier that separates pipeline activity from organic usage without wash-trading heuristics, and maps the composition chain (agent runtime, authorization protocol, facilitator, token issuer, chain) at which no layer holds reversal authority or committed remediation.
@@ -571,19 +571,19 @@
           </article>
         </li>
 
-        <li id="seven-dollars" data-audience="policy stablecoin asset-management risk-committee market-infrastructure" data-track="track-a" data-status="public requestable" data-key="7 products; 5 operators; 5 regulatory regimes">
+        <li id="seven-dollars" data-audience="policy stablecoin asset-management risk-committee market-infrastructure" data-track="track-a" data-status="public requestable" data-key="7 products; 5 operators; 8 eligibility metrics">
           <article class="writing-item writing-card research-card research-card--compact writing-card--has-actions">
             <a class="writing-link writing-link--thumb" href="/papers/seven-dollars/">
               
-              <img class="writing-thumb thumb-wide" src="/Publication-Images/Seven_Dollars_Regulation_Equivalence.webp?v=20260716b" width="1950" height="1300" alt="Seven Dollars: scatter plot of CLII (regulatory intensity) vs collateral eligibility across seven dollar-denominated products; regulation does not predict equivalence" loading="lazy" />
+              <img class="writing-thumb thumb-wide" src="/Publication-Images/Seven_Dollars_Regulation_Equivalence.webp?v=20261225a" width="1950" height="1300" alt="Seven Dollars: regulatory intensity of the operator (CLII) against collateral eligibility for seven dollar-denominated products, with arrows from a product to the products that hold it or redeem through it" loading="lazy" />
               <div class="writing-title-stack">
                 <h3 class="writing-title">Seven Dollars</h3>
                 <p class="writing-thesis"><strong>Seven dollar-denominated digital products share a denomination, and six of them a $1.00 target price. They share little else of relevance to institutional diligence.</strong></p>
               </div>
               <div class="writing-copy">
-                <p class="writing-teaser">Operator regulation and product equivalence are separate dimensions. Regulation did not predict stress performance during SVB March 2023.</p>
+                <p class="writing-teaser">Operator regulation and product equivalence are separate dimensions. The regulation score of the operator does not settle whether a product is good collateral.</p>
                 <p class="writing-excerpt">
-                  Cross-product comparison of USDC, USDT, USDG, PYUSD, DAI, USDe, and OUSG across a four-dimension structural taxonomy (legal claim, ledger architecture, insolvency regime, liquidation profile), CLII extended to five operators, an eight-metric collateral eligibility framework, and two production stress episodes (SVB March 2023, Circle pool incident March 27, 2025). Within-operator comparison: Paxos wound down BUSD, and PYUSD grew from $78M to $3.9B in 31 months, under the same issuer and, until its OCC conversion, the same New York trust charter (two cases in different periods, not a controlled experiment). Each requires a structurally different institutional diligence package.
+                  Cross-product comparison of USDC, USDT, USDG, PYUSD, DAI, USDe, and OUSG across a four-dimension structural taxonomy (legal claim, ledger architecture, insolvency regime, liquidation profile), with the CLII extended to five operators. Eight metrics with printed rules give each product a collateral eligibility score that a reader can recompute: USDC 0.926, PYUSD 0.856, and USDT 0.806 lead, and OUSG is last at 0.313. Two production events (SVB in March 2023, Circle&rsquo;s pool on March 27, 2025). Within-operator comparison: Paxos wound down BUSD, and PYUSD grew from $44M at its first month-end to $3.9B 31 months later (two cases in different periods, not a controlled experiment). Each product requires a structurally different institutional diligence package.
                 </p>
               </div>
             
@@ -603,7 +603,7 @@
             </div>
             <details class="card-expand card-expand--inline">
               <summary>More on relevance and audience</summary>
-              <p class="research-why"><strong>Why it matters:</strong> Operator regulation and product equivalence are separate dimensions. Regulation did not predict stress performance during SVB March 2023 because it was not designed to. The CLII scores the gateway; the MVEP scores the product. Two production stress episodes are consistent with contagion flowing simple-to-complex (payment stablecoin to wrapper), not the other way around.</p>
+              <p class="research-why"><strong>Why it matters:</strong> The CLII scores the operator, and the MVEP tests the product. Of 14 pairs of products whose operators differ on the CLII, 10 stand in the same order on collateral eligibility, one is too close to rank, and three stand in the opposite order. In March 2023 the fall of USDC reached DAI, which holds it. That is the one production event that shows contagion within the set.</p>
               <p class="research-audience"><strong>Who it's for:</strong> Policymakers, securities regulators, prime brokers, asset managers, stablecoin operators, tokenization issuers, and risk committees.</p>
             </details>
           </article>
@@ -742,7 +742,7 @@
       </p>
 
       <ul class="writing-list">
-        <li id="adaptive-tokenomics" data-audience="protocol-design depin" data-track="track-b" data-status="public" data-key="240-run ensemble; coefficient of variation 0.544 to 0.087 under competitor shock">
+        <li id="adaptive-tokenomics" data-audience="protocol-design depin" data-track="track-b" data-status="public" data-key="58,800 runs; 0 of 300 PID networks lost under competitor shock, 74 under a static schedule">
           <article class="writing-item writing-card research-card research-card--compact writing-card--has-actions">
             <a class="writing-link writing-link--thumb" href="/papers/adaptive-tokenomics/">
               
@@ -754,7 +754,7 @@
               <div class="writing-copy">
                 <p class="writing-teaser">Token design as systems engineering.</p>
                 <p class="writing-excerpt">
-                  A complete token economy (MeshNet) built as a systems-engineering design laboratory and stress-tested across a 240-run agent-based ensemble plus additional sensitivity checks covering prolonged bear markets, competitor entry, regulatory shocks, and combined stress. Input parameters are drawn from real hardware costs across twelve DePIN protocols. Finds that adaptive emissions function as downside insurance (compressing worst-case outcomes by roughly 6x), slashing dominates token burns during the early growth phase, and the most important results depend on market conditions and parameter settings. Running the model once hides rare but severe downside scenarios that only appear when you run it hundreds of times with different starting conditions.
+                  A complete token economy (MeshNet) built as a systems-engineering design laboratory and stress-tested in 58,800 agent-based runs that cover a bull and a bear market, competitor entry, and a regulatory shock. Its price process is scaled from Helium's price history, and the other parameters are assumed. Finds that adaptive emissions function as downside insurance (no network of 300 fails when a competitor enters or regulation raises costs, against 74 and 52 under a static schedule), slashing dominates token burns during the early growth phase, and the most important results depend on market conditions and parameter settings. Running the model once hides severe downside scenarios that only appear when you run it hundreds of times with different starting conditions.
                 </p>
               </div>
             
@@ -772,25 +772,25 @@
             </div>
             <details class="card-expand card-expand--inline">
               <summary>More on relevance and audience</summary>
-              <p class="research-why"><strong>Why it matters:</strong> Shows which token mechanisms earn their complexity and where they break. PID emission control helps under demand contraction but can overcorrect in tail scenarios, applying a supply-side lever to a demand-side problem.</p>
+              <p class="research-why"><strong>Why it matters:</strong> Shows which token mechanisms earn their complexity and where they break. PID emission control prevents failures when a competitor enters or regulation raises costs. In a bear market its integral term costs nodes. A reset of that term avoids most of the loss, but it moves issuance in jumps.</p>
               <p class="research-audience"><strong>Who it's for:</strong> Protocol designers, DePIN teams, mechanism designers, and governance researchers.</p>
             </details>
           </article>
         </li>
 
-        <li id="operational-risk" data-audience="protocol-design depin" data-track="track-b" data-status="public" data-key="624 configurations, 1,126 runs; about 2.5x to 8x dispersion compression">
+        <li id="operational-risk" data-audience="protocol-design depin" data-track="track-b" data-status="public" data-key="54,400 runs; spread under a static schedule 4.2 to 5.0 times the controller's under two shocks, 2.6 to 2.7 times in a bear market">
           <article class="writing-item writing-card research-card research-card--compact writing-card--has-actions">
             <a class="writing-link writing-link--thumb" href="/papers/operational-risk/">
               
-              <img class="writing-thumb thumb-wide" src="/Publication-Images/Table3_ValOS-NORS.png" width="2384" height="1630" alt="Operational Risk in Token Economies: ValOS-NORS standards bridge table" loading="lazy" />
+              <img class="writing-thumb thumb-wide" src="/Publication-Images/Operational_Risk_Compression_Ratio_card.webp" width="1230" height="840" alt="Compression ratio in three stress scenarios, without and with operational risk. All lie between 2.60 and 4.97, above the level of 1 at which both policies would spread their outcomes equally" loading="lazy" />
               <div class="writing-title-stack">
                 <h3 class="writing-title">Operational Risk in Token Economies</h3>
-                <p class="writing-thesis"><strong>Infrastructure failure can stabilize controllers and break governance at the same time.</strong></p>
+                <p class="writing-thesis"><strong>An adaptive controller keeps its advantage when operators fail. A reputation score fails even when they do not.</strong></p>
               </div>
               <div class="writing-copy">
                 <p class="writing-teaser">What happens when infrastructure fails while operators stay.</p>
                 <p class="writing-excerpt">
-                  A 624-configuration simulation study (1,126 runs) using published failure rates for Ethereum and Filecoin and bounding estimates for Helium and GEODNET. The adaptive controller's dispersion advantage over static emission holds in every stress scenario. The published version also reports that operational risk widens it under a sustained regulatory withdrawal. A larger test in December 2026 does not show that, and the next version withdraws it. Reputation-weighted governance breaks down, and the outcome depends on one design parameter: the uptime threshold operators must clear to recover their standing. When the designer sets that bar at 99%, the uptime measure drifts below it even before any outage is modeled, so recovery nearly stops, and average reputation collapses to 0.32 on a 5.0 scale before operational risk is even added, and to 0.18 with it. When the designer lowers the bar to 90%, average reputation recovers to about 2.0.
+                  54,400 simulated runs of a DePIN network, without and with a layer of operational risk: outages, correlated failures, lost keys and hardware, and slashing. After five years the spread of node counts under a static schedule is 4.2 to 5.0 times the adaptive controller's under two shocks, and 2.6 to 2.7 times in a bear market. Operational risk does not measurably change this. Earlier versions said that it widens the advantage under a sustained regulatory shock. That finding is withdrawn. Under the two shocks much of the advantage is a generous first year and not feedback. The reputation score collapses before any operational risk is added. Under the controller it averages 0.30 to 0.34 in year five on a scale of 0 to 5, and 0.17 to 0.18 with operational risk, because the recovery threshold of 0.99 lies above what the uptime process sustains. In these runs a threshold of 0.90 lifts the average from 0.18 to 1.94.
                 </p>
               </div>
             
@@ -799,7 +799,7 @@
                   <span class="badge badge-access-code">Code available</span>
                 </div>
                 <span class="writing-meta-line">Mar 2026 · SSRN</span>
-                <p class="writing-evidence-type">Evidence type: 1,126-run simulation + operational-risk standards</p>
+                <p class="writing-evidence-type">Evidence type: simulation with 54,400 runs + two operator standards</p>
               </div>
 </a>
             <div class="writing-card-actions">
@@ -808,7 +808,7 @@
             </div>
             <details class="card-expand card-expand--inline">
               <summary>More on relevance and audience</summary>
-              <p class="research-why"><strong>Why it matters:</strong> The collapse traces to a single design parameter: the recovery threshold was set above what the uptime process can sustain. The fix is a single parameter change (0.99 to 0.90). Risk is assigned at the infrastructure-group level; whether smaller operators face systematically higher risk is explicitly future work.</p>
+              <p class="research-why"><strong>Why it matters:</strong> A performance threshold that working operators are meant to pass has to lie below what its own measure sustains. That can be checked before any simulation. A network that starts far below its target gains from a generous first year, and feedback should follow such a start. The study tests one controller in one model, and no result has been compared with the history of a real network.</p>
               <p class="research-audience"><strong>Who it's for:</strong> Protocol designers, infrastructure operators, operator-risk teams, and governance researchers.</p>
             </details>
           </article>
@@ -845,7 +845,7 @@
             </div>
             <details class="card-expand card-expand--inline">
               <summary>More on relevance and audience</summary>
-              <p class="research-why"><strong>Why it matters:</strong> Gives Track B a field-based companion to the simulation papers. The within-sector comparison (Helium vs GEODNET) shows DePIN tokenomics is a design space with at least two viable architectures, not a monolithic-sector phenomenon. Documents SuperHex spatial staking as a novel design primitive with no analog in digital-only token economies.</p>
+              <p class="research-why"><strong>Why it matters:</strong> Gives Track B a field-based companion to the simulation papers. The within-sector comparison (Helium vs GEODNET) shows DePIN tokenomics is a design space with at least two viable architectures, not a monolithic-sector phenomenon. Documents SuperHex, which lets token holders stake on places before hardware stands there.</p>
               <p class="research-audience"><strong>Who it's for:</strong> GeoDePIN builders, DePIN protocol designers, infrastructure researchers, and tokenomics analysts.</p>
             </details>
           </article>
@@ -988,7 +988,7 @@
               <tr>
                 <th scope="row">What happens under stress</th>
                 <td><strong>Entity-level variation dominates tier-level variation during stress.</strong> During SVB, Circle (1.39x retention) and Coinbase (2.63x) diverged sharply despite near-identical CLII scores; banking exposure, not regulatory tier, drove the gap. Curve 3pool, a permissionless Tier 3 protocol, absorbed 12.35x displaced volume. During the BUSD wind-down, Wintermute's role in the BUSD-to-USDT migration expanded materially while Paxos as a Binance counterparty declined 88%. <em>CLII captures compliance posture, not resilience.</em></td>
-                <td><strong>Adaptive emission control raises the worst-case floor without improving averages.</strong> A controller calibrated to Helium parameters (240-run simulation) reduces network-size outcome spread sixfold compared to fixed emission, raising the worst case from ~1,000 to ~9,000 nodes. Compression is strongest under bear markets (CV 0.219 vs 0.958) but inverts under regulatory shock, where fixed emission produces marginally lower price variance. <em>Adaptive control does not dominate uniformly; the value is identifying where each mechanism applies.</em></td>
+                <td><strong>Under supply-side shocks, adaptive emission control prevents failures without improving the typical outcome.</strong> In the comparison of emission policies (300 runs each) no network of the controller fails under a competitor or a regulatory shock, where the static schedule loses 74 and 52. The spread of network size is 4.3 and 3.9 times narrower. Much of that comes from a larger first year. In a bear market the controller still loses 99 of 300 networks, and the static schedule 179. <em>Adaptive control does not dominate uniformly; the value is identifying where each mechanism applies.</em></td>
               </tr>
               <tr>
                 <th scope="row">Where the economics sit</th>
@@ -1021,7 +1021,7 @@
       </section>
       <section class="reveal" id="recent-landscape" aria-labelledby="recent-landscape-title">
         <h2 id="recent-landscape-title">Stablecoin and protocol landscape (cross-paper)</h2>
-        <p>Active program findings track how fast the dollar-token surface area moves beyond a single "payment stablecoin" bucket. <strong>Sky (USDS)</strong> is now the primary MakerDAO-lineage line item by market size; <strong>World Liberty Financial USD1</strong> moved quickly with limited public attestation and regulator disclosure at the time of the March 2026 snapshot; <strong>Ethena USDe</strong> is larger than legacy DAI on a different mechanism and counterparty structure. The formal treatment sits in the Seven Dollars expansion and the cross-paper finding registry that feeds Track A and Track B work.</p>
+        <p>Active program findings track how fast the dollar-token surface area moves beyond a single "payment stablecoin" bucket. <strong>Sky (USDS)</strong> is now the primary MakerDAO-lineage line item by market size; <strong>World Liberty Financial USD1</strong> stood at $4.4 billion on March 31, 2026, and its issuer, a national trust bank since December 2025, publishes monthly reserve reports that an accounting firm examines; <strong>Ethena USDe</strong> is larger than legacy DAI on a different mechanism and counterparty structure. The formal treatment sits in the Seven Dollars expansion and the cross-paper finding registry that feeds Track A and Track B work.</p>
       </section>
 
       <section class="reveal" id="dat-research-note" aria-labelledby="dat-research-note-title">

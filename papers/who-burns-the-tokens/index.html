@@ -314,9 +314,9 @@
         <div class="brief-finding">
           <span class="brief-finding-num" aria-hidden="true">4</span>
           <div class="brief-finding-copy">
-            <h3>SuperHex is a spatial design primitive with no equivalent in the sample</h3>
-            <p>GEODNET's spatial staking mechanism: token holders stake GEOD on specific hexagonal geographic cells (H3 cells) before stations are deployed, tying token incentives to coverage geography. The paper found no equivalent among the other protocols in its sample, and the design is unavailable to networks whose work is not tied to a place. The paper treats SuperHex as worth instrumenting as a separate design dimension for GeoDePIN networks.</p>
-            <p class="brief-what-this-means"><strong>What this means:</strong> Networks whose work is tied to physical geography need their own tokenomics dimension, since incentive tools borrowed from digital-only economies do not capture spatial staking.</p>
+            <h3>SuperHex lets token holders stake on places before hardware stands there</h3>
+            <p>In GEODNET's SuperHex, token holders stake GEOD on hexagonal cells of the map (H3 cells) before stations are deployed. The design is meant to send capital to frontier regions before hardware. Only a network whose work is tied to a place can use this spatial form. The idea behind it is older and wider. FOAM described staking to signal demand for a location service in 2018, and curators on The Graph deposit its token on a data index to attract the operators that serve it.</p>
+            <p class="brief-what-this-means"><strong>What this means:</strong> Where work is tied to a place, token holders can put their stake on the places where hardware is wanted. The paper describes this design and does not evaluate it.</p>
           </div>
         </div>
         <div class="brief-finding">
@@ -380,7 +380,7 @@
             <tr>
               <td><strong>Distinctive design primitive</strong></td>
               <td>HNT to Data Credit conversion at oracle-reported HNT/USD price</td>
-              <td>SuperHex spatial staking on H3 cells (absent from all other protocols in the 13-protocol sample)</td>
+              <td>SuperHex spatial staking on H3 cells</td>
             </tr>
           </tbody>
         </table>
@@ -518,8 +518,8 @@
         <p>GEODNET's Polygon-side holdings read HHI 0.140 before exclusions: the team wallet holds 25.8% of the top-1,000 balances and the Wormhole bridge contract 21.6%. After the companion study's exclusions the index is 0.060. The bridge contract holds tokens for thousands of Solana wallets that the Polygon list does not resolve, so the first figure may overstate concentration.</p>
         <p>DIMO's holdings read HHI 0.282 before exclusions and 0.025 after. One Foundation address, with no on-chain governance activity, holds 52.3% of the top-1,000 balances.</p>
 
-        <h3>5. SuperHex as a novel design primitive</h3>
-        <p>GEODNET's SuperHex mechanism: token holders stake GEOD to designate high-value geographic hexagons (H3 cells) before stations are deployed, creating a market signal for where coverage is most valuable so capital flows to frontier regions before hardware does. The paper found no equivalent among the other protocols in its sample: in non-spatial DePIN, work is bandwidth, storage, or compute, with no place to stake on. SuperHex bundles the work unit (high-precision GPS reference signal) with a geographic location proof and a stake commitment. The paper treats SuperHex as a separate design dimension worth instrumenting in other GeoDePIN networks; it is absent from all other protocols in the 13-protocol sample.</p>
+        <h3>5. SuperHex: staking on places</h3>
+        <p>In GEODNET's SuperHex, token holders stake GEOD on high-value geographic hexagons (H3 cells) before stations are deployed. The design is meant to send capital to frontier regions before hardware. It turns an abstract principle, rewards weighted by location, into a rule for staking. Only a geographic protocol can use this spatial form. Staking on a target to show operators where service is wanted is older, and it is not limited to physical networks. FOAM described it in 2018 for a location service it had yet to launch, and curators on The Graph do it for data indexes.</p>
 
         <h2>Methods and data</h2>
 
@@ -570,12 +570,12 @@
           <li>Helium's monthly S2R peak (1.81, February 2026) leaned on carrier traffic charged above contracted rates: at the price adopted in June 2026 and February's token price it would have offset about 40% of issuance. On a trailing-twelve-month basis the network remained net inflationary (0.52).</li>
           <li>The payer measurement rests on two protocols (Helium and Livepeer), so the finding that payers are highly concentrated wherever the record names them is conditional on a small observed set. It describes signing addresses, not customers, and is not a claim about all DePIN networks.</li>
           <li>Filecoin S2R is included for cross-section reference only. The paper de-emphasizes Filecoin in favor of Helium and GEODNET, where on-chain data is authoritative.</li>
-          <li>The paper documents SuperHex but does not evaluate it against alternative spatial-staking designs; it found none in its sample.</li>
+          <li>The paper documents SuperHex but does not evaluate it against other designs.</li>
           <li>Demand-concentration measurements are a snapshot of the study window and may shift as the demand mix evolves; the dominant burn signer itself changed during the window (the February 2026 leader was not active before November 2025).</li>
         </ul>
 
         <h2>Maintenance plan</h2>
-        <p>This briefing tracks the manuscript of record (currently the journal-submission version). When the editorial decision lands, the badges, description note, and key numbers are refreshed in the same update.</p>
+        <p>This briefing tracks the version of the paper on SSRN. When a new version is posted there, the badges, description note, and key numbers are refreshed in the same update.</p>
 
         <h2>Related role profiles</h2>
         <p>This paper supports DePIN protocol design and tokenomics audiences. For institutional hiring, see <a href="/resume/">Resume</a> and <a href="/research/#track-b">Tokenomics &amp; DePIN track</a>.</p>
@@ -607,7 +607,7 @@
           </a>
           <a href="/papers/operational-risk/" class="companion-card">
             <strong>Operational Risk in Token Economies</strong>
-            <span>624-configuration simulation of operational failures interacting with adaptive controllers and reputation systems. Calibrates partly on Helium and GEODNET failure profiles.</span>
+            <span>54,400 simulated runs of a token network without and with operator failures. The failure rates are set with reference to four networks, among them Helium and GEODNET, whose values are judgments.</span>
           </a>
         </div>
       </section>

@@ -7461,52 +7461,38 @@
 (function(){
   'use strict';
 
-  /* Exact simulation series from results_calibrated/gap2_reputation_sweep.csv & counterfactual_downtime_clearance.json (calibrated configuration) */
-  var TAU_STEPS = [
-    { tau: 0.99, rep: 0.18124, clearCoded: 0.72428, clearDrawn: 0.63769, clearBinom: 0.63691 },
-    { tau: 0.98, rep: 0.36857, clearCoded: 0.79242, clearDrawn: 0.72132, clearBinom: 0.92496 },
-    { tau: 0.97, rep: 0.57163, clearCoded: 0.84461, clearDrawn: 0.78629, clearBinom: 0.98937 },
-    { tau: 0.96, rep: 0.78489, clearCoded: 0.88332, clearDrawn: 0.83674, clearBinom: 0.99887 },
-    { tau: 0.95, rep: 0.99767, clearCoded: 0.91316, clearDrawn: 0.87577, clearBinom: 0.9999 },
-    { tau: 0.94, rep: 1.20825, clearCoded: 0.93526, clearDrawn: 0.90575, clearBinom: 0.99999 },
-    { tau: 0.93, rep: 1.41672, clearCoded: 0.9517, clearDrawn: 0.92867, clearBinom: 1.0 },
-    { tau: 0.92, rep: 1.61496, clearCoded: 0.96424, clearDrawn: 0.94615, clearBinom: 1.0 },
-    { tau: 0.91, rep: 1.80644, clearCoded: 0.97338, clearDrawn: 0.9594, clearBinom: 1.0 },
-    { tau: 0.90, rep: 1.98944, clearCoded: 0.98032, clearDrawn: 0.96937, clearBinom: 1.0 }
+  /* Paper version of December 25, 2026. Average reputation in year five: controller, competitor shock, with the risk
+     layer, means of 100 runs. SWEEP is drawn and not printed: ten thresholds from 0.99 to 0.90, from the replication
+     package 2.0 (results_corrected/results.json, T6_reputation), as in the paper's Exhibit 4. PRINTED holds the points
+     whose numbers the paper prints; dx and dy place the number beside its point. */
+  var SWEEP = [0.175756, 0.351214, 0.546933, 0.752280, 0.961423, 1.169461, 1.372534, 1.569352, 1.757767, 1.937277];
+  var PRINTED = {
+    '0.99': { at: 0, dx: 11, dy: 15, rep: '0.18', sub: 'Close to the bottom of the scale', noPen: '0.32', noPenSub: 'Still low: the penalty is not the reason for the collapse' },
+    '0.95': { at: 4, dx: 11, dy: 17, rep: '0.96', sub: '6 of 100 runs average above 1.0', noPen: '1.32', noPenSub: 'With a penalty of 1.0 the score falls to 0.50' },
+    '0.94': { at: 5, dx: -8, dy: -9, rep: '1.17', sub: 'All 100 runs average above 1.0', noPen: 'not run', noPenSub: 'The paper varies the penalty at thresholds of 0.99 and 0.95' },
+    '0.90': { at: 9, dx: 12, dy: 5, rep: '1.94', sub: 'Even 2 is a modest level on a scale of 5', noPen: 'not run', noPenSub: 'The paper varies the penalty at thresholds of 0.99 and 0.95' }
+  };
+  /* The same runs with another penalty for an incident */
+  var OTHER_PENALTY = [
+    { at: 0, rep: 0.32, up: true }, { at: 4, rep: 1.32, up: true }, { at: 4, rep: 0.50, up: false }
   ];
 
-  var DELTA_STEPS = [
-    { delta: 0.01, repAt99: 0.32118, repAt95: 1.34203 },
-    { delta: 0.05, repAt99: 0.28340, repAt95: 1.27227 },
-    { delta: 0.10, repAt99: 0.24738, repAt95: 1.19359 },
-    { delta: 0.15, repAt99: 0.21990, repAt95: 1.12229 },
-    { delta: 0.20, repAt99: 0.19843, repAt95: 1.05729 },
-    { delta: 0.25, repAt99: 0.18124, repAt95: 0.99767 },
-    { delta: 0.30, repAt99: 0.16725, repAt95: 0.94301 },
-    { delta: 0.40, repAt99: 0.14608, repAt95: 0.84628 },
-    { delta: 0.50, repAt99: 0.13156, repAt95: 0.76497 },
-    { delta: 1.00, repAt99: 0.09868, repAt95: 0.51929 }
-  ];
-
-  /* Exact 30-seed bootstrap data from results_calibrated/results_all3/headline_bootstrap.json (calibrated configuration) */
+  /* The larger test: 2,000 runs in each group. Ratios, intervals and changes, spreads, means, lost networks, leads. */
   var PID_SCENARIOS = {
     regulatory: {
-      label: 'Regulatory withdrawal (sustained)',
-      baseRatio: 2.46, baseCI: [0.11, 4.32], baseStaticCV: 0.2287, basePidCV: 0.0931, baseStaticN: 11189, basePidN: 10262,
-      opRatio: 7.96, opCI: [5.35, 11.72], opStaticCV: 0.5614, opPidCV: 0.0705, opStaticN: 8271, opPidN: 10802,
-      delta: '+5.51', deltaSub: '95% CI [+2.35, +10.04] · Widens under sustained withdrawal (survives a correction for testing three scenarios in this configuration, but not in the fallback run)'
+      baseRatio: '4.21', baseCI: '3.97 to 4.47', opRatio: '4.54', opCI: '4.27 to 4.82', delta: '+0.33', deltaCI: '-0.04 to 0.70',
+      spread: [0.402, 0.095, 0.410, 0.090], mean: ['9,823', '10,469', '9,768', '10,604'],
+      lostC: '0 and 0', lostS: '397 and 406', lead: '646 and 836', leadSub: 'Change +190, not measured'
     },
     competitor: {
-      label: 'Competitor shock (one-off month 18)',
-      baseRatio: 6.25, baseCI: [4.04, 9.47], baseStaticCV: 0.5440, basePidCV: 0.0871, baseStaticN: 8610, basePidN: 10099,
-      opRatio: 6.90, opCI: [4.63, 10.19], opStaticCV: 0.5687, opPidCV: 0.0825, opStaticN: 8331, opPidN: 10346,
-      delta: '+0.65', deltaSub: '95% CI [-3.27, +4.54] · No detectable change (controller already absorbs shock)'
+      baseRatio: '4.73', baseCI: '4.49 to 4.97', opRatio: '4.97', opCI: '4.72 to 5.23', delta: '+0.24', deltaCI: '-0.10 to 0.59',
+      spread: [0.529, 0.112, 0.529, 0.106], mean: ['8,829', '9,867', '8,847', '10,008'],
+      lostC: '0 and 0', lostS: '585 and 574', lead: '1,038 and 1,162', leadSub: 'Change +124, not measured'
     },
     bear: {
-      label: 'Bear market (prolonged price contraction)',
-      baseRatio: 4.38, baseCI: [3.09, 6.91], baseStaticCV: 0.9584, basePidCV: 0.2188, baseStaticN: 3900, basePidN: 6306,
-      opRatio: 5.34, opCI: [3.88, 8.04], opStaticCV: 1.0511, opPidCV: 0.1967, opStaticN: 3486, opPidN: 6338,
-      delta: '+0.96', deltaSub: '95% CI [-1.98, +3.85] · No detectable change; static emission disperses most in this scenario (CV 0.96 to 1.05)'
+      baseRatio: '2.60', baseCI: '2.49 to 2.72', opRatio: '2.68', opCI: '2.57 to 2.80', delta: '+0.08', deltaCI: '-0.08 to 0.25',
+      spread: [0.741, 0.285, 0.771, 0.287], mean: ['3,962', '5,570', '4,510', '5,838'],
+      lostC: '793 and 705', lostS: '1,196 and 1,021', lead: '1,607 and 1,328', leadSub: 'Change -279, measured'
     }
   };
 
@@ -7514,174 +7500,106 @@
     var root = document.getElementById('b4-oprisk-explorer');
     if(!root) return;
 
-    var tauInput = document.getElementById('b4-tau');
-    var deltaInput = document.getElementById('b4-delta');
-    var tauValEl = document.getElementById('b4-tau-val');
-    var deltaValEl = document.getElementById('b4-delta-val');
-    var mRep = document.getElementById('b4-m-rep');
-    var mRepSub = document.getElementById('b4-m-rep-sub');
-    var mVote = document.getElementById('b4-m-vote');
-    var mVoteSub = document.getElementById('b4-m-vote-sub');
-    var mClear = document.getElementById('b4-m-clear');
-    var mClearSub = document.getElementById('b4-m-clear-sub');
     var repSvg = document.getElementById('b4-rep-svg');
     var pidSvg = document.getElementById('b4-pid-svg');
-
+    var curTau = '0.99';
     var curScen = 'regulatory';
 
+    function put(id, text){
+      var el = document.getElementById(id);
+      if(el) el.textContent = text;
+    }
+
     function renderReputation(){
-      var tIdx = tauInput ? parseInt(tauInput.value, 10) || 0 : 0;
-      var dIdx = deltaInput ? parseInt(deltaInput.value, 10) : 5;
-      if(isNaN(dIdx)) dIdx = 5;
-      var tRow = TAU_STEPS[tIdx] || TAU_STEPS[0];
-      var dRow = DELTA_STEPS[dIdx] || DELTA_STEPS[5];
-
-      /* Stored values only: the threshold sweep runs at the baseline delta_rep 0.25; the delta_rep sweep runs at the 0.99 and 0.95 thresholds */
-      var adjRep = null;
-      if(dRow.delta === 0.25) adjRep = tRow.rep;
-      else if(tRow.tau === 0.99) adjRep = dRow.repAt99;
-      else if(tRow.tau === 0.95) adjRep = dRow.repAt95;
-      var voteMult = adjRep === null ? null : Math.pow(1 + adjRep, 2);
-
-      if(tauValEl) tauValEl.textContent = tRow.tau.toFixed(2) + (tRow.tau === 0.99 ? ' (default)' : (tRow.tau === 0.95 ? ' (edge of the repair)' : (tRow.tau === 0.90 ? ' (repair in both configurations)' : '')));
-      if(deltaValEl) deltaValEl.textContent = dRow.delta.toFixed(2) + (dRow.delta === 0.25 ? ' (baseline)' : '');
-
-      if(mRep) mRep.textContent = adjRep === null ? 'n/a' : adjRep.toFixed(2);
-      if(mRepSub){
-        if(adjRep === null){
-          mRepSub.textContent = 'Not in the stored sweeps: the penalty sweep was run at the 0.99 and 0.95 thresholds only';
-        } else if(adjRep < 0.45){
-          mRepSub.textContent = 'Collapsed (governance disabled; baseline 0.32 without op-risk)';
-        } else if(adjRep < 0.95){
-          mRepSub.textContent = 'Partial recovery, still below the 1.0 floor';
-        } else if(adjRep < 1.05){
-          mRepSub.textContent = 'At the 1.0 floor (' + adjRep.toFixed(3) + '), the edge of the collapse';
-        } else {
-          mRepSub.textContent = 'Above the 1.0 floor (year-5 average ~' + adjRep.toFixed(1) + ')';
-        }
-      }
-      if(mVote) mVote.textContent = voteMult === null ? 'n/a' : voteMult.toFixed(2) + 'x';
-      if(mVoteSub) mVoteSub.textContent = adjRep === null ? 'No stored reputation value at this setting' : 'At R = ' + adjRep.toFixed(2) + ' vs 1.00x floor (36.0x ceiling at R = 5.0)';
-      if(mClear) mClear.textContent = (tRow.clearCoded * 100).toFixed(1) + '%';
-      if(mClearSub){
-        mClearSub.textContent = 'As-coded episodic (1.1d mean) · ' +
-          (tRow.clearDrawn * 100).toFixed(1) + '% drawn (1.5d) · ' +
-          (tRow.clearBinom * 100).toFixed(1) + '% binomial (0.45d)';
-      }
+      var p = PRINTED[curTau] || PRINTED['0.99'];
+      put('b4-m-rep', p.rep);
+      put('b4-m-rep-sub', p.sub);
+      put('b4-m-nopen', p.noPen);
+      put('b4-m-nopen-sub', p.noPenSub);
 
       if(!repSvg) return;
-      var W = 880, H = 290, padL = 56, padR = 54, padT = 24, padB = 42;
-      var plotW = W - padL - padR, plotH = H - padT - padB;
-      var maxRep = 2.5;
-
-      function xOf(i){ return padL + (i / (TAU_STEPS.length - 1)) * plotW; }
-      function yRep(v){ return padT + plotH - (Math.min(maxRep, v) / maxRep) * plotH; }
-      function yPct(p){ return padT + plotH - p * plotH; }
+      var W = 880, H = 290, padL = 56, padR = 54, padT = 44, padB = 50;
+      var plotW = W - padL - padR, plotH = H - padT - padB, top = 2.0;
+      function xOf(i){ return padL + (i / (SWEEP.length - 1)) * plotW; }
+      function yOf(v){ return padT + plotH - (v / top) * plotH; }
 
       var svg = '';
-      /* Horizontal grid lines */
-      [0, 0.5, 1.0, 1.5, 2.0, 2.5].forEach(function(gv){
-        var y = yRep(gv).toFixed(1);
-        var pct = Math.round((gv / maxRep) * 100);
-        svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 3"/>';
-        svg += '<text x="' + (padL - 8) + '" y="' + (parseFloat(y) + 4) + '" text-anchor="end" font-size="11" fill="currentColor" opacity="0.65">' + gv.toFixed(1) + '</text>';
-        svg += '<text x="' + (W - padR + 8) + '" y="' + (parseFloat(y) + 4) + '" text-anchor="start" font-size="11" fill="currentColor" opacity="0.65">' + pct + '%</text>';
+      [0, 0.5, 1.0, 1.5, 2.0].forEach(function(gv){
+        var y = yOf(gv).toFixed(1);
+        svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="currentColor" stroke-opacity="' + (gv === 1.0 ? '0.6' : '0.12') + '" stroke-dasharray="' + (gv === 1.0 ? '7 5' : '3 3') + '"/>';
+        svg += '<text x="' + (padL - 8) + '" y="' + (parseFloat(y) + 4) + '" text-anchor="end" font-size="11.5" fill="currentColor" opacity="0.7">' + gv.toFixed(1) + '</text>';
       });
 
-      /* Paths for Reputation (baseline delta=0.25), Adjusted Reputation, and As-Coded Clearance % */
-      var repPath = '', codedPath = '', drawnPath = '';
-      TAU_STEPS.forEach(function(s, i){
-        var x = xOf(i).toFixed(1);
-        var rVal = Math.min(maxRep, s.rep);
-        repPath += (i === 0 ? 'M' : 'L') + x + ',' + yRep(rVal).toFixed(1) + ' ';
-        codedPath += (i === 0 ? 'M' : 'L') + x + ',' + yPct(s.clearCoded).toFixed(1) + ' ';
-        drawnPath += (i === 0 ? 'M' : 'L') + x + ',' + yPct(s.clearDrawn).toFixed(1) + ' ';
-      });
-
-      svg += '<path d="' + drawnPath + '" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>';
-      svg += '<path d="' + codedPath + '" fill="none" stroke="#10b981" stroke-width="2.4"/>';
-      svg += '<path d="' + repPath + '" fill="none" stroke="#b45309" stroke-width="3"/>';
-
-      /* Highlight active tau column */
-      var selX = xOf(tIdx).toFixed(1);
-      var selYRep = adjRep === null ? null : yRep(adjRep).toFixed(1);
-      var selYCoded = yPct(tRow.clearCoded).toFixed(1);
+      var selX = xOf(p.at).toFixed(1);
       svg += '<line x1="' + selX + '" y1="' + padT + '" x2="' + selX + '" y2="' + (H - padB) + '" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"/>';
-      if(selYRep !== null) svg += '<circle cx="' + selX + '" cy="' + selYRep + '" r="5.5" fill="#b45309"/>';
-      svg += '<circle cx="' + selX + '" cy="' + selYCoded + '" r="5" fill="#10b981"/>';
 
-      /* X-axis ticks */
-      TAU_STEPS.forEach(function(s, i){
-        var x = xOf(i).toFixed(1);
-        var bold = i === tIdx ? ' font-weight="700" opacity="1"' : ' opacity="0.7"';
-        svg += '<text x="' + x + '" y="' + (H - 16) + '" text-anchor="middle" font-size="11.5" fill="currentColor"' + bold + '>' + s.tau.toFixed(2) + '</text>';
+      var path = '';
+      SWEEP.forEach(function(v, i){ path += (i === 0 ? 'M' : 'L') + xOf(i).toFixed(1) + ',' + yOf(v).toFixed(1) + ' '; });
+      svg += '<path d="' + path + '" fill="none" stroke="#b45309" stroke-width="3"/>';
+      SWEEP.forEach(function(v, i){ svg += '<circle cx="' + xOf(i).toFixed(1) + '" cy="' + yOf(v).toFixed(1) + '" r="3" fill="#b45309"/>'; });
+
+      OTHER_PENALTY.forEach(function(o){
+        var x = xOf(o.at), y = yOf(o.rep), d = o.up ? -1 : 1;
+        svg += '<path d="M' + x.toFixed(1) + ',' + (y + d * 6).toFixed(1) + ' L' + (x - 6).toFixed(1) + ',' + (y - d * 5).toFixed(1) + ' L' + (x + 6).toFixed(1) + ',' + (y - d * 5).toFixed(1) + ' Z" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+        svg += '<text x="' + (x + 11).toFixed(1) + '" y="' + (y + (o.at === 0 ? -3 : 4)).toFixed(1) + '" font-size="12" fill="currentColor" opacity="0.85">' + o.rep.toFixed(2) + '</text>';
       });
 
-      /* Legend */
-      svg += '<g transform="translate(' + (padL + 8) + ',' + (padT + 8) + ')" font-size="11.5" fill="currentColor">' +
-        '<rect x="0" y="-9" width="12" height="3" fill="#b45309"/><text x="17" y="-4">Year-5 avg reputation (left axis, 0 to 2.5)</text>' +
-        '<rect x="255" y="-9" width="12" height="3" fill="#10b981"/><text x="272" y="-4">Count-rule clearance as coded (right axis, %)</text>' +
-        '<rect x="545" y="-9" width="12" height="2" fill="#94a3b8"/><text x="562" y="-4">Drawn-duration clearance (%)</text>' +
-        '</g>';
+      Object.keys(PRINTED).forEach(function(k){
+        var q = PRINTED[k], on = k === curTau, x = xOf(q.at), y = yOf(SWEEP[q.at]);
+        svg += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (on ? 7 : 5) + '" fill="#b45309"/>';
+        svg += '<text x="' + (x + q.dx).toFixed(1) + '" y="' + (y + q.dy).toFixed(1) + '" text-anchor="' + (q.dx < 0 ? 'end' : 'start') + '" font-size="12.5" font-weight="' + (on ? '700' : '600') + '" fill="currentColor">' + q.rep + '</text>';
+        svg += '<text x="' + x.toFixed(1) + '" y="' + (H - padB + 18) + '" text-anchor="middle" font-size="12" fill="currentColor"' + (on ? ' font-weight="700"' : ' opacity="0.75"') + '>' + k + '</text>';
+      });
+      svg += '<text x="' + (padL + plotW / 2).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.8">Recovery threshold for uptime</text>';
 
+      svg += '<g transform="translate(' + padL + ',20)" font-size="12" fill="currentColor">' +
+        '<line x1="0" y1="-4" x2="16" y2="-4" stroke="#b45309" stroke-width="3"/><text x="22" y="0">Penalty of 0.25, as in the model</text>' +
+        '<path d="M230,-10 L224,1 L236,1 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="242" y="0">Without a penalty</text>' +
+        '<path d="M380,1 L374,-10 L386,-10 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="392" y="0">Penalty of 1.0</text>' +
+        '<line x1="510" y1="-4" x2="530" y2="-4" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="7 5"/><text x="537" y="0">Average of 1.0</text></g>';
       repSvg.innerHTML = svg;
     }
 
     function renderPid(){
       var s = PID_SCENARIOS[curScen] || PID_SCENARIOS.regulatory;
-      var baseRatioEl = document.getElementById('b4-p-base-ratio');
-      var baseSubEl = document.getElementById('b4-p-base-sub');
-      var opRatioEl = document.getElementById('b4-p-op-ratio');
-      var opSubEl = document.getElementById('b4-p-op-sub');
-      var deltaEl = document.getElementById('b4-p-delta');
-      var deltaSubEl = document.getElementById('b4-p-delta-sub');
-
-      if(baseRatioEl) baseRatioEl.textContent = s.baseRatio.toFixed(2) + 'x';
-      if(baseSubEl) baseSubEl.textContent = 'Static CV ' + s.baseStaticCV.toFixed(4) + ' vs PID CV ' + s.basePidCV.toFixed(4) + ' · 95% CI [' + s.baseCI[0].toFixed(2) + 'x, ' + s.baseCI[1].toFixed(2) + 'x]';
-      if(opRatioEl) opRatioEl.textContent = s.opRatio.toFixed(2) + 'x';
-      if(opSubEl) opSubEl.textContent = 'Static CV ' + s.opStaticCV.toFixed(4) + ' vs PID CV ' + s.opPidCV.toFixed(4) + ' · 95% CI [' + s.opCI[0].toFixed(2) + 'x, ' + s.opCI[1].toFixed(2) + 'x]';
-      if(deltaEl) deltaEl.textContent = s.delta;
-      if(deltaSubEl) deltaSubEl.textContent = s.deltaSub;
+      put('b4-p-base-ratio', s.baseRatio);
+      put('b4-p-base-sub', '95 percent interval ' + s.baseCI);
+      put('b4-p-op-ratio', s.opRatio);
+      put('b4-p-op-sub', '95 percent interval ' + s.opCI);
+      put('b4-p-delta', s.delta);
+      put('b4-p-delta-sub', '95 percent interval ' + s.deltaCI + '. Not measured: it cannot be told from zero');
+      put('b4-p-lost-c', s.lostC);
+      put('b4-p-lost-s', s.lostS);
+      put('b4-p-lead', s.lead);
+      put('b4-p-lead-sub', 'Without and with operational risk. ' + s.leadSub);
 
       if(!pidSvg) return;
-      var W = 880, H = 260, padL = 190, padR = 90, barW = W - padL - padR;
-      var maxCV = 1.20;
-      function wOf(cv){ return Math.max(4, (cv / maxCV) * barW); }
-
-      var rows = [
-        { label: 'Economic-only · Static', cv: s.baseStaticCV, n: s.baseStaticN, color: '#94a3b8' },
-        { label: 'Economic-only · PID', cv: s.basePidCV, n: s.basePidN, color: '#0ea5e9' },
-        { label: 'With op-risk · Static', cv: s.opStaticCV, n: s.opStaticN, color: '#dc2626' },
-        { label: 'With op-risk · PID', cv: s.opPidCV, n: s.opPidN, color: '#10b981' }
-      ];
-
+      var W = 880, padL = 236, barW = 440;
+      var rows = ['Static schedule, without risk', 'Controller, without risk', 'Static schedule, with risk', 'Controller, with risk'];
       var svg = '';
-      rows.forEach(function(r, idx){
-        var y = 34 + idx * 50;
-        var bw = wOf(r.cv).toFixed(1);
-        svg += '<text x="' + (padL - 12) + '" y="' + (y + 18) + '" text-anchor="end" font-size="12.5" font-weight="600" fill="currentColor">' + r.label + '</text>';
+      rows.forEach(function(label, idx){
+        var y = 26 + idx * 56, bw = Math.max(4, s.spread[idx] * barW);
+        svg += '<text x="' + (padL - 12) + '" y="' + (y + 18) + '" text-anchor="end" font-size="13" font-weight="600" fill="currentColor">' + label + '</text>';
         svg += '<rect x="' + padL + '" y="' + y + '" width="' + barW + '" height="26" rx="4" fill="currentColor" fill-opacity="0.06"/>';
-        svg += '<rect x="' + padL + '" y="' + y + '" width="' + bw + '" height="26" rx="4" fill="' + r.color + '"/>';
-        var lx = padL + parseFloat(bw) + 10, anchor = 'start', lfill = 'currentColor';
-        if(lx + 180 > W){ lx = padL + parseFloat(bw) - 8; anchor = 'end'; lfill = '#ffffff'; }
-        svg += '<text x="' + lx + '" y="' + (y + 18) + '" text-anchor="' + anchor + '" font-size="12" font-weight="600" fill="' + lfill + '">CV ' + r.cv.toFixed(4) + ' (mean N = ' + r.n.toLocaleString() + ')</text>';
+        svg += '<rect x="' + padL + '" y="' + y + '" width="' + bw.toFixed(1) + '" height="26" rx="4" fill="' + (idx % 2 ? '#0ea5e9' : '#b45309') + '" fill-opacity="' + (idx < 2 ? '0.6' : '1') + '"/>';
+        svg += '<text x="' + (padL + bw + 10).toFixed(1) + '" y="' + (y + 18) + '" font-size="12.5" font-weight="600" fill="currentColor">' + s.spread[idx].toFixed(3) + ' (mean ' + s.mean[idx] + ' nodes)</text>';
       });
-
       pidSvg.innerHTML = svg;
     }
 
-    if(tauInput) tauInput.addEventListener('input', renderReputation);
-    if(deltaInput) deltaInput.addEventListener('input', renderReputation);
+    function press(attr, btn){
+      root.querySelectorAll('button[' + attr + ']').forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute(attr === 'data-b4-tab' ? 'aria-selected' : 'aria-pressed', on ? 'true' : 'false');
+      });
+    }
 
     root.addEventListener('click', function(e){
       var tabBtn = e.target.closest('button[data-b4-tab]');
       if(tabBtn){
         var target = tabBtn.getAttribute('data-b4-tab');
-        root.querySelectorAll('button[data-b4-tab]').forEach(function(b){
-          var on = b === tabBtn;
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
+        press('data-b4-tab', tabBtn);
         var pRep = document.getElementById('b4-panel-reputation');
         var pPid = document.getElementById('b4-panel-pid');
         if(pRep) pRep.hidden = target !== 'reputation';
@@ -7689,14 +7607,17 @@
         if(target === 'pid') renderPid(); else renderReputation();
         return;
       }
+      var tauBtn = e.target.closest('button[data-b4-tau]');
+      if(tauBtn){
+        curTau = tauBtn.getAttribute('data-b4-tau') || '0.99';
+        press('data-b4-tau', tauBtn);
+        renderReputation();
+        return;
+      }
       var scenBtn = e.target.closest('button[data-b4-scen]');
       if(scenBtn){
         curScen = scenBtn.getAttribute('data-b4-scen') || 'regulatory';
-        root.querySelectorAll('button[data-b4-scen]').forEach(function(b){
-          var on = b === scenBtn;
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
+        press('data-b4-scen', scenBtn);
         renderPid();
       }
     });
@@ -8494,71 +8415,96 @@
 (function(){
   'use strict';
 
-  /* Exact 8-product collateral eligibility & operator CLII scores from Sections 3, 7.2, and 7.3 */
+  /* The eight products of the eligibility table, version of December 25, 2026.
+     rules: the composites by the printed rules, on the depeg reading that scores (Table 7). rolling3y: the same rules on the three years to
+     March 31, 2026. trade: the same rules on the worst single trade on one exchange (both Table 7d). earlier: the author's assessments that
+     versions 1 to 7 printed as their result (Table 7b). null: the paper has no such reading.
+     tiers: the tier on that reading; range: the tier that Table 7 prints where the readings do not agree.
+     clii: the score of the operator (Table 3). PYUSD takes the score of Paxos, as Figure 1 does. */
   var A3_PRODUCTS = [
-    { name: 'USDC (Circle)', clii: 0.92, published: 0.777, rolling3y: 0.81, rolling3yText: '~0.81 to 0.82', mechanical: 0.923, tier: 'A', tier3y: 'A', tierMech: 'A', limiter: 'Single redemption path; 10.4% SVB DEX depeg' },
-    { name: 'PYUSD (Paxos)', clii: null, published: 0.753, rolling3y: 0.753, mechanical: 0.859, tier: 'A', tier3y: 'A', tierMech: 'A', limiter: 'Absolute secondary depth; Oct 2025 overmint test' },
-    { name: 'USDS (Sky / Maker)', clii: 0.15, published: 0.657, rolling3y: 0.657, mechanical: 0.637, tier: 'B', tier3y: 'B', tierMech: 'B', limiter: 'USDC contagion via PSM; on-chain data only' },
-    { name: 'USDT (Tether)', clii: 0.52, published: 0.657, rolling3y: 0.800, mechanical: 0.674, tier: 'B', tier3y: 'A', tierMech: 'B', limiter: '42.7% historical 2018 depeg (0.80 Tier A on 3y window)' },
-    { name: 'USDe (Ethena)', clii: null, published: 0.604, rolling3y: 0.604, mechanical: 0.577, tier: 'B', tier3y: 'B', tierMech: 'C', limiter: 'No instant fiat redemption; CEX basis counterparty' },
-    { name: 'DAI (MakerDAO)', clii: 0.15, published: 0.589, rolling3y: 0.589, mechanical: 0.575, tier: 'C', tier3y: 'C', tierMech: 'C', limiter: 'Hit $0.89 during SVB via $4.1B USDC PSM exposure' },
-    { name: 'USDG (Paxos MAS)', clii: 0.83, published: 0.495, rolling3y: 0.495, mechanical: 0.552, tier: 'C', tier3y: 'C', tierMech: 'C', limiter: 'Near-zero DEX depth; single banking partner (DBS)' },
-    { name: 'OUSG (Ondo)', clii: 0.61, published: 0.295, rolling3y: 0.295, mechanical: 0.288, tier: 'D', tier3y: 'D', tierMech: 'D', limiter: 'T+1/T+3 KYC-gated; Circle BUIDL pool dependency' }
+    { name: 'USDC (Circle)', clii: 0.92, rules: 0.926, rolling3y: 0.964, trade: 0.817, earlier: 0.777, tiers: { rules: 'A', rolling3y: 'A', trade: 'A', earlier: 'A' } },
+    { name: 'PYUSD (Paxos)', clii: 0.83, rules: 0.856, rolling3y: 0.856, trade: 0.856, earlier: 0.753, tiers: { rules: 'A', rolling3y: 'A', trade: 'A', earlier: 'A' } },
+    { name: 'USDT (Tether)', clii: 0.52, rules: 0.806, rolling3y: 0.814, trade: 0.767, earlier: 0.657, tiers: { rules: 'A', rolling3y: 'A', trade: 'A', earlier: 'B' } },
+    { name: 'USDe (Ethena)', clii: null, rules: 0.646, rolling3y: 0.646, trade: 0.530, earlier: 0.604, range: 'B to C', tiers: { rules: 'B', rolling3y: 'B', trade: 'C', earlier: 'B' } },
+    { name: 'USDS (Sky / Maker)', clii: 0.15, rules: 0.628, rolling3y: 0.628, trade: null, earlier: 0.657, tiers: { rules: 'B', rolling3y: 'B', trade: null, earlier: 'B' } },
+    { name: 'USDG (Paxos)', clii: 0.83, rules: 0.624, rolling3y: 0.624, trade: 0.593, earlier: 0.495, range: 'B to C', tiers: { rules: 'B', rolling3y: 'B', trade: 'C', earlier: 'C' } },
+    { name: 'DAI (Sky / Maker)', clii: 0.15, rules: 0.574, rolling3y: 0.608, trade: 0.562, earlier: 0.589, tiers: { rules: 'C', rolling3y: 'B', trade: 'C', earlier: 'C' } },
+    { name: 'OUSG (Ondo)', clii: 0.61, rules: 0.313, rolling3y: 0.313, trade: 0.313, earlier: 0.295, tiers: { rules: 'D', rolling3y: 'D', trade: 'D', earlier: 'D' } }
   ];
 
   var A3_SPEC_META = {
-    published: {
-      top: 'USDC (0.777) \u00b7 PYUSD (0.753)',
-      topSub: 'Standard eligibility tier (Tier A); USDC leads despite 10.4% DEX depeg during SVB (CLII 0.92)',
-      div: 'USDT 0.657 vs USDG 0.495',
-      divSub: 'USDT (CLII 0.52, Tier B) outranks higher-CLII USDG (CLII 0.83, Tier C) and OUSG (0.61, Tier D) on secondary depth',
-      contagion: 'USDC \u2192 DAI & OUSG',
-      contagionSub: 'SVB (Mar 2023): USDC depeg hit DAI via $4.1B PSM; Circle BUIDL pool (Mar 2025): 23h limit hit OUSG'
+    rules: {
+      topLabel: 'Top tier (Tier A)',
+      top: 'USDC\u00a00.926 \u00b7 PYUSD\u00a00.856 \u00b7 USDT\u00a00.806',
+      topSub: 'Tier A starts at 0.70. PYUSD and USDT are less than 0.05 apart, so the paper does not rank them against each other',
+      divLabel: 'Same order as the CLII?',
+      div: '10 of 14 pairs of products',
+      divSub: 'Three stand in the opposite order: USDT above USDG and OUSG, and DAI above OUSG. PYUSD and USDT are too close to rank. USDS is not counted',
+      contagionLabel: 'Contagion within the set',
+      contagion: 'USDC \u2192 DAI (March 2023)',
+      contagionSub: 'The one event that shows it. On March 27, 2025 Circle\u2019s pool had 23 hours of limited availability, and by Ondo\u2019s account a backup kept OUSG\u2019s instant redemptions open'
     },
     rolling3y: {
-      top: 'USDC (~0.81 to 0.82) \u00b7 USDT (~0.80) \u00b7 PYUSD (0.753)',
-      topSub: 'A window ending March 31, 2026 drops the 2018 depeg of USDT and the March 2023 depeg of USDC. USDT rises from 0.657 (Tier B) to ~0.80 (Tier A) and USDC from 0.777 to ~0.81 to 0.82, so USDC stays ahead if neither slipped inside the window, which the paper did not measure. The window would also drop the March 2023 depeg of DAI and lift it above USDe, but the paper prints no score for that. The other bars are the published scores',
-      div: 'USDT ~0.80 at CLII 0.52',
-      divSub: 'Widens the divergence between operator regulatory score (CLII) and secondary-market collateral eligibility',
-      contagion: 'Held peg in SVB Mar 2023',
-      contagionSub: 'USDT had no SVB exposure and maintained its peg while USDC depegged 10.4% to 13%'
+      topLabel: 'Top tier (Tier A)',
+      top: 'USDC\u00a00.964 \u00b7 PYUSD\u00a00.856 \u00b7 USDT\u00a00.814',
+      topSub: 'The window opens after March 2023. It leaves out the SVB depeg of USDC and DAI and the fall of USDT in October 2018',
+      divLabel: 'The tier that moves',
+      div: 'DAI 0.608, Tier B',
+      divSub: 'It has 0.574 and Tier C on the full history. In this window DAI is too close to USDe, USDS, and USDG to rank',
+      contagionLabel: 'Which history scores',
+      contagion: 'The full history is primary',
+      contagionSub: 'The paper scores the whole time since a product has traded at scale, because eligibility decisions benefit from the longest available stress record'
     },
-    mechanical: {
-      top: 'USDC (0.923) \u00b7 PYUSD (0.859)',
-      topSub: 'Robustness check: a mechanical 8-metric rule reproduces the exact rank ordering (mean absolute residual 0.049)',
-      div: 'USDT 0.674 vs USDG 0.552',
-      divSub: 'Weights: Depth 0.20, Redemption 0.15, Max depeg 0.15, Paths 0.10, Hours 0.10, Restrictions 0.10, Transparency 0.10, Independence 0.10',
-      contagion: 'OUSG 0.288 (3 paths, Tier D)',
-      contagionSub: 'Inverts path-count intuition: 3 paths, each of limited availability, still give the lowest score'
+    trade: {
+      topLabel: 'Top tier (Tier A)',
+      top: 'PYUSD\u00a00.856 \u00b7 USDC\u00a00.817 \u00b7 USDT\u00a00.767',
+      topSub: 'One trade at $0.20 on Binance (December 4, 2021), in a minute that averaged $0.99, takes USDC\u2019s depeg score to zero. PYUSD and USDC are too close to rank',
+      divLabel: 'Tiers that move',
+      div: 'USDG\u00a00.593 \u00b7 USDe\u00a00.530, Tier C',
+      divSub: 'Both go from Tier B to Tier C. USDe traded as low as $0.63 on Binance on October 10, 2025, and the market-wide index does not show that fall',
+      contagionLabel: 'Who would read it this way',
+      contagion: 'A lender tied to one venue',
+      contagionSub: 'The reading is the worst single trade on one of five exchanges. USDS has none, because its listed pairs never traded $1 million in a day'
+    },
+    earlier: {
+      topLabel: 'Top tier (Tier A)',
+      top: 'USDC\u00a00.777 \u00b7 PYUSD\u00a00.753',
+      topSub: 'The author\u2019s own assessments, the result of earlier versions. The metric values behind them were never published, so nobody could recompute them',
+      divLabel: 'Tiers that have changed',
+      div: 'USDT\u00a00.657 (B) \u00b7 USDG\u00a00.495 (C)',
+      divSub: 'By the rules USDT has 0.806 (Tier A) and USDG 0.624 (Tier B). Both moves come from the new reading of the largest fall below a dollar',
+      contagionLabel: 'Distance to the rules',
+      contagion: '0.079 on average',
+      contagionSub: 'The mean absolute difference over the eight products. Of the 21 pairs of products that are 0.05 or more apart in both columns, 20 stand in the same order'
     }
   };
 
-  /* 11-product US-holder design scorecard: the cells of Table 3a (Section 3.2), long ones shortened to fit */
+  /* 11-product US-holder design scorecard: the cells of Table 3a, long ones shortened to fit. Version of December 25, 2026: 6 for US holders, 5 offshore, no boundary case */
   var A3_DESIGN = [
     { prod: 'USDC', grp: 'us', ppsi: true, m1: 'Full', m2: 'Hybrid', m3: 'US', m4: 'Allow-US', m5: 'PPSI-eligible', cls: 'For US holders' },
     { prod: 'PYUSD', grp: 'us', ppsi: true, m1: 'Full', m2: 'Hybrid', m3: 'US', m4: 'Allow-US', m5: 'PPSI-eligible', cls: 'For US holders' },
     { prod: 'RLUSD', grp: 'us', ppsi: true, m1: 'Full', m2: 'Hybrid (issuer-direct)', m3: 'US', m4: 'Allow-US', m5: 'PPSI-eligible', cls: 'For US holders' },
+    { prod: 'USD1', grp: 'us', ppsi: true, m1: 'Full', m2: 'Hybrid', m3: 'US', m4: 'Allow-US', m5: 'PPSI-eligible', cls: 'For US holders' },
     { prod: 'USDS', grp: 'us', ppsi: false, m1: 'None', m2: 'DeFi-only', m3: 'Offshore (decentral.)', m4: 'Allow-US', m5: 'Non-PPSI', cls: 'For US holders' },
     { prod: 'FRAX', grp: 'us', ppsi: false, m1: 'None', m2: 'DeFi-only', m3: 'Offshore (decentral.)', m4: 'Allow-US', m5: 'Non-PPSI', cls: 'For US holders' },
-    { prod: 'USDT', grp: 'offshore', ppsi: false, m1: 'None to Light', m2: 'Hybrid', m3: 'Offshore', m4: 'Ambiguous', m5: 'Offshore variant', cls: 'Offshore-targeted' },
+    { prod: 'USDT', grp: 'offshore', ppsi: false, m1: 'None to Light', m2: 'Hybrid', m3: 'Offshore', m4: 'Block-US', m5: 'Offshore variant', cls: 'Offshore-targeted' },
     { prod: 'USDe', grp: 'offshore', ppsi: false, m1: 'None to Light', m2: 'Hybrid', m3: 'Offshore', m4: 'Block-US', m5: 'Synthetic', cls: 'Offshore-targeted' },
-    { prod: 'USDY', grp: 'offshore', ppsi: false, m1: 'Full', m2: 'Issuer-direct (non-US)', m3: 'US-organized, offshore', m4: 'Block-US', m5: 'Offshore variant', cls: 'Offshore-targeted' },
-    { prod: 'USDM', grp: 'offshore', ppsi: false, m1: 'Full', m2: 'Hybrid (non-US only)', m3: 'Offshore (Bermuda)', m4: 'Block-US', m5: 'Offshore (yield-bearing)', cls: 'Offshore-targeted' },
-    { prod: 'FDUSD', grp: 'boundary', ppsi: false, m1: 'Light to Full', m2: 'Hybrid', m3: 'Offshore', m4: 'Ambiguous', m5: 'PPSI-aspirant, unclear', cls: 'Boundary case' },
-    { prod: 'USD1', grp: 'boundary', ppsi: false, m1: 'None to Light', m2: 'DeFi or undocumented', m3: 'US-affiliated (unclear)', m4: 'Ambiguous', m5: 'PPSI-ineligible', cls: 'Boundary case' }
+    { prod: 'FDUSD', grp: 'offshore', ppsi: false, m1: 'Light to Full', m2: 'Hybrid', m3: 'Offshore (BVI)', m4: 'Block-US', m5: 'Offshore variant', cls: 'Offshore-targeted' },
+    { prod: 'USDY', grp: 'offshore', ppsi: false, m1: 'Full', m2: 'Issuer-direct (non-US)', m3: 'Offshore (BVI)', m4: 'Block-US', m5: 'Offshore variant', cls: 'Offshore-targeted' },
+    { prod: 'USDM', grp: 'offshore', ppsi: false, m1: 'Full', m2: 'Secondary only', m3: 'Offshore (Bermuda)', m4: 'Block-US', m5: 'Offshore (yield-bearing)', cls: 'Offshore-targeted' }
   ];
 
   function initA3Explorer(){
     var root = document.getElementById('a3-dollars-explorer');
     if(!root) return;
 
-    var curSpec = 'published';
+    var curSpec = 'rules';
     var curClass = 'all';
     var eligSvg = document.getElementById('a3-elig-svg');
     var desSvg = document.getElementById('a3-design-svg');
 
     function renderEligibility(){
-      var meta = A3_SPEC_META[curSpec] || A3_SPEC_META.published;
+      var meta = A3_SPEC_META[curSpec] || A3_SPEC_META.rules;
       var mTop = document.getElementById('a3-m-top');
       var mTopSub = document.getElementById('a3-m-top-sub');
       var mDiv = document.getElementById('a3-m-div');
@@ -8572,6 +8518,10 @@
       if(mDivSub) mDivSub.textContent = meta.divSub;
       if(mCon) mCon.textContent = meta.contagion;
       if(mConSub) mConSub.textContent = meta.contagionSub;
+      [['a3-m-top-label', meta.topLabel], ['a3-m-div-label', meta.divLabel], ['a3-m-contagion-label', meta.contagionLabel]].forEach(function(p){
+        var el = document.getElementById(p[0]);
+        if(el) el.textContent = p[1];
+      });
 
       if(!eligSvg) return;
       var rows = A3_PRODUCTS.slice().sort(function(a, b){ return (b[curSpec] || 0) - (a[curSpec] || 0); });
@@ -8600,8 +8550,10 @@
 
       rows.forEach(function(r, idx){
         var y = padT + idx * rowH;
-        var val = r[curSpec] || 0;
-        var tier = curSpec === 'rolling3y' ? r.tier3y : (curSpec === 'mechanical' ? r.tierMech : r.tier);
+        var hasVal = typeof r[curSpec] === 'number';
+        var val = hasVal ? r[curSpec] : 0;
+        var tier = r.tiers[curSpec];
+        var tierText = curSpec === 'rules' && r.range ? r.range : tier;
         var bw = Math.max(4, xOf(val) - padL).toFixed(1);
         var hasClii = typeof r.clii === 'number';
         var cx = hasClii ? xOf(r.clii).toFixed(1) : null;
@@ -8609,10 +8561,10 @@
 
         svg += '<text x="' + (padL - 10) + '" y="' + (y + 16) + '" text-anchor="end" font-size="12" font-weight="600" fill="currentColor">' + r.name + '</text>';
         svg += '<rect x="' + padL + '" y="' + (y + 4) + '" width="' + plotW + '" height="16" rx="4" fill="currentColor" fill-opacity="0.05"/>';
-        svg += '<rect x="' + padL + '" y="' + (y + 4) + '" width="' + bw + '" height="16" rx="4" fill="' + col + '" fill-opacity="0.82"/>';
+        if(hasVal) svg += '<rect x="' + padL + '" y="' + (y + 4) + '" width="' + bw + '" height="16" rx="4" fill="' + col + '" fill-opacity="0.82"/>';
         if(hasClii) svg += '<circle cx="' + cx + '" cy="' + (y + 12) + '" r="5" fill="var(--bg)" stroke="currentColor" stroke-width="2.2"/>';
 
-        svg += '<text x="' + (W - padR + 10) + '" y="' + (y + 16) + '" font-size="11" fill="currentColor"><tspan font-weight="700">' + (curSpec === 'rolling3y' && r.rolling3y !== r.published ? (r.rolling3yText || '~' + val.toFixed(2)) : val.toFixed(3)) + ' (Tier ' + tier + ')</tspan> \u00b7 ' + (hasClii ? 'CLII ' + r.clii.toFixed(2) : 'CLII not scored') + '</text>';
+        svg += '<text x="' + (W - padR + 10) + '" y="' + (y + 16) + '" font-size="11" fill="currentColor"><tspan font-weight="700">' + (hasVal ? val.toFixed(3) + ' (Tier ' + tierText + ')' : 'no such reading') + '</tspan> \u00b7 ' + (hasClii ? 'CLII ' + r.clii.toFixed(2) : 'CLII not scored') + '</text>';
       });
 
       eligSvg.innerHTML = svg;
@@ -8685,7 +8637,7 @@
 
       var specBtn = e.target.closest('button[data-a3-spec]');
       if(specBtn){
-        curSpec = specBtn.getAttribute('data-a3-spec') || 'published';
+        curSpec = specBtn.getAttribute('data-a3-spec') || 'rules';
         root.querySelectorAll('button[data-a3-spec]').forEach(function(b){
           var on = b === specBtn;
           b.classList.toggle('is-active', on);
@@ -8726,18 +8678,18 @@
 
   var C4_CHAINS = {
     base_jul: {
-      count: 'HHI 7,586 \u00b7 CDP 86.4%',
-      countSub: '4.2x the 1,800 DOJ/FTC merger-guidelines threshold; Coinbase CDP dominates July payment counts on Base',
-      val: 'HHI 4,710 \u00b7 Meridian 62.7%',
-      valSub: 'After removing Meridian\u2019s internal hop and fluxa\u2019s forwarded transfers. The lead changes hands between counts and dollars',
-      scale: '$583,050 / 9.72M tx',
+      count: 'HHI 9,267 \u00b7 CDP 96.2%',
+      countSub: '5.1x the 1,800 DOJ/FTC merger-guidelines threshold; Coinbase CDP carries 96.2% of July payment counts on Base',
+      val: 'HHI 4,803 \u00b7 CDP 60.0%',
+      valSub: 'After removing Meridian\u2019s internal hop and fluxa\u2019s forwarded transfers. Coinbase leads both layers in July; Meridian led the dollars in May and June',
+      scale: '$848,727 / 18.30M tx',
       scaleSub: 'Cross-chain July 2026 corrected total; registry covers 92.3% of Base EIP-3009 authorizations (30 days to the May 2026 census)',
       rows: [
-        { name: 'Coinbase CDP', countPct: 86.4, valPct: 27.3 },
-        { name: 'Meridian (mrdn proxy)', countPct: 0.3, valPct: 62.7 },
-        { name: 'fluxa', countPct: 10.6, valPct: 5.6 },
-        { name: 'payAI', countPct: 1.0, valPct: 0.7 },
-        { name: 'All other facilitators (incl. relai)', countPct: 1.7, valPct: 3.7 }
+        { name: 'Coinbase CDP', countPct: 96.2, valPct: 60.0 },
+        { name: 'Meridian (mrdn proxy)', countPct: 0.1, valPct: 34.5 },
+        { name: 'fluxa', countPct: 2.9, valPct: 3.1 },
+        { name: 'payAI', countPct: 0.3, valPct: 0.4 },
+        { name: 'All other facilitators (incl. relai)', countPct: 0.5, valPct: 2.0 }
       ]
     },
     solana_jul: {
@@ -8757,7 +8709,7 @@
     },
     polygon_jul: {
       count: 'Single operator (over 99.9%)',
-      countSub: 'Official Polygon Facilitator (24-address rotating fleet) generated 5.61M July payments (57.7% of cross-chain x402 counts)',
+      countSub: 'Official Polygon Facilitator (24-address rotating fleet) generated 5.61M July payments (30.7% of cross-chain x402 counts)',
       val: '52 buyer wallets',
       valSub: 'Public $1M gas-rebate program since March 2026; one treasury sent 687,453 POL to the 24 fleet addresses. The 52 wallets pay about $0.03 per payment',
       scale: '15.88% of Polygon USDC tx',
@@ -8887,7 +8839,7 @@
           { label: 'Base raw transfer-sum (uncorrected)', val: 1030242, col: '#dc2626', note: '$1,030,242 (counts Meridian twice)' },
           { label: 'Base payment-validated (corrected)', val: 652336, col: '#10b981', note: '$652,336 (-36.7% correction; HHI 4,045)' },
           { label: 'Cross-chain May 2026 (corrected)', val: 939777, col: '#0ea5e9', note: '$939,777 across 8.80M payments (3 chains)' },
-          { label: 'Cross-chain July 2026 (corrected)', val: 583050, col: '#0ea5e9', note: '$583,050 across 9.72M payments (3 chains)' }
+          { label: 'Cross-chain July 2026 (corrected)', val: 848727, col: '#0ea5e9', note: '$848,727 across 18.30M payments (3 chains)' }
         ];
         var maxV = 1100000;
         recs.forEach(function(it, idx){
@@ -9183,55 +9135,53 @@
 })();
 
 /* ==========================================================================
-   Adaptive Tokenomics 240-Run MeshNet Ensemble Explorer (/papers/adaptive-tokenomics/)
+   Adaptive Tokenomics MeshNet Ensemble Explorer (/papers/adaptive-tokenomics/)
    ========================================================================== */
 (function(){
   'use strict';
 
-  /* 240-run ensemble. CVs, prices, supply and most percentiles: Section 8 and Appendix A.4 to A.6. The paper does not
-     print every mean and percentile, so those come from the same runs' per-seed final node counts, in the replication
-     files of the companion paper Operational Risk in Token Economies (runs without operational risk): it reproduces each
-     value the paper does print. The bull arms end at 11,934 on every seed (CV 0.000). */
+  /* Version 2.8 of the paper: 300 runs for each policy and scenario. Section 8.1 and Appendix A.4 to A.6 print most values.
+     Means and percentiles that they do not print come from the paper's replication rows (replication/battery). */
+  function b1Arms(pid, stat, launch, replay){
+    function arm(label, col, v){ return { label: label, col: col, p5: v[0], mean: v[1], p95: v[2], lost: v[3] }; }
+    return [arm('PID controller', '#10b981', pid), arm('Static (5%/yr taper)', '#d97706', stat), arm('Launch schedule', '#0ea5e9', launch), arm('Replay schedule', '#a855f7', replay)];
+  }
   var B1_SCENARIOS = {
     competitor: {
-      cv: '0.087 PID vs 0.544 Static',
-      cvSub: '6.25x lower coefficient of variation across 30 seeds; PID price CV 0.532 vs Static 0.921',
-      p5: '8,880 vs 1,049 nodes',
-      p5Sub: 'PID keeps 8,880 nodes at the 5th percentile against 1,049 under static (5th-pct price $1.09 vs $0.04)',
-      sup: '341.3M vs 244.7M slashed',
-      supSub: 'Higher operator retention under PID slashes 96.6M more tokens on average (-67.3% vs -34.3% mean circulating supply change; 8 of 30 static runs end inflationary)',
-      pidMean: 10099, pidP5: 8880, pidP95: 11696,
-      statMean: 8610, statP5: 1049, statP95: 11934
+      cv: '0.113 PID vs 0.486 Static',
+      cvSub: '4.3 times narrower with PID (95% interval 3.7 to 5.0). The spread of final prices does not differ measurably (CV 0.73 against 0.72), but the 5th percentile is higher with PID ($0.57 against $0.04)',
+      p5: '8,112 vs 864 nodes',
+      p5Sub: 'Networks of 300 below half the target: PID 0, static 74, launch 3, replay 35',
+      sup: '210M PID vs 176M Static',
+      supSub: 'PID issues 19% more tokens and slashes 84M more, because it keeps more operators. Circulating supply falls by 59.9% against 25.5% on average',
+      arms: b1Arms([8112, 9939, 11689, 0], [864, 9209, 11934, 74], [10161, 11501, 11934, 3], [3860, 8837, 11934, 35])
     },
     regulatory: {
-      cv: '0.093 PID vs 0.229 Static',
-      cvSub: '2.46x lower CV under a 30% operating-cost shock at month 18, within sampling noise at 30 seeds',
-      p5: '8,934 vs 5,968 nodes',
-      p5Sub: 'Static ends higher on average (11,189 vs 10,262 nodes; the difference is within sampling noise); the single seed has PID at 9,152',
-      sup: '315.9M vs 268.2M slashed',
-      supSub: 'Both arms deflate on average (-58.7% PID vs -46.1% Static mean circulating supply change); 2 of 30 static runs end inflationary',
-      pidMean: 10262, pidP5: 8934, pidP95: 11677,
-      statMean: 11189, statP5: 5968, statP95: 11934
+      cv: '0.096 PID vs 0.373 Static',
+      cvSub: '3.9 times narrower with PID (95% interval 3.3 to 4.5), under a 30% operating-cost shock and weaker fee demand from month 18',
+      p5: '8,787 vs 1,440 nodes',
+      p5Sub: 'Networks of 300 below half the target: PID 0, static 52, launch 2, replay 30',
+      sup: '195M PID vs 176M Static',
+      supSub: 'PID issues 11% more tokens and slashes 70M more. Circulating supply falls by 58.5% against 21.5% on average',
+      arms: b1Arms([8787, 10418, 11841, 0], [1440, 10106, 11934, 52], [9103, 11256, 11934, 2], [3847, 10021, 11934, 30])
     },
     bear: {
-      cv: '0.219 PID vs 0.958 Static',
-      cvSub: '4.38x lower coefficient of variation; PID pays a dilution premium for it',
-      p5: '4,429 vs 709 nodes',
-      p5Sub: 'PID 5th-95th band [4,429, 8,194] (single-seed 5,536) vs Static [709, 11,028] (single-seed 7,401)',
-      sup: '265.8M vs 176.4M emitted',
-      supSub: 'PID emits 51% more tokens on average (57% on the single seed) and ends ahead (mean 6,306 vs 3,900 nodes), a lead that cannot be told from zero when operator yield is computed as the paper specifies; the single-seed supply divergence (+3.9% vs -54.7%) is not representative (30-seed means -8.6% vs -4.0%); an anti-windup clamp is a candidate remedy that was not tested',
-      pidMean: 6306, pidP5: 4429, pidP95: 8194,
-      statMean: 3900, statP5: 709, statP95: 11028
+      cv: '0.281 PID vs 0.731 Static',
+      cvSub: '2.6 times narrower with PID (95% interval 2.3 to 2.9), around a mean 42% short of the target',
+      p5: '3,305 vs 635 nodes',
+      p5Sub: 'Networks of 300 below half the target: PID 99, static 179, launch 258, replay 120. PID without its integral: 64, with a reset of it: 2',
+      sup: '261M PID vs 176M Static',
+      supSub: 'PID issues 48% more tokens. On average circulating supply ends 6.8% above its start against 5.0%, a difference that cannot be told from zero',
+      arms: b1Arms([3305, 5753, 8759, 99], [635, 3972, 8890, 179], [2183, 3846, 6347, 258], [2592, 6494, 11686, 120])
     },
     bull: {
-      cv: 'Identical node counts (CV 0.000)',
-      cvSub: 'Both end at the model\u2019s entry ceiling of 11,934 nodes, so these runs cannot show a difference',
+      cv: 'No spread to compare',
+      cvSub: 'Of the 1,200 runs of the four policies 1,196 end at the model\u2019s entry ceiling of 11,934 nodes, so these runs cannot show a difference',
       p5: '11,934 vs 11,934 nodes',
-      p5Sub: 'Both arms converge ~19.3% above the 10,000-node target across all 30 seeds',
-      sup: '175.6M vs 176.4M emitted',
-      supSub: 'Issuance is effectively the same across 30 seeds; on the single seed PID steers across most of its range until month 35, then pins at its 0.25x floor',
-      pidMean: 11934, pidP5: 11934, pidP95: 11934,
-      statMean: 11934, statP5: 11934, statP95: 11934
+      p5Sub: 'Both end 19.3% above the 10,000-node target',
+      sup: '174M PID vs 176M Static',
+      supSub: 'PID issues 1.2% fewer tokens. From about month 35 on it sits at its floor of 0.25x',
+      arms: b1Arms([11934, 11934, 11934, 0], [11934, 11934, 11934, 0], [11934, 11934, 11934, 0], [11934, 11933, 11934, 0])
     }
   };
 
@@ -9266,16 +9216,16 @@
       if(mSupSub) mSupSub.textContent = s.supSub;
 
       if(!ensSvg) return;
-      var W = 880, H = 265, padL = 175, padR = 205, padT = 38;
+      var W = 880, H = 330, padL = 175, padR = 205, padT = 38;
       var plotW = W - padL - padR;
       var maxN = 12500;
       function xOf(n){ return padL + (Math.min(maxN, Math.max(0, n)) / maxN) * plotW; }
 
       var svg = '';
       svg += '<g transform="translate(' + padL + ', 16)" font-size="11" fill="currentColor">' +
-        '<rect x="0" y="-8" width="16" height="8" rx="2" fill="#10b981" fill-opacity="0.35" stroke="#10b981"/><text x="22" y="0">5th to 95th percentile node-count band (30 seeds)</text>' +
-        '<circle cx="315" cy="-4" r="4.5" fill="#10b981"/><text x="325" y="0">5th-percentile worst-case floor</text>' +
-        '<circle cx="515" cy="-4" r="4.5" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><text x="525" y="0">Mean (30 seeds)</text>' +
+        '<rect x="0" y="-8" width="16" height="8" rx="2" fill="#10b981" fill-opacity="0.35" stroke="#10b981"/><text x="22" y="0">5th to 95th percentile node-count band (300 runs)</text>' +
+        '<circle cx="315" cy="-4" r="4.5" fill="#10b981"/><text x="325" y="0">5th percentile</text>' +
+        '<circle cx="515" cy="-4" r="4.5" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><text x="525" y="0">Mean</text>' +
         '</g>';
 
       [0, 2500, 5000, 7500, 10000, 12500].forEach(function(tv){
@@ -9285,13 +9235,10 @@
         svg += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" font-weight="' + (isTarget ? '700' : '400') + '" fill="' + (isTarget ? '#0ea5e9' : 'currentColor') + '" opacity="' + (isTarget ? '0.95' : '0.65') + '">' + (isTarget ? '10,000 (Target N*)' : tv.toLocaleString()) + '</text>';
       });
 
-      var arms = [
-        { label: 'PID Adaptive Controller', p5: s.pidP5, mean: s.pidMean, p95: s.pidP95, col: '#10b981' },
-        { label: 'Static (5%/yr taper)', p5: s.statP5, mean: s.statMean, p95: s.statP95, col: '#d97706' }
-      ];
+      var arms = s.arms;
 
       arms.forEach(function(a, idx){
-        var y = padT + 22 + idx * 78;
+        var y = padT + 22 + idx * 64;
         var x5 = xOf(a.p5);
         var xM = xOf(a.mean);
         var x95 = xOf(a.p95);
@@ -9303,8 +9250,9 @@
         svg += '<circle cx="' + x5.toFixed(1) + '" cy="' + (y + 14) + '" r="5.5" fill="' + a.col + '"/>';
         svg += '<circle cx="' + xM.toFixed(1) + '" cy="' + (y + 14) + '" r="5.5" fill="var(--bg)" stroke="currentColor" stroke-width="2.2"/>';
 
-        svg += '<text x="' + (W - padR + 10) + '" y="' + (y + 12) + '" font-size="11" font-weight="700" fill="' + a.col + '">5th pct: ' + a.p5.toLocaleString() + ' nodes</text>';
-        svg += '<text x="' + (W - padR + 10) + '" y="' + (y + 26) + '" font-size="10.5" fill="currentColor" opacity="0.8">Mean: ' + a.mean.toLocaleString() + ' \u00b7 95th: ' + a.p95.toLocaleString() + '</text>';
+        svg += '<text x="' + (W - padR + 10) + '" y="' + (y + 6) + '" font-size="11" font-weight="700" fill="currentColor">Below 5,000 nodes: ' + a.lost + ' of 300</text>';
+        svg += '<text x="' + (W - padR + 10) + '" y="' + (y + 20) + '" font-size="10.5" fill="currentColor" opacity="0.8">5th percentile: ' + a.p5.toLocaleString() + '</text>';
+        svg += '<text x="' + (W - padR + 10) + '" y="' + (y + 34) + '" font-size="10.5" fill="currentColor" opacity="0.8">Mean: ' + a.mean.toLocaleString() + ' \u00b7 95th: ' + a.p95.toLocaleString() + '</text>';
       });
 
       ensSvg.innerHTML = svg;
@@ -9318,10 +9266,10 @@
 
       if(curBat === 'cadence'){
         var cads = [
-          { label: '7-day cadence (rapid)', dev: 16.0, col: '#d97706', note: '16.0% dev \u00b7 76.4K/d vol \u00b7 728 floor steps' },
-          { label: '14-day cadence (spec default)', dev: 22.0, col: '#94a3b8', note: '22.0% dev \u00b7 one seed per scenario' },
-          { label: '21-day cadence (lowest, one seed)', dev: 15.5, col: '#10b981', note: '15.5% dev (lowest) \u00b7 62.7K/d vol \u00b7 146 floor steps' },
-          { label: '30-day cadence (slow)', dev: 21.0, col: '#94a3b8', note: '21.0% dev \u00b7 one seed per scenario' }
+          { label: '7-day interval (closest)', dev: 17.0, col: '#10b981', note: '17.0% \u00b7 76.7K/d \u00b7 bear: 19 lost' },
+          { label: '14-day interval (default)', dev: 20.1, col: '#94a3b8', note: '20.1% \u00b7 70.6K/d \u00b7 bear: 99 lost' },
+          { label: '21-day interval', dev: 23.0, col: '#d97706', note: '23.0% \u00b7 62.3K/d \u00b7 bear: 172 lost' },
+          { label: '30-day interval', dev: 22.2, col: '#94a3b8', note: '22.2% \u00b7 51.3K/d \u00b7 bear: 184 lost' }
         ];
         var mechHost = document.getElementById('b1-cad-list');
         if(mechHost) mechHost.hidden = true;
@@ -9346,8 +9294,8 @@
         if(mechHost){
           mechHost.hidden = false;
           mechHost.innerHTML = readingList([
-            { name: 'Slashing treasury inflow, five years', val: '269 million to 354 million MESH on the single-seed runs (184 million to 341 million on the 30-seed ensemble means)', note: 'This flow moves tokens into the treasury. It is the main drain on circulating supply.' },
-            { name: 'Burn-mint equilibrium, five-year peak', val: 'Peak 0.0061', note: 'Burns are less than 0.05 percent of the 1 billion total supply in each single-seed run.' },
+            { name: 'Slashing treasury inflow, five years', val: '203 million to 341 million MESH (means for PID and static in each scenario)', note: 'This flow moves tokens into the treasury. It is the main drain on tokens in private hands.' },
+            { name: 'Burns against emission, highest day of any run', val: 'At most 2.4 percent', note: 'Burns are less than 0.09 percent of the 1 billion total supply in any run.' },
             { name: 'Wash-trading capture, proof of coverage off', val: '3.00 percent of rewards', note: 'Reward capture when verification is absent.' },
             { name: 'Wash-trading capture, proof of coverage on', val: '0.09 percent median', note: 'Across 200 Monte Carlo runs, capture falls by 97 percent once verification is on. That is the catch rate the model assumes.' },
             { name: 'Voting power under quadratic reputation', val: 'Top 1 percent of holders: from 28 to 3 percent', note: 'In an illustrative population whose top holders have no reputation. Power is not more equal: the Gini coefficient rises.' }
@@ -10248,7 +10196,7 @@
         primaryGate: 'CLII (0 to 1) + MVEP Categories 1, 5, 6 and the Cash Settlement Asset test',
         focus: 'Gateway bank exposure, reserve segregation, and 24/7 conversion',
         steps: [
-          { step: '1. Classify', pct: 100, tool: 'Comparative Framework for Dollar Products (Seven Dollars)', action: 'Partition For-US-holders (permitted-issuer anchor: USDC, PYUSD, RLUSD) vs Offshore-targeted (USDT) across 5 design markers.' },
+          { step: '1. Classify', pct: 100, tool: 'Comparative Framework for Dollar Products (Seven Dollars)', action: 'Partition For-US-holders (permitted-issuer anchor: USDC, PYUSD, RLUSD, USD1) vs Offshore-targeted (USDT) across 5 design markers.' },
           { step: '2. Trace', pct: 90, tool: 'Routing the Dollar + Credit Migration Model', action: 'Map reserve custody, bank-deposit recycling share (Tether ~4%, Circle ~14%, Gemini ~100%), and PSM contagion links.' },
           { step: '3. Map', pct: 85, tool: 'Control Layer Intensity Index (CLII) + TDRC', action: 'Score all routing gateways across licensing, transparency, freeze authority, compliance, and geo-restrictions.' },
           { step: '4. Compare', pct: 80, tool: 'MVEP (10 categories + Cash Settlement Asset companion test) + 3CRD', action: 'Verify Category 1 Rights Parity, Category 5 jurisdiction matrix (20 legal regimes), and 3CRD point-of-use disclosures.' },
@@ -10294,7 +10242,7 @@
           { step: '2. Trace', pct: 90, tool: 'Five-Class PCA Exclusion Typology (Governance Concentration)', action: 'Strip burn, locker, bridge, foundation, and treasury addresses before computing holder concentration (2.4x median bias).' },
           { step: '3. Map', pct: 85, tool: 'Voting Power Against Holdings & Insider Wallet Check', action: 'Check whether voting HHI stands above holding HHI (15 of 18 protocols) and list insider wallets among the top holders.' },
           { step: '4. Compare', pct: 82, tool: 'Subsidy-to-Revenue (S2R) & Demand-Payer HHI Matrix', action: 'Pair trailing S2R trajectory with on-chain burn-signer HHI (Helium 0.27; Top-5 payers = 90% of burn).' },
-          { step: '5. Stress', pct: 92, tool: '624-Config ValOS/NORS Operational Risk & 240-Run PID Battery', action: 'Test 14-day PID emission cadence and verify reputation recovery threshold sits below realistic operator uptime (95% vs 99%).' },
+          { step: '5. Stress', pct: 92, tool: 'Operational-Risk Runs (ValOS/NORS) & PID Battery (58,800 Runs)', action: 'Test 14-day PID emission cadence and set the reputation recovery threshold below what the uptime measure itself sustains.' },
           { step: '6. Decide', pct: 75, tool: 'Constitutional Parameter & Treasury Covenant Gate', action: 'Bound emission responsiveness, set multi-source demand disclosures, and enforce timelocked parameter governance.' }
         ]
       },
@@ -10447,7 +10395,7 @@
         name: 'Agentic systems & x402 payment rails',
         clii: 'Bottom to middle tier (split by facilitator / harness)',
         gate: 'Non-Equivalent (Cat 1, 6, 8 & 10 bind)',
-        seam: 'Irreversible push-payment + unlicensed facilitator layer (July 2026 Base HHI: 7,586 by count, 4,710 by dollars)',
+        seam: 'Irreversible push-payment + unlicensed facilitator layer (July 2026 Base HHI: 9,267 by count, 4,803 by dollars)',
         bars: [
           { label: 'CLII-AI D1: Regulatory licensing & supervisory perimeter', pct: 25, val: 'Bottom tier, illustrative (unlicensed facilitator layer)', note: 'x402 facilitators broadcast EIP-3009 / SPL authorizations without money-transmitter or payment-institution licensing' },
           { label: 'CLII-AI D3: Access gating, holds & actuator enforcement', pct: 68, val: 'Middle tier, illustrative (armed harness gates vs protocol irreversibility)', note: 'Fleet hard gates hold 99.73% (30,056/30,136), but once x402 settles on-chain no protocol chargeback exists' },
@@ -11245,7 +11193,7 @@
         { m: '2026-03 (Rebuild month 1)', pay: 1820877, usd: 2276725, buyers: 14845, avg: '$1.25', epb: '121.3 / buyer' },
         { m: '2026-04 (Rebuild month 2)', pay: 2304609, usd: 1938922, buyers: 38631, avg: '$0.84', epb: '58.5 / buyer' },
         { m: '2026-05 (Organic expansion)', pay: 3041318, usd: 1030242, buyers: 110766, avg: '$0.34', epb: '26.7 / buyer' },
-        { m: '2026-06 (Full month, companion paper)', pay: 5826498, usd: 687524, buyers: 48343, avg: '$0.12', epb: '113.2 / buyer' }
+        { m: '2026-06 (Full month, companion paper)', pay: 12860444, usd: 789527, buyers: 52198, avg: '$0.06', epb: '246.4 transfers / buyer' }
       ];
 
       function renderXmSeries(){
@@ -11253,8 +11201,8 @@
         var barsEl = document.getElementById('xm-ser-bars');
         if(!sumEl || !barsEl) return;
         sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">Cumulative Base payments</span><span class="b4-stat__val">141.6M transfers</span><span class="b4-stat__sub">May 2025 through July 2026 across registry facilitators</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Cumulative Base USD volume</span><span class="b4-stat__val">$42.88M corrected</span><span class="b4-stat__sub">$44.85M raw through July 2026, less $1.97M of internal settlement hops and fluxa&rsquo;s forwarded transfers</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Cumulative Base payments</span><span class="b4-stat__val">157.2M transfers</span><span class="b4-stat__sub">May 2025 through July 2026 across registry facilitators. June and July count Coinbase&rsquo;s 15 new Base addresses</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Cumulative Base USD volume</span><span class="b4-stat__val">$43.42M corrected</span><span class="b4-stat__sub">$45.22M raw through July 2026, less $1.81M of Meridian&rsquo;s internal hop and of transfers that fluxa and thirdweb forward</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Nov 2025 grind -> May 2026</span><span class="b4-stat__val">541 -> 26.7 / buyer</span><span class="b4-stat__sub">110,766 distinct May buyers on Base vs 35 on Polygon</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Registry attribution coverage</span><span class="b4-stat__val">92.3% Base / 99.5% Polygon</span><span class="b4-stat__sub">138 addresses across 29 facilitators on 3 networks</span></div>';
 
@@ -11380,10 +11328,10 @@
           audience: 'DePIN networks, protocol foundations & token-economy underwriters',
           timeline: '4 to 8 weeks (simulation-backed design review)',
           deliverable: 'Monte Carlo scenario report + PID parameter bounds + governance guardrails',
-          proof: '100+ tokenomics engagements across 9 accelerators; 240-run & 624-config simulation batteries',
+          proof: '100+ tokenomics engagements across 9 accelerators; 58,800-run and operational-risk simulations',
           bars: [
             { name: 'Phase 1: Burn Architecture & Fiscal Sustainability Audit (Who Burns the Tokens?)', pct: 92, val: 'Week 1 to 2', note: 'Models S2R trajectory, burn-mint parity timing, and on-chain vs off-chain payer concentration (HHI)' },
-            { name: 'Phase 2: 240-Run PID Emission & 624-Config Operational Risk Stress Battery', pct: 96, val: 'Week 3 to 5', note: 'Tests 14-day evaluation cadence, supply-cap invariants, and reputation recovery thresholds (95% vs 99%)' },
+            { name: 'Phase 2: PID Emission (58,800 Runs) & Operational-Risk Simulation', pct: 96, val: 'Week 3 to 5', note: 'Tests 14-day evaluation cadence, supply-cap invariants, and reputation recovery thresholds' },
             { name: 'Phase 3: Governance Concentration & PCA-Exclusion Hardening (52-Protocol Benchmark)', pct: 88, val: 'Week 6 to 8', note: 'Designs delegation caps, insider-holding disclosures, and constitutional parameter boundaries' }
           ]
         },
@@ -11500,7 +11448,7 @@
           frameworks: 'CLII, TDRC, Two-Hop Yield Boundary & Buyer-Cardinality Classifier',
           bars: [
             { name: 'Gateway routing, reserve economics & distribution structuring', pct: 96, val: 'CLII + OUSD / USDC 2-hop analysis', note: 'Maps reserve carry retention vs distributor revenue share under the GENIUS and CLARITY yield bans' },
-            { name: 'Cross-chain settlement & agentic payment facilitation (x402)', pct: 92, val: '138 facilitator addresses · 3 chains', note: 'Measures count vs value monopolists, proxy-settlement spreads (99 bps vs 14 bps), and subsidy pipelines' },
+            { name: 'Cross-chain settlement & agentic payment facilitation (x402)', pct: 92, val: '138 facilitator addresses · 3 chains', note: 'Measures count vs value leaders, proxy-settlement spreads (99 bps vs 14 bps), and subsidy pipelines' },
             { name: 'Portfolio advisory across payment & infrastructure founders', pct: 90, val: '100 portfolio companies advised 1-on-1', note: 'Hands-on reserve, redemption, and go-to-market structuring across six years' }
           ]
         },
@@ -11535,11 +11483,11 @@
           url: '/resume/risk-controls/',
           pdf: '/resumes/Zukowski_Resume_Risk.pdf?v=20261009',
           mandate: 'CROs, enterprise risk committees, clearinghouse risk desks & operational-resilience teams',
-          proof: 'Thorchain $200M collapse modeled 13 months ahead; 74 ValOS vectors -> 624-config battery',
+          proof: 'Thorchain $200M collapse modeled 13 months ahead; operational risk tested in 54,400 simulated runs',
           frameworks: 'MVEP Non-Compensatory Floor, ValOS/NORS Simulation & Vacuous-Check Controls',
           bars: [
             { name: 'Ex-ante structural failure modeling & stress-scenario engineering', pct: 98, val: 'Thorchain 10-step memo (Dec 2023)', note: 'Predicted step-by-step insolvency sequence 13 months before the $200M collapse occurred' },
-            { name: 'Operational-risk simulation (74 ValOS vectors / 64 controls / 36 NORS objectives)', pct: 95, val: '624 configurations · 1,126 runs', note: 'Identified threshold-induced reputation collapse (99% vs 95%) and PID downside-insurance advantage' },
+            { name: 'Operational-risk simulation (40 of 74 ValOS risk vectors mapped to parameters)', pct: 95, val: '54,400 runs', note: 'The adaptive controller keeps its advantage when operators fail. A reputation score collapses because its recovery threshold is set too high' },
             { name: 'Verifier instrumentation & silent-failure elimination', pct: 94, val: '11 silent failures catalogued & fixed', note: 'Enforces known-false verifier testing, three-valued state checks, and live hook-byte verification' }
           ]
         }
@@ -11890,12 +11838,12 @@
         sumEl.innerHTML =
           '<div class="b4-stat"><span class="b4-stat__label">Agent Infrastructure page</span><span class="b4-stat__val">' + agentN + ' filings (' + agentAreas + ')</span><span class="b4-stat__sub">Staging isolation, leases, provenance, and outcome-graded gates</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Auditing Governance Concentration</span><span class="b4-stat__val">3 filings (Area 8)</span><span class="b4-stat__sub">Multi-surface control-attribution interlock &amp; typed absence</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Operational Risk in Token Economies</span><span class="b4-stat__val">2 filings (Area 8)</span><span class="b4-stat__sub">Self-calibrating reputation-recovery threshold (95% vs 99%)</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Operational Risk in Token Economies</span><span class="b4-stat__val">2 filings (Area 8)</span><span class="b4-stat__sub">Self-calibrating reputation-recovery threshold</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">MVEP &amp; Comment Letters</span><span class="b4-stat__val">3 filings (Areas 2 &amp; 3)</span><span class="b4-stat__sub">Evidence grounding for assessments and cited values &amp; stale-count detection</span></div>';
         var ppRows = [
           { name: 'Agent Infrastructure page: problem ' + agentAreas, pct: 96, val: agentN + ' filings', note: 'Implements per-session staging isolation, time-bounded task leases, checkers tested on known-false cases, and hard gates observed before they are armed' },
           { name: 'Auditing Governance Concentration (paper): Area 8', pct: 90, val: '3 filings', note: 'Formalizes the five-class rule for excluding protocol-controlled addresses and a typed outcome for when control of pseudonymous wallets cannot be determined' },
-          { name: 'Operational Risk in Token Economies (paper): Area 8', pct: 88, val: '2 filings', note: 'Formalizes the self-calibrating reputation-recovery threshold that keeps governance from collapsing when validators go offline' },
+          { name: 'Operational Risk in Token Economies (paper): Area 8', pct: 88, val: '2 filings', note: 'The paper shows that a reputation score collapses when its fixed recovery threshold lies above what the uptime process sustains. The two filings describe a threshold that calibrates itself' },
           { name: 'MVEP & 62-Letter Regulatory Program: Areas 2 & 3', pct: 85, val: '3 filings', note: 'Grounds every cited legal or empirical value in its source and detects stale counts across 140+ letter mentions' }
         ];
         barsEl.innerHTML = readingList(ppRows);
@@ -11936,13 +11884,13 @@
         { cat: 'feeds', pct: 82, name: 'Syndication feeds (/letters/feed.xml & /notes/feed.xml)', badge: 'Atom XML · 2 feeds', note: 'Subscribe to new regulatory filings and dated status/event notes' },
         { cat: 'tracka', pct: 100, name: 'Routing the Dollar replication (GitHub v43-post-conference + #a1-routing-explorer)', badge: 'SSRN 6267698 · $60.6T panel', note: '157-week 9-chain panel, 51-address Ethereum gateway registry, Johansen conditional randomization null, and SVB/BUSD scripts' },
         { cat: 'tracka', pct: 98, name: 'Minimum Viable Equivalence Pack replication (GitHub mvep-replication + #a2-mvep-explorer)', badge: 'SSRN 6363138 · 14 products · 20 regimes', note: 'Exhibit 1 scorecard, Exhibit 2 20-regime Category 5 insolvency matrix (140 primary-source cells), and Exhibit 3 rating generator' },
-        { cat: 'tracka', pct: 92, name: 'Seven Dollars replication (GitHub v1.0 + #a3-dollars-explorer)', badge: 'SSRN 6483118 · 8-metric eligibility + 11-product US-holder', note: 'Collateral eligibility scoring across published, 3-year rolling, and mechanical specs plus 5-marker US-holder classification' },
+        { cat: 'tracka', pct: 92, name: 'Seven Dollars replication (GitHub v1.1.0 + #a3-dollars-explorer)', badge: 'SSRN 6483118 · 8-metric eligibility + 11-product US-holder', note: 'Collateral eligibility by printed rules on three depeg readings, the assessments of earlier versions beside them, and the 5-marker US-holder scorecard' },
         { cat: 'tracka', pct: 86, name: 'Three Tokenization Strategies explorer (#a4-strategy-explorer)', badge: 'SSRN 6483198 · 10-entity dependency matrix', note: 'Interactive shared-operator outage simulator (Securitize, BNY, Canton Network, Chainlink) and corporate-actions cutoff matrix' },
-        { cat: 'tracka', pct: 90, name: 'Who Controls Agentic Payments? explorer (#c4-x402-explorer & #x402-memo-explorer)', badge: 'SSRN 7396241 · 138 facilitator addresses', note: 'Base, Solana, and Polygon facilitator HHI (count vs value monopolists), buyer-cardinality classifier, and Meridian 2-hop reconciliation' },
+        { cat: 'tracka', pct: 90, name: 'Who Controls Agentic Payments? explorer (#c4-x402-explorer & #x402-memo-explorer)', badge: 'SSRN 7396241 · 138 facilitator addresses', note: 'Base, Solana, and Polygon facilitator HHI (count vs value leaders), buyer-cardinality classifier, and Meridian 2-hop reconciliation' },
         { cat: 'trackb', pct: 100, name: 'Governance Concentration replication (GitHub v1.0.4 + #b2-gov-explorer)', badge: 'Frontiers 9:1853465 · 52 protocols', note: 'The package holds the data of the printed article. The explorer shows holding concentration in 50 protocols and voting power against holdings in 18' },
         { cat: 'trackb', pct: 94, name: 'Who Burns the Tokens? replication (GitHub + #b3-burns-explorer)', badge: 'SSRN 6483619 · 34m Helium S2R + 13 protocols', note: 'Helium 34-month burn-to-emission series, Top-5 payer HHI (0.27), and 13-protocol payment-architecture observability matrix' },
-        { cat: 'trackb', pct: 96, name: 'Adaptive Tokenomics simulation (GitHub + #b1-meshnet-explorer)', badge: 'SSRN 6364158 · 240-run 30-seed ensemble', note: '5-year MeshNet Monte Carlo comparing PID vs static emissions across Competitor, Regulatory, Bear, and Bull shocks' },
-        { cat: 'trackb', pct: 96, name: 'Operational Risk simulation (GitHub meshnet-depin-simulation + #b4-oprisk-explorer)', badge: 'SSRN 6352118 · 624 configs · 1,126 runs', note: '74 ValOS risk vectors and 36 NORS objectives mapped to 7 simulatable parameters; reputation-threshold phase transition (95% vs 99%)' }
+        { cat: 'trackb', pct: 96, name: 'Adaptive Tokenomics replication (GitHub adaptive-tokenomics-v2.8 + #b1-meshnet-explorer)', badge: 'SSRN 6364158 · 58,800 runs, 300 seeds', note: '5-year MeshNet Monte Carlo comparing PID vs static emissions across Competitor, Regulatory, Bear, and Bull shocks' },
+        { cat: 'trackb', pct: 96, name: 'Operational Risk replication (GitHub b4-operational-risk-replication + #b4-oprisk-explorer)', badge: 'SSRN 6352118 · 54,400 runs', note: 'The corrected model, one row for each run, and the programs behind every reading. The explorer shows the reputation threshold and the controller against the static schedule' }
       ];
 
       function renderDat(){
@@ -12199,10 +12147,10 @@
     { cat: 'Paper', title: 'Seven Dollars: Comparative Framework for Dollar-Denominated Products', url: '/papers/seven-dollars/', kw: 'ssrn 6483118 collateral eligibility us holder design markers ppsi' },
     { cat: 'Paper', title: 'Three Tokenization Strategies: Infrastructure Competition, Settlement Architecture, and Operational Risk', url: '/papers/three-strategies/', kw: 'ssrn 6483198 securitize dtcc broadridge corporate actions deposit tokens' },
     { cat: 'Paper', title: 'Who Controls Agentic Payments? Facilitator Concentration in x402', url: '/papers/who-controls-agentic-payments/', kw: 'ssrn 7396241 x402 base solana polygon coinbase cdp meridian dexter hhi' },
-    { cat: 'Paper', title: 'Adaptive Tokenomics: PID Controllers & 240-Run MeshNet Ensemble', url: '/papers/adaptive-tokenomics/', kw: 'ssrn 6364158 pid controller meshnet 240 runs depin emissions' },
+    { cat: 'Paper', title: 'Adaptive Tokenomics: PID Controllers & 58,800-Run MeshNet Ensemble', url: '/papers/adaptive-tokenomics/', kw: 'ssrn 6364158 pid controller meshnet 58,800 runs depin emissions' },
     { cat: 'Paper', title: 'Auditing Governance Concentration Beyond Token Allocation (52 Protocols)', url: '/papers/governance-concentration/', kw: 'frontiers 1853465 ssrn 6599278 52 protocols pca exclusion delegation hhi' },
     { cat: 'Paper', title: 'Who Burns the Tokens? Fiscal Sustainability & S2R in GeoDePIN', url: '/papers/who-burns-the-tokens/', kw: 'ssrn 6483619 helium geodnet hivemapper livepeer s2r burn hhi' },
-    { cat: 'Paper', title: 'Operational Risk in Token Economies: 624-Config ValOS/NORS Battery', url: '/papers/operational-risk/', kw: 'ssrn 6352118 valos nors 624 configurations reputation threshold 95% 99%' },
+    { cat: 'Paper', title: 'Operational Risk in Token Economies: Adaptive Issuance and a Reputation Score Under Infrastructure Failures', url: '/papers/operational-risk/', kw: 'ssrn 6352118 valos nors operational risk 54,400 runs adaptive controller static schedule compression ratio reputation threshold 0.99 0.95 0.90' },
 
     { cat: 'Briefing', title: 'The Control Layer of Agentic Payments (x402 Empirical Memo)', url: '/papers/agentic-payments-control-layer/', kw: 'x402 memo 138 facilitator addresses meridian 2-hop proxy buyer cardinality' },
     { cat: 'Briefing', title: 'The Oracle Problem in Stablecoin Ratings (Issuer-Pays vs On-Chain Feeds)', url: '/papers/oracle-problem-stablecoin-ratings/', kw: 'credit ratings moodys sp white jiang griffin tang ousd consortium' },
@@ -12462,12 +12410,12 @@
         'token-stress': {
           subject: 'Stress-test tokenomics or DePIN mechanism design',
           timeline: '4 to 8 weeks (Monte Carlo simulation review)',
-          framework: 'Adaptive Tokenomics (240-run PID) + Operational Risk (624-config) + S2R',
+          framework: 'Adaptive Tokenomics (58,800 runs) + Operational Risk + S2R',
           preread: '/papers/adaptive-tokenomics/#b1-meshnet-explorer',
-          prereadLabel: '240-Run MeshNet PID Explorer',
+          prereadLabel: 'MeshNet PID Explorer',
           deliverables: [
-            { name: '1. 240-Run PID vs Static Emission & Slashing Sensitivity Battery', pct: 98, val: '30 seeds x 8 configs', note: 'Tests 14-day evaluation cadence and supply-cap stability across Competitor, Regulatory, Bear, and Bull shocks' },
-            { name: '2. 624-Configuration ValOS/NORS Operational Risk & Reputation Audit', pct: 94, val: '74 risk vectors', note: 'Locates the reputation-recovery phase transition (95% vs 99%) before validator downtime collapses governance' },
+            { name: '1. PID vs Static Emission & Slashing Sensitivity Battery', pct: 98, val: '300 seeds per group', note: 'Compares emission policies, evaluation intervals, and penalties in the Competitor, Regulatory, Bear, and Bull scenarios' },
+            { name: '2. ValOS/NORS Operational Risk & Reputation Audit', pct: 94, val: '74 risk vectors', note: 'Checks that a reputation threshold lies below what its measure sustains, and then against the failure rate of the least reliable operators' },
             { name: '3. Burn Architecture (S2R), Payer HHI & 5-Class PCA Governance Audit', pct: 90, val: '52-protocol benchmark', note: 'Verifies whether demand concentration is observable on-chain and strips PCA distortion from holder lists' }
           ]
         },
@@ -12502,7 +12450,7 @@
         Trace: 'Step 2 (Trace): Follow the token through every wrapper layer to the underlying reserve custody, bank-deposit recycling share, and settlement asset.',
         Map: 'Step 3 (Map): Score every gateway, transfer agent, custodian, and facilitator on CLII (0 to 1) and locate single-operator chokepoints.',
         Compare: 'Step 4 (Compare): Run the 10-category MVEP non-compensatory equivalence gate across Legal, Operational, and Economic dimensions.',
-        Stress: 'Step 5 (Stress): Test 2am Saturday margin calls, weekend banking closures, shared-operator outages, or 624-config validator failures.',
+        Stress: 'Step 5 (Stress): Test 2am Saturday margin calls, weekend banking closures, shared-operator outages, or simulated validator failures.',
         Decide: 'Step 6 (Decide): Finalize committee sign-off conditions, collateral haircuts, 24-hour CLII drift triggers, and named escalation owners.'
       };
 
@@ -12633,7 +12581,7 @@
           doi: '10.2139/ssrn.6364158', url: 'https://tokenization.systems/papers/adaptive-tokenomics/', key: 'zukowski2026adaptive'
         },
         oprisk: {
-          title: 'Operational Risk in Token Economies: How Infrastructure Failures Strengthen Adaptive Controllers Under Sustained Shocks, Expose Reputation Design Defects, and Reveal What a Bolted-On Risk Layer Can Test',
+          title: 'Operational Risk in Token Economies: Adaptive Issuance Keeps Its Advantage Through Infrastructure Failures, and a Reputation Score Fails Without Them',
           year: '2026', venue: 'SSRN Working Paper 6352118',
           doi: '10.2139/ssrn.6352118', url: 'https://tokenization.systems/papers/operational-risk/', key: 'zukowski2026oprisk'
         },

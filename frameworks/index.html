@@ -981,7 +981,7 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
               <span class="stack-step-num" aria-hidden="true">3</span>
               <div class="stack-step-body">
                 <h4 class="stack-step-title">Test operational resilience under stress</h4>
-                <p class="stack-step-desc"><a href="/papers/operational-risk/"><strong>Operational Risk Taxonomy</strong></a>. 74 vectors mapped to 64 controls across a 624-configuration battery. Economic-only simulations miss what infrastructure failures actually change.</p>
+                <p class="stack-step-desc"><a href="/papers/operational-risk/"><strong>Operational Risk Taxonomy</strong></a>. Names what can go wrong with operators and maps 40 of the 74 ValOS risk vectors to simulation parameters. A risk layer added to a simulation acts only through what the base model reads.</p>
               </div>
             </li>
             <li class="stack-step">
@@ -1006,7 +1006,7 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
           <h3>Comparative Framework for Dollar Products</h3>
           <p class="card-eyebrow">Classification &middot; Dollar-denominated products</p>
           <p><strong>What it does.</strong> Positions seven dollar-denominated digital products (USDC, USDT, USDG, PYUSD, DAI, USDe, OUSG) across two independent dimensions: operator regulation and product equivalence. Each requires a structurally different evidence package.</p>
-          <p><strong>Why it matters.</strong> Operator regulation and product equivalence are separate dimensions. Conflating them produces the diligence error that allowed Circle (CLII 0.92) to break during the SVB (Silicon Valley Bank) failure in March 2023 while less-regulated operators held.</p>
+          <p><strong>Why it matters.</strong> Operator regulation and product equivalence are separate dimensions. Circle has the highest operator score (CLII 0.92), and USDC still fell 10 to 16 percent below a dollar during the SVB (Silicon Valley Bank) failure in March 2023. Tether scored lower (0.52) and held its peg in that event. The operator score does not settle a product&rsquo;s collateral eligibility either.</p>
           <p><strong>What triggers re-evaluation.</strong> A new product class, a regulatory regime change that re-positions an issuer, or a structural shift in how an existing product is collateralized or wrapped.</p>
           <p class="framework-card-action"><a class="action secondary" href="/papers/seven-dollars/">Open Seven Dollars <span aria-hidden="true">→</span></a></p>
         </article>
@@ -1437,8 +1437,8 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
         <article class="card card--polished card--accent-a" id="operational-risk-taxonomy">
           <h3>Operational Risk Taxonomy</h3>
           <p class="card-eyebrow">Diligence &middot; Operational resilience</p>
-          <p><strong>What it does.</strong> Maps the ValOS taxonomy (74 risk vectors, 64 testable controls) and the NORS standard (36 control objectives) onto seven simulatable parameters, tested across a 624-configuration simulation battery. Calibrated from Ethereum, Helium, GEODNET, and Filecoin production data using ValOS (Validator Operation Standard) and NORS (Node Operator Risk Standard) frameworks.</p>
-          <p><strong>Why it matters.</strong> Economic-only simulations miss the infrastructure failures that change token-economy behavior. Reputation systems gated by hard thresholds can become unworkable under routine operational risk; adaptive emission control can be more resilient than static designs under the same stress.</p>
+          <p><strong>What it does.</strong> Names what can go wrong with the operators of a token network. It builds on two standards: ValOS (Validator Operations Standard, 74 active risk vectors and 64 testable controls) and NORS (Node Operator Risk Standard, 36 control objectives). The paper maps 40 of the 74 ValOS risk vectors to five of seven simulation parameters and compares 54,400 simulated runs without and with operational risk. Published data stand behind some of the values for Ethereum and Filecoin. The ranges for Helium and GEODNET are judgments.</p>
+          <p><strong>Why it matters.</strong> Most token simulations leave out what goes wrong while operators stay. In this one an adaptive controller keeps its advantage over a static schedule when operators fail. A reputation score collapses even without failures, because its threshold is set above what the uptime process sustains.</p>
           <p><strong>What triggers re-evaluation.</strong> A new failure pattern, a node-operator concentration shift, a reputation-system threshold crossing, or a previously unmodeled correlation between economic and operational stress.</p>
           <p class="framework-card-action"><a class="action secondary" href="/papers/operational-risk/">Open Operational Risk in Token Economies <span aria-hidden="true">→</span></a></p>
         </article>
@@ -1735,7 +1735,7 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
             <tr class="agenda-table-group"><td colspan="3">Track B &middot; Token economies</td></tr>
             <tr>
               <td><a href="#operational-risk-taxonomy">Operational Risk Taxonomy (<strong>ValOS</strong> / <strong>NORS</strong>)</a></td>
-              <td>Maps the third-party Validator Operation Standard (ValOS: 74 risk vectors, 64 testable controls) and Node Operator Risk Standard (NORS) onto seven simulatable parameters across a 624-configuration battery</td>
+              <td>Maps 40 of the 74 active risk vectors of the third-party Validator Operations Standard (ValOS) to five of seven simulation parameters, and its categories to the control objectives of the Node Operator Risk Standard (NORS)</td>
               <td><a href="/papers/operational-risk/"><em>Operational Risk in Token Economies</em></a></td>
             </tr>
             <tr>
