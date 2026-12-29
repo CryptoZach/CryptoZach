@@ -9949,19 +9949,22 @@
 })();
 
 /* ==========================================================================
-   Agent Infrastructure (#ai-control-explorer): Advisory Saturation vs Hard Gates
+   Agent Infrastructure (#ai-control-explorer): warnings and hard gates
    ========================================================================== */
 (function(){
   function initAiControlExplorer(){
-    function readingList(rows){
-      return '<ul class="fg-route fg-route--plain">' + rows.map(function(b){
-        return '<li class="fg-route__step"><div class="fg-route__body"><p class="fg-route__name">' + b.name + '</p><p class="fg-route__q">' + b.val + '</p><p class="fg-route__ask">' + b.note + '</p></div></li>';
-      }).join('') + '</ul>';
-    }
     var root = document.getElementById('ai-control-explorer');
     if(!root) return;
     var curAdv = 'classes';
-    var curGate = 'refusals';
+
+    function bars(rows){
+      return rows.map(function(r){
+        return '<div class="b4-bar-row">' +
+          '<div class="b4-bar-row__top"><span class="b4-bar-row__name">' + r.name + '</span><span class="b4-bar-row__val">' + r.badge + '</span></div>' +
+          '<div class="b4-bar-track"><div class="b4-bar-fill" style="width:' + r.width + '%"></div></div>' +
+        '</div>';
+      }).join('');
+    }
 
     function renderAdv(){
       var sumEl = document.getElementById('ai-adv-summary');
@@ -9970,48 +9973,28 @@
 
       if(curAdv === 'classes'){
         sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">Six most frequent warnings</span><span class="b4-stat__val">21,698 of 24,166 (90%)</span><span class="b4-stat__sub">73-day study; fleet-wide total now 162,173 across 54 classes</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Repeat rate of the most frequent warning</span><span class="b4-stat__val">84% of its firings</span><span class="b4-stat__sub">A failed command treated as success (13,975 firings across 2,260 workspaces)</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Mostly repeats</span><span class="b4-stat__val">3 of 6 (&gt;60% repeat)</span><span class="b4-stat__sub">Failed command treated as success (84%), running script edited (69%), broad delete (64%)</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">About a third or fewer were repeats</span><span class="b4-stat__val">2 of 6 (~30% repeat)</span><span class="b4-stat__sub">History used as proof of deployment (32%), delete safeguard tested unsafely (29%)</span></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">Six most frequent warnings</span><span class="b4-stat__val">21,698 of 24,166 (90%)</span><span class="b4-stat__sub">73 days on one machine; fleet-wide total now 162,173 across 54 classes</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Repeat rate of the most frequent warning</span><span class="b4-stat__val">84% of its firings</span><span class="b4-stat__sub">A failed command treated as success (13,975 firings across 2,260 workspaces)</span></div>';
 
-        var rows = [
-          { name: 'A failed command treated as success (internal label: pipe-exit misread)', rate: 84, badge: '84% repeat · 13,975 firings (2,260 workspaces)', note: 'Most firings were repeats; the clear-cut cases now meet a hard gate (2,080 blocked, <1% override)' },
-          { name: 'A running script edited in place', rate: 69, badge: '69% repeat · 1,674 firings (518 workspaces)', note: 'Most firings were repeats; with no control group, the count cannot show what the warning changed' },
-          { name: 'A recursive or broad delete command (such as rm -rf)', rate: 64, badge: '64% repeat · 2,143 firings (780 workspaces)', note: 'Most firings were repeats; the destructive pattern is intercepted when the command runs' },
-          { name: 'Claiming something is absent without saying where it searched', rate: 50, badge: '50% repeat · 2,271 firings (1,128 workspaces)', note: 'Half of firings were repeats, down from 64% to 48% over equal time windows' },
-          { name: 'Treating a commit in the history as proof it is deployed', rate: 32, badge: '32% repeat · 994 firings (679 workspaces)', note: 'About one-third of firings were repeats' },
-          { name: 'A delete-protection safeguard tested unsafely', rate: 29, badge: '29% repeat · 641 firings (454 workspaces)', note: 'Lowest repeat rate of the six' }
-        ];
-        barsEl.innerHTML = rows.map(function(r){
-          return '<div class="b4-bar-row">' +
-            '<div class="b4-bar-row__top"><span class="b4-bar-row__name">' + r.name + '</span><span class="b4-bar-row__val">' + r.badge + '</span></div>' +
-            '<div class="b4-bar-track"><div class="b4-bar-fill" style="width:' + r.rate + '%"></div></div>' +
-            '<div class="b4-bar-row__meta">' + r.note + '</div>' +
-          '</div>';
-        }).join('');
+        barsEl.innerHTML = bars([
+          { name: 'A failed command treated as success', width: 84, badge: '84% repeat · 13,975 firings (2,260 workspaces)' },
+          { name: 'A running script edited in place', width: 69, badge: '69% repeat · 1,674 firings (518 workspaces)' },
+          { name: 'A recursive or broad delete command', width: 64, badge: '64% repeat · 2,143 firings (780 workspaces)' },
+          { name: 'Claiming something is absent without saying where it searched', width: 50, badge: '50% repeat · 2,271 firings (1,128 workspaces)' },
+          { name: 'Treating a commit’s place in the history as proof it is deployed', width: 32, badge: '32% repeat · 994 firings (679 workspaces)' },
+          { name: 'A delete-protection gate tested incorrectly', width: 29, badge: '29% repeat · 641 firings (454 workspaces)' }
+        ]);
       } else {
         sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">Length of each window</span><span class="b4-stat__val">595.6 hours (24.8 days)</span><span class="b4-stat__sub">Equal windows either side of 2026-08-04</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Failed-command warning</span><span class="b4-stat__val">81% to 87% (up 6 points)</span><span class="b4-stat__sub">2,683 firings before Aug 4 vs 7,767 after; showed a hard gate was needed</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Unscoped-absence warning</span><span class="b4-stat__val">64% to 48% (down 16 points)</span><span class="b4-stat__sub">606 firings before Aug 4 vs 1,078 after</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Launch gate under machine load</span><span class="b4-stat__val">22.0% to 1.8% read failures</span><span class="b4-stat__sub">A 29% override rate on a busy machine fell to 0 overrides (10 of 543 reads failed)</span></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">Failed-command warning</span><span class="b4-stat__val">81% to 87%</span><span class="b4-stat__sub">2,683 firings before August 4, 2026, and 7,767 after</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Unscoped-absence warning</span><span class="b4-stat__val">64% to 48%</span><span class="b4-stat__sub">606 firings before August 4, 2026, and 1,078 after</span></div>';
 
-        var eqRows = [
-          { name: 'Failed-command warning: window after Aug 4 (595.6 hours)', val: 87, badge: '87% repeat (7,767 firings)', note: 'Up from 81% (2,683 firings) in the window before Aug 4; the high repeat rate persists over equal spans' },
-          { name: 'Failed-command warning: window before Aug 4 (595.6 hours)', val: 81, badge: '81% repeat (2,683 firings)', note: 'Baseline before the clear-cut cases were moved to a hard gate' },
-          { name: 'Unscoped-absence warning: window before Aug 4 (595.6 hours)', val: 64, badge: '64% repeat (606 firings)', note: 'High recurrence before related search checks and instruction changes' },
-          { name: 'Unscoped-absence warning: window after Aug 4 (595.6 hours)', val: 48, badge: '48% repeat (1,078 firings)', note: 'A 16-point drop over an identical observation span' },
-          { name: 'Launch gate: busy-machine week (Aug 2026)', val: 29, badge: '22% read timeout · 29% override rate', note: 'Slow ownership reads on a busy machine trained agents to override or retry' },
-          { name: 'Launch gate: normal machine load (543 attempts)', val: 1.8, badge: '1.8% read failure (10/543) · 0% overrides', note: '5 blocked launches and zero overrides with no code change to the gate itself' }
-        ];
-        barsEl.innerHTML = eqRows.map(function(r){
-          return '<div class="b4-bar-row">' +
-            '<div class="b4-bar-row__top"><span class="b4-bar-row__name">' + r.name + '</span><span class="b4-bar-row__val">' + r.badge + '</span></div>' +
-            '<div class="b4-bar-track"><div class="b4-bar-fill" style="width:' + r.val + '%"></div></div>' +
-            '<div class="b4-bar-row__meta">' + r.note + '</div>' +
-          '</div>';
-        }).join('');
+        barsEl.innerHTML = bars([
+          { name: 'Failed-command warning, 595.6 hours before August 4', width: 81, badge: '81% repeat · 2,683 firings' },
+          { name: 'Failed-command warning, 595.6 hours after August 4', width: 87, badge: '87% repeat · 7,767 firings' },
+          { name: 'Unscoped-absence warning, 595.6 hours before August 4', width: 64, badge: '64% repeat · 606 firings' },
+          { name: 'Unscoped-absence warning, 595.6 hours after August 4', width: 48, badge: '48% repeat · 1,078 firings' }
+        ]);
       }
     }
 
@@ -10020,58 +10003,19 @@
       var barsEl = document.getElementById('ai-gate-bars');
       if(!sumEl || !barsEl) return;
 
-      if(curGate === 'refusals'){
-        /* fleet-tables:gates START (generated by scripts/render_fleet_tables.py; do not edit by hand) */
-        sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">Fleet-wide hard-gate hold rate</span><span class="b4-stat__val">99.73%</span><span class="b4-stat__sub">30,056 stopped of 30,136 attempts through 2026-12-20; 80 documented overrides; rows written by automated tests excluded</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Kinds of hard gate</span><span class="b4-stat__val">23 on all three machines</span><span class="b4-stat__sub">Every action type with an armed hard gate, through 2026-12-20</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Largest hard gate</span><span class="b4-stat__val">15,226 blocked (&lt;1% override)</span><span class="b4-stat__sub">Blocking version of the failed-command warning (10 overrides; 99.9% hold rate)</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Largest gate never overridden</span><span class="b4-stat__val">2,319 blocked / 0 overrides</span><span class="b4-stat__sub">Claiming something is absent without naming the search (100% hold rate since 2026-08-30)</span></div>';
+      /* fleet-tables:gates START (generated by scripts/render_fleet_tables.py; do not edit by hand) */
+      sumEl.innerHTML =
+        '<div class="b4-stat"><span class="b4-stat__label">Hold rate of all hard gates</span><span class="b4-stat__val">99.73%</span><span class="b4-stat__sub">30,056 stopped of 30,136 attempts through 2026-12-20; 80 exceptions</span></div>' +
+        '<div class="b4-stat"><span class="b4-stat__label">Kinds of hard gate</span><span class="b4-stat__val">23 on all three machines</span><span class="b4-stat__sub">Every kind counted, through 2026-12-20</span></div>';
 
-        var gRows = [
-          { name: 'Claiming something is absent without naming the search (first seen 2026-08-30)', hold: 100.0, badge: '100.0% hold · 2,319 blocked, 0 overrides (0% override)', note: 'Stops an absence claim that never names where it searched' },
-          { name: 'Putting a time limit on landing a commit (first seen 2026-09-25)', hold: 100.0, badge: '100.0% hold · 1,696 blocked, 0 overrides (0% override)', note: 'Stops a time limit that could cut off a commit landing partway' },
-          { name: 'Printing “nothing found” whatever a command returned (first seen 2026-09-28)', hold: 100.0, badge: '100.0% hold · 759 blocked, 0 overrides (0% override)', note: 'Stops a “nothing found” label printed whether or not the command found anything' },
-          { name: 'Putting a time limit on rewriting the working files (first seen 2026-10-12)', hold: 100.0, badge: '100.0% hold · 410 blocked, 0 overrides (0% override)', note: 'Stops a time limit that could cut off a checkout or rebase midway' },
-          { name: 'Sending a commit landing to the background (first seen 2026-10-30)', hold: 100.0, badge: '100.0% hold · 295 blocked, 0 overrides (0% override)', note: 'Stops a landing whose result could no longer reach the session that started it' },
-          { name: 'Writing a broken shared settings file (first seen 2026-07-26)', hold: 100.0, badge: '100.0% hold · 145 blocked, 0 overrides (0% override)', note: 'Prevents one broken settings line from halting every session at once' },
-          { name: 'A wait loop that mistakes its own command for its target (first seen 2026-11-13)', hold: 100.0, badge: '100.0% hold · 119 blocked, 0 overrides (0% override)', note: 'Stops a wait loop whose condition matches its own command, so it would never end' },
-          { name: 'Force-deleting a branch (first seen 2026-07-22)', hold: 100.0, badge: '100.0% hold · 34 blocked, 0 overrides (0% override)', note: 'Blocks deleting unmerged work that has no second copy' },
-          { name: 'Changing a Mac background-service setting over a remote login (first seen 2026-11-21)', hold: 100.0, badge: '100.0% hold · 4 blocked, 0 overrides (0% override)', note: 'Stops a change that would reach the remote session instead of the background services' },
-          { name: 'Treating a failed command as a success when its output feeds another (first seen 2026-08-08)', hold: 99.9, badge: '99.9% hold · 15,226 blocked, 10 overrides (<1% override)', note: 'Stops the clear-cut cases at the moment the command runs' },
-          { name: 'Reading a protected source through a filter (first seen 2026-09-04)', hold: 99.8, badge: '99.8% hold · 5,481 blocked, 6 overrides (<1% override)', note: 'Stops a read whose refusal a filter would hide as an empty result' },
-          { name: 'A shell shorthand that silently shortens a file path (first seen 2026-08-18)', hold: 99.7, badge: '99.7% hold · 2,598 blocked, 6 overrides (<1% override)', note: 'Stops right-looking output produced from a shortened path' },
-          { name: 'Rewriting critical shared settings (first seen 2026-08-05)', hold: 98.7, badge: '98.7% hold · 77 blocked, 1 override (1% override)', note: 'Protects the instructions every running agent shares' },
-          { name: 'Running a test by hand on another of the fleet’s machines (first seen 2026-11-06)', hold: 97.9, badge: '97.9% hold · 243 blocked, 5 overrides (2% override)', note: 'Stops a hand-built test run on another machine that has no containment' },
-          { name: 'Seven classes armed since 21 November 2026, together (first seen 2026-11-23 to 2026-12-15)', hold: 94.0, badge: '94.0% hold · 492 blocked, 31 overrides (6% override)', note: 'Seven classes shown together, between 1 and 458 blocks each' },
-          { name: 'Deleting set-aside work, a stash (first seen 2026-07-11)', hold: 89.1, badge: '89.1% hold · 107 blocked, 13 overrides (11% override)', note: 'Prevents deleting set-aside work another session may still need' },
-          { name: 'Running repository cleanup (first seen 2026-07-31)', hold: 86.4, badge: '86.4% hold · 51 blocked, 8 overrides (14% override)', note: 'Prevents deleting not-yet-linked saved work while other sessions are active' }
-        ];
-        /* fleet-tables:gates END */
-        barsEl.innerHTML = gRows.map(function(r){
-          return '<div class="b4-bar-row">' +
-            '<div class="b4-bar-row__top"><span class="b4-bar-row__name">' + r.name + '</span><span class="b4-bar-row__val">' + r.badge + '</span></div>' +
-            '<div class="b4-bar-track"><div class="b4-bar-fill" style="width:' + r.hold.toFixed(1) + '%"></div></div>' +
-            '<div class="b4-bar-row__meta">' + r.note + '</div>' +
-          '</div>';
-        }).join('');
-      } else {
-        sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">Diagnostic pattern</span><span class="b4-stat__val">11 silent failures</span><span class="b4-stat__sub">Every signal looked healthy until a second measurement checked outcomes</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Provenance &amp; delivery</span><span class="b4-stat__val">3 failures</span><span class="b4-stat__sub">Invented finding references, startup files cut short, an old copy of a check still running</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Control &amp; gate semantics</span><span class="b4-stat__val">4 failures</span><span class="b4-stat__sub">84% warning repeat, a hard gate covering only 15% of a warning, blocks driven by machine load, a stale web response</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Queue &amp; corpus accounting</span><span class="b4-stat__val">4 failures</span><span class="b4-stat__sub">A claim held by an exited program, an impossible duty of 95 assignments a day, a time-limited scan, 461 of 474 new readings unread</span></div>';
-
-        var sRows = [
-          { name: '1. Shared finding reference & 2. Startup procedure truncation', pct: 100, badge: 'Apparent: Valid citation & full load -> Measured: Missing record & size-limit cut', note: 'Fix: references must resolve to a real record when work is saved; check the size limits when files load' },
-          { name: '3. Highest-volume warning & 4. Failed-command deny coverage', pct: 84, badge: 'Apparent: Warning taught safety -> Measured: 84% workspace repeat; 11,886 of 13,975 stayed warnings only', note: 'Fix: grade warnings by repeat rate; give the clear-cut cases (2,080) a hard gate and leave the rest as warnings' },
-          { name: '5. New-work launch gate & 6. Claimed task ownership', pct: 78, badge: 'Apparent: Conflict block & active owner -> Measured: 22% timeouts on a busy machine & a holder that had exited', note: 'Fix: measure the effect of machine load; replace ownership by a running program with time-limited leases saved in the shared record' },
-          { name: '7. Queue-sweeping duty & 8. Open-backlog bounded scan', pct: 70, badge: 'Apparent: Role failure & full backlog -> Measured: 95 arrivals a day made the duty impossible & 22 resolved items went unscanned', note: 'Fix: replace the all-or-nothing duty with a rate target, closing at least as many as arrive (95 a day in, 50 out); report what was left unmeasured' },
-          { name: '9. External-record verifier & 10. Committed hook rule', pct: 62, badge: 'Apparent: Fresh live pass & active rule -> Measured: a timed-out request read stale data & an old copy of the check was running', note: 'Fix: clear old data before each request, test a known-false identifier, and report could not determine; compare the saved check with the running copy' },
-          { name: '11. Catalogued reading corpus growth (710 to 1,182 entries in a week)', pct: 55, badge: 'Apparent: Unread gap shrinking -> Measured: 461 of 474 weekly additions held catalogue data only', note: 'Fix: count items added to the catalog separately from items confirmed read' }
-        ];
-        barsEl.innerHTML = readingList(sRows.map(function(r){ return { name: r.name, val: r.badge, note: r.note }; }));
-      }
+      var gRows = [
+        { name: 'Treating a failed command as a success', hold: 99.9, badge: '99.9% held · 15,226 blocked, 10 exceptions' },
+        { name: 'Deleting work that was set aside', hold: 89.1, badge: '89.1% held · 107 blocked, 13 exceptions' },
+        { name: 'Force-deleting a branch, a separate line of work', hold: 100.0, badge: '100.0% held · 34 blocked, 0 exceptions' },
+        { name: '20 other kinds, counted together', hold: 99.6, badge: '99.6% held · 14,689 blocked, 57 exceptions' }
+      ];
+      /* fleet-tables:gates END */
+      barsEl.innerHTML = bars(gRows.map(function(r){ return { name: r.name, badge: r.badge, width: r.hold.toFixed(1) }; }));
     }
 
     root.addEventListener('click', function(e){
@@ -10099,17 +10043,6 @@
           b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
         renderAdv();
-        return;
-      }
-      var gBtn = e.target.closest('button[data-ai-gate]');
-      if(gBtn){
-        curGate = gBtn.getAttribute('data-ai-gate') || 'refusals';
-        root.querySelectorAll('button[data-ai-gate]').forEach(function(b){
-          var on = b === gBtn;
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        renderGates();
       }
     });
 
@@ -11328,7 +11261,7 @@
           audience: 'DePIN networks, protocol foundations & token-economy underwriters',
           timeline: '4 to 8 weeks (simulation-backed design review)',
           deliverable: 'Monte Carlo scenario report + PID parameter bounds + governance guardrails',
-          proof: '100+ tokenomics engagements across 9 accelerators; 58,800-run and operational-risk simulations',
+          proof: '100+ tokenomics engagements, 9 workshops at 7 accelerators, 58,800-run and operational-risk simulations',
           bars: [
             { name: 'Phase 1: Burn Architecture & Fiscal Sustainability Audit (Who Burns the Tokens?)', pct: 92, val: 'Week 1 to 2', note: 'Models S2R trajectory, burn-mint parity timing, and on-chain vs off-chain payer concentration (HHI)' },
             { name: 'Phase 2: PID Emission (58,800 Runs) & Operational-Risk Simulation', pct: 96, val: 'Week 3 to 5', note: 'Tests 14-day evaluation cadence, supply-cap invariants, and reputation recovery thresholds' },
@@ -11457,7 +11390,7 @@
           url: '/resume/product/',
           pdf: '/resumes/Zukowski_Resume_Product.pdf?v=20261009',
           mandate: 'Product leads at banks, exchanges, transfer agents & tokenization platforms',
-          proof: '1,000+ deal funnel -> 250 investments; 9 accelerator cohorts (100 teams mentored)',
+          proof: '1,000+ deal funnel -> 250 investments, 9 workshops at 7 accelerators (100 teams mentored)',
           frameworks: 'MVEP Product Gate, 3CRD UX Disclosure & 6-Step Decision Map',
           bars: [
             { name: 'End-to-end tokenized product lifecycle & exception handling', pct: 95, val: 'System of record, holds & cutoffs', note: 'Designs corporate-actions hierarchy, reversible hold/release workflows, and weekend redemption queues' },
@@ -12134,7 +12067,7 @@
     { cat: 'Hub', title: 'Federal Comment Letter Program (62 Letters, 55 Dockets, 303 Asks)', url: '/letters/', kw: 'letters occ fdic fincen ofac treasury sec cftc ncua fed fsb' },
     { cat: 'Hub', title: '303-Recommendation Index (Filterable Table & CSV Export)', url: '/letters/recommendations/', kw: 'recommendations asks table csv filter topic agency' },
     { cat: 'Tracker', title: 'GENIUS Act Rulemaking Tracker (19 Implementing Actions)', url: '/trackers/genius-act/', kw: 'genius act s 1582 pub l 119-27 january 18 2027 effective date tracker' },
-    { cat: 'Hub', title: 'Agent Infrastructure: Operating Layer for Concurrent AI Fleets', url: '/agent-infrastructure/', kw: 'ai agents fleet 162000 commits 30056 hard gates 162173 advisories worktrees leases' },
+    { cat: 'Hub', title: 'Agent Infrastructure: Operating Layer for Concurrent AI Fleets', url: '/agent-infrastructure/', kw: 'ai agents fleet 162000 commits 30056 hard gates 162173 advisories' },
     { cat: 'Hub', title: 'Patent-Pending Systems (154 USPTO Applications across 144 Families)', url: '/patents/', kw: 'patents uspto 154 applications 144 families 64/180,865 leases provenance' },
     { cat: 'Hub', title: 'Data & Code Catalog (JSON/CSV Feeds & Replication Repositories)', url: '/data/', kw: 'data code github replication json csv atom feeds' },
     { cat: 'Hub', title: 'Notes (Dated Rulemaking & Market-Structure Dispatches)', url: '/notes/', kw: 'notes october 2026 sec treasury genius act status' },

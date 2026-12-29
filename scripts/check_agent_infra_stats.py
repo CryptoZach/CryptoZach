@@ -26,10 +26,10 @@ What it checks
 --------------
 1. Homepage sentence: "Across N measured attempts ... stopped the action in
    S cases. In the other O, ...".
-2. Agent-infrastructure callout: "S of N" (ai-callout-stat) with "the other O
-   cases" in the adjacent sentence.
-3. Agent-infrastructure scale metric: value N with "S stopped; O overridden".
-4. Agent-infrastructure method table: "S refused, O overridden".
+2. Agent-infrastructure callout: "S of N" (ai-callout-stat) with "The other O
+   went ahead as exceptions" in the adjacent sentence.
+3. Agent-infrastructure scale metric: value N with "S stopped; O exceptions".
+4. Agent-infrastructure method table: "S stopped, O exceptions".
 All extracted (N, S, O) triples must be identical, and S + O must equal N.
 5. The override ratio on every page that states it ("held in about X of every Y
    attempts", "refused the prohibited action X times in Y") is a
@@ -72,14 +72,14 @@ PATTERNS = [
     (AI, "callout S of N",
      re.compile(r'ai-callout-stat">\s*(\d[\d,]*)\s+of\s+(\d[\d,]*)\s*<', re.I),
      lambda g: {"s": g[0], "n": g[1]}),
-    (AI, "callout override sentence",
-     re.compile(r"In\s+the\s+other\s+(\d[\d,]*)\s+cases,\s+the\s+agent\s+used\s+the\s+documented\s+override", re.I),
+    (AI, "callout exceptions sentence",
+     re.compile(r"The\s+other\s+(\d[\d,]*)\s+went\s+ahead\s+as\s+exceptions", re.I),
      lambda g: {"o": g[0]}),
     (AI, "scale metric",
-     re.compile(r'ai-metric-value">\s*(\d[\d,]*)\s*</p>\s*<p class="ai-metric-label">Actions reached a hard gate</p>\s*<p class="ai-metric-was">\s*(\d[\d,]*)\s+stopped;\s+(\d[\d,]*)\s+overridden', re.I),
+     re.compile(r'ai-metric-value">\s*(\d[\d,]*)\s*</p>\s*<p class="ai-metric-label">Actions reached a hard gate</p>\s*<p class="ai-metric-was">\s*(\d[\d,]*)\s+stopped;\s+(\d[\d,]*)\s+exceptions', re.I),
      lambda g: {"n": g[0], "s": g[1], "o": g[2]}),
     (AI, "method table row",
-     re.compile(r"(\d[\d,]*)\s+refused,\s+(\d[\d,]*)\s+overridden\s+with\s+the\s+documented\s+escape", re.I),
+     re.compile(r"(\d[\d,]*)\s+stopped,\s+(\d[\d,]*)\s+exceptions", re.I),
      lambda g: {"s": g[0], "o": g[1]}),
     (AI, "data-scale-hard-gate attributes",
      re.compile(r'data-scale-hard-gate-deny="(\d[\d,]*)"\s+data-scale-hard-gate-bypass="(\d[\d,]*)"', re.I),
@@ -162,10 +162,11 @@ def main():
     # The override ratio, published as a floor. update_site_metrics.py writes it from the same figures
     # (override_ratio), and this refuses a sentence the figures no longer bear out.
     if not drift and None not in (n, o):
-        # "299 times in 300" is the same floor in other words, on the agent page's comparison row and the frameworks page.
-        # The writer left it at 399 times in 400 on 2026-12-04, beside figures that gave 299 in 300, and nothing read it.
+        # "299 times in 300" is the same floor in other words, on the frameworks page (and on the agent page until its
+        # comparison row went on 2026-12-29). The writer left it at 399 times in 400 on 2026-12-04, beside figures that gave
+        # 299 in 300, and nothing read it.
         times_in = r"refused\s+the\s+prohibited\s+action\s+(?:<a\b[^>]*>)?(\d[\d,]*)\s+times\s+in\s+(\d[\d,]*)"
-        for path, pattern in ((HOME, HELD_RATIO), (AI, HELD_RATIO), (AI, times_in), ("frameworks/index.html", times_in)):
+        for path, pattern in ((HOME, HELD_RATIO), (AI, HELD_RATIO), ("frameworks/index.html", times_in)):
             hits = list(re.finditer(pattern, texts[path]))
             if pattern is times_in and not hits:
                 print(f"check_agent_infra_stats: WARN pattern not found (the ratio stated as X times in Y, in {path}). "

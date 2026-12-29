@@ -146,8 +146,8 @@ def main() -> int:
                      "99.95% (31,400/31,415)",
                      "31,400 of 31,415 gate attempts refused",
                      # 2026-12-04: the counts moved and the date and the overrides beside them did not
-                     "31,400 stopped of 31,415 attempts through 2026-11-27; 15 documented overrides",
-                     "Every action type with an armed hard gate, through 2026-11-27",
+                     "31,400 stopped of 31,415 attempts through 2026-11-27; 15 exceptions",
+                     "Every kind counted, through 2026-11-27",
                      "commit chart 331 bins 98765 peak",
                      "31,400 hard-gate stops"):
             check("script.js carries %r" % want, want in new)
@@ -188,6 +188,18 @@ def main() -> int:
                      encoding="utf-8")
         rc, out = run(undated, "--check")
         check("a figure note without the hard gates' day blocks and says so", rc == 1 and "hard gates" in out, out[-300:])
+
+        check("no shape is switched off by a zero in its row", all(least >= 1 for _what, _pattern, least in mod.FIGURES))
+        # The note joins names of one day and can end with this one (2026-12-29).
+        for shape in (", and hard gates " + old["gates_through"] + ".", ", and skills and hard gates " + old["gates_through"] + ".",
+                      ", hard gates and skills " + old["gates_through"] + ", and record files 2026-09-30."):
+            joined = make_site(tmp, "joined")
+            p = joined / "agent-infrastructure" / "index.html"
+            raw = re.sub(r"(Each figure below carries its own measurement date: commits 2026-12-28)[^.<]*\.", r"\g<1>" + shape,
+                         re.sub(r"(own measurement date: )[^.<]*\.", r"\g<1>commits 2026-12-28.", p.read_text(encoding="utf-8")))
+            p.write_text(raw, encoding="utf-8")
+            rc, out = run(joined, "--check")
+            check("the hard gates' day is read from %r" % shape[2:], shape in raw and rc == 0, out[-300:])
 
         (gone / FILES[2]).unlink()
         rc, _ = run(gone, "--check")

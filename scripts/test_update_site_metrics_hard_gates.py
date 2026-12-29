@@ -152,7 +152,8 @@ def main() -> int:
         check("the homepage and frameworks sentences agree with the page", back["home_agree"] and back["fw_agree"],
               str(back))
         ai = (site / "agent-infrastructure/index.html").read_text(encoding="utf-8")
-        check("the attempts row names the producer's class count", "across the 17 classes that carry one" in ai)
+        check("the attempts row names the producer's class count", "Actions of 17 kinds that reached a hard gate" in ai)
+        check("the note dates the hard gates by the producer's day", "measurement date: hard gates 2031-04-15, " in ai)
         check("the three pages were written", sorted(changed) == sorted(
             ["index.html", "agent-infrastructure/index.html", "frameworks/index.html"]), str(changed))
 
@@ -188,19 +189,21 @@ def main() -> int:
         ai = ai_path.read_text(encoding="utf-8")
         check("52 overrides in 20,781 attempts writes 299 of every 300",
               "held in about 299 of every 300 measured attempts" in ai)
-        # The same floor in other words, "X times in Y", on the agent page and the frameworks page (2026-12-22).
+        # The same floor in other words, "X times in Y", on the frameworks page (2026-12-22).
         fw_path = site / "frameworks" / "index.html"
         fw = fw_path.read_text(encoding="utf-8")
-        check("the comparison row states the ratio as 299 times in 300",
-              'refused the prohibited action <a href="#armed">299 times in 300</a> (20,729 of 20,781' in ai)
         check("the frameworks sentence states the ratio as 299 times in 300",
               "refused the prohibited action 299 times in 300 (20,729 of 20,781" in fw)
-        for page, body in ((ai_path, ai), (fw_path, fw)):
-            page.write_text(body.replace("299 times in 300", "399 times in 400"), encoding="utf-8")
-            rc, out = run_cais()
-            check("a stale 'times in' ratio blocks and is named (%s)" % page.parent.name,
-                  rc == 1 and "OVERRIDE RATIO: %s/index.html" % page.parent.name in out, out[-300:])
-            page.write_text(body, encoding="utf-8")
+        fw_path.write_text(fw.replace("299 times in 300", "399 times in 400"), encoding="utf-8")
+        rc, out = run_cais()
+        check("a stale 'times in' ratio blocks and is named (frameworks)",
+              rc == 1 and "OVERRIDE RATIO: frameworks/index.html" in out, out[-300:])
+        fw_path.write_text(fw, encoding="utf-8")
+        ai_path.write_text(ai.replace("The other 52 went ahead as exceptions", "The other 51 went ahead as exceptions"), encoding="utf-8")
+        rc, out = run_cais()
+        check("a callout with another count of exceptions blocks and is named",
+              rc == 1 and "callout exceptions sentence says 51" in out, out[-300:])
+        ai_path.write_text(ai, encoding="utf-8")
         ai_path.write_text(ai.replace("about 299 of every 300", "about 399 of every 400"), encoding="utf-8")
         rc, out = run_cais()
         check("a ratio the figures do not bear out blocks (exit 1) and is named", rc == 1 and "OVERRIDE RATIO" in out,
@@ -222,15 +225,13 @@ def main() -> int:
         fw3 = (site / "frameworks/index.html").read_text(encoding="utf-8")
         check("the homepage sentence names all three machines", "gates on all three of the fleet's machines, through" in home3)
         check("the attempts row names all three machines",
-              "classes that carry one, on all three of the fleet's machines, through 2031-04-15" in ai3)
+              "kinds that reached a hard gate, on all three of the fleet's machines, through 2031-04-15" in ai3)
         check("the callout names all three machines",
               "actions stopped at a hard gate, on all three of the fleet's machines through 15 April 2031" in ai3)
-        check("the comparison sentence names all three machines",
-              "attempts across all three machines through 15 April 2031)" in ai3)
         check("the caption names all three machines", "row was measured 2031-04-15 over all three machines" in ai3)
         check("the frameworks sentence names all three machines", "attempts across all three machines)" in fw3)
         check("no hard-gate sentence still names both machines", not any(
-            s in t for s, t in (("gates on both of the fleet's machines", home3), ("carry one, on both of", ai3),
+            s in t for s, t in (("gates on both of the fleet's machines", home3),
                                 ("hard gate, on both of the fleet", ai3), ("attempts across both machines", ai3 + fw3),
                                 ("over both machines", ai3))))
         rc, out = run_cais()
@@ -242,8 +243,8 @@ def main() -> int:
         home2 = (site / "index.html").read_text(encoding="utf-8")
         ai2 = (site / "agent-infrastructure/index.html").read_text(encoding="utf-8")
         check("two machines relabel every sentence back to both",
-              "gates on both of the fleet's machines, through" in home2 and "attempts across both machines through" in ai2
-              and "over both machines" in ai2 and "of these gates on all three" not in home2)
+              "gates on both of the fleet's machines, through" in home2 and "at a hard gate, on both of the fleet's machines through" in ai2
+              and "reached a hard gate, on both of the fleet's machines, through" in ai2 and "over both machines" in ai2 and "of these gates on all three" not in home2)
         mod.apply_hard_gate_updates(dict(gate, machines=None))
         check("an unmeasured machine count leaves each label as it is",
               "gates on both of the fleet's machines, through" in (site / "index.html").read_text(encoding="utf-8"))

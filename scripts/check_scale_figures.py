@@ -171,6 +171,8 @@ AGENT_STATEMENTS = [
     (r"Advisory warnings [\d,]+ Across (\d+) classes", "advisory_classes", "advisory classes (table)", None),
     (r"(\d+) Program skills", "skills", "program skills (metric)", None),
     (r"Skill library (\d+) Every", "skills", "skill library (table)", None),
+    (r"(\d+) Shared record files", "canonical_files", "shared record files (metric)", None),
+    (r"Shared record files (\d+) files", "canonical_files", "shared record files (table)", None),
 ]
 
 PAGE_STATEMENT = r"(\d+) (?:filed )?USPTO (?:patent )?applications (?:across|in) " + NUMTOK + r" families"

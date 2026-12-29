@@ -52,7 +52,11 @@ STAMP_KEYS = ("commits-floored", "concurrency-p75", "concurrency-peak", "advisor
 N = r"(?<![\d,.])\d{1,3}(?:,\d{3})*"  # a count with thousands separators, never the tail of a longer number
 PCT = r"(?<![\d.])\d{2,3}\.\d{2}"     # a two-decimal percentage
 DAY = r"\d{4}-\d{2}-\d{2}"
-GATES_DAY = re.compile(rf"[,:] hard gates ({DAY})\b")     # the figure group's note on the agent page dates each figure
+# The agent page's note dates each figure: "Each figure below carries its own measurement date: commits and warnings 2026-12-28,
+# ..., and hard gates 2026-12-20." Names of one day stand together there, so it is read group by group (2026-12-29: a
+# pattern that wanted ", hard gates <day>" found no day when the name was the last one or stood beside another).
+DATE_LIST = re.compile(r"Each figure below carries its own measurement date: ([^.<]*)\.")
+GROUP = re.compile(rf"(?:, (?:and )?)?(.+?) ({DAY})(?=, |\Z)")
 
 # (the shape, its pattern, the least number of times script.js carries it). Each named group is a reference value:
 # a name ending in _plain prints without thousands separators, every other number prints with them, and the hold rate
@@ -72,10 +76,10 @@ FIGURES = [
      rf"(?P<series>{N}) commits in series \((?P<on_ref>{N}) on ref\) from (?P<start>[A-Z][a-z]+ \d{{1,2}}) "
      r"through (?P<through>[A-Z][a-z]+ \d{1,2}, \d{4})", 1),
     ("the gates explorer's hold-rate stat",
-     rf'hard-gate hold rate</span><span class="b4-stat__val">(?P<hold>{PCT})%</span><span class="b4-stat__sub">'
+     rf'Hold rate of all hard gates</span><span class="b4-stat__val">(?P<hold>{PCT})%</span><span class="b4-stat__sub">'
      rf"(?P<deny>{N}) stopped of (?P<attempts>{N}) attempts through (?P<gates_through>{DAY}); "
-     rf"(?P<bypass>{N}) documented overrides\b", 1),
-    ("the gates explorer's kinds stat", rf"Every action type with an armed hard gate, through (?P<gates_through>{DAY})", 1),
+     rf"(?P<bypass>{N}) exceptions\b", 1),
+    ("the gates explorer's kinds stat", rf"Every kind counted, through (?P<gates_through>{DAY})", 1),
     ("a hold rate with stopped of attempts", rf"(?P<hold>{PCT})%, (?P<deny>{N}) of (?P<attempts>{N}) stopped\b", 1),
     ("a hold rate with stopped/attempts", rf"(?P<hold>{PCT})% \((?P<deny>{N})/(?P<attempts>{N})\)", 1),
     ("gate attempts refused", rf"(?P<deny>{N}) of (?P<attempts>{N}) gate attempts refused\b", 1),
@@ -88,6 +92,17 @@ def floor_pct(part: int, whole: int) -> str:
     """part/whole as a percentage floored to two decimals."""
     hundredths = (10000 * part) // whole
     return "%d.%02d" % (hundredths // 100, hundredths % 100)
+
+
+def gates_days(raw: str) -> set:
+    """The days that the agent page's note gives the hard gates. A group reads "a, b and c DAY", and nothing else counts."""
+    days = set()
+    for note in DATE_LIST.finditer(raw):
+        for names, day in GROUP.findall(note[1]):
+            parts = re.split(r", | and ", names)
+            if "hard gates" in parts and names == (", ".join(parts[:-1]) + " and " if parts[1:] else "") + parts[-1]:
+                days.add(day)
+    return days
 
 
 def reference(root: Path) -> dict:
@@ -111,7 +126,7 @@ def reference(root: Path) -> dict:
     except (KeyError, TypeError, ValueError) as e:
         raise ValueError("the commit chart's JSON no longer carries what script.js quotes (%s: %s)"
                          % (type(e).__name__, e)) from e
-    days = set(GATES_DAY.findall(raw))
+    days = gates_days(raw)
     if len(days) != 1:
         raise ValueError("the agent page's figure note dates the hard gates %d ways (it says 'hard gates YYYY-MM-DD' once)"
                          % len(days))

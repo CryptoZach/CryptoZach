@@ -186,7 +186,7 @@ def read_site_hard_gates() -> dict:
     fw_raw = (ROOT / "frameworks" / "index.html").read_text(encoding="utf-8")
 
     m_ai = re.search(
-        r'ai-metric-value">\s*(\d[\d,]*)\s*</p>\s*<p class="ai-metric-label">Actions reached a hard gate</p>\s*<p class="ai-metric-was">\s*(\d[\d,]*)\s+stopped;\s+(\d[\d,]*)\s+overridden',
+        r'ai-metric-value">\s*(\d[\d,]*)\s*</p>\s*<p class="ai-metric-label">Actions reached a hard gate</p>\s*<p class="ai-metric-was">\s*(\d[\d,]*)\s+stopped;\s+(\d[\d,]*)\s+exceptions',
         ai_raw, re.I,
     )
     m_date = re.search(
@@ -321,8 +321,8 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
         home_new,
     )
     ratio = override_ratio(gate["attempts"], gate["overridden"])
-    # The agent page's comparison row and the frameworks page carry the same floor as "refused the prohibited action 299
-    # times in 300". Until 2026-12-22 the writer kept those words as they were and moved only the counts beside them.
+    # The frameworks page carries the same floor as "refused the prohibited action 299 times in 300". Until 2026-12-22 the
+    # writer kept those words as they were and moved only the counts beside them.
     times = f"{ratio[0]} times in {ratio[1]}" if ratio else None
     if ratio is None:
         print(f"   The override-ratio sentences were left as they were: {gate['overridden']:,} overrides in "
@@ -343,15 +343,11 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
         ai_orig,
     )
     ai_new = re.sub(
-        r'(<p class="ai-metric-value">)\d[\d,]*(</p>\s*<p class="ai-metric-label">Actions reached a hard gate</p>\s*<p class="ai-metric-was">)\d[\d,]*(\s+stopped;\s+)\d[\d,]*(\s+overridden</p>)',
+        r'(<p class="ai-metric-value">)\d[\d,]*(</p>\s*<p class="ai-metric-label">Actions reached a hard gate</p>\s*<p class="ai-metric-was">)\d[\d,]*(\s+stopped;\s+)\d[\d,]*(\s+exceptions</p>)',
         rf"\g<1>{attempts_s}\g<2>{stopped_s}\g<3>{overridden_s}\g<4>",
         ai_new,
     )
-    ai_new = re.sub(
-        r"((?:the hard-gate figures are from|, hard gates) )\d{4}-\d{2}-\d{2}",
-        rf"\g<1>{date_iso}",
-        ai_new,
-    )
+    ai_new = rft.redate(ai_new, date_iso, rft.GATES)
     ai_new = re.sub(
         r"(?P<a>the (?:hard-refusal|hard-gate attempts) row was measured )\d{4}-\d{2}-\d{2}(?P<b> over )"
         r"(?P<lab>" + MACHINES_SHORT + r")",
@@ -360,9 +356,9 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
     )
     ai_new = re.sub(
         r'(?P<a><tr><th scope="row">(?:Hard refusals|Attempts at a hard gate)</th><td class="ai-val">)\d[\d,]*'
-        r'(?P<b></td><td class="ai-how">Calls that reached an armed gate across the )\d+(?P<c> classes that carry one, on )'
-        r"(?P<lab>" + MACHINES_LONG + r")(?P<d>, through )\d{4}-\d{2}-\d{2}(?P<e>\.\s*)\d[\d,]*(?P<f>\s+refused,\s+)"
-        r"\d[\d,]*(?P<g>\s+overridden with the documented escape)",
+        r'(?P<b></td><td class="ai-how">Actions of )\d+(?P<c> kinds that reached a hard gate, on )'
+        r"(?P<lab>" + MACHINES_LONG + r")(?P<d>, through )\d{4}-\d{2}-\d{2}(?P<e>\.\s*)\d[\d,]*(?P<f>\s+stopped,\s+)"
+        r"\d[\d,]*(?P<g>\s+exceptions)",
         lambda m: (m["a"] + attempts_s + m["b"] + str(gate["armed_classes"]) + m["c"] + label(m) + m["d"] + date_iso
                    + m["e"] + stopped_s + m["f"] + overridden_s + m["g"]),
         ai_new,
@@ -370,18 +366,10 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
     ai_new = re.sub(
         r'(?P<a><p class="ai-callout-stat">)\d[\d,]*\s+of\s+\d[\d,]*'
         r'(?P<b></p>\s*<p(?: class="ai-callout-text")?>actions stopped at a hard gate, on )'
-        r"(?P<lab>" + MACHINES_LONG + r")(?P<c> through )\d+\s+[A-Za-z]+\s+\d{4}(?P<d>\.\s*In the other )\d[\d,]*"
-        r"(?P<e>\s+cases,\s+the agent used the documented override)",
+        r"(?P<lab>" + MACHINES_LONG + r")(?P<c> through )\d+\s+[A-Za-z]+\s+\d{4}(?P<d>\.\s*The other )\d[\d,]*"
+        r"(?P<e>\s+went ahead as exceptions)",
         lambda m: (m["a"] + f"{stopped_s} of {attempts_s}" + m["b"] + label(m) + m["c"] + date_human + m["d"]
                    + overridden_s + m["e"]),
-        ai_new,
-    )
-    ai_new = re.sub(
-        r'(?P<a>armed hard gates that refused the prohibited action <a href="#armed">)(?P<times>\d+ times in \d+)(?P<a2></a> \()\d[\d,]*'
-        r"(?P<b>\s+of\s+)\d[\d,]*(?P<c>\s+attempts across )(?P<lab>" + MACHINES_SHORT + r")(?P<d> through )"
-        r"\d+\s+[A-Za-z]+\s+\d{4}(?P<e>\))",
-        lambda m: (m["a"] + (times or m["times"]) + m["a2"] + stopped_s + m["b"] + attempts_s + m["c"]
-                   + label(m, short=True) + m["d"] + date_human + m["e"]),
         ai_new,
     )
     if ratio is not None:
@@ -596,13 +584,12 @@ def run_write_pipeline(sync_ssh: bool = False, with_resumes: bool = False) -> in
         print(f"   Hard-gate surfaces left unchanged: {hard_gate_live_text(gate)}")
         gate_changed = None
     else:
-        gate_changed = apply_hard_gate_updates(gate)
-        # The per-class table and its explorer, from the same measurement (2026-12-22).
+        # The headline figures, then the table and its explorer, from the same measurement (2026-12-22).
         try:
-            gate_changed = gate_changed + rft.write_gates(ROOT, gate, machines_label(gate.get("machines")) or "",
+            gate_changed = apply_hard_gate_updates(gate) + rft.write_gates(ROOT, gate, machines_label(gate.get("machines")) or "",
                                                           machines_label(gate.get("machines"), short=True) or "")
         except (OSError, ValueError) as e:
-            print(f"Generator failed: render_fleet_tables.write_gates: {e}", file=sys.stderr)
+            print(f"Generator failed: the hard-gate figures: {e}", file=sys.stderr)
             return 1
     if gate_changed:
         print("   Updated hard-gate surfaces:", ", ".join(gate_changed))
