@@ -10188,9 +10188,9 @@
           { step: '1. Classify', pct: 100, tool: 'MVEP-AI 5-Deployment-Class Taxonomy', action: 'Classify as Agentic system / x402 rail, Composed RAG product, Enterprise API, Frontier chat, or Open-weight deployment.' },
           { step: '2. Trace', pct: 92, tool: 'x402 Settlement Fingerprint & Proxy-Leg Reconciliation', action: 'Trace EIP-3009 / SPL settlement through the facilitator set and strip 2-hop proxy double-counting (-36.6% on Base).' },
           { step: '3. Map', pct: 90, tool: 'Count vs Value Facilitator HHI & Buyer Cardinality', action: 'Measure facilitator HHI on both count and dollar layers and compute payments per distinct buyer (26.7 Base vs 144k Polygon).' },
-          { step: '4. Compare', pct: 85, tool: 'CLII-AI (5 dimensions) & MVEP-AI (10 categories)', action: 'Audit session-attributed provenance, time-bounded task leases, and irreversible push-payment loss allocation.' },
-          { step: '5. Stress', pct: 88, tool: 'Advisory Saturation vs Armed Hard-Gate Outcome Test', action: 'Measure how often warnings recur in the same workspace (84% for the top warning) vs armed gate hold rate (99.73%, 30,056 of 30,136 stopped).' },
-          { step: '6. Decide', pct: 78, tool: 'Operator Perimeter & Actuator Arming Sign-Off', action: 'Replace high-repeat advisories with narrow hard gates, require known-false verifier checks, and gate outbound acts.' }
+          { step: '4. Compare', pct: 85, tool: 'CLII-AI (5 dimensions) & MVEP-AI (10 categories)', action: 'Audit which agent did what, and who bears the loss when a push payment cannot be reversed.' },
+          { step: '5. Stress', pct: 88, tool: 'Outcome Test of Warnings and Hard Gates', action: 'Compare how often warnings repeat (84% for the top warning) with how often hard gates hold (99.73%, 30,056 of 30,136 stopped).' },
+          { step: '6. Decide', pct: 78, tool: 'Operator Limits & Sign-Off', action: 'Decide which actions need a hard gate, which checks can be trusted, and what may leave the fleet.' }
         ]
       }
     };
@@ -10331,8 +10331,8 @@
         seam: 'Irreversible push-payment + unlicensed facilitator layer (July 2026 Base HHI: 9,267 by count, 4,803 by dollars)',
         bars: [
           { label: 'CLII-AI D1: Regulatory licensing & supervisory perimeter', pct: 25, val: 'Bottom tier, illustrative (unlicensed facilitator layer)', note: 'x402 facilitators broadcast EIP-3009 / SPL authorizations without money-transmitter or payment-institution licensing' },
-          { label: 'CLII-AI D3: Access gating, holds & actuator enforcement', pct: 68, val: 'Middle tier, illustrative (armed harness gates vs protocol irreversibility)', note: 'Fleet hard gates hold 99.73% (30,056/30,136), but once x402 settles on-chain no protocol chargeback exists' },
-          { label: 'MVEP-AI Cat 2 & 3: System of record & lease reconciliation', pct: 85, val: 'Pass on committed leases; Fail on unattributed sellers', note: 'Time-bounded git leases prevent orphan tasks; 24 of the top 25 Base x402 sellers in May 2026 resolve to no named operator' },
+          { label: 'CLII-AI D3: Access gating, holds & actuator enforcement', pct: 68, val: 'Middle tier, illustrative (hard gates vs protocol irreversibility)', note: 'Fleet hard gates hold 99.73% (30,056/30,136), but once x402 settles on-chain no protocol chargeback exists' },
+          { label: 'MVEP-AI Cat 2 & 3: System of record & reconciliation', pct: 85, val: 'Pass on the fleet\'s own records; Fail on unattributed sellers', note: 'The fleet can tell who works on what; 24 of the top 25 Base x402 sellers in May 2026 resolve to no named operator' },
           { label: 'MVEP-AI Cat 6 & CSA: Execution finality & subsidy distortion', pct: 35, val: 'Fail (36.6% proxy overcount; 144k/buyer Polygon fleet)', note: 'Requires buyer-cardinality filtering and payment-level proxy-leg deduplication before trusting volume' }
         ]
       },
@@ -10340,10 +10340,10 @@
         name: 'Composed AI products (RAG / multi-provider workflows)',
         clii: 'Middle tier (inherits weakest downstream layer)',
         gate: 'Weakest-link floor across model, retriever & tool chain',
-        seam: 'Confabulated citations & silent upstream model drift',
+        seam: 'Invented citations & silent upstream model drift',
         bars: [
-          { label: 'MVEP-AI Cat 1 & 2: Reference validity & provenance binding', pct: 45, val: 'Primary failure mode (confabulated IDs)', note: 'Without save-time record resolution, one invented identifier becomes load-bearing across downstream sessions' },
-          { label: 'MVEP-AI Cat 3 & 7: Retrieval gating & vacuous-check controls', pct: 60, val: 'Requires known-false verifier testing', note: 'Stale buffers or truncated startup files (25,000 UTF-16 unit cap) silently degrade retrieval unless checked' },
+          { label: 'MVEP-AI Cat 1 & 2: Reference validity & provenance', pct: 45, val: 'Primary failure mode (invented references)', note: 'One invented reference can carry a whole chain of later work' },
+          { label: 'MVEP-AI Cat 3 & 7: Retrieval & silent failures', pct: 60, val: 'A passing check can still be wrong', note: 'Outdated or cut-off files (25,000 UTF-16 unit cap) silently degrade retrieval' },
           { label: 'MVEP-AI Cat 8: Upstream provider change control', pct: 40, val: 'Opaque weight/prompt updates', note: 'Composed product equivalence breaks when an underlying API silently swaps checkpoint behavior' },
           { label: 'MVEP-AI Companion: Recursive dependency audit', pct: 50, val: 'Minimum across all composed layers', note: 'Analogous to OUSG -> BUIDL -> USDC: every tool, vector store, and model provider requires its own pack' }
         ]
@@ -10381,21 +10381,21 @@
           { label: 'MVEP-AI Cat 2 & 8: Weight immutability & version pinning', pct: 95, val: 'Pass (Cryptographic weight hash)', note: 'Like DAI on Cat 2/3, self-hosted open weights eliminate silent vendor checkpoint drift' },
           { label: 'CLII-AI D1 & D3: Upstream release-point gating', pct: 18, val: 'Bottom tier, illustrative (permissionless weight distribution)', note: 'Once weights are public, upstream freeze or revocation is structurally impossible' },
           { label: 'MVEP-AI Cat 5: Upstream operator insolvency or warranty recourse', pct: 10, val: 'Fail* (Structural inapplicability)', note: 'No ongoing service debtor stands behind open weights; deploying enterprise owns 100% of liability' },
-          { label: 'MVEP-AI Cat 4 & 10: Local harness & actuator enforcement', pct: 80, val: 'Determined by local operating layer', note: 'Requires buyer-operated hard gates, worktree isolation, and verifier instrumentation to clear committee' }
+          { label: 'MVEP-AI Cat 4 & 10: Local harness & actuator enforcement', pct: 80, val: 'Determined by local operating layer', note: 'The buyer runs its own controls, and a committee will ask for proof that they hold' }
         ]
       }
     };
 
     var crosswalk = [
       { dim: 'legal', cat: 'Category 1: Rights Parity', tok: 'Token-to-underlying legal claim memo (Uniform Commercial Code)', ai: 'Capability and access parity: claims match benchmarked, verifiable capabilities, and downgrades are disclosed', pct: 90 },
-      { dim: 'operational', cat: 'Category 2: System of Record', tok: 'Canonical ownership ledger (transfer agent vs chain)', ai: 'Session-attributed commit provenance and authoritative state store across concurrent agents', pct: 95 },
-      { dim: 'operational', cat: 'Category 3: Records & Reconciliation', tok: 'Daily NAV / wallet balance reconciliation & break logs', ai: 'Save-time reference validation (preventing confabulated IDs) and startup truncation checks', pct: 92 },
-      { dim: 'legal operational', cat: 'Category 4: Custody & Customer Property', tok: 'Statutory/trust segregation & qualified custodian control', ai: 'Per-session git worktree isolation, data zero-retention, and credential/key perimeter scoping', pct: 88 },
-      { dim: 'legal', cat: 'Category 5: Insolvency Posture', tok: '20-regime bankruptcy priority & rehypothecation matrix', ai: 'Vendor-exit continuity, escrowed weights/prompts, and off-branch task-lease recovery on crash', pct: 85 },
+      { dim: 'operational', cat: 'Category 2: System of Record', tok: 'Canonical ownership ledger (transfer agent vs chain)', ai: 'One shared record of the work, and who changed what in it', pct: 95 },
+      { dim: 'operational', cat: 'Category 3: Records & Reconciliation', tok: 'Daily NAV / wallet balance reconciliation & break logs', ai: 'Shared records without invented references or missing parts', pct: 92 },
+      { dim: 'legal operational', cat: 'Category 4: Custody & Customer Property', tok: 'Statutory/trust segregation & qualified custodian control', ai: 'Work and data kept apart, zero data retention, and limits on who can use keys and credentials', pct: 88 },
+      { dim: 'legal', cat: 'Category 5: Insolvency Posture', tok: '20-regime bankruptcy priority & rehypothecation matrix', ai: 'Vendor-exit continuity, escrowed weights/prompts, and work that survives a crash', pct: 85 },
       { dim: 'economic', cat: 'Category 6: Settlement Finality', tok: 'Value integrity, par convertibility & halt triggers', ai: 'Action & payment irreversibility bounds (x402 push-payment holds, pre-commit hard gates)', pct: 94 },
-      { dim: 'operational', cat: 'Category 7: Reorg & Exception Handling', tok: 'Chain rollback detection, halt criteria & loss allocation', ai: 'Known-false verifier testing, three-valued state checks (present/absent/undetermined) & rollback', pct: 90 },
-      { dim: 'operational', cat: 'Category 8: Governance & Change Control', tok: 'Multisig thresholds, named signers & 48h/7d timelocks', ai: 'Model checkpoint pinning, live hook-byte verification, and logged override auditing (99.73% hold)', pct: 96 },
-      { dim: 'legal operational economic', cat: 'Category 9: Disclosures', tok: '3CRD point-of-use reserve, claim & custody disclosure', ai: 'Explicit saturation/override telemetry and bounded-scan unmeasured-remainder disclosure', pct: 86 },
+      { dim: 'operational', cat: 'Category 7: Reorg & Exception Handling', tok: 'Chain rollback detection, halt criteria & loss allocation', ai: 'Checks that do not pass by mistake, and a way back when something fails', pct: 90 },
+      { dim: 'operational', cat: 'Category 8: Governance & Change Control', tok: 'Multisig thresholds, named signers & 48h/7d timelocks', ai: 'Pinned model versions, no change that slips in unnoticed, and hard gates (99.73% hold)', pct: 96 },
+      { dim: 'legal operational economic', cat: 'Category 9: Disclosures', tok: '3CRD point-of-use reserve, claim & custody disclosure', ai: 'Open figures on repeated warnings and on exceptions, and on what was not measured', pct: 86 },
       { dim: 'operational', cat: 'Category 10: Collateral / Stress Operability', tok: '2am Saturday liquidation across 3 paths under stress', ai: 'Dependency operability: deprecation policy, version commitments, export procedures, and a viable exit path', pct: 92 },
       { dim: 'companion', cat: 'Companion: Recursive Settlement / Dependency Test', tok: 'Trace every redemption asset (BUIDL -> USDC)', ai: 'Trace every composed tool, facilitator (Meridian/CDP), and upstream model in the agent chain', pct: 95 }
     ];
@@ -10421,8 +10421,8 @@
       var filtered = crosswalk.filter(function(r){ return curDim === 'all' || r.dim.split(' ').indexOf(curDim) >= 0; });
       sumEl.innerHTML =
         '<div class="b4-stat"><span class="b4-stat__label">Categories shown</span><span class="b4-stat__val">' + filtered.length + ' of 11</span><span class="b4-stat__sub">10 MVEP-AI categories + recursive dependency companion</span></div>' +
-        '<div class="b4-stat"><span class="b4-stat__label">Core analytical invariance</span><span class="b4-stat__val">1-to-1 structural map</span><span class="b4-stat__sub">Token label : Gateway gate :: Prompt rule : Armed harness gate</span></div>' +
-        '<div class="b4-stat"><span class="b4-stat__label">Patent-pending coverage</span><span class="b4-stat__val">154 USPTO filings</span><span class="b4-stat__sub">144 patent families across staging, provenance, leases &amp; verifiers</span></div>' +
+        '<div class="b4-stat"><span class="b4-stat__label">Core analytical invariance</span><span class="b4-stat__val">1-to-1 structural map</span><span class="b4-stat__sub">Token label : Gateway gate :: Prompt rule : Hard gate</span></div>' +
+        '<div class="b4-stat"><span class="b4-stat__label">Patent-pending coverage</span><span class="b4-stat__val">177 USPTO filings</span><span class="b4-stat__sub">167 patent families across coordination, provenance, measurement &amp; fleet governance</span></div>' +
         '<div class="b4-stat"><span class="b4-stat__label">Regulatory application</span><span class="b4-stat__val">FSB AI Sound Practices</span><span class="b4-stat__sub">Submitted July 2026; paired with x402 SSRN working paper</span></div>';
 
       barsEl.innerHTML = pairList(filtered);
@@ -11276,7 +11276,7 @@
           bars: [
             { name: '1. GENIUS & CLARITY Rulemaking Translation (14 tracked GENIUS rulemakings)', pct: 95, val: 'Docket-to-product mapping', note: 'Translates OCC, FDIC, FinCEN, Treasury, Federal Reserve, SEC, and CFTC proposals into engineering and compliance gates' },
             { name: '2. Control-Layer & Yield-Boundary Positioning (OUSD / TDRC / 3CRD / MGCPT)', pct: 90, val: 'Equilibrium & revenue modeling', note: 'Maps two-hop yield boundaries, pass-through insurance gating, and router vs issuer value capture' },
-            { name: '3. AI Fleet & Agentic Payments Governance (CLII-AI + MVEP-AI + x402)', pct: 88, val: 'Autonomous control assurance', note: 'Applies outcome-measured hard gates, lease coordination, and facilitator concentration diagnostics' }
+            { name: '3. AI Fleet & Agentic Payments Governance (CLII-AI + MVEP-AI + x402)', pct: 88, val: 'Autonomous control assurance', note: 'Covers hard gates for risky actions, agents that share their work, and facilitator concentration' }
           ]
         }
       };
@@ -11403,12 +11403,12 @@
           url: '/resume/ai-governance-infrastructure/',
           pdf: '/resumes/Zukowski_Resume_AI_Governance_Infrastructure.pdf?v=20261009',
           mandate: 'AI safety/governance teams, multi-agent runtime builders & enterprise AI risk leads',
-          proof: '154 USPTO patent applications (144 families) · 162,000+ fleet commits · 99.73% gate hold',
-          frameworks: 'CLII-AI, MVEP-AI, Lease Coordination & Outcome-Graded Safeguards',
+          proof: '177 USPTO patent applications (167 families) · 162,000+ fleet commits · 99.73% gate hold',
+          frameworks: 'CLII-AI, MVEP-AI & the agent operating layer',
           bars: [
-            { name: 'Multi-agent runtime coordination, staging isolation & lease recovery', pct: 98, val: '25 typical / 68 peak concurrent agents', note: 'Built production operating layer across 162,000+ commits, 292 pre-commit checks, and 33 canonical state files' },
-            { name: 'Outcome measurement of advisories vs armed hard gates', pct: 96, val: '162,173 advisory firings · 30,056 of 30,136 gate attempts refused', note: 'Measured an 84% workspace repeat rate on the top advisory warning vs a 99.73% hold rate on armed hard gates' },
-            { name: 'Intellectual property & international AI supervisory policy', pct: 94, val: '154 USPTO filings · FSB AI consultation', note: '144 patent families covering provenance, verifiers, and fleet governance; Frontiers in Blockchain publication' }
+            { name: 'Multi-agent runtime coordination', pct: 98, val: '25 typical / 68 peak concurrent agents', note: 'Built production operating layer across 162,000+ commits, 292 pre-commit checks, and 33 canonical state files' },
+            { name: 'Outcome measurement of warnings and hard gates', pct: 96, val: '162,173 advisory firings · 30,056 of 30,136 gate attempts refused', note: 'Found that 84% of the top warning\'s firings were repeats, against a 99.73% hold rate for hard gates' },
+            { name: 'Intellectual property & international AI supervisory policy', pct: 94, val: '177 USPTO filings · FSB AI consultation', note: '167 patent families covering provenance, verifiers, and fleet governance; Frontiers in Blockchain publication' }
           ]
         },
         risk: {
@@ -11417,11 +11417,11 @@
           pdf: '/resumes/Zukowski_Resume_Risk.pdf?v=20261009',
           mandate: 'CROs, enterprise risk committees, clearinghouse risk desks & operational-resilience teams',
           proof: 'Thorchain $200M collapse modeled 13 months ahead; operational risk tested in 54,400 simulated runs',
-          frameworks: 'MVEP Non-Compensatory Floor, ValOS/NORS Simulation & Vacuous-Check Controls',
+          frameworks: 'MVEP Non-Compensatory Floor & ValOS/NORS Simulation',
           bars: [
             { name: 'Ex-ante structural failure modeling & stress-scenario engineering', pct: 98, val: 'Thorchain 10-step memo (Dec 2023)', note: 'Predicted step-by-step insolvency sequence 13 months before the $200M collapse occurred' },
             { name: 'Operational-risk simulation (40 of 74 ValOS risk vectors mapped to parameters)', pct: 95, val: '54,400 runs', note: 'The adaptive controller keeps its advantage when operators fail. A reputation score collapses because its recovery threshold is set too high' },
-            { name: 'Verifier instrumentation & silent-failure elimination', pct: 94, val: '11 silent failures catalogued & fixed', note: 'Enforces known-false verifier testing, three-valued state checks, and live hook-byte verification' }
+            { name: 'Failures that give no error', pct: 94, val: '11 silent failures catalogued & fixed', note: 'Results that looked right and were not: nothing crashed and no error appeared' }
           ]
         }
       };
@@ -11720,14 +11720,14 @@
       /* Counts, shares and bar widths come from the page's own area blocks (the filing list above is the record),
          so this view cannot drift from it: it once read 96 filings and a largest area of 27 after the list had grown. */
       var PAT_NOTES = {
-        'Fleet governance': 'Operator-controlled perimeter and outward-act governance, signing identity and decision cards, contained host operations, and budget and credit controls',
-        'Coordination': 'Time-bounded task leases, off-branch compare-and-swap claim admission, commit-time gating, serialized landing, and cross-session collision controls',
-        'Session continuity': 'Resource-triggered handoff with in-flight work transfer, session-identity liveness, and pickup, wake and recovery after a session ends',
-        'Provenance and artifact coherence': 'Tamper-evident coordination-proof logging, count-in-artifact staleness detection, and seal-to-log provenance chains',
-        'Measurement and detector validity': 'Instrument-absence controls, calibration-gated detector promotion, typed-judgment offload, and observer-first arming',
-        'Concurrent repository integrity': 'Per-session staging isolation, push-time landing concurrency control, edit-intent collision gating, and false-vs-true contention',
-        'On-chain governance and control attribution': 'Self-calibrating reputation-recovery threshold and deterministic multi-surface control-attribution interlock',
-        'Evidence and retrieval quality': 'Authority-aware context routing, evidence-grounding for cited values, and conjunctive detection of omitted/unsupported claims'
+        'Fleet governance': 'What agents may publish, send, spend, or run, decisions that need a person, private files, and the computers behind a fleet',
+        'Coordination': 'Dividing work among many agents, keeping two of them off the same task, and bringing their changes together',
+        'Session continuity': 'Passing unfinished work to another agent, telling a stalled agent from a busy one, and messages between agents',
+        'Provenance and artifact coherence': 'Which agent made which change, reports whose numbers are out of date, and software that sensitive work depends on',
+        'Measurement and detector validity': 'Whether an alarm can be trusted, fair grading in tests of AI systems, and honest measurements',
+        'Concurrent repository integrity': 'Many agents changing one codebase, conflicts between their changes, and getting finished work published',
+        'On-chain governance and control attribution': 'Who controls a pseudonymous blockchain system, reputation in governance, and the keys behind tokenized assets',
+        'Evidence and retrieval quality': 'Giving an AI model the right documents, and mistakes in AI-written text'
       };
       var PAT_SUBS = { 'Fleet governance': 'Limits the operator sets on what agents may publish, send, spend, or run' };
       function patAreas(){
@@ -11754,7 +11754,7 @@
           '<div class="b4-stat"><span class="b4-stat__label">USPTO applications</span><span class="b4-stat__val">' + total + ' provisional filings</span><span class="b4-stat__sub">Filed in 2026' + (fam ? ' across ' + fam + ' distinct patent families' : '') + '</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Largest problem area</span><span class="b4-stat__val">' + top.name + ' (' + top.count + ')</span><span class="b4-stat__sub">' + (PAT_SUBS[top.name] || PAT_NOTES[top.name] || '') + '</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Production validation</span><span class="b4-stat__val">162,000+ fleet commits</span><span class="b4-stat__sub">25 typical / 68 peak concurrent sessions; 99.73% gate hold</span></div>' +
-          (chain ? '<div class="b4-stat"><span class="b4-stat__label">On-chain &amp; tokenized assets</span><span class="b4-stat__val">' + chain.count + ' filings (Area ' + chain.n + ')</span><span class="b4-stat__sub">Reputation recovery, control attribution &amp; tokenized-instrument records</span></div>' : '');
+          (chain ? '<div class="b4-stat"><span class="b4-stat__label">On-chain &amp; tokenized assets</span><span class="b4-stat__val">' + chain.count + ' filings (Area ' + chain.n + ')</span><span class="b4-stat__sub">Reputation, control, and the keys behind tokenized assets</span></div>' : '');
         barsEl.innerHTML = sorted.map(function(x){
           var val = x.count + ' ' + (x.count === 1 ? 'filing' : 'filings') + ' (' + (100 * x.count / total).toFixed(1) + '%)';
           return '<div class="b4-bar-row"><div class="b4-bar-row__top"><span class="b4-bar-row__name">Area ' + x.n + ': ' + x.name + '</span><span class="b4-bar-row__val">' + val + '</span></div><div class="b4-bar-track"><div class="b4-bar-fill" style="width:' + Math.round(100 * x.count / top.count) + '%"></div></div><div class="b4-bar-row__meta">' + (PAT_NOTES[x.name] || '') + '</div></div>';
@@ -11769,15 +11769,15 @@
         var agentN = agentList.reduce(function(t, x){ return t + x.count; }, 0);
         var agentAreas = agentList.length ? 'Areas ' + agentList[0].n + ' to ' + agentList[agentList.length - 1].n : 'Areas';
         sumEl.innerHTML =
-          '<div class="b4-stat"><span class="b4-stat__label">Agent Infrastructure page</span><span class="b4-stat__val">' + agentN + ' filings (' + agentAreas + ')</span><span class="b4-stat__sub">Staging isolation, leases, provenance, and outcome-graded gates</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Auditing Governance Concentration</span><span class="b4-stat__val">3 filings (Area 8)</span><span class="b4-stat__sub">Multi-surface control-attribution interlock &amp; typed absence</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Operational Risk in Token Economies</span><span class="b4-stat__val">2 filings (Area 8)</span><span class="b4-stat__sub">Self-calibrating reputation-recovery threshold</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">MVEP &amp; Comment Letters</span><span class="b4-stat__val">3 filings (Areas 2 &amp; 3)</span><span class="b4-stat__sub">Evidence grounding for assessments and cited values &amp; stale-count detection</span></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">Agent Infrastructure page</span><span class="b4-stat__val">' + agentN + ' filings (' + agentAreas + ')</span><span class="b4-stat__sub">Many agents on one codebase: their tasks, their records, and their limits</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Auditing Governance Concentration</span><span class="b4-stat__val">3 filings (Area 8)</span><span class="b4-stat__sub">Who controls a pseudonymous blockchain system</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Operational Risk in Token Economies</span><span class="b4-stat__val">2 filings (Area 8)</span><span class="b4-stat__sub">Reputation in the governance of blockchain networks</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">MVEP &amp; Comment Letters</span><span class="b4-stat__val">3 filings (Areas 2 &amp; 3)</span><span class="b4-stat__sub">AI-written assessments, wrong numbers, and out-of-date reports</span></div>';
         var ppRows = [
-          { name: 'Agent Infrastructure page: problem ' + agentAreas, pct: 96, val: agentN + ' filings', note: 'Implements per-session staging isolation, time-bounded task leases, checkers tested on known-false cases, and hard gates observed before they are armed' },
-          { name: 'Auditing Governance Concentration (paper): Area 8', pct: 90, val: '3 filings', note: 'Formalizes the five-class rule for excluding protocol-controlled addresses and a typed outcome for when control of pseudonymous wallets cannot be determined' },
-          { name: 'Operational Risk in Token Economies (paper): Area 8', pct: 88, val: '2 filings', note: 'The paper shows that a reputation score collapses when its fixed recovery threshold lies above what the uptime process sustains. The two filings describe a threshold that calibrates itself' },
-          { name: 'MVEP & 62-Letter Regulatory Program: Areas 2 & 3', pct: 85, val: '3 filings', note: 'Grounds every cited legal or empirical value in its source and detects stale counts across 140+ letter mentions' }
+          { name: 'Agent Infrastructure page: problem ' + agentAreas, pct: 96, val: agentN + ' filings', note: 'The layer that the page describes: many agents on one codebase, their tasks, their records, and the limits that the operator sets' },
+          { name: 'Auditing Governance Concentration (paper): Area 8', pct: 90, val: '3 filings', note: 'The paper audits who holds the votes in token protocols. The three filings are about who controls a pseudonymous system' },
+          { name: 'Operational Risk in Token Economies (paper): Area 8', pct: 88, val: '2 filings', note: 'The paper shows that a reputation score collapses when its fixed recovery threshold lies above what the uptime process sustains. The two filings are about reputation in the governance of blockchain networks' },
+          { name: 'MVEP & 62-Letter Regulatory Program: Areas 2 & 3', pct: 85, val: '3 filings', note: 'The filings are about AI-written assessments, wrong numbers in AI-written text, and reports whose numbers are out of date' }
         ];
         barsEl.innerHTML = readingList(ppRows);
       }
@@ -11811,7 +11811,7 @@
         { cat: 'feeds', pct: 96, name: 'Recommendation index (/letters/recommendations.csv)', badge: 'CSV · 331 rows', note: 'Flat one-row-per-ask export with letter number, agency, filing date, ask summary, full text, topics, and status' },
         { cat: 'feeds', pct: 92, name: 'GENIUS Act rulemaking tracker (/trackers/genius-act/genius-act.json)', badge: 'JSON · 19 rulemakings', note: 'Every implementing rulemaking under the GENIUS Act with regulation ID number, Federal Register citation, comment window, and status' },
         { cat: 'feeds', pct: 95, name: 'MVEP scorecard & composite rating (/data/mvep/*.csv)', badge: '2 CSVs · 154 cells + 14 ratings', note: 'Exhibit 1 (11 rows x 14 products) and Exhibit 3 non-compensatory composite ratings mirrored from mvep-replication' },
-        { cat: 'feeds', pct: 90, name: 'Patent portfolio registry (/patents/patents.json)', badge: 'JSON · 154 filings · 144 families', note: 'All 154 USPTO provisional serial numbers and descriptions grouped across the 8 technical problem areas' },
+        { cat: 'feeds', pct: 90, name: 'Patent portfolio registry (/patents/patents.json)', badge: 'JSON · 177 filings · 167 families', note: 'All 177 USPTO provisional serial numbers and descriptions grouped across the 8 technical problem areas' },
         { cat: 'feeds', pct: 94, name: 'Fleet commit series (/agent-infrastructure/commits-per-3-days.json)', badge: 'JSON · 100 3d bins + 300 1d bins', note: '162,176 commits in series (162,541 on ref) from March 2 through December 26, 2026 in America/New_York time' },
         { cat: 'feeds', pct: 85, name: 'Compiled comment letters packet (/letters/all-letters.pdf)', badge: 'PDF · Bookmarked compilation', note: 'All 62 federal comment letters assembled in filing order with cover table of contents and PDF outline bookmarks' },
         { cat: 'feeds', pct: 82, name: 'Syndication feeds (/letters/feed.xml & /notes/feed.xml)', badge: 'Atom XML · 2 feeds', note: 'Subscribe to new regulatory filings and dated status/event notes' },
@@ -12068,7 +12068,7 @@
     { cat: 'Hub', title: '303-Recommendation Index (Filterable Table & CSV Export)', url: '/letters/recommendations/', kw: 'recommendations asks table csv filter topic agency' },
     { cat: 'Tracker', title: 'GENIUS Act Rulemaking Tracker (19 Implementing Actions)', url: '/trackers/genius-act/', kw: 'genius act s 1582 pub l 119-27 january 18 2027 effective date tracker' },
     { cat: 'Hub', title: 'Agent Infrastructure: Operating Layer for Concurrent AI Fleets', url: '/agent-infrastructure/', kw: 'ai agents fleet 162000 commits 30056 hard gates 162173 advisories' },
-    { cat: 'Hub', title: 'Patent-Pending Systems (154 USPTO Applications across 144 Families)', url: '/patents/', kw: 'patents uspto 154 applications 144 families 64/180,865 leases provenance' },
+    { cat: 'Hub', title: 'Patent-Pending Systems (177 USPTO Applications across 167 Families)', url: '/patents/', kw: 'patents uspto 177 applications 167 families 64/180,865 provenance' },
     { cat: 'Hub', title: 'Data & Code Catalog (JSON/CSV Feeds & Replication Repositories)', url: '/data/', kw: 'data code github replication json csv atom feeds' },
     { cat: 'Hub', title: 'Notes (Dated Rulemaking & Market-Structure Dispatches)', url: '/notes/', kw: 'notes october 2026 sec treasury genius act status' },
     { cat: 'Hub', title: 'Advisory, Consulting & Speaking Formats', url: '/speaker-and-advisory/', kw: 'advisory consulting speaking workshops diligence structuring' },
@@ -12367,13 +12367,13 @@
         'ai-fleet': {
           subject: 'AI agent fleet governance & x402 payment control partnership',
           timeline: 'Design partnership or architecture review',
-          framework: 'CLII-AI + MVEP-AI + Outcome-Graded Hard Gates (154 USPTO filings)',
+          framework: 'CLII-AI + MVEP-AI + Outcome-Graded Hard Gates (177 USPTO filings)',
           preread: '/agent-infrastructure/#ai-control-explorer',
           prereadLabel: 'Fleet Advisory vs Hard-Gate Explorer',
           deliverables: [
-            { name: '1. Advisory Saturation vs Armed Hard-Gate Outcome Audit', pct: 98, val: '99.73% hold benchmark', note: 'Measures how often warnings recur in the same workspace (84% for the top warning) and replaces high-repeat advisories with narrow hard gates' },
-            { name: '2. Per-Session Worktree Isolation & Time-Bounded Lease Architecture', pct: 94, val: '25 typical / 68 peak agents', note: 'Prevents concurrent write collisions and recovers orphaned tasks automatically when agent sessions exit' },
-            { name: '3. x402 Facilitator Concentration & Known-False Verifier Audit', pct: 90, val: 'MVEP-AI 10 categories', note: 'Eliminates confabulated finding references, vacuous passing checks, and unattributed agentic payment legs' }
+            { name: '1. Outcome Audit of Warnings and Hard Gates', pct: 98, val: '99.73% hold benchmark', note: 'Measures how often warnings repeat (84% for the top warning), and shows which actions need a hard gate' },
+            { name: '2. Many Agents on One Codebase', pct: 94, val: '25 typical / 68 peak agents', note: 'Agents stay out of each other\'s way, and started work reaches its end' },
+            { name: '3. x402 Facilitator Concentration & Control Audit', pct: 90, val: 'MVEP-AI 10 categories', note: 'Finds invented references, checks that pass by mistake, and agentic payments with no named party' }
           ]
         }
       };
@@ -12533,12 +12533,12 @@
           '<div class="b4-stat"><span class="b4-stat__label">1. Research program</span><span class="b4-stat__val">9 SSRN papers</span><span class="b4-stat__sub">One also peer-reviewed (Frontiers in Blockchain), plus 1 memo &amp; 6 briefings</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">2. Diligence frameworks</span><span class="b4-stat__val">13 frameworks</span><span class="b4-stat__sub">MVEP, CLII, TDRC, 3CRD, MGCPT, and eight more, plus the CLII-AI and MVEP-AI extensions</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">3. Regulatory engagement</span><span class="b4-stat__val">62 federal letters (+FSB)</span><span class="b4-stat__sub">303 recommendations across 55 dockets and 11 federal agencies</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">4. Agent fleet &amp; IP</span><span class="b4-stat__val">154 USPTO applications</span><span class="b4-stat__sub">Across 144 patent families · 162,000+ commits · 99.73% gate hold</span></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">4. Agent fleet &amp; IP</span><span class="b4-stat__val">177 USPTO applications</span><span class="b4-stat__sub">Across 167 patent families · 162,000+ commits · 99.73% gate hold</span></div>';
         var pRows = [
           { name: 'Pillar 1: Empirical Research (/research/): Track A (Programmable Money) & Track B (Tokenomics & DePIN)', pct: 100, val: '9 SSRN papers + 1 memo & 6 briefings', note: 'Covers $60.6T stablecoin transfers across 9 chains, 14 tokenized dollar products, 20 insolvency regimes, x402 facilitators, and 52 DAO protocols' },
           { name: 'Pillar 2: Buyer-Side Diagnostic Frameworks (/frameworks/ & /overview/)', pct: 94, val: '13 frameworks', note: 'CLII scores where regulatory obligations attach. MVEP grades whether the product stays equivalent under stress' },
           { name: 'Pillar 3: Federal & International Rulemaking Program (/letters/ & /trackers/genius-act/)', pct: 92, val: '62 federal comment letters · 303 asks', note: 'Applies MVEP, CLII, 3CRD, and MGCPT across OCC, FDIC, FinCEN, Treasury, Federal Reserve, SEC, CFTC, NCUA, and FSB dockets' },
-          { name: 'Pillar 4: Multi-Agent Runtime & Patent Portfolio (/agent-infrastructure/ & /patents/)', pct: 96, val: '154 USPTO filings across 144 families', note: 'Production coordination layer validated across 162,000+ commits, 162,173 advisory firings, and 30,056 hard-gate stops' }
+          { name: 'Pillar 4: Multi-Agent Runtime & Patent Portfolio (/agent-infrastructure/ & /patents/)', pct: 96, val: '177 USPTO filings across 167 families', note: 'Production coordination layer validated across 162,000+ commits, 162,173 advisory firings, and 30,056 hard-gate stops' }
         ];
         barsEl.innerHTML = readingList(pRows);
       }

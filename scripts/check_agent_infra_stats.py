@@ -85,7 +85,7 @@ PATTERNS = [
      re.compile(r'data-scale-hard-gate-deny="(\d[\d,]*)"\s+data-scale-hard-gate-bypass="(\d[\d,]*)"', re.I),
      lambda g: {"s": g[0], "o": g[1]}),
     ("frameworks/index.html", "frameworks CLII-AI paragraph",
-     re.compile(r"armed\s+hard\s+gates\s+refused\s+the\s+prohibited\s+action\s+\d+\s+times\s+in\s+\d+\s*\(\s*(\d[\d,]*)\s+of\s+(\d[\d,]*)\s+attempts", re.I),
+     re.compile(r"hard\s+gates\s+refused\s+the\s+prohibited\s+action\s+\d+\s+times\s+in\s+\d+\s*\(\s*(\d[\d,]*)\s+of\s+(\d[\d,]*)\s+attempts", re.I),
      lambda g: {"s": g[0], "n": g[1]}),
 ]
 

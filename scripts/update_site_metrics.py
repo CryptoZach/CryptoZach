@@ -198,7 +198,7 @@ def read_site_hard_gates() -> dict:
         home_raw, re.I | re.S,
     )
     m_fw = re.search(
-        r"armed\s+hard\s+gates\s+refused\s+the\s+prohibited\s+action\s+\d+\s+times\s+in\s+\d+\s*\(\s*(\d[\d,]*)\s+of\s+(\d[\d,]*)\s+attempts",
+        r"hard\s+gates\s+refused\s+the\s+prohibited\s+action\s+\d+\s+times\s+in\s+\d+\s*\(\s*(\d[\d,]*)\s+of\s+(\d[\d,]*)\s+attempts",
         fw_raw, re.I,
     )
     attempts = int(m_ai.group(1).replace(",", "")) if m_ai else 0
@@ -315,7 +315,7 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
         r"(?P<a>Across\s+)\d[\d,]*(?P<b>\s+measured\s+attempts\s+that\s+reached\s+one\s+of\s+these\s+gates\s+on\s+)"
         r"(?P<lab>" + MACHINES_LONG + r")(?P<c>,\s+through\s+)\d+\s+[A-Za-z]+\s+\d{4}"
         r"(?P<d>,\s+the\s+system\s+(?:stopped|refused)\s+the\s+action\s+in\s+)\d[\d,]*"
-        r"(?P<e>\s+cases\.\s*In\s+the\s+other\s+)\d[\d,]*(?P<f>,\s+the\s+agent\s+used\s+the\s+documented\s+override)",
+        r"(?P<e>\s+cases\.\s*In\s+the\s+other\s+)\d[\d,]*(?P<f>,\s+the\s+action\s+went\s+ahead\s+as\s+an\s+exception)",
         lambda m: (m["a"] + attempts_s + m["b"] + label(m) + m["c"] + date_human + m["d"] + stopped_s + m["e"]
                    + overridden_s + m["f"]),
         home_new,
@@ -386,7 +386,7 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
     fw_path = ROOT / "frameworks" / "index.html"
     fw_orig = fw_path.read_text(encoding="utf-8")
     fw_new = re.sub(
-        r"(?P<a>armed hard gates refused the prohibited action )(?P<times>\d+ times in \d+)(?P<a2> \()\d[\d,]*(?P<b>\s+of\s+)\d[\d,]*"
+        r"(?P<a>hard gates refused the prohibited action )(?P<times>\d+ times in \d+)(?P<a2> \()\d[\d,]*(?P<b>\s+of\s+)\d[\d,]*"
         r"(?P<c>\s+attempts across )(?P<lab>" + MACHINES_SHORT + r")(?P<d>\))",
         lambda m: (m["a"] + (times or m["times"]) + m["a2"] + stopped_s + m["b"] + attempts_s + m["c"]
                    + label(m, short=True) + m["d"]),

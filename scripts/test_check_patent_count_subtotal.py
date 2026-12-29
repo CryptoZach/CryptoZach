@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""test_check_patent_count_subtotal.py: the agent page's patent subtotal follows the patents page.
+"""test_check_patent_count_subtotal.py: the agent page's patent subtotal follows the patents page, and each listed name is short.
 
 The sentence "covered by 142 of the program's 149 USPTO applications (every problem area on the patents page except
-<area>)" stayed at 76 of 88 on 2026-12-05 after six applications made it 82, because no rule read the subtotal. Each arm
-gives plan_subtotal a small enumeration. Run: python3 scripts/test_check_patent_count_subtotal.py (exit 1 when one fails).
+<area>)" stayed at 76 of 88 on 2026-12-05 after six applications made it 82, because no rule read the subtotal. Four arms
+give plan_subtotal a small enumeration. The last two give long_names a name of nine words and one of ten. Run: python3 scripts/test_check_patent_count_subtotal.py (exit 1 when one fails).
 """
 import sys
 from pathlib import Path
@@ -27,6 +27,13 @@ def main():
         ("a stale subtotal is named and rewritten", cpc.plan_subtotal(stale, AREAS), lambda r: r[0] == right and len(r[1]) == 1),
         ("an unknown area is a problem, never a pass", cpc.plan_subtotal(renamed, AREAS), lambda r: r[0] == renamed and len(r[1]) == 1),
         ("a reworded sentence is a problem, never a pass", cpc.plan_subtotal(gone, AREAS), lambda r: r[0] == gone and len(r[1]) == 1),
+    ]
+    nine = "one two three four five six seven eight nine"
+    named = [{"name": "Coordination", "filings": [{"title": nine, "application_number": "64/000,001"}]},
+             {"name": "Fleet governance", "filings": [{"title": nine + " ten", "application_number": "64/000,003"}]}]
+    arms += [
+        ("a name of nine words passes", cpc.long_names(named[:1]), lambda r: r == []),
+        ("a name of ten words is named with its number", cpc.long_names(named), lambda r: r == [("64/000,003", 10)]),
     ]
     failed = [name for name, got, ok in arms if not ok(got)]
     for name in failed:

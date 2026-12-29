@@ -220,6 +220,14 @@ def parse_patent_areas(block):
     return areas
 
 
+NAME_WORDS = 9
+
+
+def long_names(areas, limit=NAME_WORDS):
+    """The listed names with more words than a short name has: [(application number, words)]. The page says that each is a short description."""
+    return [(f["application_number"], len(f["title"].split())) for a in areas for f in a.get("filings") or [] if len(f["title"].split()) > limit]
+
+
 def enumerated_count(text):
     """Distinct application numbers listed in the patent-areas block."""
     block = patent_areas_block(text)
@@ -486,12 +494,12 @@ def check_and_sync_patents_json(truth_info, write_mode):
             "name": a["name"],
             "description": a["description"],
             "filing_count": len(filings_list),
-            "filings": filings_list,
+            "filings": [{"name": f["title"], "application_number": f["application_number"]} for f in filings_list],
         })
         for f in filings_list:
             flat_filings.append({
                 "application_number": f["application_number"],
-                "title": f["title"],
+                "name": f["title"],
                 "area": a["name"],
                 "area_key": area_key,
                 "status": "Pending before the USPTO",
@@ -499,6 +507,7 @@ def check_and_sync_patents_json(truth_info, write_mode):
     expected_obj = {
         "_generated": "check_patent_count.py from patents/index.html; do not edit by hand",
         "site": "https://tokenization.systems/patents/",
+        "note": "Each name is a short description, not the title as filed.",
         "applications_count": truth_info["n_apps"],
         "families_count": truth_info["n_families"],
         "areas_count": len(areas_out),
@@ -798,7 +807,7 @@ def print_surface_map(truth_info, surface_hits):
         print(f"  {f:52s} [{len(items):2d} hit(s)] ({', '.join(kinds)}) @ {line_str}")
     print("-" * 78)
     print("Atomic update workflow when a new patent application is filed:")
-    print("  1. Add the filing <li>...<span class=\"filing-no\">XX/XXX,XXX</span></li> to patents/index.html")
+    print("  1. Add the filing as <li>Short name, not the filed title, ...<span class=\"filing-no\">XX/XXX,XXX</span></li> to patents/index.html")
     print("     (and update the family number in <p class=\"patent-intro\"> if it opens a new family)")
     print("  2. Run: python3 scripts/check_patent_count.py --write  (or: npm run sync:counts)")
     print("     (updates all HTML, meta/OG/Twitter, JSON-LD ItemList, llms.txt, sitemap.xml,")
@@ -839,6 +848,8 @@ def main():
     problems = []
     if dupes:
         problems.append(f"duplicate application number(s) in the enumeration: {sorted(dupes)}")
+    for number, words in long_names(truth_info["areas"]):
+        problems.append(f"patents/index.html: the name of {number} has {words} words. A short name has {NAME_WORDS} at most, and it is not the title as filed")
 
     surface_hits = []
     total_written = 0
