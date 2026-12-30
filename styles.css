@@ -20349,11 +20349,19 @@ html:has(.paper-action-bar.visible){ scroll-padding-bottom: 5rem; }
   }
 }
 
-/* Newsletter post-submit: hide the form (kept in DOM so the browser's
-   default form submission to the hidden iframe sink completes uninterrupted)
-   and let .newsletter-thanks take its place. */
-.newsletter-submitted{
-  display:none !important;
+/* Newsletter note: what to expect while Buttondown's page opens. It claims no
+   success, because only Buttondown's page can tell. */
+.newsletter-note{
+  margin:.5rem 0 0;
+  font-size:var(--font-size-min);
+  line-height:1.5;
+}
+.newsletter-note:empty{
+  display:none;
+}
+.letters-follow .newsletter-note{
+  flex-basis:100%;
+  margin:0;
 }
 
 /* Newsletter post-submit confirmation: replaces the form inline (no new

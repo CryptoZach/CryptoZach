@@ -6190,60 +6190,36 @@
   }
 })();
 
-/* Newsletter forms: subscribe via Buttondown's embed-subscribe endpoint,
-   which publishes Access-Control-Allow-Origin: * so a cross-origin fetch
-   from tokenization.systems works without a redirect. preventDefault on
-   submit, POST email with fetch, swap the form for the inline green
-   "Thanks for subscribing" confirmation. (Previously this site posted to
-   Substack with target=_blank; Substack rejected cross-origin iframe POSTs
-   with 403 + X-Frame-Options: SAMEORIGIN, so the no-new-tab UX was only
-   reachable by switching providers.) */
+/* Newsletter forms. The browser sends them as plain HTML forms, and Buttondown's
+   own page says whether it took the address. Buttondown asks for this and asks
+   not to use fetch, because a reader sometimes has to pass a CAPTCHA or correct
+   the address on that page:
+   https://docs.buttondown.com/building-your-subscriber-base
+   So nothing here may say that a sign-up worked. This script only says that the
+   form is on its way and what to do when no page opens. Without JavaScript the
+   forms work the same, without that line. */
 (function(){
   if(typeof document === 'undefined') return;
-  if(typeof window.fetch !== 'function') return;
 
   function init(){
     try {
-      var forms = document.querySelectorAll('form[action*="buttondown.email"]');
-      if(!forms.length) return;
+      var forms = document.querySelectorAll('form[action*="buttondown."]');
 
       forms.forEach(function(form){
-        form.addEventListener('submit', function(e){
-          e.preventDefault();
+        var note = document.createElement('p');
+        note.className = 'newsletter-note';
+        note.setAttribute('role', 'status');
+        form.parentNode.insertBefore(note, form.nextSibling);
 
-          var emailInput = form.querySelector('input[type="email"]');
-          var email = emailInput && emailInput.value ? emailInput.value.trim() : '';
-          if(!email) return;
-
-          var params = new URLSearchParams();
-          params.append('email', email);
-          /* Optional Buttondown tags carried by the form (the letters hub tags
-             new-letter subscribers so they can be mailed on each filing). */
-          Array.prototype.forEach.call(form.querySelectorAll('input[type="hidden"][name="tag"]'), function(t){
-            if(t.value) params.append('tag', t.value);
-          });
-
-          try {
-            fetch(form.action, {
-              method: 'POST',
-              mode: 'cors',
-              body: params
-            }).catch(function(){ /* network failure; thanks shown optimistically */ });
-          } catch(_){ /* fail-soft */ }
-
-          var thanks = document.createElement('div');
-          thanks.className = 'newsletter-thanks';
-          thanks.setAttribute('role', 'status');
-          thanks.setAttribute('aria-live', 'polite');
-          thanks.textContent = 'Thanks for subscribing';
-          form.classList.add('newsletter-submitted');
-          if(form.parentNode){
-            form.parentNode.insertBefore(thanks, form);
-          }
+        form.addEventListener('submit', function(){
+          note.textContent = 'Sending your address to Buttondown, our email service. Its page opens next and says whether the sign-up worked. If no page opens, press the button again.';
         });
+
+        /* Back from Buttondown's page, for example to correct the address. */
+        window.addEventListener('pageshow', function(){ note.textContent = ''; });
       });
     } catch(e){
-      /* fail-soft: never break the page on newsletter init */
+      /* fail-soft: the forms work without this script */
     }
   }
 
@@ -11263,11 +11239,11 @@
           audience: 'Asset managers, risk committees, custodians & allocators',
           timeline: '2 to 4 weeks (defined-scope project)',
           deliverable: 'Pass/fail MVEP report + remediation roadmap + CLII drift triggers',
-          proof: '~250 investments backed at Borderless; Thorchain $200M collapse modeled 13 months ahead',
+          proof: '~250 investments backed at Borderless; $200M default of Thorchain\'s lending and savings programs modeled 13 months ahead',
           bars: [
             { name: 'Phase 1: Legal & Insolvency Equivalence Audit (MVEP Cat 1, 4, 5 & Exhibit 2)', pct: 95, val: 'Week 1 to 2', note: 'Tests Uniform Commercial Code rights parity, custodian segregation, and 20-regime bankruptcy priority' },
             { name: 'Phase 2: Operational & Settlement Stress Audit (MVEP Cat 2, 3, 6, 7, 8, 10 & CSA)', pct: 90, val: 'Week 2 to 3', note: 'Audits transfer-agent reconciliation, admin-key timelocks, recursive USDC dependencies, and 2am Saturday liquidation' },
-            { name: 'Phase 3: Committee Sign-Off Pack & Continuous Monitoring Setup (CLII + 3CRD)', pct: 85, val: 'Week 3 to 4', note: 'Delivers non-compensatory composite rating, remediation conditions, and 24-hour gateway drift triggers' }
+            { name: 'Phase 3: Disclosure Check, Committee Sign-Off Pack & Continuous Monitoring Setup (MVEP Cat 9, CLII + 3CRD)', pct: 85, val: 'Week 3 to 4', note: 'Delivers non-compensatory composite rating, remediation conditions, and 24-hour gateway drift triggers' }
           ]
         },
         structuring: {
@@ -11388,11 +11364,11 @@
           url: '/resume/asset-management/',
           pdf: '/resumes/Zukowski_Resume_Asset_Management.pdf?v=20261009',
           mandate: 'Institutional asset managers, RWA funds, allocators & investment committees',
-          proof: '~$500M deployed across 250 investments (1,000+ funnel); LayerZero seed (~80x)',
+          proof: '~$500M AUM, 250 investments (1,000+ funnel); LayerZero seed (~80x)',
           frameworks: 'MVEP (Exhibits 1 to 3), mNAV Dashboard & Tokenization Infrastructure Map',
           bars: [
             { name: 'Institutional fund & wrapper diligence (14-product MVEP scorecard)', pct: 96, val: 'BENJI, BUIDL, OUSG, USYC, USDY', note: 'Non-compensatory Legal, Operational, and Economic equivalence grading across 10 categories + recursive CSA' },
-            { name: 'Venture & liquid token underwriting track record (Borderless Capital)', pct: 95, val: '~$500M deployed · 250 investments', note: 'Founding research hire; sourced LayerZero seed (~80x); analyzed ~75 Digital Asset Treasury stocks (18 invested)' },
+            { name: 'Venture & liquid token underwriting track record (Borderless Capital)', pct: 95, val: '~$500M AUM · 250 investments', note: 'Founding research hire; sourced LayerZero seed (~80x); analyzed ~75 Digital Asset Treasury stocks (18 invested)' },
             { name: '2am Saturday collateral operability & off-exchange margin risk', pct: 90, val: '3 liquidation paths · 7 stress scenarios', note: 'Evaluates instant-redemption pool capacity, whitelist ATS liquidity, and weekend NAV gaps' }
           ]
         },
@@ -11404,8 +11380,8 @@
           proof: '19-gateway CLII + 11-product US-holder scorecard + x402 facilitator census',
           frameworks: 'CLII, TDRC, Two-Hop Yield Boundary & Buyer-Cardinality Classifier',
           bars: [
-            { name: 'Gateway routing, reserve economics & distribution structuring', pct: 96, val: 'CLII + OUSD / USDC 2-hop analysis', note: 'Maps reserve carry retention vs distributor revenue share under the GENIUS and CLARITY yield bans' },
-            { name: 'Cross-chain settlement & agentic payment facilitation (x402)', pct: 92, val: '138 facilitator addresses · 3 chains', note: 'Measures count vs value leaders, proxy-settlement spreads (99 bps vs 14 bps), and subsidy pipelines' },
+            { name: 'Gateway routing, reserve economics & distribution structuring', pct: 96, val: 'CLII + OUSD / USDC 2-hop analysis', note: 'Maps reserve carry retention vs distributor revenue share under the GENIUS yield ban and the one proposed in the Senate\'s CLARITY text' },
+            { name: 'Cross-chain settlement & agentic payment facilitation (x402)', pct: 92, val: '138 facilitator addresses · 3 chains', note: 'Measures count vs value leaders, facilitator charges (a 99 bps proxy spread, a 14 bps router fee), and subsidy pipelines' },
             { name: 'Portfolio advisory across payment & infrastructure founders', pct: 90, val: '100 portfolio companies advised 1-on-1', note: 'Hands-on reserve, redemption, and go-to-market structuring across six years' }
           ]
         },
@@ -11419,7 +11395,7 @@
           bars: [
             { name: 'End-to-end tokenized product lifecycle & exception handling', pct: 95, val: 'System of record, holds & cutoffs', note: 'Designs corporate-actions hierarchy, reversible hold/release workflows, and weekend redemption queues' },
             { name: 'Point-of-use disclosure & compliant default routing UX', pct: 92, val: '3CRD + CLARITY router metrics', note: 'Embeds legal claim, reserve composition, and custody location directly into wallet and checkout surfaces' },
-            { name: 'Cross-functional alignment across engineering, legal, risk & liquidity', pct: 94, val: '100+ tokenomics & product workshops', note: 'Translates statutory text and committee gates into shippable product specifications' }
+            { name: 'Cross-functional alignment across engineering, legal, risk & liquidity', pct: 94, val: '100+ tokenomics engagements · 9 workshops', note: 'Translates statutory text and committee gates into shippable product specifications' }
           ]
         },
         aigov: {
@@ -11440,10 +11416,10 @@
           url: '/resume/risk-controls/',
           pdf: '/resumes/Zukowski_Resume_Risk.pdf?v=20261009',
           mandate: 'CROs, enterprise risk committees, clearinghouse risk desks & operational-resilience teams',
-          proof: 'Thorchain $200M collapse modeled 13 months ahead; operational risk tested in 54,400 simulated runs',
+          proof: '$200M default of Thorchain\'s lending and savings programs modeled 13 months ahead; operational risk tested in 54,400 simulated runs',
           frameworks: 'MVEP Non-Compensatory Floor & ValOS/NORS Simulation',
           bars: [
-            { name: 'Ex-ante structural failure modeling & stress-scenario engineering', pct: 98, val: 'Thorchain 10-step memo (Dec 2023)', note: 'Predicted step-by-step insolvency sequence 13 months before the $200M collapse occurred' },
+            { name: 'Ex-ante structural failure modeling & stress-scenario engineering', pct: 98, val: 'Thorchain 10-step memo (Dec 2023)', note: 'Predicted step by step how the lending program would fail, 13 months before the $200M default' },
             { name: 'Operational-risk simulation (40 of 74 ValOS risk vectors mapped to parameters)', pct: 95, val: '54,400 runs', note: 'The adaptive controller keeps its advantage when operators fail. A reputation score collapses because its recovery threshold is set too high' },
             { name: 'Failures that give no error', pct: 94, val: '11 silent failures catalogued & fixed', note: 'Results that looked right and were not: nothing crashed and no error appeared' }
           ]
@@ -11513,7 +11489,7 @@
           sumEl.innerHTML =
             '<div class="b4-stat"><span class="b4-stat__label">Federal comment letters</span><span class="b4-stat__val">62 letters (+4 international)</span><span class="b4-stat__sub">Filed April 10 to December 22, 2026 across 56 dockets</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">Recipient agencies</span><span class="b4-stat__val">11 federal agencies</span><span class="b4-stat__sub">SEC, FDIC, OCC, FinCEN, CFTC, Federal Reserve, NCUA, Treasury, OFAC, CFPB, IRS</span></div>' +
-            '<div class="b4-stat"><span class="b4-stat__label">Numbered recommendations</span><span class="b4-stat__val">303 concrete asks</span><span class="b4-stat__sub">Every ask indexed with statutory &amp; empirical citations</span></div>' +
+            '<div class="b4-stat"><span class="b4-stat__label">Numbered recommendations</span><span class="b4-stat__val">303 concrete asks</span><span class="b4-stat__sub">Every ask indexed, most with the sources they cite</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">Initial 10-day sprint</span><span class="b4-stat__val">8 letters (Apr 10 to 20)</span><span class="b4-stat__sub">7 rulemakings, each on its own docket, at 6 agencies</span></div>';
           var aRows = [
             { name: 'SEC (18 letters: strategic plan, Regulation Crypto Assets and its paperwork, tokenized stock, transfer agents, custody, broker-dealers, audit trail, interval funds, cross trades, tokenized share disclosure, and exchange and clearing agency filings)', val: '18 letters · 82 recommendations', note: 'Asks for tests that a reader can check against the public ledger: who controls a crypto asset, which record governs a tokenized security, and what a client owns if a custodian fails' },
@@ -11534,12 +11510,12 @@
         } else {
           /* letters:explorer-frameworks START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) */
           sumEl.innerHTML =
-            '<div class="b4-stat"><span class="b4-stat__label">CLII applied in</span><span class="b4-stat__val">19 of 62 letters</span><span class="b4-stat__sub">5-dimension operator regulatory intensity &amp; drift index</span></div>' +
+            '<div class="b4-stat"><span class="b4-stat__label">CLII applied in</span><span class="b4-stat__val">18 of 62 letters</span><span class="b4-stat__sub">5-dimension operator regulatory intensity &amp; drift index</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">MVEP applied in</span><span class="b4-stat__val">17 of 62 letters</span><span class="b4-stat__sub">10-category non-compensatory product equivalence standard</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">Control-layer frame</span><span class="b4-stat__val">17 of 62 letters</span><span class="b4-stat__sub">Holds, routing defaults &amp; PCA exclusion</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">AI extension (CLII-AI / MVEP-AI)</span><span class="b4-stat__val">FSB response</span><span class="b4-stat__sub">Autonomous agent fleets &amp; x402 facilitator concentration</span></div>';
           var fRows = [
-            { name: 'CLII (Control Layer Intensity Index): 0-to-1 gateway & operator scoring across 5 dimensions', val: '19 of 62 federal letters, plus the FSB response', note: 'Scores where regulatory obligations attach: licensing, transparency, freeze, compliance, and geography. Stress retention is its own reading.' },
+            { name: 'CLII (Control Layer Intensity Index): 0-to-1 gateway & operator scoring across 5 dimensions', val: '18 of 62 federal letters, plus the FSB response', note: 'Scores where regulatory obligations attach: licensing, transparency, freeze, compliance, and geography. Stress retention is its own reading.' },
             { name: 'MVEP (Minimum Viable Equivalence Pack): 10-category buyer-side diligence gate', val: '17 of 62 federal letters, plus the FSB response and the open letter', note: 'Tests Legal, Operational, and Economic equivalence; applied in the program\'s OCC, FDIC, FinCEN, Treasury, NCUA, SEC and CFTC letters' },
             { name: 'Control-Layer Mandate & On-Chain Measurement (Holds, routing defaults, PCA exclusion)', val: '17 of 62 federal letters', note: 'Grounds supervisory triggers in directly observable contract state and PCA-corrected holder concentration' },
             { name: '3CRD (Three-Category Reserve Disclosure) & MGCPT (MVEP-Gated Conditional Pass-Through)', val: 'OCC, Treasury & FDIC issuer standards core asks', note: 'Surfaces legal claim, reserve composition, and custody location at point of use; gates FDIC pass-through on 6 MVEP categories' }
@@ -12113,7 +12089,7 @@
     { cat: 'Briefing', title: 'The Oracle Problem in Stablecoin Ratings (What a Paid Rating Would Do On Chain)', url: '/papers/oracle-problem-stablecoin-ratings/', kw: 'credit ratings moodys sp white jiang griffin tang ousd consortium' },
     { cat: 'Briefing', title: 'Tokenized Cash Management Principles (12 TCMAG Principles vs 10 MVEP)', url: '/papers/mvep-tcmag-comparison/', kw: 'tcmag corporate treasurers multi-bank interoperability confidentiality lei' },
     { cat: 'Briefing', title: 'Open USD (OUSD) & the GENIUS Yield Boundary', url: '/papers/ousd-yield-boundary/', kw: 'ousd open standard 140 partners 2 hop yield prohibition section 4(a)(11) coinbase circle $907.9m' },
-    { cat: 'Briefing', title: 'Dollar v3: Four Dollar Objects, Layer 0 & Deposit Funding Mutation', url: '/papers/dollar-v3/', kw: 'dollar v3 feds note reduce recycle restructure occ il 1188' },
+    { cat: 'Briefing', title: 'Dollar v3: Three Dollar Objects, Layer 0 & Deposit Funding Mutation', url: '/papers/dollar-v3/', kw: 'dollar v3 feds note reduce recycle restructure occ il 1188' },
     { cat: 'Briefing', title: 'The Control Layer War: CLARITY Act Defaults, Holds & Routing', url: '/papers/control-layer-war/', kw: 'clarity act hr 3633 router-centric issuer-centric time-to-release' },
     { cat: 'Briefing', title: 'Tokenized Equity Vehicles: Robinhood Stock Tokens vs Backed xStocks', url: '/papers/tokenized-equity/', kw: 'robinhood arbitrum backed xstocks jersey spv solana spl' },
 
@@ -12559,7 +12535,7 @@
           '<div class="b4-stat"><span class="b4-stat__label">3. Regulatory engagement</span><span class="b4-stat__val">62 federal letters (+FSB)</span><span class="b4-stat__sub">303 recommendations across 56 dockets and 11 federal agencies</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">4. Agent fleet &amp; IP</span><span class="b4-stat__val">177 USPTO applications</span><span class="b4-stat__sub">Across 167 patent families · 166,000+ commits · 99.73% gate hold</span></div>';
         var pRows = [
-          { name: 'Pillar 1: Empirical Research (/research/): Track A (Programmable Money) & Track B (Tokenomics & DePIN)', pct: 100, val: '9 SSRN papers + 1 memo & 6 briefings', note: 'Covers $60.6T stablecoin transfers across 9 chains, 14 tokenized dollar products, 20 insolvency regimes, x402 facilitators, and 52 DAO protocols' },
+          { name: 'Pillar 1: Empirical Research (/research/): Track A (Programmable Money) & Track B (Tokenomics & DePIN)', pct: 100, val: '9 SSRN papers + 1 memo & 6 briefings', note: 'Covers $60.6T stablecoin transfers across 9 chains, 14 tokenized dollar products, 20 insolvency regimes, x402 facilitators, and 52 token protocols' },
           { name: 'Pillar 2: Buyer-Side Diagnostic Frameworks (/frameworks/ & /overview/)', pct: 94, val: '13 frameworks', note: 'CLII scores where regulatory obligations attach. MVEP grades whether the product stays equivalent under stress' },
           { name: 'Pillar 3: Federal & International Rulemaking Program (/letters/ & /trackers/genius-act/)', pct: 92, val: '62 federal comment letters · 303 asks', note: 'Applies MVEP, CLII, 3CRD, and MGCPT across OCC, FDIC, FinCEN, Treasury, Federal Reserve, SEC, CFTC, NCUA, and FSB dockets' },
           { name: 'Pillar 4: Multi-Agent Runtime & Patent Portfolio (/agent-infrastructure/ & /patents/)', pct: 96, val: '177 USPTO filings across 167 families', note: 'Production coordination layer validated across 166,000+ commits, 168,956 advisory firings, and 30,056 hard-gate stops' }
@@ -12586,7 +12562,7 @@
 
         barsEl.innerHTML =
           '<div class="b4-bar-row"><div class="b4-bar-row__top"><span class="b4-bar-row__name">Formatted Citation (CC BY 4.0)</span><span class="b4-bar-row__val">' + (w.doi || 'Canonical URL') + '</span></div><div class="b4-bar-row__meta" style="font-family:\'JetBrains Mono\',monospace;font-size:.8rem;color:var(--text);">' + apa + '</div></div>' +
-          '<div class="b4-bar-row"><div class="b4-bar-row__top"><span class="b4-bar-row__name">BibTeX Record</span><span class="b4-bar-row__val">@article{' + w.key + '}</span></div><pre style="margin:0;white-space:pre-wrap;font-family:\'JetBrains Mono\',monospace;font-size:.76rem;color:var(--muted);">' + bib + '</pre></div>';
+          '<div class="b4-bar-row"><div class="b4-bar-row__top"><span class="b4-bar-row__name">BibTeX Record</span><span class="b4-bar-row__val">' + bib.split(',')[0] + '}</span></div><pre style="margin:0;white-space:pre-wrap;font-family:\'JetBrains Mono\',monospace;font-size:.76rem;color:var(--muted);">' + bib + '</pre></div>';
 
         var bApa = document.getElementById('abt-copy-apa');
         var bBib = document.getElementById('abt-copy-bib');

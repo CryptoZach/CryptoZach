@@ -608,8 +608,12 @@ def gen_index(m):
     pdf_note = ""
     if os.path.isfile(combined):
         mb = os.path.getsize(combined) / 1e6
-        pdf_note = (f' All {word(m.n_federal)} are also compiled, with a contents page and bookmarks, in '
-                    f'<a href="/letters/all-letters.pdf">one PDF for reviewers</a> ({mb:.1f} MB).')
+        text_only = [l["number"] for l in m.federal if not l.get("pdf")]  # typed into a comment box, so the PDF lists them without pages
+        n = m.n_federal - len(text_only)
+        some = f'{n} of the {m.n_federal}' if text_only else f'All {word(n)}'
+        rest = ' Typed into a comment box, and so without pages there: ' + ', '.join(f'No. {x}' for x in text_only) + '.' if text_only else ''
+        pdf_note = (f' {some} are also compiled, with a contents page and bookmarks, in '
+                    f'<a href="/letters/all-letters.pdf">one PDF for reviewers</a> ({mb:.1f} MB).{rest}')
     note = ('Every recommendation is listed in the <a href="/letters/recommendations/">recommendation index</a>.'
             + pdf_note)
     out.append(f'<p class="letters-note">{note}</p>')
@@ -1880,7 +1884,7 @@ def gen_explorers(m, problems):
         ("Federal comment letters", f"{m.n_federal} letters (+{len(intl)} international)",
          f"Filed {fmt_range(first, last)} across {dockets} dockets"),
         ("Recipient agencies", f"{len(recipients)} federal agencies", esc(", ".join(recipients))),
-        ("Numbered recommendations", f"{m.n_recs} concrete asks", "Every ask indexed with statutory &amp; empirical citations"),
+        ("Numbered recommendations", f"{m.n_recs} concrete asks", "Every ask indexed, most with the sources they cite"),
         ("Initial 10-day sprint", "8 letters (Apr 10 to 20)", "7 rulemakings, each on its own docket, at 6 agencies"),
     ]) + rows("aRows", [
         (agency_name(k), f"{plural(ag[k][0], 'letter')} · {recs(ag[k][1])}", esc(ex["agencies"][k]["note"])) for k in by_recs
