@@ -7643,7 +7643,7 @@
      pass and uni: the two versions of the sector test, with staked tokens counted for the voters who staked them, and with staking contracts left out.
      null: not a row of that test. top10: share of the 10 largest holders. */
   var B2_PROTOCOLS = [
-    { id: 'WXM', name: 'WeatherXM', tick: 'WXM', sec: 'DePIN', t1: 0.147854, pass: 0.056592, uni: 0.056592, top10: '77.9%' },
+    { id: 'WXM', name: 'WeatherXM', tick: 'WXM', sec: 'DePIN', t1: 0.147854, pass: 0.036577, uni: 0.036577, top10: '77.9%' },
     { id: 'ATH', name: 'Aethir', tick: 'ATH', sec: 'DePIN', t1: 0.100101, pass: 0.178886, uni: 0.334527, top10: '60.1%' },
     { id: 'POKT', name: 'Pokt Network', tick: 'POKT', sec: 'DePIN', t1: 0.089859, pass: 0.02204, uni: 0.044035, top10: '66.7%' },
     { id: 'IOTX', name: 'IoTeX', tick: 'IOTX', sec: 'DePIN', t1: 0.080958, pass: 0.019637, uni: 0.125881, top10: '80.9%' },
@@ -7673,7 +7673,7 @@
     { id: 'KMNO', name: 'Kamino Finance', tick: 'KMNO', sec: 'DeFi', t1: 0.026914, pass: null, uni: null, top10: '44.2%' },
     { id: 'JTO', name: 'Jito', tick: 'JTO', sec: 'DeFi', t1: 0.026567, pass: null, uni: null, top10: '41.2%' },
     { id: 'DRIFT', name: 'Drift', tick: 'DRIFT', sec: 'DeFi', t1: 0.026458, pass: 0.040949, uni: 0.040949, top10: '37.5%' },
-    { id: 'MPL_SYRUP', name: 'Maple Finance', tick: 'SYRUP', sec: 'DeFi', t1: 0.02369, pass: 0.024228, uni: 0.040676, top10: '39.0%' },
+    { id: 'MPL_SYRUP', name: 'Maple Finance', tick: 'SYRUP', sec: 'DeFi', t1: 0.02369, pass: 0.015355, uni: 0.021018, top10: '39.0%' },
     { id: 'BONK', name: 'Bonk', tick: 'BONK', sec: 'DeFi', t1: 0.022611, pass: null, uni: null, top10: '40.8%' },
     { id: 'SNX', name: 'Synthetix', tick: 'SNX', sec: 'DeFi', t1: 0.020685, pass: null, uni: null, top10: '35.6%' },
     { id: 'META', name: 'MetaDAO', tick: 'META', sec: 'DeFi', t1: 0.015176, pass: 0.013852, uni: 0.013852, top10: '28.6%' },
@@ -7708,20 +7708,20 @@
       linkSub: 'Not statistically significant \u00b7 Insiders among today\u2019s 10 largest holders: \u03c1 = 0.30 (p = 0.065), not significant'
     },
     pass: {
-      sector: '0.039 vs 0.027',
-      sectorSub: '1.5x higher on average in DePIN \u00b7 staked tokens count for the voters who staked them',
-      test: 'd = 0.33 (p = 0.161)',
-      testSub: 'The main test, Mann-Whitney \u00b7 not statistically significant \u00b7 0 of 31 leave-one-out checks below 0.05 \u00b7 permutation p = 0.41',
-      link: '\u03c1 = 0.31 (p = 0.025)',
-      linkSub: 'Weak and fragile \u00b7 Insiders among today\u2019s 10 largest holders: \u03c1 = 0.20 (p = 0.233), not significant'
+      sector: '0.038 vs 0.026',
+      sectorSub: '1.4x higher on average in DePIN \u00b7 staked tokens count for the voters who staked them',
+      test: 'd = 0.31 (p = 0.138)',
+      testSub: 'The main test, Mann-Whitney \u00b7 not statistically significant \u00b7 0 of 31 leave-one-out checks below 0.05 \u00b7 permutation p = 0.44',
+      link: '\u03c1 = 0.32 (p = 0.023)',
+      linkSub: 'Weak and fragile \u00b7 Insiders among today\u2019s 10 largest holders: \u03c1 = 0.17 (p = 0.295), not significant'
     },
     uni: {
-      sector: '0.058 vs 0.027',
-      sectorSub: '2.1x higher on average in DePIN \u00b7 every staking contract is left out, in both sectors',
-      test: 'd = 0.53 (p = 0.173)',
-      testSub: 'Mann-Whitney test \u00b7 not statistically significant \u00b7 0 of 31 leave-one-out checks below 0.05 \u00b7 permutation p = 0.115',
-      link: '\u03c1 = 0.31 (p = 0.026)',
-      linkSub: 'Weak and fragile \u00b7 Insiders among today\u2019s 10 largest holders: \u03c1 = 0.19 (p = 0.241), not significant'
+      sector: '0.057 vs 0.026',
+      sectorSub: '2.2x higher on average in DePIN \u00b7 every staking contract is left out, in both sectors',
+      test: 'd = 0.53 (p = 0.109)',
+      testSub: 'Mann-Whitney test \u00b7 not statistically significant \u00b7 1 of 31 leave-one-out checks below 0.05 \u00b7 permutation p = 0.11',
+      link: '\u03c1 = 0.31 (p = 0.027)',
+      linkSub: 'Weak and fragile \u00b7 Insiders among today\u2019s 10 largest holders: \u03c1 = 0.19 (p = 0.251), not significant'
     }
   };
 
