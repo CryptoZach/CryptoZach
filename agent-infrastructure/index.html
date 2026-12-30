@@ -102,7 +102,7 @@
     "author": { "@type": "Person", "name": "Zach Zukowski", "url": "https://tokenization.systems/" },
     "publisher": { "@type": "Organization", "name": "Tokenization Systems", "url": "https://tokenization.systems/" },
     "datePublished": "2026-08-04",
-    "dateModified": "2026-12-29",
+    "dateModified": "2026-12-30",
     "inLanguage": "en",
     "about": [
       { "@type": "Thing", "name": "Human oversight of AI agents" },
@@ -243,7 +243,7 @@
         <div class="ai-proof-item" role="listitem"><strong>162,000+</strong><span>commits observed since March</span></div>
         <div class="ai-proof-item" role="listitem"><strong>25</strong><span>typical concurrent sessions; peak 68</span></div>
         <div class="ai-proof-item" role="listitem"><strong>162,173</strong><span>warning firings tracked for repeats</span></div>
-        <div class="ai-proof-item ai-proof-item--held" role="listitem"><strong>299 in 300</strong><span>attempts at a hard gate stopped</span></div>
+        <div class="ai-proof-item ai-proof-item--held" role="listitem"><strong>30,056</strong><span>risky actions stopped; 80 let through, each on record</span></div>
       </div>
       <p class="ai-note ai-strip-gloss">A commit is one saved change. Concurrent sessions are agents working at the same time. A warning is an automatic message to an agent about a mistake. A hard gate stops a risky action. All figures come from one operator's fleet.</p>
       <div class="primer-hero-ctas ai-hero-ctas" role="group" aria-label="Page actions">
@@ -462,7 +462,7 @@
         <ul class="ai-problem-grid">
           <li><strong>Agents get in each other's way</strong> Many of them change the same files on the same day. On December 16, 2026, 68 sessions worked at once in one shared repository.</li>
           <li><strong>Work stops halfway</strong> An agent can end before its task does, and nobody notices. Started work should reach its end without you chasing it.</li>
-          <li><strong>Known mistakes come back</strong> Telling an agent once is not enough. Our most frequent mistake <a href="#measurement">kept coming back after the warning</a>.</li>
+          <li><strong>Known mistakes come back</strong> Telling an agent once is often not enough. Four times out of five, our most common warning <a href="#measurement">had already been given</a> in the same workspace. So clear-cut mistakes are now stopped before they happen.</li>
           <li><strong>Risky actions slip through</strong> Some actions cannot be taken back. By December 20, 2026, the layer had <a href="#armed">stopped 30,056 of the 30,136</a> that reached a hard gate.</li>
           <li><strong>Problems are seen and then forgotten</strong> Agents notice more than one person can track. By December 22, 2026, ours had written down 19,517 findings, and 15,852 of them were closed.</li>
           <li><strong>A result looks right and is not</strong> Nothing crashes and no error appears. We caught <a href="#quiet-failures">eleven failures of this kind</a> on our own fleet.</li>
@@ -525,8 +525,9 @@
         <p>A warning can fire thousands of times and still have no effect, so we track what happens after a workspace first sees each one. A workspace is one session's own copy of the shared code.</p>
         <p><strong>The core metric is repeat rate</strong>: the share of a warning's firings that went to a workspace where it had already fired. That is firings minus workspaces, divided by firings. A high repeat rate shows that the mistake kept coming back. A lower one shows that it came back less often. Neither shows what the warning did.</p>
         <div class="ai-finding" role="note">
-          <p class="ai-finding-label">The largest count</p>
-          <p class="ai-finding-text">The warning for treating a failed command as successful watches a stricter form of the mistake above: the agent's next step runs on the false success. It generated 13,975 events, more than half of all warnings, and 84% of them went to a workspace that had already seen it. Re-measured through 2026-12-20 across all three machines, over 163 days, the same warning had fired 46,006 times in 8,239 workspaces, and 82% of those firings went to a workspace that had already seen it. In 30,770 of them the agent was only warned, and 83% of those went to a workspace warned before. The rest met the <a href="#armed">blocking version</a>, which stopped 15,226 and let 10 through as exceptions. A dashboard that only counted firings would show a busy safeguard. These counts show that the mistake kept coming back. They can't show whether it would have come back more often without the warning.</p>
+          <p class="ai-finding-label">Four out of five were repeats</p>
+          <p class="ai-finding-text">Our most common warning is for treating a failed command as a success. Through 2026-12-20, across all three machines and over 163 days, it fired 46,006 times in 8,239 workspaces, and 82% of those firings were repeats in the same workspace.</p>
+          <p class="ai-finding-text" style="margin-top:.75rem">Where the mistake is clear-cut, a <a href="#armed">hard gate</a> now stops it before it happens. Of the 46,006, it stopped 15,226, about one in three, and let 10 through as exceptions. In the other 30,770 the agent was only warned, and 83% of those were repeats. These counts show that the mistake kept coming back. They can't show whether it would have come back more often without the warning.</p>
         </div>
         <div class="ai-table-wrap">
           <table class="ai-table ai-table--effectiveness ai-table--advisories">
@@ -545,7 +546,7 @@
           </table>
         </div>
         <p class="ai-note"><strong>Interpretation boundary.</strong> Repeat rates rise the longer a warning is observed, so only equal time spans are compared. Over 163 days and all three machines, through 2026-12-20, the two lowest rates in this table stood at 55% and 47%. A falling rate shows the mistake recurred less often. That fits teaching, and fits equally a model upgrade, a workload shift, or another fix in the same window: with no control group, the data cannot separate them. The planned test above adds one.</p>
-        <p><strong>These counts changed the architecture.</strong> Teaching controls now explain the safer action, while enforcing controls stop an action when the wrong behavior can be identified precisely. Each is measured separately.</p>
+        <p><strong>Repeats like these changed what we build.</strong> Clear-cut mistakes are now stopped before they happen. Where software can only suspect a mistake, a warning explains the safer action and the agent decides. We count stops and warnings separately, so a busy warning can't pass for a working one.</p>
         <p>The repeat rate stayed high when the observation window was held constant. Over equal windows of 595.6 hours (24.8 days) either side of 2026-08-04, re-measured on 2026-09-21, the failed-command warning moved from 81% (2,683 firings) to 87% (7,767 firings), while the unscoped-absence warning moved from 64% (606 firings) to 48% (1,078 firings). Stating the exact span makes the comparison reproducible: the measurement tool trims both windows to the length of the shorter one, so running it later compares longer spans. Warnings with fewer than 20 firings on either side are left out, so a rate appears only where there is enough data to read one.</p>
         <blockquote class="paper-thesis-line ai-thesis">
           <p>Grade a safeguard by what agents do after it fires, compared with agents that never saw it.</p>
@@ -558,9 +559,9 @@
         <h2 id="armed-title">Risky actions that were stopped</h2>
         <div class="ai-callout" role="note">
           <p class="ai-callout-stat">30,056 of 30,136</p>
-          <p class="ai-callout-text">actions stopped at a hard gate, on all three of the fleet's machines through 20 December 2026. The other 80 went ahead as exceptions. The gates therefore held in about 299 of every 300 measured attempts.</p>
+          <p class="ai-callout-text">actions stopped at a hard gate, on all three of the fleet's machines through 20 December 2026. The other 80 went ahead as exceptions, each on record.</p>
         </div>
-        <p>A warning leaves the choice to the agent. A hard gate stops the action, and an exception is rare. The table names three kinds of action that most teams know, and it counts the others together.</p>
+        <p>A warning leaves the choice to the agent. A hard gate stops the action, and an exception is rare. You could split your own work in a similar way: software stops a payment that lacks an approval, and a person decides whether an unusual one makes sense. The table names three kinds of action that most teams know, and it counts the others together.</p>
         <div class="ai-table-wrap">
           <!-- fleet-tables:gates START (generated by scripts/render_fleet_tables.py; do not edit by hand) -->
           <table class="ai-table ai-table--effectiveness ai-table--refusals">

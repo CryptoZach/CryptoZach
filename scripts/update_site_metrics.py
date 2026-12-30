@@ -198,7 +198,7 @@ def read_site_hard_gates() -> dict:
         home_raw, re.I | re.S,
     )
     m_fw = re.search(
-        r"hard\s+gates\s+refused\s+the\s+prohibited\s+action\s+\d+\s+times\s+in\s+\d+\s*\(\s*(\d[\d,]*)\s+of\s+(\d[\d,]*)\s+attempts",
+        r"hard\s+gates\s+stopped\s+(\d[\d,]*)\s+of\s+the\s+(\d[\d,]*)\s+risky\s+actions\s+they\s+met[^.]*?\bthe\s+other\s+(\d[\d,]*)\s+went\s+ahead\s+as\s+exceptions",
         fw_raw, re.I,
     )
     attempts = int(m_ai.group(1).replace(",", "")) if m_ai else 0
@@ -209,6 +209,7 @@ def read_site_hard_gates() -> dict:
     home_overridden = int(m_home.group(4).replace(",", "")) if m_home else 0
     fw_stopped = int(m_fw.group(1).replace(",", "")) if m_fw else 0
     fw_attempts = int(m_fw.group(2).replace(",", "")) if m_fw else 0
+    fw_overridden = int(m_fw.group(3).replace(",", "")) if m_fw else 0
 
     return {
         "attempts": attempts,
@@ -216,7 +217,7 @@ def read_site_hard_gates() -> dict:
         "overridden": overridden,
         "date_iso": m_date.group(1) if m_date else "2026-10-23",
         "home_agree": (home_attempts, home_stopped, home_overridden) == (attempts, stopped, overridden),
-        "fw_agree": (fw_attempts, fw_stopped) == (attempts, stopped),
+        "fw_agree": (fw_attempts, fw_stopped, fw_overridden) == (attempts, stopped, overridden),
     }
 
 
@@ -266,27 +267,6 @@ def measure_advisory_fleet(sync_ssh: bool = False) -> dict:
     }
 
 
-RATIO_DENOMINATORS = (10, 20, 50, 100, 200, 300, 400, 500, 1000)
-
-
-def override_ratio(attempts: int, overridden: int) -> "tuple[int, int] | None":
-    """The published "held in about X of every Y attempts", as (X, Y).
-
-    Y is the largest clean denominator with at most one override per Y attempts, so the sentence is a floor and never
-    reads a higher hold than the one measured: 47 overrides in 20,776 attempts (one in 442) reads 399 of every 400, and
-    52 in 20,781 (one in 399.6) reads 299 of every 300. None when more than one attempt in ten was overridden, where no
-    sentence of this shape is true. The sentences are then left as they are and check_agent_infra_stats.py refuses them.
-    """
-    if overridden <= 0:
-        y = RATIO_DENOMINATORS[-1]
-    else:
-        fits = [d for d in RATIO_DENOMINATORS if d * overridden <= attempts]
-        if not fits:
-            return None
-        y = fits[-1]
-    return y - 1, y
-
-
 def apply_hard_gate_updates(gate: dict) -> list[str]:
     """Update hard-gate refusal numbers and dates across index.html, agent-infrastructure/index.html, and frameworks/index.html."""
     changed = []
@@ -320,16 +300,6 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
                    + overridden_s + m["f"]),
         home_new,
     )
-    ratio = override_ratio(gate["attempts"], gate["overridden"])
-    # The frameworks page carries the same floor as "refused the prohibited action 299 times in 300". Until 2026-12-22 the
-    # writer kept those words as they were and moved only the counts beside them.
-    times = f"{ratio[0]} times in {ratio[1]}" if ratio else None
-    if ratio is None:
-        print(f"   The override-ratio sentences were left as they were: {gate['overridden']:,} overrides in "
-              f"{gate['attempts']:,} attempts fit no 'about X of every Y' floor, and check_agent_infra_stats.py refuses them.")
-    else:
-        home_new = re.sub(r"(holding in about )\d+ of every \d+( attempts)",
-                          rf"\g<1>{ratio[0]} of every {ratio[1]}\g<2>", home_new)
     if home_new != home_orig:
         home_path.write_text(home_new, encoding="utf-8")
         changed.append("index.html")
@@ -372,12 +342,10 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
                    + overridden_s + m["e"]),
         ai_new,
     )
-    if ratio is not None:
-        ai_new = re.sub(r"(held in about )\d+ of every \d+( measured attempts)",
-                        rf"\g<1>{ratio[0]} of every {ratio[1]}\g<2>", ai_new)
-        # The headline strip carries the same ratio ("399 in 400"); check_agent_infra_stats.py holds it to the body.
-        ai_new = re.sub(r"(<strong>)\d+ in \d+(</strong><span>attempts at a hard gate stopped</span>)",
-                        rf"\g<1>{ratio[0]} in {ratio[1]}\g<2>", ai_new)
+    # The strip at the top gives the two counts. Until 2026-12-30 it gave a ratio, 299 in 300, which read as if one action
+    # in 300 got through by mistake.
+    ai_new = re.sub(r"(<strong>)\d[\d,]*(</strong><span>risky actions stopped; )\d[\d,]*( let through, each on record</span>)",
+                    rf"\g<1>{stopped_s}\g<2>{overridden_s}\g<3>", ai_new)
     if ai_new != ai_orig:
         ai_path.write_text(ai_new, encoding="utf-8")
         changed.append("agent-infrastructure/index.html")
@@ -386,10 +354,11 @@ def apply_hard_gate_updates(gate: dict) -> list[str]:
     fw_path = ROOT / "frameworks" / "index.html"
     fw_orig = fw_path.read_text(encoding="utf-8")
     fw_new = re.sub(
-        r"(?P<a>hard gates refused the prohibited action )(?P<times>\d+ times in \d+)(?P<a2> \()\d[\d,]*(?P<b>\s+of\s+)\d[\d,]*"
-        r"(?P<c>\s+attempts across )(?P<lab>" + MACHINES_SHORT + r")(?P<d>\))",
-        lambda m: (m["a"] + (times or m["times"]) + m["a2"] + stopped_s + m["b"] + attempts_s + m["c"]
-                   + label(m, short=True) + m["d"]),
+        r"(?P<z>through )\d+ [A-Za-z]+ \d{4}(?P<a>, hard gates stopped )\d[\d,]*(?P<b>\s+of the\s+)\d[\d,]*"
+        r"(?P<c>\s+risky actions they met across )(?P<lab>" + MACHINES_SHORT + r")(?P<d>, and the other )\d[\d,]*"
+        r"(?P<e>\s+went ahead as exceptions)",
+        lambda m: (m["z"] + date_human + m["a"] + stopped_s + m["b"] + attempts_s + m["c"] + label(m, short=True) + m["d"]
+                   + overridden_s + m["e"]),
         fw_orig,
     )
     if fw_new != fw_orig:

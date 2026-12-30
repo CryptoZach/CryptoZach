@@ -14,9 +14,9 @@ own log, and a missing peer came back as site_fallback). The write-half arms tes
 and pass on it by design. The fake producer's day is one no served page carries, so no arm can pass by reading the
 page back.
 
-The ratio arms (2026-11-22): the pages say the gates "held in about X of every Y attempts". Nothing wrote or read that
-sentence, so 52 overrides at the 2026-11-21 attempts would have made "399 of every 400" false with every check
-passing. update_site_metrics.py now writes it as a floor (override_ratio) and check_agent_infra_stats.py refuses one
+The arms of the counts (2026-12-30): the strip at the top of the agent page and the frameworks sentence give the counts of
+stopped actions and of exceptions. Until that day both gave a ratio, which override_ratio computed as a floor since
+2026-11-22. No page states a ratio now, and no program writes one. check_agent_infra_stats.py still refuses a ratio that
 the figures do not bear out. Point those arms at another copy of the checker with CAIS_UNDER_TEST=<path>.
 
 The machine-label arms (2026-12-17): the sentences said "both of the fleet's machines" as a literal while the producer
@@ -157,15 +157,16 @@ def main() -> int:
         check("the three pages were written", sorted(changed) == sorted(
             ["index.html", "agent-infrastructure/index.html", "frameworks/index.html"]), str(changed))
 
-        # The override ratio follows the figure, as a floor, and a sentence the figures do not bear out blocks.
+        # The strip at the top of the agent page and the frameworks sentence give the counts, and no page a ratio (2026-12-30).
         home = (site / "index.html").read_text(encoding="utf-8")
-        check("the homepage ratio follows the figure (15 in 31,415 is one in 2,094: 999 of every 1000)",
-              "holding in about 999 of every 1000 attempts" in home)
-        check("the agent page ratio follows the figure", "held in about 999 of every 1000 measured attempts" in ai)
-        ratio = getattr(mod, "override_ratio", None)
-        check("the ratio is a floor at each boundary", ratio is not None and (
-            ratio(20776, 47), ratio(20781, 52), ratio(100, 0), ratio(1000, 100), ratio(100, 11)) == (
-            (399, 400), (299, 300), (999, 1000), (9, 10), None))
+        fw = (site / "frameworks/index.html").read_text(encoding="utf-8")
+        check("the strip takes the two counts",
+              "<strong>31,400</strong><span>risky actions stopped; 15 let through, each on record</span>" in ai)
+        check("the frameworks sentence takes the three counts and the day",
+              "through 15 April 2031, hard gates stopped 31,400 of the 31,415 risky actions they met across " in fw
+              and ", and the other 15 went ahead as exceptions" in fw)
+        check("no page states a ratio", not any(
+            s in t for t in (home, ai, fw) for s in ("held in about", "holding in about", "times in 300", " in 300<")))
         cais = os.environ.get("CAIS_UNDER_TEST", str(HERE / "check_agent_infra_stats.py"))
 
         def run_cais():
@@ -175,39 +176,52 @@ def main() -> int:
 
         rc, out = run_cais()
         check("check_agent_infra_stats passes the written pages", rc == 0, out[-200:])
-        # The headline strip follows the same ratio, and a strip that differs from the body blocks (2026-11-29).
-        check("the agent page's headline strip follows the ratio", "<strong>999 in 1000</strong>" in ai)
-        ai_path0 = site / "agent-infrastructure" / "index.html"
-        ai_path0.write_text(ai.replace("<strong>999 in 1000</strong>", "<strong>299 in 300</strong>"), encoding="utf-8")
-        rc, out = run_cais()
-        check("a headline ratio that differs from the body blocks (exit 1) and is named",
-              rc == 1 and "HEADLINE RATIO" in out, out[-300:])
-        ai_path0.write_text(ai, encoding="utf-8")
-        # 52 overrides at 20,781 attempts is one in 399.6, so "399 of every 400" would overstate the hold.
         mod.apply_hard_gate_updates(dict(gate, attempts=20781, stopped=20729, overridden=52))
-        ai_path = site / "agent-infrastructure" / "index.html"
-        ai = ai_path.read_text(encoding="utf-8")
-        check("52 overrides in 20,781 attempts writes 299 of every 300",
-              "held in about 299 of every 300 measured attempts" in ai)
-        # The same floor in other words, "X times in Y", on the frameworks page (2026-12-22).
-        fw_path = site / "frameworks" / "index.html"
-        fw = fw_path.read_text(encoding="utf-8")
-        check("the frameworks sentence states the ratio as 299 times in 300",
-              "refused the prohibited action 299 times in 300 (20,729 of 20,781" in fw)
-        fw_path.write_text(fw.replace("299 times in 300", "399 times in 400"), encoding="utf-8")
-        rc, out = run_cais()
-        check("a stale 'times in' ratio blocks and is named (frameworks)",
+        ai_path, fw_path, home_path = (site / "agent-infrastructure" / "index.html", site / "frameworks" / "index.html",
+                                       site / "index.html")
+        ai, fw, home = (p.read_text(encoding="utf-8") for p in (ai_path, fw_path, home_path))
+
+        def with_words(path, text, old, new):
+            """The check's answer while one sentence of one page says something else. The page is put back."""
+            assert text.count(old) == 1, (old, text.count(old))
+            path.write_text(text.replace(old, new), encoding="utf-8")
+            try:
+                return run_cais()
+            finally:
+                path.write_text(text, encoding="utf-8")
+
+        # One wrong count in one sentence blocks, and the message names the sentence.
+        for name, path, text, old, new, says in (
+                ("a strip with another count of stopped actions", ai_path, ai, "<strong>20,729</strong><span>risky",
+                 "<strong>20,728</strong><span>risky", "headline strip says 20728"),
+                ("a strip with another count of exceptions", ai_path, ai, "risky actions stopped; 52 let through",
+                 "risky actions stopped; 51 let through", "headline strip says 51"),
+                ("a frameworks sentence with another count of stopped actions", fw_path, fw, "hard gates stopped 20,729 of",
+                 "hard gates stopped 20,728 of", "frameworks CLII-AI paragraph says 20728"),
+                ("a frameworks sentence with another count of actions", fw_path, fw, "of the 20,781 risky actions",
+                 "of the 20,780 risky actions", "frameworks CLII-AI paragraph says 20780"),
+                ("a frameworks sentence with another count of exceptions", fw_path, fw, "the other 52 went ahead",
+                 "the other 51 went ahead", "frameworks CLII-AI paragraph says 51"),
+                ("a callout with another count of exceptions", ai_path, ai, "The other 52 went ahead as exceptions",
+                 "The other 51 went ahead as exceptions", "callout exceptions sentence says 51")):
+            rc, out = with_words(path, text, old, new)
+            check(name + " blocks and is named", rc == 1 and says in out, out[-300:])
+        rc, out = with_words(ai_path, ai, "<strong>20,729</strong><span>risky actions stopped; 52 let through, each on record</span>",
+                             "<strong>299 in 300</strong><span>attempts at a hard gate stopped</span>")
+        check("a strip in other words is named and does not pass (exit 2)", rc == 2 and "headline strip" in out, out[-300:])
+        # A page that states a ratio again is held to the figures: 52 in 20,781 is one in 399.6, so 299 of every 300 is
+        # true and 399 of every 400 is not. Both wordings that the pages had are read.
+        for words, want in (("held in about 299 of every 300 attempts", 0), ("held in about 399 of every 400 attempts", 1)):
+            rc, out = with_words(home_path, home, "the action went ahead as an exception.",
+                                 "the action went ahead as an exception. The gates " + words + ".")
+            check("a home page that says '%s' ends with %d" % (words, want),
+                  rc == want and (want == 0 or "OVERRIDE RATIO: index.html" in out), out[-300:])
+        rc, out = with_words(fw_path, fw, "the other 52 went ahead as exceptions, each on record.",
+                             "the other 52 went ahead as exceptions, each on record. They refused the prohibited action 399 times in 400.")
+        check("the older wording 'times in' blocks and is named (frameworks)",
               rc == 1 and "OVERRIDE RATIO: frameworks/index.html" in out, out[-300:])
-        fw_path.write_text(fw, encoding="utf-8")
-        ai_path.write_text(ai.replace("The other 52 went ahead as exceptions", "The other 51 went ahead as exceptions"), encoding="utf-8")
         rc, out = run_cais()
-        check("a callout with another count of exceptions blocks and is named",
-              rc == 1 and "callout exceptions sentence says 51" in out, out[-300:])
-        ai_path.write_text(ai, encoding="utf-8")
-        ai_path.write_text(ai.replace("about 299 of every 300", "about 399 of every 400"), encoding="utf-8")
-        rc, out = run_cais()
-        check("a ratio the figures do not bear out blocks (exit 1) and is named", rc == 1 and "OVERRIDE RATIO" in out,
-              out[-300:])
+        check("the pages pass again when the words are put back", rc == 0, out[-300:])
 
         # The machine label follows the hosts the figure covers (2026-12-17).
         check("hosts with no first_ts count as measured machines", g.get("machines") == 2, str(g.get("machines")))
@@ -229,10 +243,10 @@ def main() -> int:
         check("the callout names all three machines",
               "actions stopped at a hard gate, on all three of the fleet's machines through 15 April 2031" in ai3)
         check("the caption names all three machines", "row was measured 2031-04-15 over all three machines" in ai3)
-        check("the frameworks sentence names all three machines", "attempts across all three machines)" in fw3)
+        check("the frameworks sentence names all three machines", "risky actions they met across all three machines, and the other" in fw3)
         check("no hard-gate sentence still names both machines", not any(
             s in t for s, t in (("gates on both of the fleet's machines", home3),
-                                ("hard gate, on both of the fleet", ai3), ("attempts across both machines", ai3 + fw3),
+                                ("hard gate, on both of the fleet", ai3), ("actions they met across both machines", ai3 + fw3),
                                 ("over both machines", ai3))))
         rc, out = run_cais()
         check("check_agent_infra_stats passes the relabeled pages", rc == 0, out[-200:])

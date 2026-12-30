@@ -31,11 +31,16 @@ What it checks
 3. Agent-infrastructure scale metric: value N with "S stopped; O exceptions".
 4. Agent-infrastructure method table: "S stopped, O exceptions".
 All extracted (N, S, O) triples must be identical, and S + O must equal N.
-5. The override ratio on every page that states it ("held in about X of every Y
-   attempts", "refused the prohibited action X times in Y") is a
-   floor the figures bear out: X is Y - 1 and O * Y is at most N. Nothing read it
-   before 2026-11-22, when 52 overrides at that day's attempts would have made the
-   published "399 of every 400" false with every check passing.
+5. The strip at the top of the agent page ("S" over "risky actions stopped; O let
+   through, each on record") and the frameworks paragraph ("hard gates stopped S of
+   the N risky actions they met ..., and the other O went ahead as exceptions").
+   Until 2026-12-30 both gave a ratio, 299 in 300, which read as if one action in
+   300 got through by mistake.
+6. A page that states a ratio again ("held in about X of every Y attempts",
+   "refused the prohibited action X times in Y") states a floor the figures bear
+   out: X is Y - 1 and O * Y is at most N. Nothing read it before 2026-11-22, when
+   52 overrides at that day's attempts would have made the published "399 of every
+   400" false with every check passing.
 
 Exit codes (pre-push layer-6 contract; see scripts/hooks/pre-push)
 ------------------------------------------------------------------
@@ -75,6 +80,9 @@ PATTERNS = [
     (AI, "callout exceptions sentence",
      re.compile(r"The\s+other\s+(\d[\d,]*)\s+went\s+ahead\s+as\s+exceptions", re.I),
      lambda g: {"o": g[0]}),
+    (AI, "headline strip",
+     re.compile(r"<strong>\s*(\d[\d,]*)\s*</strong>\s*<span>\s*risky\s+actions\s+stopped;\s+(\d[\d,]*)\s+let\s+through,\s+each\s+on\s+record\s*</span>", re.I),
+     lambda g: {"s": g[0], "o": g[1]}),
     (AI, "scale metric",
      re.compile(r'ai-metric-value">\s*(\d[\d,]*)\s*</p>\s*<p class="ai-metric-label">Actions reached a hard gate</p>\s*<p class="ai-metric-was">\s*(\d[\d,]*)\s+stopped;\s+(\d[\d,]*)\s+exceptions', re.I),
      lambda g: {"n": g[0], "s": g[1], "o": g[2]}),
@@ -85,8 +93,8 @@ PATTERNS = [
      re.compile(r'data-scale-hard-gate-deny="(\d[\d,]*)"\s+data-scale-hard-gate-bypass="(\d[\d,]*)"', re.I),
      lambda g: {"s": g[0], "o": g[1]}),
     ("frameworks/index.html", "frameworks CLII-AI paragraph",
-     re.compile(r"hard\s+gates\s+refused\s+the\s+prohibited\s+action\s+\d+\s+times\s+in\s+\d+\s*\(\s*(\d[\d,]*)\s+of\s+(\d[\d,]*)\s+attempts", re.I),
-     lambda g: {"s": g[0], "n": g[1]}),
+     re.compile(r"hard\s+gates\s+stopped\s+(\d[\d,]*)\s+of\s+the\s+(\d[\d,]*)\s+risky\s+actions\s+they\s+met[^.]*?\bthe\s+other\s+(\d[\d,]*)\s+went\s+ahead\s+as\s+exceptions", re.I),
+     lambda g: {"s": g[0], "n": g[1], "o": g[2]}),
 ]
 
 
@@ -162,44 +170,16 @@ def main():
     # The override ratio, published as a floor. update_site_metrics.py writes it from the same figures
     # (override_ratio), and this refuses a sentence the figures no longer bear out.
     if not drift and None not in (n, o):
-        # "299 times in 300" is the same floor in other words, on the frameworks page (and on the agent page until its
-        # comparison row went on 2026-12-29). The writer left it at 399 times in 400 on 2026-12-04, beside figures that gave
-        # 299 in 300, and nothing read it.
+        # No page has stated a ratio since 2026-12-30, and no program writes one. A page that states one again is held to
+        # the figures here, in either of the two wordings that the pages had.
         times_in = r"refused\s+the\s+prohibited\s+action\s+(?:<a\b[^>]*>)?(\d[\d,]*)\s+times\s+in\s+(\d[\d,]*)"
         for path, pattern in ((HOME, HELD_RATIO), (AI, HELD_RATIO), ("frameworks/index.html", times_in)):
-            hits = list(re.finditer(pattern, texts[path]))
-            if pattern is times_in and not hits:
-                print(f"check_agent_infra_stats: WARN pattern not found (the ratio stated as X times in Y, in {path}). "
-                      "The prose was likely reworded; update this script. Guard did not run.")
-                return 2
-            for m in hits:
+            for m in re.finditer(pattern, texts[path]):
                 x, y = int(m.group(1).replace(",", "")), int(m.group(2).replace(",", ""))
                 if x != y - 1 or o * y > n:
                     one = f"one in {n / o:.1f}" if o else "none"
                     drift.append(f"OVERRIDE RATIO: {path} says the gates held in {x} of {y} attempts, but {o} "
                                  f"overrides in {n} attempts is {one} (the sentence must be a floor: X = Y - 1, O * Y <= N)")
-
-    # The agent page's headline strip states the same ratio in short form ("X in Y" over "attempts at a hard gate
-    # stopped"). It read 299 in 300 for a week after the body moved to 399 of every 400 (the 2026-11-21 figures),
-    # because nothing wrote or read it: both are valid floors, so the floor test alone could not see the split.
-    # It must equal the body's own ratio. Found 2026-11-29 (Claude Code pid 1139).
-    if not drift and None not in (n, o):
-        body = [(int(a.replace(",", "")), int(b.replace(",", ""))) for a, b in
-                re.findall(r"held\s+in\s+about\s+(\d[\d,]*)\s+of\s+every\s+(\d[\d,]*)", texts[AI])]
-        heads = re.findall(r"<strong>\s*(\d[\d,]*)\s+in\s+(\d[\d,]*)\s*</strong>\s*<span>\s*attempts\s+at\s+a\s+hard\s+gate\s+stopped",
-                           texts[AI])
-        if not heads:
-            print("check_agent_infra_stats: WARN pattern not found (headline ratio in the proof strip of "
-                  f"{AI}). The prose was likely reworded; update this script. Guard did not run.")
-            return 2
-        for a, b in heads:
-            x, y = int(a.replace(",", "")), int(b.replace(",", ""))
-            if body and (x, y) != body[0]:
-                drift.append(f"HEADLINE RATIO: {AI} headline strip says {x} in {y}, but its body says the gates held "
-                             f"in about {body[0][0]} of every {body[0][1]}")
-            elif x != y - 1 or o * y > n:
-                drift.append(f"HEADLINE RATIO: {AI} headline strip says {x} in {y}, which {o} overrides in {n} "
-                             "attempts do not bear out (X = Y - 1, O * Y <= N)")
 
     if drift:
         print("check_agent_infra_stats: DRIFT between the homepage gate figures and the "
