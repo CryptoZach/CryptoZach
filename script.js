@@ -8322,6 +8322,7 @@
       var statusState = 'pending';
       if(tr.querySelector('.status-chip--open')) statusState = 'open';
       else if(tr.querySelector('.status-chip--final')) statusState = 'final';
+      else if(tr.querySelector('.status-chip--closed')) statusState = 'closed';
       var agencyEl = tr.querySelector('.tracker-agency');
       var agencyTxt = agencyEl ? agencyEl.textContent : '';
       /* data-identifiers keeps docket, RIN and citation searches working: those numbers are no longer visible text. */
@@ -8331,6 +8332,7 @@
         noteTr: noteTr,
         commented: commented,
         status: statusState,
+        effective: tr.getAttribute('data-effective') || '',
         agencyTxt: agencyTxt,
         fullTxt: fullTxt
       });
@@ -8338,12 +8340,18 @@
 
     var state = { status: 'all', coverage: 'all', agency: 'all' };
     var query = '';
+    /* "In effect" goes by the day on which a rule takes effect, not by its status: until December 30, 2026 this filter
+       showed rules that start in January 2027 and approvals of forms, and it hid the one rule that was in effect. */
+    var now = new Date();
+    var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
 
     function apply(){
       var shown = 0;
       items.forEach(function(item){
         var ok = true;
-        if(state.status !== 'all' && item.status !== state.status) ok = false;
+        if(state.status === 'effect'){
+          if(!item.effective || item.effective > today) ok = false;
+        } else if(state.status !== 'all' && item.status !== state.status) ok = false;
         if(ok && state.coverage !== 'all'){
           if(state.coverage === 'commented' && !item.commented) ok = false;
           if(state.coverage === 'uncommented' && item.commented) ok = false;
@@ -8364,7 +8372,7 @@
 
       var active = Boolean(query) || state.status !== 'all' || state.coverage !== 'all' || state.agency !== 'all';
       if(countWrap && countEl){
-        countEl.textContent = active ? ('Showing ' + shown + ' of ' + items.length + ' rulemakings') : '';
+        countEl.textContent = active ? ('Showing ' + shown + ' of ' + items.length + ' entries') : '';
         countWrap.hidden = !active;
       }
 
@@ -11274,7 +11282,7 @@
           deliverable: 'Decision memos, comment-letter drafting, operating gates & TDRC signposts',
           proof: '62 federal comment letters across 11 agencies (303 recommendations) + FSB AI response',
           bars: [
-            { name: '1. GENIUS & CLARITY Rulemaking Translation (14 tracked GENIUS rulemakings)', pct: 95, val: 'Docket-to-product mapping', note: 'Translates OCC, FDIC, FinCEN, Treasury, Federal Reserve, SEC, and CFTC proposals into engineering and compliance gates' },
+            { name: '1. GENIUS & CLARITY Rulemaking Translation', pct: 95, val: 'Docket-to-product mapping', note: 'Translates OCC, FDIC, FinCEN, Treasury, Federal Reserve, SEC, and CFTC proposals into engineering and compliance gates' },
             { name: '2. Control-Layer & Yield-Boundary Positioning (OUSD / TDRC / 3CRD / MGCPT)', pct: 90, val: 'Equilibrium & revenue modeling', note: 'Maps two-hop yield boundaries, pass-through insurance gating, and router vs issuer value capture' },
             { name: '3. AI Fleet & Agentic Payments Governance (CLII-AI + MVEP-AI + x402)', pct: 88, val: 'Autonomous control assurance', note: 'Covers hard gates for risky actions, agents that share their work, and facilitator concentration' }
           ]
@@ -11613,13 +11621,24 @@
         });
         return out.sort(function(a, b){ return a - b; });
       }
+      /* "Final rule" reads "final rule" inside a sentence, and OMB keeps its capitals. */
+      function genSoft(s){ return /^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); }
+      /* A joint rule is counted under the agency named first; the note beside it names the others. */
+      function genLead(r){ return String(r.agency_long || '').split(/, | and /)[0]; }
+      function genKinds(rows){
+        var forms = rows.filter(function(r){ return r.entry_type === 'collection of forms'; }).length, rules = rows.length - forms, out = [];
+        if(rules) out.push(rules + (rules === 1 ? ' rulemaking' : ' rulemakings'));
+        if(forms) out.push(forms + (forms === 1 ? ' collection of forms' : ' collections of forms'));
+        return out.join(', ');
+      }
       function genSplit(rows){
-        var c = { 'final': 0, 'open': 0, 'closed-pending': 0 };
+        var c = { 'final': 0, 'open': 0, 'closed-pending': 0, 'closed': 0 };
         rows.forEach(function(r){ if(c.hasOwnProperty(r.status_state)) c[r.status_state]++; });
         var bits = [];
         if(c['final']) bits.push(c['final'] + ' with a final action');
         if(c['open']) bits.push(c['open'] + ' open for comment');
         if(c['closed-pending']) bits.push(c['closed-pending'] + ' awaiting final action');
+        if(c['closed']) bits.push(c['closed'] + ' closed, no decision due');
         return { c: c, text: bits.join(' · ') };
       }
       function renderGenAg(){
@@ -11644,13 +11663,15 @@
         var rows = genData.rulemakings;
         var split = genSplit(rows);
         var commented = rows.filter(function(r){ return (r.program_letters || []).length; }).length;
-        var nLetters = rows.reduce(function(n, r){ return n + (r.program_letters || []).length; }, 0);
+        /* an open letter is published, not filed, so it is no filed comment */
+        var filed = function(l){ return l.series !== 'open'; }, all = rows.reduce(function(a, r){ return a.concat(r.program_letters || []); }, []);
+        var nLetters = all.filter(filed).length, nOpen = all.length - nLetters;
         var nums = genNums(rows);
         var next = (genData.watch || [])[0];
         sumEl.innerHTML =
-          genStat('Tracked GENIUS actions', rows.length + ' rulemakings', 'Status as of ' + genDate(genData.verified_on)) +
+          genStat('Tracked GENIUS actions', genKinds(rows), 'Status as of ' + genDate(genData.verified_on)) +
           genStat('Rulemaking status split', split.text, split.c['open'] ? 'Open rows are still taking comments' : 'No comment period is open') +
-          genStat('Program letter coverage', commented + ' of ' + rows.length + ' rulemakings', nLetters + ' comments filed' + (nums.length ? ' (Nos. ' + nums.join(', ') + ')' : '')) +
+          genStat('Program letter coverage', commented + ' of ' + rows.length + ' entries', nLetters + ' comments filed' + (nums.length ? ' (Nos. ' + nums.join(', ') + ')' : '') + (nOpen ? ', and ' + (nOpen === 1 ? 'one open letter' : nOpen + ' open letters') : '')) +
           (next ? genStat('Next date', genDate(next.date), genEsc(next.text)) : '');
         var by = {}, order = [];
         rows.forEach(function(r){
@@ -11662,11 +11683,11 @@
           var done = rs.filter(function(r){ return (r.program_letters || []).length; }).length;
           var n = genNums(rs);
           var names = rs.map(function(r){
-            var tail = String(r.name || '').split(': ');
-            return genEsc(tail.length > 1 ? tail.slice(1).join(': ') : r.name) + ' (' + genEsc(String(r.status_label || '').charAt(0).toLowerCase() + String(r.status_label || '').slice(1)) + ')';
+            var tail = String(r.name || '').split(': '), joint = tail.length > 1 && / and |, /.test(tail[0]);
+            return genEsc(tail.length > 1 && !joint ? tail.slice(1).join(': ') : r.name) + ' (' + genEsc(genSoft(String(r.status_label || ''))) + ')';
           });
           return {
-            name: genEsc(rs[0].agency_long) + ' (' + rs.length + ' ' + (rs.length === 1 ? 'rulemaking' : 'rulemakings') + ')',
+            name: genEsc(genLead(rs[0])) + ' (' + genKinds(rs) + ')',
             pct: Math.round(100 * done / rs.length),
             val: done + ' of ' + rs.length + ' commented' + (n.length ? ' (Nos. ' + n.join(', ') + ')' : '') + ' · ' + genSplit(rs).text,
             note: names.join('; ')
@@ -11683,7 +11704,7 @@
           '<div class="b4-stat"><span class="b4-stat__label">Enactment date</span><span class="b4-stat__val">July 18, 2025</span><span class="b4-stat__sub">GENIUS Act signed into law</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">GENIUS Act rule deadline</span><span class="b4-stat__val">July 18, 2026 (Passed)</span><span class="b4-stat__sub">1-year statutory deadline elapsed with 0 final rules issued</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">GENIUS Act effective date</span><span class="b4-stat__val">January 18, 2027</span><span class="b4-stat__sub">Earlier of 18 months post-enactment or 120d after final rules</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Service-provider sale restriction</span><span class="b4-stat__val">July 18, 2028</span><span class="b4-stat__sub">3 years post-enactment: US platforms limited to coins from permitted issuers</span></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">Service-provider sale restriction</span><span class="b4-stat__val">July 18, 2028</span><span class="b4-stat__sub">3 years post-enactment: US platforms limited to coins from permitted issuers and qualifying foreign issuers</span></div>';
         var sRows = [
           { name: 'Milestone 1: July 18, 2025 (GENIUS Act Enactment)', pct: 100, val: 'Completed (Month 0)', note: 'Sets federal stablecoin issuer perimeter, 1:1 liquid reserve mandate, Bankruptcy Code holder priority, and the ban on issuers paying holders yield' },
           { name: 'Milestone 2: July 18, 2026 (Statutory Rulemaking Deadline, 12 months)', pct: 100, val: 'Elapsed (no final rule by the deadline)', note: 'No primary regulator issued a final rule by September 20, 2026, so the 120-day prong cannot fall before January 18, 2027.' },
@@ -11809,7 +11830,7 @@
       var datItems = [
         { cat: 'feeds', pct: 100, name: 'Letters registry (/letters/letters.json)', badge: 'JSON · 62 federal + 4 international + 1 open letter · 56 dockets', note: 'Complete machine-readable record of dockets, agencies, frameworks, 303 recommendations in federal letters and 28 in international responses, and proceeding outcomes' },
         { cat: 'feeds', pct: 96, name: 'Recommendation index (/letters/recommendations.csv)', badge: 'CSV · 331 rows', note: 'Flat one-row-per-ask export with letter number, agency, filing date, short ask, summary, topics, and status' },
-        { cat: 'feeds', pct: 92, name: 'GENIUS Act rulemaking tracker (/trackers/genius-act/genius-act.json)', badge: 'JSON · 19 rulemakings', note: 'Every implementing rulemaking under the GENIUS Act with regulation ID number, Federal Register citation, comment window, and status' },
+        { cat: 'feeds', pct: 92, name: 'GENIUS Act rulemaking tracker (/trackers/genius-act/genius-act.json)', badge: 'JSON · 15 rulemakings + 5 collections', note: 'Every implementing rulemaking under the GENIUS Act, and the collections of forms that go with them, with regulation ID number, Federal Register citation, comment window, effective date and status' },
         { cat: 'feeds', pct: 95, name: 'MVEP scorecard & composite rating (/data/mvep/*.csv)', badge: '2 CSVs · 154 cells + 14 ratings', note: 'Exhibit 1 (11 rows x 14 products) and Exhibit 3 non-compensatory composite ratings mirrored from mvep-replication' },
         { cat: 'feeds', pct: 90, name: 'Patent portfolio registry (/patents/patents.json)', badge: 'JSON · 177 filings · 167 families', note: 'All 177 USPTO provisional serial numbers and descriptions grouped across the 8 technical problem areas' },
         { cat: 'feeds', pct: 94, name: 'Fleet commit series (/agent-infrastructure/commits-per-3-days.json)', badge: 'JSON · 101 3d bins + 303 1d bins', note: '165,972 commits in series (166,204 on ref) from March 2 through December 29, 2026 in America/New_York time' },
@@ -12066,7 +12087,7 @@
     { cat: 'Hub', title: 'Research Library (9 SSRN Papers, 1 Memo, 6 Briefings)', url: '/research/', kw: 'papers ssrn frontiers track a track b tokenomics depin' },
     { cat: 'Hub', title: 'Federal Comment Letter Program (62 Letters, 56 Dockets, 303 Asks)', url: '/letters/', kw: 'letters occ fdic fincen ofac treasury sec cftc ncua fed fsb' },
     { cat: 'Hub', title: '303-Recommendation Index (Filterable Table & CSV Export)', url: '/letters/recommendations/', kw: 'recommendations asks table csv filter topic agency' },
-    { cat: 'Tracker', title: 'GENIUS Act Rulemaking Tracker (19 Implementing Actions)', url: '/trackers/genius-act/', kw: 'genius act s 1582 pub l 119-27 january 18 2027 effective date tracker' },
+    { cat: 'Tracker', title: 'GENIUS Act Rulemaking Tracker (20 Implementing Actions)', url: '/trackers/genius-act/', kw: 'genius act s 1582 pub l 119-27 january 18 2027 effective date tracker' },
     { cat: 'Hub', title: 'Agent Infrastructure: Operating Layer for Concurrent AI Fleets', url: '/agent-infrastructure/', kw: 'ai agents fleet 166000 commits 30056 hard gates 168956 advisories' },
     { cat: 'Hub', title: 'Patent-Pending Systems (177 USPTO Applications across 167 Families)', url: '/patents/', kw: 'patents uspto 177 applications 167 families 64/180,865 provenance' },
     { cat: 'Hub', title: 'Data & Code Catalog (JSON/CSV Feeds & Replication Repositories)', url: '/data/', kw: 'data code github replication json csv atom feeds' },
@@ -12357,9 +12378,9 @@
           timeline: '30 to 45 minute briefing or docket sprint',
           framework: 'TDRC (0 to 6) + Two-Hop Yield Boundary + 3CRD + MGCPT',
           preread: '/trackers/genius-act/#genius-timeline-explorer',
-          prereadLabel: 'GENIUS Act 14-Rulemaking Explorer',
+          prereadLabel: 'GENIUS Act Rulemaking Explorer',
           deliverables: [
-            { name: '1. Statutory & Proposed-Rule Provision-to-Product Translation', pct: 96, val: '19 GENIUS rulemakings', note: 'Maps OCC, FDIC, Treasury, FinCEN, Federal Reserve, SEC, and CFTC proposals onto product and compliance gates' },
+            { name: '1. Statutory & Proposed-Rule Provision-to-Product Translation', pct: 96, val: '15 GENIUS rulemakings', note: 'Maps OCC, FDIC, Treasury, FinCEN, Federal Reserve, SEC, and CFTC proposals onto product and compliance gates' },
             { name: '2. Two-Hop Yield Boundary & TDRC Equilibrium Assessment', pct: 92, val: 'GENIUS & CLARITY yield bans', note: 'Evaluates issuer reserve carry vs 1-hop partner revenue share (OUSD) vs 2-hop customer rewards (USDC)' },
             { name: '3. Comment-Letter Strategy & Administrative-Record Evidence Pack', pct: 88, val: '27-letter benchmark', note: 'Grounds policy positions in reproducible on-chain data and statutory text' }
           ]

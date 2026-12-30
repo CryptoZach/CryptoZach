@@ -135,8 +135,8 @@ def check_agencies_listed(letters, order):
             "in scripts/render_letters.py, so its letters get no Agency filter chip; add it there"
             for l in letters if l["agency"] not in order]
 STATE_LABEL = {"open": "Comment period open", "closed-pending": "Final action pending",
-               "final": "Final action issued", "withdrawn": "Withdrawn"}
-STATE_CLASS = {"open": "open", "closed-pending": "pending", "final": "final", "withdrawn": "withdrawn"}
+               "final": "Final action issued", "closed": "Closed, no decision due", "withdrawn": "Withdrawn"}
+STATE_CLASS = {"open": "open", "closed-pending": "pending", "final": "final", "closed": "closed", "withdrawn": "withdrawn"}
 REC_STATUS_LABEL = {"not-assessed": "Not yet assessed", "pending": "Pending", "adopted": "Adopted", "partly-adopted": "Partly adopted",
                     "not-adopted": "Not adopted", "noted": "Noted"}
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
@@ -343,7 +343,8 @@ class Model:
         for key, p in self.procs.items():
             closes = [l["comment_period"].get("close") for l in self.letters
                       if l["proceeding"] == key and l["comment_period"].get("close")]
-            self._close_if_past(p["outcome"], max(closes) if closes else None, p.get("kind", ""))
+            # outcome.comment_close: the deadline of a later notice on the same matter, which no letter's own period shows
+            self._close_if_past(p["outcome"], p["outcome"].get("comment_close") or (max(closes) if closes else None), p.get("kind", ""))
         for a in (self.tracker or {}).get("actions", []):
             self._close_if_past(a["outcome"], a.get("comment_close"), a.get("kind", ""))
 
@@ -353,8 +354,7 @@ class Model:
         asof = max(self.verified_on, o.get("verified_on") or self.verified_on)
         if not_past(close, asof):
             return
-        o["state"] = "closed-pending"
-        o["status_label"] = derived_closed_label(kind)
+        o["state"], o["status_label"] = derived_closed(kind)
 
     # ordering
     def newest_first(self):
@@ -394,11 +394,14 @@ class Model:
             return "the final report"
         if "paperwork reduction act" in kind:
             return "OMB's approval"
+        if "rule change" in kind:
+            return "the approved rule change"
         return "the final rule"
 
     def rec_status(self, l, r):
-        """A recommendation still marked pending on a proceeding with final action is unassessed: "pending" means no final action yet."""
-        if r["status"] == "pending" and l["_outcome"]["state"] == "final":
+        """A recommendation still marked pending on a proceeding with final action is unassessed: "pending" means no final action yet.
+        One that carries a note stays pending: somebody has read the final action, and the note says what the request still waits for."""
+        if r["status"] == "pending" and l["_outcome"]["state"] == "final" and not r.get("status_note"):
             return "not-assessed"
         return r["status"]
 
@@ -412,11 +415,13 @@ class Model:
             return None
         counts = {}
         for r in l["recommendations"]:
-            counts[r["status"]] = counts.get(r["status"], 0) + 1
+            status = self.rec_status(l, r)
+            counts[status] = counts.get(status, 0) + 1
+        if list(counts) == ["not-assessed"]:
+            return f"{plural(l['rec_count'], 'recommendation')} filed; not yet assessed against {self.final_text(l['proceeding'])}"
         if list(counts) == ["pending"]:
-            if l["_outcome"]["state"] == "final":
-                return f"{plural(l['rec_count'], 'recommendation')} filed; not yet assessed against {self.final_text(l['proceeding'])}"
-            return f"{plural(l['rec_count'], 'recommendation')} filed; no final action yet"
+            waits = l["_outcome"]["state"] in ("open", "closed-pending")
+            return f"{plural(l['rec_count'], 'recommendation')} filed; {'no final action yet' if waits else 'none decided yet'}"
         parts = [f"{n} {REC_STATUS_LABEL[s].lower()}" for s, n in counts.items() if s != "pending"]
         if counts.get("pending"):
             parts.append(f"{counts['pending']} pending")
@@ -517,10 +522,10 @@ def gen_toolbar(m):
     if len(counts) > 1:
         out.append('    <div class="filter-group" data-axis="status"><span class="filter-label">Status:</span>')
         out.append("      " + chip("status", "all", "All", active=True))
-        for key in ["open", "pending", "final", "withdrawn"]:
+        for key in ["open", "pending", "final", "closed", "withdrawn"]:
             if key in counts:
-                label = {"open": "Comment period open", "pending": "Final action pending",
-                         "final": "Final action issued", "withdrawn": "Withdrawn"}[key]
+                label = {"open": "Comment period open", "pending": "Final action pending", "final": "Final action issued",
+                         "closed": "Closed, no decision due", "withdrawn": "Withdrawn"}[key]
                 out.append("      " + chip("status", key, label, counts[key]))
         out.append("    </div>")
     out.append("  </div>")
@@ -632,18 +637,21 @@ def not_past(date, asof):
     return date >= asof[:len(date)]
 
 
-def derived_closed_label(kind):
-    """The status label for a comment period Model.derive_closed_periods closed.
+def derived_closed(kind):
+    """(state, status label) for a comment period Model.derive_closed_periods closed.
 
-    A rule change in effect on filing, a change already approved and a meeting have no final action to wait for, so
-    they say only that the period closed; everything else says what the registry's closed-pending state means.
+    A rule change in effect on filing, a change already approved and a meeting have no decision to wait for. Until
+    2026-12-30 they carried the state of a proposal that waits for its final rule, so the hub's filter "Final action
+    pending" listed them. Everything else gets the registry's closed-pending state.
     """
     k = (kind or "").lower()
     if "meeting" in k:
-        return "Statements closed"
-    if "effective on filing" in k or "approved" in k:
-        return "Comment period closed"
-    return "Comment period closed; final action pending"
+        return "closed", "Statements closed"
+    if "effective on filing" in k:
+        return "closed", "In effect; comments closed"
+    if "approved" in k:
+        return "closed", "Approved; comments closed"
+    return "closed-pending", "Comment period closed; final action pending"
 
 
 def final_action_text(fa):
@@ -652,6 +660,11 @@ def final_action_text(fa):
     linked = (f'<a href="{attr(fa["url"])}" target="_blank" rel="noopener noreferrer"{title_attr(fa.get("ref"))}>{esc(label)}</a>'
               if fa.get("url") else f'<span{title_attr(fa.get("ref"))}>{esc(label)}</span>')
     return linked + (f" ({esc(fmt_date(fa['date']))})" if fa.get("date") else "")
+
+
+def effective_text(o):
+    """The day a rule takes effect, in words, from outcome.effective; outcome.effective_label says which part when it is not all."""
+    return f"{o.get('effective_label') or 'effective'} {fmt_date(o['effective'])}" if o.get("effective") else ""
 
 
 def visible_note(note):
@@ -701,16 +714,20 @@ def gen_outcomes(m):
         letters = ", ".join(f'<a href="/letters/{attr(l["slug"])}/">{esc(m.number_label(l) if l.get("number") or l.get("series") == "open" else l["agency"])}</a>' for l in ls)
         closes = sorted({l["comment_period"].get("close") for l in ls if l["comment_period"].get("close")})
         closed = ", ".join(fmt_date(c) for c in closes) or "n/a"
+        if o.get("comment_close"):
+            closed += f"; second notice: {fmt_date(o['comment_close'])}"
         n_recs = sum(l["rec_count"] for l in ls)
         counts = {}
         for l in ls:
             for r in l["recommendations"]:
-                counts[r["status"]] = counts.get(r["status"], 0) + 1
+                rs = m.rec_status(l, r)
+                counts[rs] = counts.get(rs, 0) + 1
         if n_recs == 0:
             recs = "n/a"
+        elif list(counts) == ["not-assessed"]:
+            recs = f"{n_recs} filed; not yet assessed against {m.final_text(key)}"
         elif list(counts) == ["pending"]:
-            recs = (f"{n_recs} filed; not yet assessed against {m.final_text(key)}" if o["state"] == "final"
-                    else f"{n_recs} filed; none decided yet")
+            recs = f"{n_recs} filed; none decided yet"
         else:
             recs = f"{n_recs} filed: " + ", ".join(f"{n} {REC_STATUS_LABEL[s].lower()}" for s, n in counts.items())
         hover = title_attr(proceeding_hover(p))
@@ -719,6 +736,8 @@ def gen_outcomes(m):
         status = f'<span class="status-chip status-chip--{attr(STATE_CLASS.get(o["state"], "pending"))}">{esc(o.get("status_label") or STATE_LABEL[o["state"]])}</span>'
         if o.get("final_action"):
             status += f'<br><span class="letters-outcome-id">{final_action_text(o["final_action"])}</span>'
+        if o.get("effective"):
+            status += f'<br><span class="letters-outcome-id">{esc(effective_text(o))}</span>'
         out += ["      <tr>",
                 f'        <td data-label="Proceeding">{name}<br><span class="letters-outcome-id">{ident}</span></td>',
                 f'        <td data-label="Letters">{letters}</td>',
@@ -800,6 +819,8 @@ def gen_outcome(m, l):
         bits.append(esc(disp))
     if o.get("final_action"):
         bits.append(final_action_text(o["final_action"]))
+    if o.get("effective"):
+        bits.append(esc(effective_text(o)))
     out = [f'<p class="letter-status-line">{" &middot; ".join(bits)}</p>']
     links = []
     if l.get("supplements"):
@@ -819,7 +840,7 @@ def gen_outcome(m, l):
         links.append(f"Cited by {cites}")
     if links:
         out.append(f'<p class="letter-status-links">{". ".join(links)}.</p>')
-    decided = [r for r in l["recommendations"] if r["status"] != "pending"]
+    decided = [r for r in l["recommendations"] if r["status"] != "pending" or r.get("status_note")]
     if decided:
         out.append('<ul class="letter-outcome-recs">')
         for r in decided:
@@ -858,8 +879,9 @@ def gen_official_references(m, l):
         items.append("Code of Federal Regulations: " + esc(p["cfr"]))
     items += [esc(x) for x in p.get("also_identifiers") or []]
     fa = o.get("final_action") or {}
-    if fa.get("ref"):
-        items.append("Final rule: " + link(fa.get("url"), fa["ref"]))
+    if fa.get("ref"):  # an approval of forms or of a rule change is not a final rule: name the action as its label does
+        what = fa.get("label") or "Final rule text"
+        items.append(("Final rule" if what == "Final rule text" else esc(what)) + ": " + link(fa.get("url"), fa["ref"]))
     if d.get("comment_id"):
         items.append("Posted comment: " + link(d.get("comment_url"), d["comment_id"]))
     elif d.get("tracking_number"):
@@ -1048,7 +1070,7 @@ def gen_recommendations(m):
                     f'        <td data-label="Recommendation"><a href="/letters/{attr(l["slug"])}/#{attr(r["id"])}">{esc(r["ask"])}</a>'
                     + (f'<br><span class="letters-outcome-id">Outcome: {esc(r["status_note"])}</span>' if r.get("status_note") else "") + "</td>",
                     f'        <td data-label="Topics">{esc(", ".join(r["topics"]))}</td>',
-                    f'        <td data-label="Status"><span class="rec-status rec-status--{attr(r["status"])}">{esc(REC_STATUS_LABEL[m.rec_status(l, r)])}</span></td>',
+                    f'        <td data-label="Status"><span class="rec-status rec-status--{attr(m.rec_status(l, r))}">{esc(REC_STATUS_LABEL[m.rec_status(l, r)])}</span></td>',
                     "      </tr>"]
     out += ["    </tbody>", "  </table>", "</div>",
             f'<p class="letters-asof">{m.n_recs} recommendations across {len(letters)} letters. Status as of {esc(fmt_date(m.verified_on))}; topics are editorial tags for filtering, not the letters\' own headings.</p>']
@@ -1159,8 +1181,20 @@ def gen_recs_csv(m):
 
 
 # ----------------------------------------------------------------------------- tracker
+def is_collection(kind):
+    """A collection of forms under the Paperwork Reduction Act: it ends with an approval, never with a rule."""
+    return "paperwork reduction act" in (kind or "").lower()
+
+
+def tracker_watch(m):
+    """The tracker's own dates to come (trackers.genius-act.watch), not yet past at the registry's date. The hub keeps its
+    general list: until 2026-12-30 the tracker showed that one, and its first date belonged to a CFTC collection."""
+    own = (m.tracker or {}).get("watch")
+    return sorted((w for w in own if not_past(w["date"], m.verified_on)), key=lambda w: w["date"]) if own else m.current_watch()
+
+
 def tracker_rows(m):
-    """One row per GENIUS Act rulemaking: commented proceedings plus uncommented actions."""
+    """One row per GENIUS Act rulemaking or collection of forms: commented proceedings plus uncommented actions."""
     rows = []
     for key, p in m.procs.items():
         ls = [l for l in m.filing_order() if l["proceeding"] == key]
@@ -1178,7 +1212,8 @@ def tracker_rows(m):
                      "status_label": o.get("status_label") or STATE_LABEL[o["state"]],
                      "note": o.get("note"), "sources": o.get("sources", []), "final_action": o.get("final_action"),
                      "also_identifiers": p.get("also_identifiers") or [], "data_identifiers": proceeding_identifiers(p),
-                     "letters": ls, "commented": True})
+                     "collection": is_collection(p["kind"]), "effective": o.get("effective"), "effective_text": effective_text(o),
+                     "verified_on": max(m.verified_on, o.get("verified_on") or m.verified_on), "letters": ls, "commented": True})
     for a in (m.tracker or {}).get("actions", []):
         o = a["outcome"]
         rows.append({"key": a["key"], "agency": a["agency"], "agency_long": a["agency_long"], "name": a["name"],
@@ -1188,7 +1223,8 @@ def tracker_rows(m):
                      "status_label": o.get("status_label") or STATE_LABEL[o["state"]],
                      "note": o.get("note"), "sources": o.get("sources", []), "final_action": o.get("final_action"),
                      "also_identifiers": a.get("also_identifiers") or [], "data_identifiers": proceeding_identifiers(a),
-                     "letters": [], "commented": False})
+                     "collection": is_collection(a["kind"]), "effective": o.get("effective"), "effective_text": effective_text(o),
+                     "verified_on": max(m.verified_on, o.get("verified_on") or m.verified_on), "letters": [], "commented": False})
     rows.sort(key=lambda r: (r["published"] or "9999", r["name"]))
     return rows
 
@@ -1222,24 +1258,27 @@ def split_name(name):
 def gen_tracker(m):
     t = m.tracker
     rows = tracker_rows(m)
-    n = len(rows)
+    n_coll = sum(1 for r in rows if r["collection"])
+    n_rules = len(rows) - n_coll
     n_comm = sum(1 for r in rows if r["commented"])
     n_open = sum(1 for r in rows if r["state"] == "open")
-    n_final = sum(1 for r in rows if r["state"] == "final")
+    # Two proposals can end in one final rule, and an approval of forms is no rule, so the rules are counted by their text.
+    n_final = len({(r.get("final_action") or {}).get("ref") or r["key"] for r in rows if r["state"] == "final" and not r["collection"]})
+    n_approved = sum(1 for r in rows if r["state"] == "final" and r["collection"])
     n_pending = sum(1 for r in rows if r["state"] == "closed-pending")
     # An open letter is published, never filed, so it is not one of the "comments filed".
     n_letters = sum(1 for r in rows for l in r["letters"] if l.get("series") != "open")
     n_open_letters = sum(1 for r in rows for l in r["letters"] if l.get("series") == "open")
     filed = f"{n_letters} comments filed" + (
         f", {word(n_open_letters)} open {'letter' if n_open_letters == 1 else 'letters'}" if n_open_letters else "")
-    bits = [f"{n} rulemakings", f"{n_comm} with a program letter ({filed})", f"{n_open} open for comment",
-            f"{n_pending} awaiting final action", f"{n_final} with a final action"]
+    bits = [f"{n_rules} rulemakings and {n_coll} collections of forms", f"{n_comm} with a program letter ({filed})", f"{n_open} open for comment",
+            f"{n_pending} awaiting final action", plural(n_final, "final rule"), f"{plural(n_approved, 'collection')} approved"]
     out = [f'<p class="letters-meta-strip">{" &middot; ".join(esc(b) for b in bits)}</p>',
-           f'<p class="letters-outcomes-lede">One row per rulemaking, in order of Federal Register publication. The last column links each comment the program filed, with its filing date and, once the agency has posted it, the posted copy, and any open letter the program published on a final rule, with its date; the other rows are listed so the implementation picture is complete. Rulemaking status as of {esc(fmt_date(m.verified_on))}; program letters are added as they are filed.</p>',
+           f'<p class="letters-outcomes-lede">One row per rulemaking or collection of forms, in order of Federal Register publication. A collection ends with an approval by the Office of Management and Budget, not with a rule. The last column links each comment the program filed, with its filing date and, once the agency has posted it, the posted copy, and any open letter the program published on a final rule, with its date; the other rows are listed so the implementation picture is complete. Status as of {esc(fmt_date(m.verified_on))}; program letters are added as they are filed.</p>',
            '<div class="letters-timeline-table" role="region" aria-label="GENIUS Act rulemakings">',
            '  <table class="letters-timeline letters-outcomes letters-stackable tracker-table">',
            "    <thead>",
-           "      <tr><th>Rulemaking</th><th>Published</th><th>Comments</th><th>Status</th><th>Program letter</th></tr>",
+           "      <tr><th>Rule or collection</th><th>Notice published</th><th>Comments</th><th>Status</th><th>Program letter</th></tr>",
            "    </thead>",
            "    <tbody>"]
     for r in rows:
@@ -1258,14 +1297,18 @@ def gen_tracker(m):
         status = f'<span class="status-chip status-chip--{attr(STATE_CLASS.get(r["state"], "pending"))}">{esc(r["status_label"])}</span>'
         if r.get("final_action"):
             status += f'<br><span class="letters-outcome-id">{final_action_text(r["final_action"])}</span>'
+        if r.get("effective_text"):
+            status += f'<br><span class="letters-outcome-id">{esc(r["effective_text"])}</span>'
         if r["letters"]:
             letters = "".join(tracker_letter_cell(m, l) for l in r["letters"])
         else:
             letters = '<span class="tracker-none">none filed</span>'
         idents = " | ".join(unique(r["data_identifiers"] + [i for l in r["letters"] for i in letter_identifiers(l)]))
-        out += ["      <tr" + (' class="tracker-row--commented"' if r["commented"] else "") + f' data-identifiers="{attr(idents)}">',
+        # data-effective: the page's "In effect" filter compares it with the reader's own date
+        out += ["      <tr" + (' class="tracker-row--commented"' if r["commented"] else "")
+                + (f' data-effective="{attr(r["effective"])}"' if r.get("effective") else "") + f' data-identifiers="{attr(idents)}">',
                 f'        <td data-label="Rulemaking"><span class="tracker-agency">{agency}</span> {title}<br><span class="letters-outcome-id">{esc(r["kind"])}</span></td>',
-                f'        <td data-label="Published">{esc(fmt_date(r["published"])) if r["published"] else "n/a"}</td>',
+                f'        <td data-label="Notice published">{esc(fmt_date(r["published"])) if r["published"] else "n/a"}</td>',
                 f'        <td data-label="Comments">{comments}</td>',
                 f'        <td data-label="Status">{status}</td>',
                 f'        <td data-label="Program letter">{letters}</td>',
@@ -1287,8 +1330,16 @@ def gen_tracker(m):
         if srcs:
             out.append(f'  <li class="tracker-statute__source">Text: {srcs}</li>')
         out.append("</ul>")
+    states = (t or {}).get("states")
+    if states:
+        out.append(f'<h2 id="state-laws">{esc(states["title"])}</h2>')
+        out.append(f'<p class="letters-outcomes-lede">{esc(states["note"])}</p>')
+        out.append('<ul class="letters-watch">')
+        for s_ in states["laws"]:
+            out.append(f'  <li><strong>{esc(s_["state"])}</strong>: {esc(s_["text"])} ({" ".join(source_link(x, "source") for x in s_["sources"])})</li>')
+        out.append("</ul>")
     # Next dates sit above the table: what happens next is the first thing a reader of a tracker wants.
-    watch = m.current_watch()
+    watch = tracker_watch(m)
     if watch:
         head = ['<h2 id="next-dates">Next dates</h2>', '<ul class="letters-watch">']
         for w in watch:
@@ -1308,14 +1359,17 @@ def gen_tracker_jsonld(m):
         item = {"@type": "Legislation", "name": r["name"], "legislationIdentifier": r["identifier"],
                 "legislationType": r["kind"],
                 "publisher": {"@type": "GovernmentOrganization", "name": r["agency_long"]}}
-        if r.get("url"):
-            item["url"] = r["url"]
-        if r.get("published"):
-            item["datePublished"] = r["published"]
+        # a row that ended in a final rule carries that rule's address and date, not the proposal's
+        rule = (r.get("final_action") or {}) if r["kind"] == "Final rule" else {}
+        url, date = rule.get("url") or r.get("url"), rule.get("date") or r.get("published")
+        if url:
+            item["url"] = url
+        if date:
+            item["datePublished"] = date
         items.append({"@type": "ListItem", "position": i, "item": item})
     data = {"@context": "https://schema.org", "@type": "ItemList",
-            "name": "GENIUS Act implementing rulemakings",
-            "description": f"Implementing rulemakings under the GENIUS Act with publication date, comment close and status, as of {m.verified_on}.",
+            "name": "GENIUS Act implementing rulemakings and collections of forms",
+            "description": f"Implementing rulemakings under the GENIUS Act, and the collections of forms that go with them, with publication date, comment close and status, as of {m.verified_on}.",
             "url": f"{SITE}/trackers/genius-act/", "numberOfItems": len(items), "itemListElement": items}
     text = json.dumps(data, indent=2, ensure_ascii=False)
     return ['<script type="application/ld+json">'] + text.split("\n") + ["</script>"]
@@ -1326,8 +1380,8 @@ def gen_tracker_json(m):
     for r in tracker_rows(m):
         rows.append({"key": r["key"], "agency": r["agency"], "agency_long": r["agency_long"], "name": r["name"],
                      "identifier": r["identifier"], "federal_register": r.get("fr"), "also_identifiers": r.get("also_identifiers") or [],
-                     "kind": r["kind"], "url": r.get("url"),
-                     "published": r["published"], "comment_close": r["comment_close"],
+                     "kind": r["kind"], "entry_type": "collection of forms" if r["collection"] else "rulemaking", "url": r.get("url"),
+                     "published": r["published"], "effective": r.get("effective"), "verified_on": r["verified_on"], "comment_close": r["comment_close"],
                      "comment_close_note": r.get("comment_close_note"), "status_state": r["state"],
                      "status_label": r["status_label"], "note": r.get("note"), "sources": r.get("sources", []),
                      "final_action": r.get("final_action"),
@@ -1339,7 +1393,7 @@ def gen_tracker_json(m):
             "title": (m.tracker or {}).get("title"), "url": f"{SITE}/trackers/genius-act/",
             "verified_on": m.verified_on, "statute": (m.tracker or {}).get("statute"),
             "status_states": m.reg["_meta"]["outcome_states"], "rulemakings": rows,
-            "watch": m.current_watch()}
+            "watch": tracker_watch(m), "states": (m.tracker or {}).get("states")}
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
@@ -1494,6 +1548,16 @@ def selftest():
         ("a page with no date chip fires", chip("<div>no chip</div>"), 2),
     ]
 
+    # a pending recommendation on a final proceeding is unassessed, unless its note says what it still waits for
+    def rec_state(status, state, note=None):
+        return Model.rec_status(None, {"_outcome": {"state": state}}, {"status": status, "status_note": note})
+
+    cases += [
+        ("a bare pending recommendation on a final rule reads not yet assessed", [] if rec_state("pending", "final") == "not-assessed" else ["wrong"], 0),
+        ("one whose note says what it waits for stays pending", [] if rec_state("pending", "final", "It waits for the forms.") == "pending" else ["wrong"], 0),
+        ("one on an open proceeding stays pending", [] if rec_state("pending", "closed-pending") == "pending" else ["wrong"], 0),
+    ]
+
     # an open letter is dated, not filed: its chip, its label and its phrase say so, and it is never numbered
     def open_letter_probs():
         probs = []
@@ -1567,8 +1631,9 @@ def selftest():
          derived("open", "Comment period open", verified="2026-11-29"), 0),
         ("a period with no close date stays open", derived("open", "Comment period open", close=None), 0),
         ("a final action is never derived away", derived("final", "Comment period open", state="final"), 0),
-        ("a change in effect on filing only closes",
-         derived("closed-pending", "Comment period closed", kind="Exchange rule change, effective on filing"), 0),
+        ("a change in effect on filing waits for no decision",
+         derived("closed", "In effect; comments closed", kind="Exchange rule change, effective on filing"), 0),
+        ("a meeting waits for no decision", derived("closed", "Statements closed", kind="Advisory committee meeting"), 0),
         ("a wrong derived label fires", derived("closed-pending", "Final action issued"), 1),
     ]
     # the sentences written by hand follow the badge: past once the period closed at the as-of date, and not before
@@ -1753,11 +1818,15 @@ SCRIPT_JS_REL = "script.js"
 
 
 def script_js_count_shapes(m):
-    n_rows = len(tracker_rows(m)) if m.tracker else None
+    rows = tracker_rows(m) if m.tracker else []
+    n_rows = len(rows) if m.tracker else None
+    n_coll = sum(1 for r in rows if r["collection"]) if m.tracker else None
+    n_rules = n_rows - n_coll if m.tracker else None
     n_csv = sum(len(l["recommendations"]) for l in m.letters)
-    return [("GENIUS tracker rulemakings (data catalog badge)", re.compile(r"JSON · (\d+) rulemakings"), n_rows, 1),
-            ("GENIUS tracker rulemakings (contact explorer)", re.compile(r"\b(\d+) GENIUS rulemakings"), n_rows, 1),
-            ("GENIUS tracker rulemakings (quick-jump title)", re.compile(r"Rulemaking Tracker \((\d+) Implementing Actions\)"), n_rows, 1),
+    return [("GENIUS tracker rulemakings (data catalog badge)", re.compile(r"JSON · (\d+) rulemakings"), n_rules, 1),
+            ("GENIUS tracker collections (data catalog badge)", re.compile(r"rulemakings \+ (\d+) collections"), n_coll, 1),
+            ("GENIUS tracker rulemakings (contact explorer)", re.compile(r"\b(\d+) GENIUS rulemakings"), n_rules, 1),
+            ("GENIUS tracker entries (quick-jump title)", re.compile(r"Rulemaking Tracker \((\d+) Implementing Actions\)"), n_rows, 1),
             ("recommendation CSV rows (data catalog badge)", re.compile(r"CSV · (\d+) rows"), n_csv, 1),
             ("federal letters (data catalog badge)", re.compile(r"JSON · (\d+) federal \+"), m.n_federal, 1),
             ("international responses (data catalog badge)", re.compile(r"federal \+ (\d+) international \+"),

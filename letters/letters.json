@@ -1,11 +1,12 @@
 {
   "_generated": "render_letters.py from scripts/letters_registry.json; do not edit",
   "site": "https://tokenization.systems",
-  "verified_on": "2026-12-14",
+  "verified_on": "2026-12-30",
   "outcome_states": {
     "open": "Comment period open",
     "closed-pending": "Comment period closed; final action pending",
     "final": "Final rule, plan or report issued, or the collection approved by OMB",
+    "closed": "Comments closed and no decision due: a rule change already in effect, or a meeting",
     "withdrawn": "Proposal withdrawn"
   },
   "recommendation_statuses": {
@@ -89,8 +90,8 @@
             "reserves",
             "custody and collateral"
           ],
-          "status": "partly-adopted",
-          "status_note": "On tokenized assets the rule sets a standard only for an issuer's own reserves: a reserve asset in tokenized form must carry the same legal rights as its ordinary form."
+          "status": "not-adopted",
+          "status_note": "The OCC coordinated on no common standard for collateral, and it says that whether a payment stablecoin may serve as margin collateral is outside its rule. For an issuer's own reserves it requires that an asset in tokenized form carry the same legal rights as its ordinary form."
         },
         {
           "n": 3,
@@ -195,7 +196,7 @@
             "supervision"
           ],
           "status": "not-adopted",
-          "status_note": "No diligence over interfaces and no display at the point of sale is required, though issuers must publish what the reserves are and the geographic location of custody.",
+          "status_note": "The rule sets no conduct standards for interfaces and requires no display at the point of sale. Its general duty to vet and monitor service providers can reach a distribution platform, and issuers must publish what the reserves are and the geographic location of custody.",
           "components": [
             "Mandate three-category disclosure at the point of transaction. (a) Legal claim (statutory entitlement vs contractual right vs trust interest vs bankruptcy priority). (b) Reserve composition (federally insured deposits vs short-term Treasuries vs money market fund shares vs repos). (c) Reserve location and custody (named institutions, jurisdictions, counterparty exposures). Substantive disclosure obligation on the issuer; access obligation on the interface.",
             "Alternative: a joint OCC-SEC interpretation clarifying how the two regimes interact when the same interface facilitates transactions in both crypto asset securities and payment stablecoins. Not mutually exclusive with the primary recommendation."
@@ -287,8 +288,8 @@
           "topics": [
             "measurement and data"
           ],
-          "status": "pending",
-          "status_note": null
+          "status": "not-adopted",
+          "status_note": "Treasury keeps a review that goes section by section through the Act, and says that it is no test of functional or operational similarity."
         },
         {
           "n": 2,
@@ -299,8 +300,8 @@
             "reserves",
             "custody and collateral"
           ],
-          "status": "pending",
-          "status_note": null
+          "status": "not-adopted",
+          "status_note": "Treasury declines to require common data fields or formats. The monthly report that the Act itself requires gives the composition and the geographic location of reserves, and not the holder's legal claim."
         },
         {
           "n": 3,
@@ -311,8 +312,8 @@
             "redemption",
             "disclosure and reporting"
           ],
-          "status": "pending",
-          "status_note": null
+          "status": "not-adopted",
+          "status_note": "Treasury records the request and leaves it to the States. They must ask for what the OCC's rule lists for a redemption policy, which does not include this, and they may ask for more."
         },
         {
           "n": 4,
@@ -322,8 +323,8 @@
           "topics": [
             "reserves"
           ],
-          "status": "pending",
-          "status_note": null
+          "status": "adopted",
+          "status_note": "A State may allow fewer reserve assets than the federal rules do, and it may allow another one only if the OCC has approved it."
         },
         {
           "n": 5,
@@ -334,8 +335,8 @@
             "reserves",
             "capital"
           ],
-          "status": "pending",
-          "status_note": null
+          "status": "not-adopted",
+          "status_note": "The backstop is now one part of an optional safe harbor and is measured by its amount alone. Another safe harbor takes over the OCC's 40 percent limit on exposure to one counterparty, which leaves out reserves held in custody."
         },
         {
           "n": 6,
@@ -346,8 +347,8 @@
             "reserves",
             "measurement and data"
           ],
-          "status": "pending",
-          "status_note": null,
+          "status": "not-adopted",
+          "status_note": "The rule never mentions interfaces. A State may add requirements that do not conflict with federal law, and Treasury declines to rule on particular ones.",
           "refs": "proposed §1521.6; GENIUS Act section 7(f)(4)"
         }
       ],
@@ -367,7 +368,8 @@
         "FR Doc 2026-06489",
         "12 CFR parts 1520 and 1521",
         "section 4(c)",
-        "12 CFR part 1521"
+        "12 CFR part 1521",
+        "FR Doc 2026-26548"
       ]
     },
     {
@@ -1238,8 +1240,8 @@
             "reserves",
             "sanctions"
           ],
-          "status": "partly-adopted",
-          "status_note": "The FDIC's full weekly form, still open for comment, asks for custodians and for wallets above two percent, but not for counts of blocked, frozen or rejected transfers.",
+          "status": "pending",
+          "status_note": "The rule leaves the contents of the weekly report to forms that are open for comment until January 13, 2027. The full form as proposed asks for custodians and for wallets above two percent, but not for counts of blocked, frozen or rejected transfers.",
           "refs": "Q91; proposed §350.7(g)"
         }
       ],
@@ -1880,8 +1882,8 @@
         "url": "https://www.fsb.org/2026/06/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-consultation-report/",
         "rin": null,
         "fr_citation": null,
-        "comment_id": null,
-        "comment_url": null,
+        "comment_id": "FSB public response 319",
+        "comment_url": "https://www.fsb.org/uploads/Tokenization-Systems.pdf",
         "tracking_number": null,
         "channel": "FSB online form"
       },
@@ -1928,8 +1930,8 @@
           "topics": [
             "other"
           ],
-          "status": "not-assessed",
-          "status_note": null,
+          "status": "not-adopted",
+          "status_note": "The report asks institutions to trace what an agent did, and to seek contractual clarity from third parties. It does not ask for the chain of outside operators or for who can reverse a payment.",
           "refs": "Sound Practices 3 and 12"
         },
         {
@@ -1940,8 +1942,8 @@
           "topics": [
             "other"
           ],
-          "status": "not-assessed",
-          "status_note": null,
+          "status": "partly-adopted",
+          "status_note": "The report now asks for records from which an institution can reconstruct what an agent did and whether it stayed within its permissions. It names no minimum evidence before an agent gets authority to pay.",
           "refs": "Sound Practices 5 and 10"
         },
         {
@@ -1953,8 +1955,8 @@
             "supervision",
             "measurement and data"
           ],
-          "status": "not-assessed",
-          "status_note": null,
+          "status": "not-adopted",
+          "status_note": "The FSB made no changes on systemic risk. It keeps concentration at the level of the institution and will follow the rest in its own regular review of vulnerabilities.",
           "refs": "Sound Practice 12"
         },
         {
@@ -1965,8 +1967,8 @@
           "topics": [
             "other"
           ],
-          "status": "not-assessed",
-          "status_note": null,
+          "status": "not-adopted",
+          "status_note": "The glossary's new definition of agentic AI does not set apart agents that can move funds.",
           "refs": "Glossary and Sound Practice 10"
         },
         {
@@ -1977,8 +1979,8 @@
           "topics": [
             "other"
           ],
-          "status": "not-assessed",
-          "status_note": null,
+          "status": "not-adopted",
+          "status_note": "The glossary keeps the limit to services under a third-party relationship and has no companion term.",
           "refs": "Glossary, Sound Practices 3 and 12"
         }
       ],
@@ -1989,7 +1991,8 @@
       "url": "https://tokenization.systems/letters/fsb-ai-sound-practices/",
       "pdf_url": "https://tokenization.systems/letters/fsb-ai-sound-practices/letter.pdf",
       "identifiers": [
-        "Consultation report of June 10, 2026"
+        "Consultation report of June 10, 2026",
+        "FSB public response 319"
       ]
     },
     {
@@ -2269,7 +2272,7 @@
             "redemption"
           ],
           "status": "pending",
-          "status_note": null,
+          "status_note": "This rulemaking is still open. The OCC's final rule of October 2026 in its other rulemaking already requires issuers to measure and manage the concentration of their reserves, and to redeem from any holder they have screened, without the trigger that the letter asks for.",
           "refs": "Questions 3, 4, and 5; proposed Sections 15.11 and 15.13"
         }
       ],
@@ -3029,7 +3032,13 @@
           "refs": "Regulation 39.13(g); Regulation 39.13(g)(12) and (13)"
         }
       ],
-      "cited_by": [],
+      "cited_by": [
+        {
+          "who": "the CFTC",
+          "url": "https://www.federalregister.gov/d/2026-22076",
+          "what": "in its notice of October 29, 2026, which names the comment in a footnote and declines its recommendations, and in the supporting statement for the collection"
+        }
+      ],
       "agencies": [
         "CFTC"
       ],
@@ -4138,8 +4147,8 @@
           "topics": [
             "supervision"
           ],
-          "status": "not-assessed",
-          "status_note": null,
+          "status": "partly-adopted",
+          "status_note": "The forms did not change on this. The OCC's December manual asks each applicant to name the party responsible for issuance, reserves, redemption, compliance, technology and other functions.",
           "refs": "12 CFR 15.30(d)(5); License Application and Registration Application, Other Information and Shared Services"
         },
         {
@@ -4151,8 +4160,8 @@
             "sanctions",
             "AML/CFT"
           ],
-          "status": "not-assessed",
-          "status_note": null,
+          "status": "partly-adopted",
+          "status_note": "The forms still ask only for policies. The December manual asks, for each blockchain, which actions the token's contract supports, how an order is approved and carried out, how long it takes, and what limits there are.",
           "refs": "GENIUS Act sections 2(16)(A), 3(b)(2), 4(a)(5)(A)(iv) and 4(a)(6)(B)"
         },
         {
@@ -4164,8 +4173,8 @@
             "reserves",
             "custody and collateral"
           ],
-          "status": "not-assessed",
-          "status_note": null,
+          "status": "partly-adopted",
+          "status_note": "The December manual asks for each institution expected to hold reserves, with its expected share, the controls on concentration, and material subcustodians. The forms name none of this.",
           "refs": "12 CFR 15.11(c)(1)(ii); 12 CFR 15.31(a)(3)(ii)"
         },
         {
@@ -4176,8 +4185,8 @@
           "topics": [
             "redemption"
           ],
-          "status": "not-assessed",
-          "status_note": null,
+          "status": "not-adopted",
+          "status_note": "The license form and the manual still leave out the parts of the redemption rule on onboarding in times of stress and on the 10 percent threshold.",
           "refs": "12 CFR 15.12(a) and (d); 12 CFR 15.30(d)(4); 12 CFR 15.32(d)(4)"
         },
         {
@@ -4189,8 +4198,8 @@
             "supervision",
             "AML/CFT"
           ],
-          "status": "not-assessed",
-          "status_note": null,
+          "status": "partly-adopted",
+          "status_note": "The December manual has items for domicile and regulators, operations in the United States, illicit finance risk and risk management. The registration form itself has no item for them and keeps the sanctions test under Reserve Assets.",
           "refs": "12 CFR 15.32(d)(2), (5) and (6); 12 CFR 15.31(a)(4)"
         },
         {
@@ -4202,8 +4211,8 @@
             "disclosure and reporting",
             "measurement and data"
           ],
-          "status": "not-assessed",
-          "status_note": null,
+          "status": "partly-adopted",
+          "status_note": "The license form now cites the right risk management standard, and the manual names the corporate background report. Both forms still state 125 hours.",
           "refs": "Supporting Statement A, Item 12; OMB Control No. 1557-0014"
         }
       ],
@@ -4386,8 +4395,8 @@
       },
       "comment_period": {
         "open": "2026-10-23",
-        "close": "2026-11-22",
-        "note": "The final rule asks for comments on this collection within 30 days of its publication. The comment was filed the first business day after that period, while the collection was under OMB review."
+        "close": "2026-11-23",
+        "note": "The final rule asks for comments on this collection within 30 days of its publication. By the Federal Register's own table of dates, thirty days from October 23, 2026 is Monday, November 23."
       },
       "cycle": "genius",
       "frameworks": [],
@@ -4410,8 +4419,8 @@
             "reserves",
             "custody and collateral"
           ],
-          "status": "not-assessed",
-          "status_note": null,
+          "status": "not-adopted",
+          "status_note": "OMB approved the collection without change, and the rule's monthly report still gives only the geographic location of custody.",
           "refs": "12 CFR 15.11(c)(1)(ii), (e)(1) and (e)(2); 91 Fed. Reg. at 67057, 67163, 67179 and 67180"
         }
       ],
@@ -4618,8 +4627,8 @@
             "measurement and data",
             "disclosure and reporting"
           ],
-          "status": "pending",
-          "status_note": null,
+          "status": "partly-adopted",
+          "status_note": "The IRS states the basis: filings it observed in 2026. It gives no count of recipients and no breakdown, and will look at the optional methods in later updates.",
           "refs": "PRA item (b); Supporting Statement Table 2; 89 Fed. Reg. at 56539 to 56541; Notice 2024-57"
         },
         {
@@ -4630,8 +4639,8 @@
           "topics": [
             "measurement and data"
           ],
-          "status": "pending",
-          "status_note": null,
+          "status": "not-adopted",
+          "status_note": "The IRS confirms that the figures come from its model and not from a survey of these issuers. It does not show how the model reached them.",
           "refs": "PRA item (b); Supporting Statement, Estimated Burden of Information Collection; 91 Fed. Reg. at 66943 to 66944; 89 Fed. Reg. at 56539 and 56540"
         },
         {
@@ -4642,8 +4651,8 @@
           "topics": [
             "measurement and data"
           ],
-          "status": "pending",
-          "status_note": null,
+          "status": "not-adopted",
+          "status_note": "The IRS answers that start-up costs are difficult to measure and that this estimate covers the cost of operation and maintenance. It gives no start-up figure.",
           "refs": "PRA items (b) and (e); 89 Fed. Reg. at 56539 and 56540; 91 Fed. Reg. at 43019; Notice 2025-33"
         },
         {
@@ -4655,8 +4664,8 @@
             "measurement and data",
             "coordination"
           ],
-          "status": "pending",
-          "status_note": null,
+          "status": "noted",
+          "status_note": "The IRS agrees that some sales may be counted twice while brokers move from one form to the other, and says that it will adjust the estimates as practice settles.",
           "refs": "PRA items (b) and (c); Instructions for Form 1099-DA (2026), at 6; Supporting Statement Table 2 (Forms 1099-B and 1099-DA); 89 Fed. Reg. at 56539"
         },
         {
@@ -4668,8 +4677,8 @@
             "redemption",
             "disclosure and reporting"
           ],
-          "status": "pending",
-          "status_note": null,
+          "status": "not-adopted",
+          "status_note": "The IRS points to its existing rule and instructions and does not say whether such a stablecoin qualifies.",
           "refs": "PRA items (c) and (d); 26 CFR 1.6045-1(d)(10)(ii)(B); Instructions for Form 1099-DA (2026), at 3"
         },
         {
@@ -4681,8 +4690,8 @@
             "disclosure and reporting",
             "coordination"
           ],
-          "status": "pending",
-          "status_note": null,
+          "status": "partly-adopted",
+          "status_note": "The IRS thanked the commenter, corrected the number of forms in its statement and added the relief notice to its list of guidance. It names no year for the new control number.",
           "refs": "PRA items (a) and (c); 91 Fed. Reg. at 66942 to 66944; Supporting Statement; Notice 2024-57"
         },
         {
@@ -4694,12 +4703,18 @@
             "disclosure and reporting",
             "other"
           ],
-          "status": "pending",
-          "status_note": null,
+          "status": "partly-adopted",
+          "status_note": "The IRS rewrote its statement on small entities to recognize reporting options that reduce burden, and says that its estimate covers paper and electronic statements. It gives no split between them.",
           "refs": "PRA item (d); 91 Fed. Reg. at 10990; PWG Report at 137 and 158; 91 Fed. Reg. at 66943"
         }
       ],
-      "cited_by": [],
+      "cited_by": [
+        {
+          "who": "the IRS",
+          "url": "https://www.reginfo.gov/public/do/DownloadDocument?objectID=171083002",
+          "what": "in its supporting statement for the collection, which names the program and answers each of the seven recommendations"
+        }
+      ],
       "agencies": [
         "IRS"
       ],
@@ -5687,8 +5702,8 @@
         "url": "https://www.federalregister.gov/d/2026-19899",
         "rin": "7100-AH30",
         "fr_citation": "91 Fed. Reg. 61346",
-        "comment_id": null,
-        "comment_url": null,
+        "comment_id": "FR-2026-0034-01-C29",
+        "comment_url": "https://www.federalreserve.gov/apps/proposals/comments/FR-2026-0034-01-C29",
         "tracking_number": null,
         "channel": "Board proposals portal"
       },
@@ -5811,6 +5826,7 @@
         "RIN 7100-AH30",
         "91 Fed. Reg. 61346",
         "91 FR 61346",
+        "FR-2026-0034-01-C29",
         "FR Doc 2026-19899",
         "12 CFR parts 247 and 262",
         "Board proposal FR-2026-0034-01",
@@ -7101,7 +7117,7 @@
             "disclosure and reporting"
           ],
           "status": "pending",
-          "status_note": null,
+          "status_note": "The approval came before the letter. The request is for DTC's notice of the start date, and DTC has until June 30, 2027 to start.",
           "refs": "65 Fed. Reg. at 24244"
         },
         {
@@ -7114,7 +7130,7 @@
             "custody and collateral"
           ],
           "status": "pending",
-          "status_note": null,
+          "status_note": "The approval came before the letter. The request is for DTC's public guide, which DTC can change in a later filing.",
           "refs": "91 Fed. Reg. at 75578; 91 Fed. Reg. at 63328; Rule 1; Rule 27; Rule 32(A); 65 Fed. Reg. at 24244; 74 Fed. Reg. at 46285; 74 Fed. Reg. at 33499"
         },
         {
@@ -7127,7 +7143,7 @@
             "disclosure and reporting"
           ],
           "status": "pending",
-          "status_note": null,
+          "status_note": "The approval came before the letter. The request is for DTC's public guide, which DTC can change in a later filing.",
           "refs": "91 Fed. Reg. at 75575; Rule 6; Rule 17Ad-10(a)(2)(iii); Rule 17Ad-10(b); File No. S7-2026-30; 91 Fed. Reg. at 75579"
         }
       ],
@@ -8526,8 +8542,8 @@
       },
       "comment_period": {
         "open": "2026-12-01",
-        "close": "2027-01-15",
-        "note": null
+        "close": "2027-02-16",
+        "note": "The first deadline was January 15, 2027. The FDIC extended it on December 29, 2026."
       },
       "cycle": "fdic-deposits-exams",
       "frameworks": [],
@@ -8590,6 +8606,7 @@
         "91 Fed. Reg. 77464",
         "91 FR 77464",
         "FR Doc 2026-24372",
+        "Comment period extension: 91 Fed. Reg. 86997; FR Doc 2026-26368",
         "3064-ZA56",
         "2026-24372",
         "IT examinations",
@@ -8788,6 +8805,8 @@
         "91 FR 82453",
         "FR Doc 2026-25362",
         "12 CFR part 350",
+        "First notice on the forms: 91 Fed. Reg. 45274 (July 20, 2026; FR Doc 2026-14589), comments closed September 18, 2026",
+        "ICR Reference No. 202612-3064-002",
         "3064-0225",
         "2026-25362",
         "6930/02"
@@ -9011,22 +9030,33 @@
       "outcome": {
         "state": "final",
         "status_label": "Final rule published October 23, 2026",
-        "note": "The OCC published its final rule on October 23, 2026. It takes effect January 18, 2027.",
+        "note": "The OCC published its final rule on October 23, 2026. It takes effect January 18, 2027. On December 22, 2026 the OCC said that it is considering changes to the rule's operational backstop, and that it will consider requests from applicants to modify their own.",
         "sources": [
           {
             "title": "Federal Register notice of the final rule (October 23, 2026)",
             "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21706/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the",
             "ref": "91 FR 67000; FR Doc 2026-21706"
+          },
+          {
+            "title": "OCC bulletin on the operational backstop (December 22, 2026)",
+            "url": "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-67.html",
+            "ref": "OCC Bulletin 2026-67"
+          },
+          {
+            "title": "OCC bulletin on fees for 2027, with the first assessments of stablecoin issuers (December 1, 2026)",
+            "url": "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-60.html",
+            "ref": "OCC Bulletin 2026-60"
           }
         ],
-        "verified_on": "2026-12-26",
+        "verified_on": "2026-12-30",
         "final_action": {
           "citation": "91 FR 67000",
           "date": "2026-10-23",
           "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21706/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the",
           "label": "Final rule text",
           "ref": "91 FR 67000; FR Doc 2026-21706"
-        }
+        },
+        "effective": "2027-01-18"
       },
       "plain_name": "GENIUS Act rules for the stablecoin issuers the OCC supervises",
       "fr_doc": "2026-04089",
@@ -9045,17 +9075,28 @@
       "url": "https://www.regulations.gov/docket/TREAS-DO-2026-0232",
       "kind": "Proposed rule",
       "outcome": {
-        "state": "closed-pending",
-        "status_label": "Final rule pending",
-        "note": "On September 30, 2026 Treasury, for the Stablecoin Certification Review Committee, issued a separate interim final rule setting the forms and procedures for a state regulator's certification that its regime is substantially similar to the federal framework, with comments accepted through November 30, 2026. The substantial-similarity principles rule itself has not been finalized.",
+        "state": "final",
+        "status_label": "Final rule published December 30, 2026",
+        "note": "Treasury released its final rule on December 23, 2026, and the Federal Register published it on December 30, the day on which the principles took effect. A State regime is compared section by section with the federal framework: the Act, the OCC's rules, and some rules of Treasury and the Federal Reserve. Where the Act gives the States no discretion, a State's rules must be consistent with the federal ones or exceed them. Where it gives them discretion, as on capital and liquidity, the results must be at least as stringent and protective. The same document holds a safe harbor for issuers that a State had already approved. Treasury will announce when the federal committee that reviews State regimes begins to accept certifications.",
         "sources": [
           {
-            "title": "Willkie Farr & Gallagher, Final Pieces to the Stablecoin Puzzle? (October 5, 2026)",
-            "url": "https://www.willkie.com/publications/2026/10/final-pieces-to-the-stablecoin-puzzle-federal-reserve-and-treasury-propose-genius-act"
+            "title": "Federal Register notice of the final rule (December 30, 2026)",
+            "url": "https://www.federalregister.gov/d/2026-26548",
+            "ref": "FR Doc 2026-26548"
+          },
+          {
+            "title": "Treasury press release, December 23, 2026",
+            "url": "https://home.treasury.gov/news/press-releases/sb0721"
           }
         ],
-        "verified_on": "2026-11-05",
-        "final_action": null
+        "verified_on": "2026-12-30",
+        "final_action": {
+          "date": "2026-12-30",
+          "url": "https://www.federalregister.gov/d/2026-26548",
+          "label": "Final rule text",
+          "ref": "FR Doc 2026-26548"
+        },
+        "effective": "2026-12-30"
       },
       "plain_name": "principles for deciding when a state stablecoin regime is substantially similar to the federal one",
       "fr_doc": "2026-06489",
@@ -9075,7 +9116,7 @@
       "outcome": {
         "state": "final",
         "status_label": "Final rule published December 14, 2026",
-        "note": "The FDIC published its final rule on December 14, 2026, adopting this proposal and its proposal on GENIUS Act requirements and standards for FDIC-supervised issuers as one rule. It takes effect January 18, 2027.",
+        "note": "The FDIC's Board approved one final rule on December 10, 2026 for this proposal and its proposal on GENIUS Act requirements and standards for FDIC-supervised issuers. It was published December 14 and takes effect January 18, 2027. The FDIC sent the paperwork for applications to the Office of Management and Budget (OMB) the same day, and OMB had not concluded its review by December 30.",
         "sources": [
           {
             "title": "Federal Register notice of the final rule (December 14, 2026)",
@@ -9083,18 +9124,24 @@
             "ref": "91 FR 82356; FR Doc 2026-25361"
           },
           {
+            "title": "reginfo.gov record of the paperwork for applications",
+            "url": "https://www.reginfo.gov/public/do/PRAViewICR?ref_nbr=202612-3064-001",
+            "ref": "ICR Reference No. 202612-3064-001"
+          },
+          {
             "title": "Willkie Farr & Gallagher, Final Pieces to the Stablecoin Puzzle? (October 5, 2026)",
             "url": "https://www.willkie.com/publications/2026/10/final-pieces-to-the-stablecoin-puzzle-federal-reserve-and-treasury-propose-genius-act"
           }
         ],
-        "verified_on": "2026-12-26",
+        "verified_on": "2026-12-30",
         "final_action": {
           "citation": "91 FR 82356",
           "date": "2026-12-14",
           "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25361/approval-requirements-for-issuance-of-payment-stablecoins-by-subsidiaries-of-fdic-supervised-insured",
           "label": "Final rule text",
           "ref": "91 FR 82356; FR Doc 2026-25361"
-        }
+        },
+        "effective": "2027-01-18"
       },
       "plain_name": "how banks the FDIC supervises apply to issue stablecoins through a subsidiary",
       "fr_doc": "2025-23510",
@@ -9118,7 +9165,7 @@
       "outcome": {
         "state": "final",
         "status_label": "Final rule published December 14, 2026",
-        "note": "The FDIC published its final rule on December 14, 2026, adopting this proposal and its proposal on approval requirements for issuance through subsidiaries as one rule. It takes effect January 18, 2027. The statutory July 18, 2026 rulemaking deadline passed before the final rule.",
+        "note": "The FDIC's Board approved one final rule on December 10, 2026 for this proposal and its proposal on approval requirements for issuance through subsidiaries. It was published December 14 and takes effect January 18, 2027. The statutory July 18, 2026 rulemaking deadline passed before the final rule.",
         "sources": [
           {
             "title": "Federal Register notice of the final rule (December 14, 2026)",
@@ -9130,14 +9177,15 @@
             "url": "https://www.willkie.com/publications/2026/10/final-pieces-to-the-stablecoin-puzzle-federal-reserve-and-treasury-propose-genius-act"
           }
         ],
-        "verified_on": "2026-12-26",
+        "verified_on": "2026-12-30",
         "final_action": {
           "citation": "91 FR 82356",
           "date": "2026-12-14",
           "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25361/approval-requirements-for-issuance-of-payment-stablecoins-by-subsidiaries-of-fdic-supervised-insured",
           "label": "Final rule text",
           "ref": "91 FR 82356; FR Doc 2026-25361"
-        }
+        },
+        "effective": "2027-01-18"
       },
       "plain_name": "requirements and standards for the stablecoin issuers the FDIC supervises",
       "fr_doc": "2026-06974",
@@ -9157,10 +9205,16 @@
       "kind": "Proposed rule",
       "outcome": {
         "state": "closed-pending",
-        "status_label": "Final rule pending",
-        "note": "No final rule located as of the verification date. The proposal provides a twelve-month implementation period after a final rule issues.",
-        "sources": [],
-        "verified_on": "2026-11-05",
+        "status_label": "OMB review finished, final rule not yet published",
+        "note": "The Office of Management and Budget (OMB) finished its review of the final rule on December 17, 2026, and the rule had not been published by December 30. The proposal provides a twelve-month implementation period after a final rule issues.",
+        "sources": [
+          {
+            "title": "reginfo.gov list of reviews completed in the last 30 days, read December 30, 2026",
+            "url": "https://www.reginfo.gov/public/do/XMLViewFileAction?f=EO_RULE_COMPLETED_30_DAYS.xml",
+            "ref": "RIN 1506-AB72"
+          }
+        ],
+        "verified_on": "2026-12-30",
         "final_action": null
       },
       "plain_name": "FinCEN's proposed rewrite of anti-money-laundering program rules",
@@ -9179,15 +9233,16 @@
       "kind": "Proposed rule",
       "outcome": {
         "state": "closed-pending",
-        "status_label": "Final rule pending",
-        "note": "Still a proposal in the October 5, 2026 survey of GENIUS Act rulemakings.",
+        "status_label": "OMB review finished, final rule not yet published",
+        "note": "The Office of Management and Budget (OMB) finished its review of the final rule on December 16, 2026, and the rule had not been published by December 30.",
         "sources": [
           {
-            "title": "Willkie Farr & Gallagher, Final Pieces to the Stablecoin Puzzle? (October 5, 2026)",
-            "url": "https://www.willkie.com/publications/2026/10/final-pieces-to-the-stablecoin-puzzle-federal-reserve-and-treasury-propose-genius-act"
+            "title": "reginfo.gov record of the review",
+            "url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1604911",
+            "ref": "RIN 1506-AB73"
           }
         ],
-        "verified_on": "2026-11-05",
+        "verified_on": "2026-12-30",
         "final_action": null
       },
       "plain_name": "anti-money-laundering and sanctions programs for stablecoin issuers",
@@ -9209,10 +9264,16 @@
       "kind": "Proposed rule",
       "outcome": {
         "state": "closed-pending",
-        "status_label": "Final rule pending",
-        "note": "No final rule located as of the verification date.",
-        "sources": [],
-        "verified_on": "2026-11-05",
+        "status_label": "OMB review finished, final rules not yet published",
+        "note": "The Office of Management and Budget (OMB) finished its review of the three agencies' final rules on December 29, 2026, and they had not been published by December 30.",
+        "sources": [
+          {
+            "title": "reginfo.gov list of reviews completed in the last 30 days, read December 30, 2026",
+            "url": "https://www.reginfo.gov/public/do/XMLViewFileAction?f=EO_RULE_COMPLETED_30_DAYS.xml",
+            "ref": "RIN 1557-AF14; RIN 3064-AF34; RIN 3133-AG08"
+          }
+        ],
+        "verified_on": "2026-12-30",
         "final_action": null
       },
       "plain_name": "anti-money-laundering program requirements for banks",
@@ -9239,15 +9300,16 @@
       "kind": "Proposed rule",
       "outcome": {
         "state": "closed-pending",
-        "status_label": "Final rule pending",
-        "note": "Still a proposal in the October 5, 2026 survey of GENIUS Act rulemakings.",
+        "status_label": "Final rule under OMB review",
+        "note": "The final rule has been under review at the Office of Management and Budget (OMB) since December 4, 2026.",
         "sources": [
           {
-            "title": "Willkie Farr & Gallagher, Final Pieces to the Stablecoin Puzzle? (October 5, 2026)",
-            "url": "https://www.willkie.com/publications/2026/10/final-pieces-to-the-stablecoin-puzzle-federal-reserve-and-treasury-propose-genius-act"
+            "title": "reginfo.gov record of the review",
+            "url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1618063",
+            "ref": "RIN 3133-AG10"
           }
         ],
-        "verified_on": "2026-11-05",
+        "verified_on": "2026-12-30",
         "final_action": null
       },
       "plain_name": "GENIUS Act standards for stablecoin issuers licensed by the NCUA",
@@ -9268,10 +9330,16 @@
       "kind": "Proposed rule",
       "outcome": {
         "state": "closed-pending",
-        "status_label": "Final rule pending",
-        "note": "No final rule located as of the verification date.",
-        "sources": [],
-        "verified_on": "2026-11-05",
+        "status_label": "Final rule under OMB review",
+        "note": "The final rule has been under review at the Office of Management and Budget (OMB) since December 22, 2026.",
+        "sources": [
+          {
+            "title": "reginfo.gov record of the review",
+            "url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1641224",
+            "ref": "RIN 3064-AG29"
+          }
+        ],
+        "verified_on": "2026-12-30",
         "final_action": null
       },
       "plain_name": "Bank Secrecy Act and sanctions standards for the stablecoin issuers the FDIC supervises",
@@ -9345,10 +9413,16 @@
       "kind": "Proposed rule",
       "outcome": {
         "state": "closed-pending",
-        "status_label": "Final rule pending",
-        "note": "No final rule located as of the verification date.",
-        "sources": [],
-        "verified_on": "2026-11-05",
+        "status_label": "Final rule under OMB review",
+        "note": "The final rule has been under review at the Office of Management and Budget (OMB) since December 15, 2026.",
+        "sources": [
+          {
+            "title": "reginfo.gov record of the review",
+            "url": "https://www.reginfo.gov/public/do/eoDetails?rrid=1633812",
+            "ref": "RIN 1506-AB74"
+          }
+        ],
+        "verified_on": "2026-12-30",
         "final_action": null
       },
       "plain_name": "customer identification programs for stablecoin issuers",
@@ -9528,9 +9602,14 @@
       "kind": "Proposed rule",
       "outcome": {
         "state": "closed-pending",
-        "status_label": "Comment period closed; final action pending",
-        "note": "Would add a new Treasury rule on who may issue payment stablecoins in the United States and when digital asset service providers may offer or sell them to persons located in the United States, including foreign issuers that meet the GENIUS Act's conditions for issuers regulated under a comparable foreign regime. The comment period closed October 19, 2026 at 11:59 p.m. Eastern.",
+        "status_label": "Safe harbor final; the rest pending",
+        "note": "Would add a new Treasury rule on who may issue payment stablecoins in the United States and when digital asset service providers may offer or sell them to persons located in the United States, including foreign issuers that meet the GENIUS Act's conditions for issuers regulated under a comparable foreign regime. The comment period closed October 19, 2026 at 11:59 p.m. Eastern. One part is final: on December 30, 2026 Treasury published a safe harbor for issuers that a State had approved and that had issued payment stablecoins before December 1, 2026. It begins January 18, 2027 and lasts at most twelve months. New issuance must fit the issuer's ordinary business, and it may never exceed 200 percent of what the issuer newly issued from December 1, 2025 to November 30, 2026. Treasury says that it will finish the rest in one or more later rules.",
         "sources": [
+          {
+            "title": "Federal Register notice of the final rule with the safe harbor (December 30, 2026)",
+            "url": "https://www.federalregister.gov/d/2026-26548",
+            "ref": "FR Doc 2026-26548; 12 CFR 1523.4(d)"
+          },
           {
             "title": "Federal Register notice of the proposal",
             "url": "https://www.federalregister.gov/d/2026-16796",
@@ -9541,8 +9620,10 @@
             "url": "https://kpmg.com/us/en/articles/2026/genius-act-treasury-proposal-payment-stablecoins-reg-alert.html"
           }
         ],
-        "verified_on": "2026-11-05",
-        "final_action": null
+        "verified_on": "2026-12-30",
+        "final_action": null,
+        "effective": "2027-01-18",
+        "effective_label": "safe harbor effective"
       },
       "plain_name": "who may issue payment stablecoins and who may offer or sell them",
       "fr_doc": "2026-16796",
@@ -9565,14 +9646,19 @@
       "outcome": {
         "state": "final",
         "status_label": "Final report published October 15, 2026",
-        "note": "The FSB published its final report on October 15, 2026.",
+        "note": "The FSB published its final report on October 15, 2026, with an overview of the responses. The overview says that the report stays with the individual institution, and that it makes no changes on broader systemic risk.",
         "sources": [
           {
             "title": "FSB, Sound Practices for Responsible Adoption of AI: Final report (October 15, 2026)",
             "url": "https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/"
+          },
+          {
+            "title": "FSB, overview of consultation responses (October 15, 2026)",
+            "url": "https://www.fsb.org/uploads/P151026-2.pdf",
+            "ref": "FSB document P151026-2"
           }
         ],
-        "verified_on": "2026-11-05",
+        "verified_on": "2026-12-30",
         "final_action": {
           "citation": "FSB final report",
           "date": "2026-10-15",
@@ -9728,15 +9814,29 @@
       "outcome": {
         "state": "final",
         "status_label": "OMB approved December 11, 2026",
-        "note": "A Paperwork Reduction Act submission of the License Application and the Registration Application: the outcome is the Office of Management and Budget's (OMB) decision on the collection, not a rule. The OCC set comments due by November 23, 2026; the notice also asked for comments on reginfo.gov within 30 days of publication. OMB approved the collection without change on December 11, 2026 and assigned it a control number.",
+        "note": "A Paperwork Reduction Act submission of the License Application and the Registration Application: the outcome is the Office of Management and Budget's (OMB) decision on the collection, not a rule. The OCC set comments due by November 23, 2026; the notice also asked for comments on reginfo.gov within 30 days of publication. OMB approved the collection without change on December 11, 2026 and assigned it a control number. The approved forms are versions of December 8, after the letter, and a licensing manual of December 2026 says in detail what an application should contain.",
         "sources": [
           {
             "title": "reginfo.gov record for ICR 202610-1557-004",
             "url": "https://www.reginfo.gov/public/do/PRAViewICR?ref_nbr=202610-1557-004",
             "ref": "ICR Reference No. 202610-1557-004"
+          },
+          {
+            "title": "OCC license application, as approved",
+            "url": "https://www.occ.gov/static/licensing/genius-act-payment-stablecoin-issuers-license-application.pdf",
+            "ref": "OMB Control No. 1557-0360"
+          },
+          {
+            "title": "OCC registration application, as approved",
+            "url": "https://www.occ.gov/static/licensing/genius-act-payment-stablecoin-issuers-registration-application.pdf",
+            "ref": "OMB Control No. 1557-0360"
+          },
+          {
+            "title": "OCC licensing manual, payment stablecoin issuers (December 2026)",
+            "url": "https://www.occ.gov/publications-and-resources/publications/comptrollers-licensing-manual/files/genius-act-payment-stablecoin-issuers.pdf"
           }
         ],
-        "verified_on": "2026-12-14",
+        "verified_on": "2026-12-30",
         "final_action": {
           "date": "2026-12-11",
           "url": "https://www.reginfo.gov/public/do/PRAViewICR?ref_nbr=202610-1557-004",
@@ -9765,15 +9865,20 @@
       "outcome": {
         "state": "closed-pending",
         "status_label": "OMB review pending",
-        "note": "A Paperwork Reduction Act submission of Forms PS-01 (weekly, confidential) and PS-02 (quarterly, presumed public): the outcome is the Office of Management and Budget's (OMB) decision on the collection, not a rule. The OCC set comments due by November 23, 2026; the notice also asked for comments on reginfo.gov within 30 days of publication. OMB had not concluded its review as of December 14, 2026.",
+        "note": "A Paperwork Reduction Act submission of Forms PS-01 (weekly, confidential) and PS-02 (quarterly, presumed public): the outcome is the Office of Management and Budget's (OMB) decision on the collection, not a rule. The OCC set comments due by November 23, 2026; the notice also asked for comments on reginfo.gov within 30 days of publication. OMB had not concluded its review as of December 30, 2026. On December 22 the OCC wrote that comments on how the quarterly form computes the operational backstop would be met best by a change of its rule, which it is considering.",
         "sources": [
           {
             "title": "reginfo.gov record for ICR 202611-1557-001",
             "url": "https://www.reginfo.gov/public/do/PRAViewICR?ref_nbr=202611-1557-001",
             "ref": "ICR Reference No. 202611-1557-001"
+          },
+          {
+            "title": "OCC bulletin on the operational backstop (December 22, 2026)",
+            "url": "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-67.html",
+            "ref": "OCC Bulletin 2026-67"
           }
         ],
-        "verified_on": "2026-12-14",
+        "verified_on": "2026-12-30",
         "final_action": null
       },
       "plain_name": "the weekly and quarterly reporting forms for payment stablecoin issuers",
@@ -9797,7 +9902,7 @@
       "outcome": {
         "state": "final",
         "status_label": "OMB approved December 11, 2026",
-        "note": "The reporting, recordkeeping and disclosure requirements in the OCC's GENIUS Act final rule: the outcome is the Office of Management and Budget's (OMB) decision on the collection, not a rule. The final rule asked for comments within 30 days of its October 23, 2026 publication; the program's comment went to the OCC on November 23, 2026, the first business day after that period, while OMB was still reviewing the collection. OMB approved the collection without change on December 11, 2026.",
+        "note": "The reporting, recordkeeping and disclosure requirements in the OCC's GENIUS Act final rule: the outcome is the Office of Management and Budget's (OMB) decision on the collection, not a rule. The final rule asked for comments within 30 days of its October 23, 2026 publication. The thirtieth day was a Sunday, so the period ran through Monday, November 23, when the program's comment went to the OCC. OMB approved the collection without change on December 11, 2026.",
         "sources": [
           {
             "title": "reginfo.gov record for ICR 202610-1557-003",
@@ -9805,7 +9910,7 @@
             "ref": "ICR Reference No. 202610-1557-003"
           }
         ],
-        "verified_on": "2026-12-14",
+        "verified_on": "2026-12-30",
         "final_action": {
           "date": "2026-12-11",
           "url": "https://www.reginfo.gov/public/do/PRAViewICR?ref_nbr=202610-1557-003",
@@ -9861,18 +9966,28 @@
       "url": "https://www.reginfo.gov/public/do/PRAViewICR?ref_nbr=202607-1545-008",
       "kind": "Paperwork Reduction Act revision",
       "outcome": {
-        "state": "closed-pending",
-        "status_label": "OMB review pending",
-        "note": "The IRS information returns collection, revised to account for 51 forms with a new taxpayer burden model: the outcome is the Office of Management and Budget's (OMB) decision on the collection, not a rule. The notice of October 23, 2026 asked for comments to OMB within 30 days; the program's comment was submitted through reginfo.gov on November 23, 2026.",
+        "state": "final",
+        "status_label": "OMB approved December 16, 2026",
+        "note": "The IRS information returns collection, now with a new taxpayer burden model. It covers 49 forms and schedules and two publications, which the IRS counts together as 51 forms. The outcome is the Office of Management and Budget's (OMB) decision on the collection, not a rule. The notice of October 23, 2026 asked for comments to OMB within 30 days, and the program's comment was submitted through reginfo.gov on November 23, 2026. The IRS answered it point by point in its final supporting statement. OMB approved the collection with change on December 16, 2026, through April 30, 2028.",
         "sources": [
           {
             "title": "reginfo.gov record for ICR 202607-1545-008",
             "url": "https://www.reginfo.gov/public/do/PRAViewICR?ref_nbr=202607-1545-008",
             "ref": "ICR Reference No. 202607-1545-008"
+          },
+          {
+            "title": "IRS supporting statement with the answers to comments (uploaded December 8, 2026)",
+            "url": "https://www.reginfo.gov/public/do/DownloadDocument?objectID=171083002",
+            "ref": "1545-0108 Supporting Statement"
           }
         ],
-        "verified_on": "2026-11-24",
-        "final_action": null
+        "verified_on": "2026-12-30",
+        "final_action": {
+          "date": "2026-12-16",
+          "url": "https://www.reginfo.gov/public/do/PRAViewICR?ref_nbr=202607-1545-008",
+          "label": "OMB approval",
+          "ref": "ICR Reference No. 202607-1545-008; OMB Control No. 1545-0108"
+        }
       },
       "plain_name": "the IRS information returns collection, as it accounts for the return brokers file on digital asset sales",
       "fr_doc": "2026-21715",
@@ -9901,8 +10016,8 @@
       "kind": "Interim final rule",
       "outcome": {
         "state": "closed-pending",
-        "status_label": "Comment period closed; final action pending",
-        "note": "An interim final rule, in effect since September 30, 2026, setting the forms and procedures by which a State certifies that its payment stablecoin regime is substantially similar to the Federal framework; no certification could be accepted until OMB approved the forms under the Paperwork Reduction Act, which it did on December 16, 2026. Comments were accepted through November 30, 2026.",
+        "status_label": "In effect; final rule pending",
+        "note": "An interim final rule, in effect since September 30, 2026, setting the forms and procedures by which a State certifies that its payment stablecoin regime is substantially similar to the Federal framework. OMB approved the forms without change on December 16, 2026. Comments were accepted through November 30, 2026, and the review committee intends to revise the forms and procedures, as appropriate, once it has considered them. Treasury will announce when the committee begins to accept certifications.",
         "sources": [
           {
             "title": "Federal Register notice of the interim final rule",
@@ -9913,10 +10028,15 @@
             "title": "reginfo.gov record for ICR 202609-1505-001",
             "url": "https://www.reginfo.gov/public/do/PRAViewICR?ref_nbr=202609-1505-001",
             "ref": "ICR Reference No. 202609-1505-001; OMB Control No. 1505-0287"
+          },
+          {
+            "title": "Treasury press release, December 23, 2026",
+            "url": "https://home.treasury.gov/news/press-releases/sb0721"
           }
         ],
-        "verified_on": "2026-12-22",
-        "final_action": null
+        "verified_on": "2026-12-30",
+        "final_action": null,
+        "effective": "2026-09-30"
       },
       "plain_name": "the forms and procedures for a State's certification that its stablecoin regime is substantially similar to the Federal one",
       "fr_doc": "2026-19966",
@@ -9942,7 +10062,7 @@
       "outcome": {
         "state": "closed-pending",
         "status_label": "Comment period closed; final action pending",
-        "note": "Would bring crypto assets inside the custody rules for investment advisers and regulated funds: a path for custody at State trust companies under stated conditions, adviser self-custody of crypto assets no qualified custodian will hold, and the Commission's view that payment stablecoins and tokenized deposits are digital representations of funds subject to the custody rule. Comments were due December 7, 2026.",
+        "note": "Would bring crypto assets inside the custody rules for investment advisers and regulated funds: a path for custody at State trust companies under stated conditions, adviser self-custody of crypto assets no qualified custodian will hold, and the Commission's view that tokenized deposits, and payment stablecoins from issuers permitted or registered under the GENIUS Act, are digital representations of funds subject to the custody rule. Comments were due December 7, 2026. On December 11, 2026 the Office of Management and Budget (OMB) approved the changes to the advisers' form in advance, on condition that the final rule brings no substantive change to them.",
         "sources": [
           {
             "title": "Federal Register notice of the proposal",
@@ -9953,9 +10073,14 @@
             "title": "Comments received on SEC.gov",
             "url": "https://www.sec.gov/rules-regulations/public-comments/s7-2026-35",
             "ref": "File No. S7-2026-35"
+          },
+          {
+            "title": "reginfo.gov record for the advisers' form",
+            "url": "https://www.reginfo.gov/public/do/PRAViewICR?ref_nbr=202610-3235-020",
+            "ref": "ICR Reference No. 202610-3235-020; OMB Control No. 3235-0049"
           }
         ],
-        "verified_on": "2026-11-29",
+        "verified_on": "2026-12-30",
         "final_action": null
       },
       "plain_name": "the SEC's proposed custody rules for advisers, regulated funds and crypto assets",
@@ -10162,9 +10287,9 @@
       "url": "https://www.federalregister.gov/d/2026-22132",
       "kind": "Exchange rule change, effective on filing",
       "outcome": {
-        "state": "closed-pending",
-        "status_label": "Comment period closed",
-        "note": "An exchange rule change that took effect when filed. The exchange has said it will file any changes to its listing criteria within four months of the start of trading.",
+        "state": "closed",
+        "status_label": "In effect; comments closed",
+        "note": "An exchange rule change that took effect when it was filed, on October 21, 2026. The SEC had 60 days to suspend it, until December 20, and the Federal Register shows no suspension. The exchange has said it will file any changes to its listing criteria within four months of the start of trading.",
         "sources": [
           {
             "title": "Federal Register notice of the rule change",
@@ -10173,7 +10298,8 @@
           }
         ],
         "verified_on": "2026-11-30",
-        "final_action": null
+        "final_action": null,
+        "effective": "2026-10-21"
       },
       "plain_name": "NYSE American's change to settle binary return derivatives on the closing price",
       "fr_doc": "2026-22132",
@@ -10195,9 +10321,9 @@
       "url": "https://www.federalregister.gov/d/2026-22958",
       "kind": "Exchange rule change, effective on filing",
       "outcome": {
-        "state": "closed-pending",
-        "status_label": "Comment period closed",
-        "note": "An exchange rule change, effective November 19, 2026, amending the listing standards for perpetual security futures on newly public stocks.",
+        "state": "closed",
+        "status_label": "In effect; comments closed",
+        "note": "An exchange rule change, filed November 4 and effective November 19, 2026, amending the listing standards for perpetual security futures on newly public stocks. The SEC can still undo it within 60 days of that day, until January 18, 2027.",
         "sources": [
           {
             "title": "Federal Register notice of the rule change",
@@ -10206,7 +10332,8 @@
           }
         ],
         "verified_on": "2026-11-30",
-        "final_action": null
+        "final_action": null,
+        "effective": "2026-11-19"
       },
       "plain_name": "KalshiEX's listing of perpetual security futures soon after an initial public offering",
       "fr_doc": "2026-22958",
@@ -10227,7 +10354,7 @@
       "url": "https://www.federalregister.gov/d/2026-24202",
       "kind": "Advisory committee meeting",
       "outcome": {
-        "state": "closed-pending",
+        "state": "closed",
         "status_label": "Statements closed",
         "note": "A meeting of the Committee, which advises the Commission. The statement asks the Committee to recommend four additions to the venue notices the Commission's order requires.",
         "sources": [
@@ -10263,9 +10390,9 @@
       "url": "https://www.federalregister.gov/d/2026-23653",
       "kind": "Exchange rule change, effective on filing",
       "outcome": {
-        "state": "closed-pending",
-        "status_label": "Comment period closed",
-        "note": "An exchange rule change, effective November 4, 2026. The exchange says it intends to accept payment stablecoins as margin once the agencies change their margin rules or grant relief.",
+        "state": "closed",
+        "status_label": "In effect; comments closed",
+        "note": "An exchange rule change, filed November 3 and effective November 4, 2026. The SEC can still undo it within 60 days of that day, until January 3, 2027. The exchange says it intends to accept payment stablecoins as margin once the agencies change their margin rules or grant relief.",
         "sources": [
           {
             "title": "Federal Register notice of the rule change",
@@ -10274,7 +10401,8 @@
           }
         ],
         "verified_on": "2026-11-30",
-        "final_action": null
+        "final_action": null,
+        "effective": "2026-11-04"
       },
       "plain_name": "Coinbase Derivatives' customer margin rule for security futures",
       "fr_doc": "2026-23653",
@@ -10298,8 +10426,8 @@
       "url": "https://www.federalregister.gov/citation/91-FR-74225",
       "kind": "Exchange rule changes, effective on filing",
       "outcome": {
-        "state": "closed-pending",
-        "status_label": "Comment period closed",
+        "state": "closed",
+        "status_label": "In effect; comments closed",
         "note": "Six exchange rule changes that took effect when filed. Comments closed December 9 on two, December 11 on two, December 15 on one and December 21 on the last. The four exchanges with performance-measure contracts have said they will file again when a clearing agency is designated, Cboe that it will file listing criteria within four months of the first trade, and MIAX that an alert will announce the start of its index options.",
         "sources": [
           {
@@ -10419,8 +10547,8 @@
       "url": "https://www.federalregister.gov/d/2026-21841",
       "kind": "Paperwork Reduction Act revision",
       "outcome": {
-        "state": "open",
-        "status_label": "Comment period closes December 28, 2026",
+        "state": "closed-pending",
+        "status_label": "Comment period closed; final action pending",
         "note": "A Paperwork Reduction Act notice revising the Call Report instructions for reciprocal deposits: the outcome is the Office of Management and Budget's (OMB) decision on the collection, after a 30-day notice, not a rule.",
         "sources": [
           {
@@ -10461,8 +10589,8 @@
       "url": "https://www.reginfo.gov/public/do/PRAViewICR?ref_nbr=202607-3038-006",
       "kind": "Paperwork Reduction Act renewal",
       "outcome": {
-        "state": "open",
-        "status_label": "Comment period closes December 23, 2026",
+        "state": "closed-pending",
+        "status_label": "Comment period closed; final action pending",
         "note": "A Paperwork Reduction Act renewal at its 30-day stage: the outcome is the Office of Management and Budget's (OMB) decision on the collection, not a rule. The current approval expires December 31, 2026.",
         "sources": [
           {
@@ -10503,17 +10631,22 @@
       "url": "https://www.regulations.gov/docket/CFPB-2026-0025",
       "kind": "Paperwork Reduction Act extension",
       "outcome": {
-        "state": "open",
-        "status_label": "Comment period closes December 29, 2026",
-        "note": "A Paperwork Reduction Act extension: the outcome is the Office of Management and Budget's (OMB) decision on the collection, after a 30-day notice, not a rule.",
+        "state": "closed-pending",
+        "status_label": "Comment period closed; final action pending",
+        "note": "A Paperwork Reduction Act extension: the outcome is the Office of Management and Budget's (OMB) decision on the collection, after a 30-day notice, not a rule. The current approval expires December 31, 2026. On December 29 OMB returned a separate request for an emergency extension of it to the CFPB for reconsideration.",
         "sources": [
           {
             "title": "Federal Register notice of the collection",
             "url": "https://www.federalregister.gov/d/2026-22227",
             "ref": "91 Fed. Reg. 68496; FR Doc 2026-22227"
+          },
+          {
+            "title": "reginfo.gov history of the collection",
+            "url": "https://www.reginfo.gov/public/do/PRAOMBHistory?ombControlNumber=3170-0014",
+            "ref": "OMB Control No. 3170-0014; ICR Reference No. 202503-3170-001"
           }
         ],
-        "verified_on": "2026-12-01",
+        "verified_on": "2026-12-30",
         "final_action": null
       },
       "plain_name": "extension of the electronic fund transfer rule's information collection",
@@ -10537,9 +10670,9 @@
       "url": "https://www.federalregister.gov/d/2026-23743",
       "kind": "Clearing agency rule change, approved",
       "outcome": {
-        "state": "closed-pending",
-        "status_label": "Comment period closed",
-        "note": "The Commission approved the modernization on November 18, 2026 and invited comment on the partial amendment, which adds a floor of 14 days' notice before the change takes effect.",
+        "state": "final",
+        "status_label": "Approved November 18, 2026",
+        "note": "The Commission approved the modernization on November 18, 2026 and took comments through December 14 on the partial amendment. The amendment moves the start to a day no later than June 30, 2027, which DTC announces at least 14 days ahead. The letter came after the approval and asks for nothing that reopens it.",
         "sources": [
           {
             "title": "Federal Register notice of the order",
@@ -10547,8 +10680,13 @@
             "ref": "91 Fed. Reg. 75574; FR Doc 2026-23743"
           }
         ],
-        "verified_on": "2026-12-22",
-        "final_action": null
+        "verified_on": "2026-12-30",
+        "final_action": {
+          "date": "2026-11-18",
+          "url": "https://www.federalregister.gov/d/2026-23743",
+          "label": "Approval order",
+          "ref": "Release No. 34-106927; 91 Fed. Reg. 75574; FR Doc 2026-23743"
+        }
       },
       "plain_name": "DTC's direct registration modernization",
       "fr_doc": "2026-23743",
@@ -10679,9 +10817,10 @@
       "url": "https://www.federalregister.gov/d/2026-20737",
       "kind": "Paperwork Reduction Act collection",
       "outcome": {
-        "state": "closed-pending",
-        "status_label": "Comment period closed; final action pending",
-        "note": "A Paperwork Reduction Act renewal whose 60-day comment period closed December 8, 2026: the outcome is Treasury's request to the Office of Management and Budget (OMB) and OMB's decision on the collection, not a rule. The emergency approval expires December 31, 2026.",
+        "state": "open",
+        "status_label": "Second comment period closes January 28, 2027",
+        "comment_close": "2027-01-28",
+        "note": "A Paperwork Reduction Act renewal. The first comment period, of 60 days, closed December 8, 2026. On December 29 Treasury published its request to the Office of Management and Budget (OMB): an extension without change, with 100 respondents a year in place of 300. OMB takes comments through January 28, 2027. The outcome is OMB's decision on the collection, not a rule. The emergency approval expires December 31, 2026.",
         "sources": [
           {
             "title": "Federal Register 60-day notice",
@@ -10689,12 +10828,17 @@
             "ref": "91 Fed. Reg. 64743; FR Doc 2026-20737"
           },
           {
+            "title": "Federal Register 30-day notice",
+            "url": "https://www.federalregister.gov/d/2026-26491",
+            "ref": "91 Fed. Reg. 87442; FR Doc 2026-26491"
+          },
+          {
             "title": "reginfo.gov record of the emergency approval",
             "url": "https://www.reginfo.gov/public/do/PRAViewICR?ref_nbr=202607-1505-002",
             "ref": "ICR Reference No. 202607-1505-002"
           }
         ],
-        "verified_on": "2026-12-04",
+        "verified_on": "2026-12-30",
         "final_action": null
       },
       "plain_name": "Treasury's intake form for digital asset firms in its information-sharing initiative",
@@ -10717,7 +10861,7 @@
       "outcome": {
         "state": "closed-pending",
         "status_label": "Under OMB review since November 12, 2026",
-        "note": "The six forms of the SEC's proposed Regulation Crypto Assets: the outcome is the Office of Management and Budget's (OMB) decision on the collections, not the rule. No closing date is printed: December 11, 2026 is the program's own count of thirty days. OMB had not concluded its review of any of the six as of December 14, 2026.",
+        "note": "The six forms of the SEC's proposed Regulation Crypto Assets: the outcome is the Office of Management and Budget's (OMB) decision on the collections, not the rule. No closing date is printed: December 11, 2026 is the program's own count of thirty days. OMB had not concluded its review of any of the six as of December 30, 2026.",
         "sources": [
           {
             "title": "reginfo.gov record for ICR 202610-3235-006",
@@ -10730,7 +10874,7 @@
             "ref": "91 Fed. Reg. 54510; FR Doc 2026-17183"
           }
         ],
-        "verified_on": "2026-12-14",
+        "verified_on": "2026-12-30",
         "final_action": null
       },
       "plain_name": "the six forms of the SEC's proposed Regulation Crypto Assets",
@@ -10758,8 +10902,8 @@
       "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-10-24/html/reg1-eng.html",
       "kind": "Proposed regulations",
       "outcome": {
-        "state": "open",
-        "status_label": "Representations close December 23, 2026",
+        "state": "closed-pending",
+        "status_label": "Comment period closed; final action pending",
         "note": "Proposed regulations under Canada's Stablecoin Act, with amendments to the Retail Payment Activities Regulations; the Regulations are intended to start in the fall of 2027.",
         "sources": [
           {
@@ -10890,20 +11034,28 @@
       "kind": "Request for information",
       "outcome": {
         "state": "open",
-        "status_label": "Comments due January 15, 2027",
-        "note": "A request for information, not a proposed rule: the FDIC asks 25 questions about how it examines information technology at the institutions it supervises, among them how examinations can tell appropriately controlled experimentation from poorly managed or unsafe technology adoption.",
+        "status_label": "Comments due February 16, 2027",
+        "note": "A request for information, not a proposed rule: the FDIC asks 25 questions about how it examines information technology at the institutions it supervises, among them how examinations can tell appropriately controlled experimentation from poorly managed or unsafe technology adoption. On December 29, 2026 the FDIC extended the comment period from January 15 to February 16, 2027.",
         "sources": [
           {
             "title": "Federal Register notice of the request for information",
             "url": "https://www.federalregister.gov/d/2026-24372",
             "ref": "91 Fed. Reg. 77464; FR Doc 2026-24372"
+          },
+          {
+            "title": "Federal Register notice of the extension",
+            "url": "https://www.federalregister.gov/d/2026-26368",
+            "ref": "91 Fed. Reg. 86997; FR Doc 2026-26368"
           }
         ],
-        "verified_on": "2026-12-20",
+        "verified_on": "2026-12-30",
         "final_action": null
       },
       "plain_name": "the FDIC's request for information on how it examines information technology",
       "fr_doc": "2026-24372",
+      "also_identifiers": [
+        "Comment period extension: 91 Fed. Reg. 86997; FR Doc 2026-26368"
+      ],
       "search_terms": [
         "3064-ZA56",
         "2026-24372",
@@ -10992,7 +11144,7 @@
       "outcome": {
         "state": "open",
         "status_label": "Comment period closes January 13, 2027",
-        "note": "A Paperwork Reduction Act notice on the FDIC's revised forms for the payment stablecoin issuers it supervises: weekly forms that stay confidential and a quarterly form that will be public. The outcome is the final forms and the Office of Management and Budget's (OMB) decision on the collection, not a rule.",
+        "note": "A Paperwork Reduction Act notice on the FDIC's revised forms for the payment stablecoin issuers it supervises: weekly forms that the FDIC expects to keep confidential, and a quarterly form that it expects to publish, though it can grant a request for confidential treatment. The outcome is the final forms and the Office of Management and Budget's (OMB) decision on the collection, not a rule.",
         "sources": [
           {
             "title": "Federal Register notice on the forms",
@@ -11000,11 +11152,15 @@
             "ref": "91 Fed. Reg. 82453; FR Doc 2026-25362"
           }
         ],
-        "verified_on": "2026-12-22",
+        "verified_on": "2026-12-30",
         "final_action": null
       },
       "plain_name": "the FDIC's weekly and quarterly reporting forms for payment stablecoin issuers",
       "fr_doc": "2026-25362",
+      "also_identifiers": [
+        "First notice on the forms: 91 Fed. Reg. 45274 (July 20, 2026; FR Doc 2026-14589), comments closed September 18, 2026",
+        "ICR Reference No. 202612-3064-002"
+      ],
       "search_terms": [
         "3064-0225",
         "2026-25362",
@@ -11054,9 +11210,9 @@
       "url": "https://www.federalregister.gov/d/2026-24707",
       "kind": "Exchange rule change, effective on filing",
       "outcome": {
-        "state": "open",
-        "status_label": "Comment period closes December 28, 2026",
-        "note": "An exchange rule change, effective December 2, 2026, that lets KalshiEX designate an expiration date for a perpetual security future, including by amending a contract that is already listed.",
+        "state": "closed",
+        "status_label": "In effect; comments closed",
+        "note": "An exchange rule change, effective December 2, 2026, that lets KalshiEX designate an expiration date for a perpetual security future, including by amending a contract that is already listed. The SEC can still undo it within 60 days of that day, until January 31, 2027.",
         "sources": [
           {
             "title": "Federal Register notice of the rule change",
@@ -11065,7 +11221,8 @@
           }
         ],
         "verified_on": "2026-12-22",
-        "final_action": null
+        "final_action": null,
+        "effective": "2026-12-02"
       },
       "plain_name": "KalshiEX's rule for giving a perpetual security future an expiration date",
       "fr_doc": "2026-24707",
@@ -11091,7 +11248,7 @@
     },
     {
       "date": "2027-01-18",
-      "text": "The OCC's and the FDIC's GENIUS Act final rules take effect January 18, 2027.",
+      "text": "The GENIUS Act and the OCC's and the FDIC's final rules under it take effect, and Treasury's safe harbor begins for issuers that a State had already approved.",
       "sources": [
         {
           "title": "Federal Register notice of the OCC's final rule",
@@ -11102,6 +11259,11 @@
           "title": "Federal Register notice of the FDIC's final rule",
           "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25361/approval-requirements-for-issuance-of-payment-stablecoins-by-subsidiaries-of-fdic-supervised-insured",
           "ref": "91 FR 82356; FR Doc 2026-25361"
+        },
+        {
+          "title": "Federal Register notice of Treasury's final rule",
+          "url": "https://www.federalregister.gov/d/2026-26548",
+          "ref": "FR Doc 2026-26548"
         }
       ]
     }
