@@ -20,8 +20,8 @@ Sources of truth
    draft (`"creativeWorkStatus": "Draft"`).
 2. `scripts/letters_registry.json`: must contain exactly N federal letter entries
    with matching slugs, from which we derive:
-   - D = unique dockets (`len({l["proceeding"] for l in federal}) - 1`, because the
-     initial 7 April rulemakings shared 6 docket IDs)
+   - D = unique dockets (`len({l["proceeding"] for l in federal})`: each rulemaking or
+     consultation that a letter answers counts once, a joint one too)
    - A = unique federal agencies (`len({a for l in federal for a in l["agencies"]})`)
    - R = total numbered recommendations (`sum(l["rec_count"] for l in federal)`)
    - P = principal letters (`sum(1 for l in federal if not l.get("supplements"))`)
@@ -327,8 +327,9 @@ def derive_program_stats(root):
     fed = [l for l in reg.get("letters", []) if l.get("series") == "federal"]
     reg_slugs = sorted(l["slug"] for l in fed)
     proceedings = {l["proceeding"] for l in fed if l.get("proceeding")}
-    # The initial April 2026 batch covered 7 rulemakings across 6 docket IDs.
-    dockets = max(0, len(proceedings) - 1) if proceedings else 0
+    # One docket for each proceeding. Until 2026-12-29 one was taken off, because two of the seven rulemakings
+    # of April 2026 were said to share a docket. The registry has a docket of its own for each of the seven.
+    dockets = len(proceedings)
     agencies = len({a for l in fed for a in l.get("agencies", [])})
     recs = sum(int(l.get("rec_count", 0)) for l in fed)
     principals = sum(1 for l in fed if not l.get("supplements"))

@@ -140,7 +140,7 @@
           "name": "What is a tokenized deposit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A bank deposit represented on token-based rails. A tokenized deposit mirrors the bank's core banking ledger: non-fungible, single-bank, redeemable only at the issuing institution. A deposit token operates on its own ledger: fungible across institutions, with potential to settle at any accepting bank. Both stay inside the banking perimeter."
+            "text": "A bank deposit represented on token-based rails. A tokenized deposit mirrors the bank's core banking ledger: non-fungible, single-bank, redeemable only at the issuing institution. A deposit token operates on its own ledger and could settle at other banks that accept it. That split is this site's usage. The FDIC notes that the two terms are sometimes used interchangeably. Both stay inside the banking perimeter."
           }
         },
         {
@@ -148,7 +148,7 @@
           "name": "What is an operator?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "An operator is the entity or entities that control a tokenized product's infrastructure: the issuer who mints the token, the exchange or custodian who holds it, the transfer agent who keeps the record of legal ownership, the validator who orders transactions, and the protocol maintainer who can upgrade the contract. A gateway is the specific operator that routes tokenized value at an entry or exit point."
+            "text": "An operator is the entity or entities that control a tokenized product's infrastructure: the issuer who mints the token, the exchange or custodian who holds it, the transfer agent who keeps the record of legal ownership, the validator or block builder who orders transactions, and the protocol maintainer who can upgrade the contract. A gateway is the specific operator that routes tokenized value at an entry or exit point."
           }
         },
         { "@type": "Question", "name": "What is a gateway?", "acceptedAnswer": { "@type": "Answer", "text": "A gateway is the specific operator that routes tokenized value at an entry or exit point: the issuer, exchange, or protocol processing a transfer. Gateway is the central unit of analysis in the stablecoin program (Routing the Dollar); operator is the broader category that CLII (Control Layer Intensity Index) scores continuously and MVEP (Minimum Viable Equivalence Pack) evaluates at the product gate." } },
@@ -181,7 +181,7 @@
           "name": "What is the difference between a stablecoin and a tokenized deposit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A stablecoin is a digital token designed to hold a target value (typically $1) issued by an entity (often a non-bank) under a payment-stablecoin or money-transmitter regime. A tokenized deposit is a bank deposit represented on token-based rails: it stays inside the banking perimeter, redeems only at the issuing institution, and inherits bank-deposit insolvency posture."
+            "text": "A payment stablecoin is a digital token designed to hold a target value (typically $1) issued by an entity (often a non-bank) under a payment-stablecoin or money-transmitter regime. A tokenized deposit, as this site uses the term, is a bank deposit represented on token-based rails: it stays inside the banking perimeter, redeems only at the issuing institution, and inherits bank-deposit insolvency posture."
           }
         },
         {
@@ -189,7 +189,7 @@
           "name": "Who regulates tokenized products in the United States?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tokenized products are regulated under multiple regimes depending on the product class: payment stablecoins under the GENIUS Act with OCC implementing rulemaking; tokenized money-market funds under the Investment Company Act of 1940; tokenized deposits and deposit tokens under bank-supervisory regimes (OCC, FDIC, Federal Reserve); tokenized securities under the SEC. The operator and venue determine which regime applies."
+            "text": "Tokenized products are regulated under multiple regimes depending on the product class: payment stablecoins under the GENIUS Act, which takes effect on January 18, 2027, with final rules from the OCC, the FDIC and Treasury and further rules pending; tokenized money-market funds under the Investment Company Act of 1940; tokenized deposits and deposit tokens under bank-supervisory regimes (OCC, FDIC, Federal Reserve); tokenized securities under the SEC. The operator and venue determine which regime applies."
           }
         },
         {
@@ -476,14 +476,14 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
         <div id="what-deposit" class="frameworks-anchor-block">
           <article class="explainer-section">
             <h2>What is a tokenized deposit?</h2>
-            <p>A bank deposit represented on token-based rails. Two forms are emerging, and the distinction between them matters for settlement architecture. A tokenized deposit mirrors the bank&apos;s core banking ledger: non-fungible, single-bank, redeemable only at the issuing institution. A deposit token operates on its own ledger: fungible across institutions, with potential to settle at any accepting bank. Both stay inside the banking perimeter. The tokenized deposit digitizes an existing liability. The deposit token creates a new interbank settlement rail.</p>
+            <p>A bank deposit represented on token-based rails. Two forms are emerging, and the distinction between them matters for settlement architecture. A tokenized deposit mirrors the bank&apos;s core banking ledger: non-fungible, single-bank, redeemable only at the issuing institution. A deposit token operates on its own ledger and could settle at other banks that accept it. That split is this site's usage. The FDIC notes that the two terms are sometimes used interchangeably. Both stay inside the banking perimeter. The tokenized deposit digitizes an existing liability. The deposit token could become an interbank settlement rail.</p>
           </article>
         </div>
 
         <div id="what-operator" class="frameworks-anchor-block">
           <article class="explainer-section">
             <h2>What is an operator?</h2>
-            <p>An operator is the entity or entities that control a tokenized product's infrastructure: the issuer who mints the token, the exchange or custodian who holds it, the transfer agent who keeps the record of legal ownership, the validator who orders transactions, and the protocol maintainer who can upgrade the contract. The research program's central analytical move separates two questions: classify the token (what is it legally?) and regulate and audit the operator (who controls its behavior under stress?). The same token inherits different compliance obligations, stress performance, and accountability depending on who operates the stack around it.</p>
+            <p>An operator is the entity or entities that control a tokenized product's infrastructure: the issuer who mints the token, the exchange or custodian who holds it, the transfer agent who keeps the record of legal ownership, the validator or block builder who orders transactions, and the protocol maintainer who can upgrade the contract. The research program's central analytical move separates two questions: classify the token (what is it legally?) and regulate and audit the operator (who controls its behavior under stress?). The same token inherits different compliance obligations, stress performance, and accountability depending on who operates the stack around it.</p>
             <h3 id="what-gateway">What is a gateway?</h3>
             <p>A <strong>gateway</strong> is the specific operator that routes tokenized value at an entry or exit point: the issuer, exchange, or protocol processing a transfer. Gateway is the central unit of analysis in the stablecoin program (<a href="/papers/routing-the-dollar/">Routing the Dollar</a>); operator is the broader category that <a href="/frameworks/#clii">CLII (Control Layer Intensity Index)</a> scores continuously and <a href="/frameworks/#mvep">MVEP (Minimum Viable Equivalence Pack)</a> evaluates at the product gate.</p>
           </article>
@@ -538,7 +538,7 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
         <article class="card card--dollar-object card--accent-a">
           <p class="card-eyebrow">Settlement object &middot; GENIUS Act perimeter</p>
           <h3>Payment stablecoins</h3>
-          <p>Settlement objects designed to behave like digital cash. Reserve quality, redemption mechanics, and operational resilience matter most. The GENIUS Act reinforces the payment-stablecoin perimeter by requiring liquid reserve backing, monthly public reserve disclosures, 1:1 redemption, restrictions on misleading marketing, and priority for stablecoin holders in insolvency. Deposit tokens and yield wrappers require separate treatment.</p>
+          <p>Settlement objects designed to behave like digital cash. Reserve quality, redemption mechanics, and operational resilience matter most. From January 18, 2027 the GENIUS Act reinforces the payment-stablecoin perimeter by requiring liquid reserve backing, monthly public reserve disclosures, 1:1 redemption, restrictions on misleading marketing, and priority for stablecoin holders in insolvency. Deposit tokens and yield wrappers require separate treatment.</p>
           <ul class="card-tag-strip" aria-label="Key properties">
             <li>Fungible</li>
             <li>Multi-issuer</li>
@@ -548,7 +548,7 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
         <article class="card card--dollar-object card--accent-b">
           <p class="card-eyebrow">Bank liability &middot; Single-bank ledger mirror</p>
           <h3>Tokenized deposits</h3>
-          <p>A bank&apos;s existing deposit liability represented on a blockchain that mirrors its core banking ledger. Non-fungible: a tokenized deposit at HSBC is an HSBC liability, redeemable only at HSBC. The deposit liability remains the same while the ledger representation changes. The bank liability structure, bank supervision, and resolution framework carry over intact. Use cases are internal: intraday liquidity, collateral posting, same-bank transfers. An OCC interpretive letter of December 2025 states that national banks may engage in riskless principal crypto-asset transactions in a safe and sound manner.</p>
+          <p>A bank&apos;s existing deposit liability represented on a blockchain that mirrors its core banking ledger. Non-fungible: a tokenized deposit at HSBC is an HSBC liability, redeemable only at HSBC. The deposit liability remains the same while the ledger representation changes. The bank liability structure, bank supervision, and resolution framework carry over intact. Uses began inside one bank: intraday liquidity, collateral posting, same-bank transfers. In August 2026 HSBC and Standard Chartered made a live payment between the two banks with tokenized deposits, the first on Swift&rsquo;s ledger, and settled it through existing systems. An OCC interpretive letter of December 2025 states that national banks may engage in riskless principal crypto-asset transactions in a safe and sound manner.</p>
           <ul class="card-tag-strip" aria-label="Key properties">
             <li>Non-fungible</li>
             <li>Single-bank</li>
@@ -558,7 +558,7 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
         <article class="card card--dollar-object card--accent-c">
           <p class="card-eyebrow">Bank-issued &middot; Multi-bank settlement rail</p>
           <h3>Deposit tokens</h3>
-          <p>A bank-issued digital instrument on its own ledger, independent of the core banking ledger. Fungible across institutions: a deposit token issued by JPMorgan (JPMD) has potential to settle at DBS, BNY, or Citi. This interbank acceptance transforms a deposit token from a digitization tool into a settlement rail. DBS and JPMorgan are building the first cross-bank acceptance framework. The open question: if one deposit token becomes the interbank default, settlement consolidates into a monopoly. If several achieve cross-bank fungibility, settlement becomes a competitive network.</p>
+          <p>A bank-issued digital instrument on its own ledger, independent of the core banking ledger, that could settle at other banks that accept it: a deposit token issued by JPMorgan (JPMD) has potential to settle at DBS, BNY, or Citi. Such interbank acceptance would turn a deposit token from a digitization tool into a settlement rail. Three Swiss banks tested a shared deposit token in 2025. DBS and JPMorgan announced a framework in November 2025 and opened a first service between their own closed networks a year later. The open question: if one deposit token becomes the interbank default, settlement consolidates into a monopoly. If several achieve cross-bank fungibility, settlement becomes a competitive network.</p>
           <ul class="card-tag-strip" aria-label="Key properties">
             <li>Fungible</li>
             <li>Multi-bank</li>
@@ -578,7 +578,7 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
         </article>
       </div>
 
-      <p>A tokenized deposit is one bank's existing deposit, recorded on a token ledger, and redeemable only there. A deposit token is a bank liability built so other banks can settle it. <a href="/papers/dollar-v3/">Dollar v3</a> wrote bank liabilities as one object. This guide separates them: the tokenized deposit stays at the issuing bank, and the deposit token can move to other banks. The three rulebooks stay payment, banking, and investment.</p>
+      <p>A tokenized deposit is one bank's existing deposit, recorded on a token ledger, and redeemable only there. A deposit token is a bank liability that could settle at other banks that accept it. <a href="/papers/dollar-v3/">Dollar v3</a> wrote bank liabilities as one object. This guide separates them, which is its own usage: the tokenized deposit stays at the issuing bank, and the deposit token could move to other banks. The three rulebooks stay payment, banking, and investment.</p>
       <p class="track-bridge track-bridge--pullquote"><strong>Same wallet surface, different rights, backstops, and failure sequences.</strong></p>
     </section>
 
@@ -649,7 +649,7 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
         <div id="q3" class="question-block">
           <article class="explainer-section qa-item">
             <h3>What does &quot;settled&quot; actually mean here?</h3>
-            <p>Technical confirmation, economic finality, and legal enforceability can diverge. Settlement finality includes value integrity (does the settled amount hold its intended value?) and convertibility (can the holder actually redeem?). If those definitions differ, the gap has to be named and allocated.</p>
+            <p>Technical confirmation, economic finality, and legal enforceability can diverge. In the international standard, settlement is final when the transfer is irrevocable and unconditional. MVEP asks two more questions: value integrity (does the settled amount hold its intended value?) and convertibility (can the holder actually redeem?). If those definitions differ, the gap has to be named and allocated.</p>
           </article>
         </div>
 
@@ -748,7 +748,7 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
         </div>
 
         <div class="b4-explorer__panel" id="fg-panel-objects" role="tabpanel" aria-labelledby="fg-tab-objects">
-          <p class="fg-route-key"><strong>How to read this.</strong> The same five questions are asked of each dollar. Switching the product changes the answers. The questions stay fixed. A bank-failure rule stays in statutory terms. An MVEP grade stays as a score out of 5.</p>
+          <p class="fg-route-key"><strong>How to read this.</strong> The same five questions are asked of each dollar. Switching the product changes the answers. The questions stay fixed. A bank-failure rule stays in statutory terms. An MVEP answer gives the grade, which the weakest category sets, and a strength score from 1 to 5 beside it.</p>
           <div class="b4-explorer__controls">
             <div class="b4-explorer__control-group" role="group" aria-label="Select dollar object">
               <span class="b4-explorer__control-label">Dollar object</span>
@@ -818,17 +818,17 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
           <p><strong>Three Tokenization Strategies.</strong> Institutional US securities tokenization in three live strategies, with a shared set of building-block entities. Securitize is the transfer agent in every strategy that needs one, which concentrates system-level risk at the control layer. <a href="/papers/three-strategies/">SSRN 6483198</a>.</p>
           <p><strong><a href="/papers/who-controls-agentic-payments/">Who Controls Agentic Payments?</a></strong> First control-layer measurement of agentic payments across x402 on Base, Solana, and Polygon. Facilitator concentration clears merger-guidelines thresholds on every chain, and the count layer and value layer can have different leaders. <a href="/papers/who-controls-agentic-payments/">SSRN 7396241</a>.</p>
           <p><strong>Dollar v3.</strong> Three dollar objects (payment stablecoins, tokenized deposits, yield wrappers), Layer 0, and deposit mutation. The GENIUS Act reinforces the payment-stablecoin perimeter; deposit tokens and yield wrappers require separate treatment. The site narrative now also tracks deposit tokens as a fourth object emerging since the essay.</p>
-          <p><strong>The Control Layer War.</strong> How CLARITY-style provisions (House-passed form analyzed here) attach compliance at the control layer: interfaces, routing defaults, hold workflows, and audit logs.</p>
+          <p><strong>The Control Layer War.</strong> How CLARITY-style provisions (Senate draft of January 2026) could attach compliance at the control layer: interfaces, routing defaults, hold workflows, and audit logs.</p>
         </article>
         <article class="explainer-section">
           <h3>Track B: Tokenomics and physical network systems (DePIN)</h3>
           <p><strong>Adaptive Tokenomics.</strong> Systems-engineering design laboratory stress-tested with 58,800 Monte Carlo runs. Adaptive emissions as downside insurance; slashing dominates token burns during the early growth phase.</p>
           <p><strong>Operational Risk in Token Economies.</strong> 54,400 simulated runs of a DePIN network, without and with outages, lost keys and slashing. An adaptive controller keeps its advantage over a static schedule in all three stress scenarios when operators fail. Under two of them much of this advantage is a generous first year and not feedback. The average reputation score collapses even without such failures, because the recovery threshold of 0.99 lies above what the uptime process sustains. In runs under the controller with operational risk, a threshold of 0.90 lifts the average from 0.18 to 1.94 on a scale of 0 to 5.</p>
-          <p><strong><a href="/papers/governance-concentration/">Auditing Governance Concentration Beyond Token Allocation</a>.</strong> Cross-sectional analysis of 52 protocols spanning DePIN, DeFi, infrastructure, and social tokens. Voting power is more concentrated than holdings in 15 of 18 protocols, and raw holder lists overstate concentration by a median factor of 2.4. On HHI, the paper's main measure, launch allocation is not significantly associated with current concentration (insider allocation, Pearson r = 0.11, p = 0.43, N = 51), so it cannot stand in for an audit of current holdings. DePIN is more concentrated than DeFi on average in this sample, but not significantly on HHI either (Mann-Whitney p = 0.16). Before measuring, a five-class typology leaves protocol-controlled addresses out of the holder lists. <a href="https://www.frontiersin.org/journals/blockchain/articles/10.3389/fbloc.2026.1853465/full" target="_blank" rel="noopener noreferrer">Published at <em>Frontiers in Blockchain</em></a> (Blockchain Economics specialty), August 5, 2026; <em>Frontiers in Blockchain</em> 9:1853465, doi 10.3389/fbloc.2026.1853465. Also on SSRN 6599278.</p>
-          <p><strong><a href="/papers/who-burns-the-tokens/">Who Burns the Tokens? (GeoDePIN)</a>.</strong> Fiscal sustainability and demand concentration in Helium and GEODNET, with Subsidy-to-Revenue, burn-mint equilibrium, and burn-mechanism design as the operative split. Pairs with <a href="/papers/governance-concentration/">Governance Concentration</a> on protocol politics.</p>
+          <p><strong><a href="/papers/governance-concentration/">Auditing Governance Concentration Beyond Token Allocation</a>.</strong> Cross-sectional analysis of 52 protocols spanning DePIN, DeFi, infrastructure, and social tokens. Voting power is more concentrated than holdings in 15 of 18 protocols, and raw holder lists overstate concentration by a median factor of 2.4. On HHI, the paper's main measure, launch allocation is not significantly associated with current concentration (insider allocation, Pearson r = 0.11, p = 0.43, N = 51), so it cannot stand in for an audit of current holdings. DePIN is more concentrated than DeFi on average in this sample, but not significantly on HHI either (Mann-Whitney p = 0.16). Before measuring, a five-class typology leaves protocol-controlled addresses out of the holder lists. These results were computed again in December 2026. They differ from the printed article, and a correction is in preparation. <a href="https://www.frontiersin.org/journals/blockchain/articles/10.3389/fbloc.2026.1853465/full" target="_blank" rel="noopener noreferrer">Published at <em>Frontiers in Blockchain</em></a> (Blockchain Economics specialty), August 5, 2026; <em>Frontiers in Blockchain</em> 9:1853465, doi 10.3389/fbloc.2026.1853465. Also on SSRN 6599278.</p>
+          <p><strong><a href="/papers/who-burns-the-tokens/">Who Burns the Tokens? (GeoDePIN)</a>.</strong> Fiscal sustainability in Helium and GEODNET and payer concentration in Helium and Livepeer, with Subsidy-to-Revenue, burn-mint equilibrium, and burn-mechanism design as the operative split. Pairs with <a href="/papers/governance-concentration/">Governance Concentration</a> on protocol politics.</p>
         </article>
         <h3 id="federal-comment-letters" class="explainer-subhed">Federal Comment Letter Program</h3>
-        <p>62 federal comment letters across 55 dockets and eleven agencies. Each letter's docket summary, recommendations, and record are on <a href="/letters/">Letters</a>.</p>
+        <p>62 federal comment letters across 56 dockets and eleven agencies. Each letter's docket summary, recommendations, and record are on <a href="/letters/">Letters</a>.</p>
         <p class="track-bridge"><a class="action secondary" href="/research/">View full research library <span aria-hidden="true">→</span></a></p>
       </div>
     </section>

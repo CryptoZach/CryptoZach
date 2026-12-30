@@ -59,7 +59,6 @@
   <meta name="citation_author_institution" content="Tokenization Systems" />
   <meta name="citation_publication_date" content="2026/03/01" />
   <meta name="citation_doi" content="10.2139/ssrn.6364158" />
-  <meta name="citation_fulltext_html_url" content="https://tokenization.systems/papers/adaptive-tokenomics/" />
   <meta name="citation_language" content="en" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -146,7 +145,7 @@
           "name": "What is the Adaptive Tokenomics Stress Audit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A framework treating token design as systems engineering. It stress-tests token economies by modeling supply schedules, staking and burn mechanics, governance rules, and value capture paths under disturbance, then surfacing failure modes economic-only simulations miss."
+            "text": "A framework treating token design as systems engineering. It stress-tests token economies by modeling supply schedules, staking and burn mechanics, and value capture paths under disturbance and by reviewing the governance rules as a design, then surfacing failure modes economic-only simulations miss."
           }
         },
         {
@@ -154,7 +153,7 @@
           "name": "What is MeshNet in this paper?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MeshNet is the worked example: a token network combining productive staking, reputation-weighted governance, burn-mint value capture, constitutional governance, and PID-controlled adaptive emissions. The paper stress-tests MeshNet across the framework's failure modes."
+            "text": "MeshNet is the worked example: a token network combining productive staking, reputation-weighted governance, burn-mint value capture, constitutional governance, and PID-controlled adaptive emissions. The paper stress-tests MeshNet's token economy across the framework's failure modes. Governance is specified and reviewed as a design, not simulated."
           }
         },
         {
@@ -290,17 +289,17 @@
 
 
 
-      <p class="paper-thesis">Token design is best understood as systems engineering. MeshNet combines productive staking, reputation-weighted governance, burn-mint value capture, constitutional governance, and PID-controlled adaptive emissions (PID is a proportional, integral, derivative controller, a standard feedback-control architecture used in engineering to stabilize systems against disturbance), then stress-tests the full stack across five years of adverse scenarios. The result is that integrated design reveals which mechanisms earn their complexity, which failure modes only appear under stress, and where bootstrapping economics diverge from long-run theory. Results are mechanism demonstrations under stated assumptions; they are not deployment forecasts. MeshNet is a fictional DePIN network whose price process is scaled from Helium's history, used throughout this paper to illustrate the framework; it is not a real operator or deployed protocol.</p>
+      <p class="paper-thesis">Token design is best understood as systems engineering. MeshNet combines productive staking, reputation-weighted governance, burn-mint value capture, constitutional governance, and PID-controlled adaptive emissions (PID is a proportional, integral, derivative controller, a standard feedback-control architecture used in engineering to stabilize systems against disturbance), then stress-tests the token economy across five years of adverse scenarios. Governance is specified and reviewed as a design, not simulated. The result is that integrated design reveals which mechanisms earn their complexity, which failure modes only appear under stress, and where bootstrapping economics diverge from long-run theory. Results are mechanism demonstrations under stated assumptions; they are not deployment forecasts. MeshNet is a fictional DePIN network whose price process is scaled from Helium's history, used throughout this paper to illustrate the framework; it is not a real operator or deployed protocol.</p>
 
       <aside class="brief-at-a-glance" aria-labelledby="at-a-glance-heading">
         <h2 id="at-a-glance-heading">At a glance</h2>
         <p><strong>Question</strong><br />When a token economy is stress-tested as an engineered system rather than evaluated mechanism by mechanism, which design choices actually earn their complexity under adverse conditions?</p>
         <p><strong>Answer</strong><br />Adaptive emissions behave like insurance. When a competitor enters or regulation raises costs, no network of the PID controller ends below half the 10,000-node target (0 of 300 runs each), against 74 and 52 of 300 under a static schedule. The spread of final node counts is 4.3 and 3.9 times narrower with PID. The typical network is not better off: the static median ends at the model's entry ceiling of 11,934 nodes. Under these two shocks a generous first year does most of the work. In a bear market the insurance is partial. PID loses 99 of 300 networks and static 179, and PID issues 48% more tokens. There the controller's integral term costs nodes. After five years 5,753 are left on average with it, 6,440 without it, and 9,728 when its sum is reset at each crossing of the target. The reset moves issuance in jumps, and it is less accurate under the two shocks.</p>
-        <p><strong>Evidence base</strong><br />A five-year agent-based simulation of MeshNet's full token economy in four scenarios (bull, bear, competitor entry, regulatory shock): 58,800 runs, 300 random seeds for each combination of scenario, emission policy, and parameter setting. A further 9,300 runs take the controller's integral term apart. The token price is modeled as an Ornstein-Uhlenbeck process with parameters scaled from HNT daily returns, May 2023 to February 2026. The other parameters are assumed.</p>
+        <p><strong>Evidence base</strong><br />A five-year agent-based simulation of MeshNet's full token economy in four scenarios (bull, bear, competitor entry, regulatory shock): 58,800 runs, 300 random seeds for each combination of scenario, emission policy, and parameter setting. A further 9,300 runs take the controller's integral term apart. The token price is modeled as an Ornstein-Uhlenbeck process with parameters scaled from HNT daily returns, February 2025 to February 2026. The other parameters are assumed.</p>
       </aside>
 
       <section class="brief-findings brief-findings--cards" aria-labelledby="brief-findings-heading">
-      <p class="artifact-note" style="margin-bottom: var(--space-md)"><strong>Changed with version 2.8, December 2026.</strong> The simulation code behind earlier versions had two accounting errors, and each group had 30 runs. With both corrected and 300 runs in each group, the main results keep their direction and change their size. The spread under a static schedule is 4.3 times PID's under competitor entry, where this page said about 6. Five earlier statements no longer hold, among them that a 21-day evaluation interval controls better than the 14-day default. Earlier versions also likened the effect in the bear market to a death spiral. The runs show wind-up and dilution, not a spiral. The paper's limitations section sets old and new results side by side. Earlier versions of this page also said that reputation weighting lowers the Gini coefficient of voting power from 0.89 to 0.72, and that a holder of 20 percent of the tokens has about 8 percent of the vote. No run of the model gives these figures.</p>
+      <p class="artifact-note" style="margin-bottom: var(--space-md)"><strong>Changed with version 2.8, December 2026.</strong> The simulation code behind earlier versions had two accounting errors, and each group had 30 runs, or a single run in the sweeps. With both corrected and 300 runs in each group, the main results keep their direction and change their size. The spread under a static schedule is 4.3 times PID's under competitor entry, where this page said about 6. Five earlier statements no longer hold, among them that a 21-day evaluation interval controls better than the 14-day default. Earlier versions also likened the effect in the bear market to a death spiral. The runs show wind-up and dilution, not a spiral. The paper's limitations section sets old and new results side by side. Earlier versions of this page also said that reputation weighting lowers the Gini coefficient of voting power from 0.89 to 0.72, and that a holder of 20 percent of the tokens has about 8 percent of the vote. No run of the model gives these figures.</p>
       <h2 id="brief-findings-heading" class="brief-findings-section-title">Four findings</h2>
       <div class="brief-finding">
         <span class="brief-finding-num" aria-hidden="true">1</span>
@@ -315,7 +314,7 @@
         <div class="brief-finding-copy">
           <h3>Under the two shocks a generous first year does most of the work</h3>
           <p>In the first year the controller issues about 80 million tokens and the static schedule 39 million. A static schedule whose first year is scaled up to the controller's average total loses <strong>5 of 600</strong> networks under the two shocks, against static's 126, and its difference from PID's 0 is not distinguishable. In the bear market the same schedule has lost the most networks of the four policies after five years: 258 of its 300 end below half the target, against 99 with PID. Over the whole run the picture is mixed: its networks are larger than PID's on average (9,172 nodes against 8,829), and they spend more days below half the target (290 a run against 204). A schedule that repeats PID's average issuance day by day loses 65 of 600 under the shocks.</p>
-          <p class="brief-what-this-means"><strong>What this means:</strong> A designer knows neither the right first-year amount nor the scenario in advance. The controller finds both without being told, and that is the case for feedback in this model.</p>
+          <p class="brief-what-this-means"><strong>What this means:</strong> A designer knows neither the right first-year amount nor the scenario in advance. The controller needs neither, because it reacts to the node count, and that is the case for feedback in this model.</p>
         </div>
       </div>
       <div class="brief-finding">
@@ -323,7 +322,7 @@
         <div class="brief-finding-copy">
           <h3>In a bear market the controller's integral term costs nodes</h3>
           <p>The integral sums up the gap to the target while the network grows. It first issues 39 million extra tokens, which lower the price, and it then withholds tokens just when the network begins to shrink. After five years of the bear market 5,753 nodes are left on average, against 6,440 without the term, and 99 of 300 networks end below half the target, against 64. The controller without it also issues 49 million fewer tokens and ends at a higher token price ($0.25 against $0.17 on average). Against the static schedule PID still ends ahead there, with 5,753 nodes against 3,972 on average, at 48% more tokens.</p>
-          <p class="brief-what-this-means"><strong>What this means:</strong> Reset the integral each time the network crosses its target, or leave it out. With the reset 9,728 nodes are left on average, and 2 of 300 networks end below half the target, for 30 percent fewer tokens than the full controller. Both cost accuracy under the two shocks: networks end about 16 percent from the target with the reset and 18 to 19 percent without the term, instead of 9. The reset also moves issuance in jumps. When a network of the bear market first reaches its target, issuance falls by 44 percent on average from one day to the next. When the network later falls below the target again, issuance is 3.7 times that of the day before. The paper tests one reset, at one set of gains and one evaluation interval.</p>
+          <p class="brief-what-this-means"><strong>What this means:</strong> Reset the integral each time the network crosses its target, or leave it out. With the reset 9,728 nodes are left on average, and 2 of 300 networks end below half the target, for 30 percent fewer tokens than the full controller. Both cost accuracy under the two shocks: networks end about 16 percent from the target with the reset and 18 to 19 percent without the term, instead of 9. The reset also moves issuance in jumps. At the first review after a network of the bear market reaches its target, issuance falls by 44 percent on average from one day to the next. At the first review that finds it below the target again, issuance is 3.7 times that of the day before. The paper tests one reset, at one set of gains and one evaluation interval.</p>
         </div>
       </div>
       <div class="brief-finding">
@@ -371,14 +370,14 @@
             <tr>
               <td>Network contraction</td>
               <td>Behavioral exit probabilities</td>
-              <td>~76% decline from peak (Q1 2023 to late 2025)</td>
+              <td>~76% decline of IoT hotspots from peak (Q1 2023 to late 2025)</td>
               <td>~29% a year net decline in storage providers (about 4,100 in Q3 2022, 1,900 in Q4 2024)</td>
               <td>Messari; ByteTree 2025</td>
             </tr>
             <tr>
               <td>Fee Revenue / Emission Value</td>
               <td>at most 3.3% over year 5 in any run</td>
-              <td>mostly &lt;10% to May 2025, &gt;100% in four of the five months from October 2025</td>
+              <td>all burns, with those of a temporary buying program: mostly &lt;10% to May 2025, &gt;100% in four of the five months from October 2025</td>
               <td>2.5%, burns only (April 2025 to March 2026)</td>
               <td>Exhibit 8 of the paper (Helium); Zukowski 2026, SSRN 6483619, as restated December 2026 (Filecoin)</td>
             </tr>
@@ -394,18 +393,18 @@
               <td>0.89 (benchmark: mean of 12 real protocols)</td>
               <td>0.71 (HNT, after exclusions)</td>
               <td>0.74 (FIL, after exclusions)</td>
-              <td>Dune Analytics, Jan 2026 (mean); Zukowski 2026, SSRN 6599278, corrected data of December 2026 (HNT, FIL)</td>
+              <td>Dune Analytics, and validator stakes for Akash, collected to Feb 2026 (mean); Zukowski 2026, SSRN 6599278, corrected data of December 2026 (HNT, FIL)</td>
             </tr>
             <tr>
               <td>OU mean reversion (kappa)</td>
               <td>2.82</td>
-              <td colspan="2">Scaled from HNT daily returns, May 2023 to Feb 2026</td>
+              <td colspan="2">Scaled from HNT daily returns, Feb 2025 to Feb 2026</td>
               <td>calibration.py</td>
             </tr>
             <tr>
               <td>OU volatility (sigma)</td>
               <td>0.049</td>
-              <td colspan="2">Scaled from HNT daily returns, May 2023 to Feb 2026</td>
+              <td colspan="2">Scaled from HNT daily returns, Feb 2025 to Feb 2026</td>
               <td>calibration.py</td>
             </tr>
           </tbody>
@@ -430,7 +429,7 @@
           </tbody>
         </table>
         </div>
-        <p class="artifact-note">58,800 runs, with the same 300 random seeds in each group: 4,800 compare four emission policies, and 54,000 vary the controller's terms and gains, the evaluation interval, the penalties, the price volatility, and the size of the shocks. Counted separately are 9,300 runs that take the controller's integral term apart, a wash-trading Monte Carlo (200 runs), and an adversarial-governance ensemble (180 runs). The <a href="https://github.com/Research-Publications-and-Data/Tokenomics-as-Systems-Engineering-Protocols-Labor-and-the-Design-of-Autonomous-Systems/tree/adaptive-tokenomics-v2.8/meshnet-simulation">replication package</a> holds the corrected model, the programs, and one row for each of these runs. Calibration sources: manufacturer pricing, Messari, ByteTree, Dune Analytics.</p>
+        <p class="artifact-note">58,800 runs, with the same 300 random seeds in each group: 4,800 compare four emission policies, and 54,000 vary the controller's terms and gains, the evaluation interval, the penalties, the price volatility, and the size of the shocks. Counted separately are 9,300 runs that take the controller's integral term apart, a wash-trading Monte Carlo (200 runs), and an adversarial-governance ensemble (180 runs). The <a href="https://github.com/Research-Publications-and-Data/Tokenomics-as-Systems-Engineering-Protocols-Labor-and-the-Design-of-Autonomous-Systems/tree/adaptive-tokenomics-v2.8/meshnet-simulation">replication package</a> holds the corrected model, the programs, and one row for each of these runs except the 180 on governance. Calibration sources: manufacturer pricing, Messari, ByteTree, Dune Analytics.</p>
       </section>
 
       <figure class="b4-explorer" id="b1-meshnet-explorer" aria-labelledby="b1-exp-title">
@@ -525,7 +524,7 @@
         <p>Most token models are built by precedent and pattern-matching. This paper treats token design as an integrated engineering problem: how to coordinate autonomous agents under uncertainty, distribute ownership to contributors without centralized enforcement, and test whether the combined mechanism stack still works once it is exposed to adversarial conditions and macro shocks. MeshNet is the design laboratory: a fictional DePIN network. Its price parameters are scaled from Helium's price history, and the rest are assumed. Its results identify reusable failure modes and design patterns with no single mandated configuration across runs.</p>
 
         <h2>What this paper changes</h2>
-        <p>Most tokenomics analysis evaluates mechanisms one at a time: staking, emissions, burns, or governance. This paper shifts the unit of analysis to the full system. MeshNet combines five mechanism layers (productive staking, reputation-weighted governance, burn-mint value capture, constitutional governance, and adaptive emissions) and measures what happens when they interact under stress.</p>
+        <p>Most tokenomics analysis evaluates mechanisms one at a time: staking, emissions, burns, or governance. This paper shifts the unit of analysis to the full system. MeshNet combines five mechanism layers (productive staking, reputation-weighted governance, burn-mint value capture, constitutional governance, and adaptive emissions) and simulates staking, burns, and emissions together under stress. The governance layers are reviewed as a design.</p>
         <p>The paper's strongest contribution is a set of failure modes, tradeoffs, and reusable design patterns, with no one-size-fits-all "best" parameter set across scenarios:</p>
         <ul>
           <li>Controller design shapes governance timing: bounded automation can outrun governance voice, creating a tension between speed of response and legitimacy of decision.</li>
@@ -561,7 +560,7 @@
         <p><strong>Runs:</strong> 58,800, with the same 300 random seeds in each group. 4,800 compare PID with a static schedule and with two schedules that follow PID's average issuance, one in the first year and one on every day, but do not react to the network. 54,000 vary the controller's terms and gains, the evaluation interval, the penalties, the price volatility, and the size of the shocks.</p>
         <p><strong>Counted separately:</strong> 9,300 runs on the integral term, 200 wash-trading runs, and 180 adversarial-governance runs. In the simulation code the Treasury Yield Stabilizer is evaluated only while the treasury holds more than 2 percent of total supply, and it is never added to operator yield. It fires in 214 of the 2,400 runs that compare PID with static emission, 177 of them under static emission.</p>
         <p><strong>Two corrections:</strong> earlier code multiplied operators' dollar fees by the token price, and it took slashed stakes out of a circulating supply that they had never left. Fees are now counted in dollars. A stake leaves circulating supply when its operator joins, and what is left of it returns when the operator leaves.</p>
-        <p><strong>Empirical calibration:</strong> Token price modeled as an Ornstein-Uhlenbeck process (a mean-reverting random walk, meaning the price fluctuates but is pulled back toward a long-run level) with parameters scaled from HNT daily returns, May 2023 to February 2026 (kappa = 2.82, sigma = 0.049). The operator profiles are assumptions. Cross-sectional governance concentration patterns referenced in this paper are addressed empirically in the companion paper <a href="/papers/governance-concentration/">Auditing Governance Concentration Beyond Token Allocation</a>, which uses a 52-protocol cross-section spanning DePIN, DeFi, L1/L2 infrastructure, and social tokens with a five-class exclusion typology that leaves out 428 protocol-controlled addresses on 50 of 53 holder lists.</p>
+        <p><strong>Empirical calibration:</strong> Token price modeled as an Ornstein-Uhlenbeck process (a mean-reverting random walk, meaning the price fluctuates but is pulled back toward a level that moves with fees and circulating supply) with parameters scaled from HNT daily returns, February 2025 to February 2026 (kappa = 2.82, sigma = 0.049). The operator profiles are assumptions. Cross-sectional governance concentration patterns referenced in this paper are addressed empirically in the companion paper <a href="/papers/governance-concentration/">Auditing Governance Concentration Beyond Token Allocation</a>, which uses a 52-protocol cross-section spanning DePIN, DeFi, L1/L2 infrastructure, and social tokens with a five-class exclusion typology that leaves out 428 protocol-controlled addresses on 50 of 53 holder lists.</p>
 
         <div class="paper-key-numbers">
           <h2>Key numbers</h2>

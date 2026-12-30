@@ -7675,7 +7675,7 @@
     { id: 'MOR', name: 'Morpheus AI', tick: 'MOR', sec: 'DePIN', t1: 0.046366, pass: 0.013357, uni: 0.017713, top10: '55.4%' },
     { id: 'LPT', name: 'Livepeer', tick: 'LPT', sec: 'DePIN', t1: 0.046229, pass: 0.024223, uni: 0.033561, top10: '56.0%' },
     { id: 'IO', name: 'io.net', tick: 'IO', sec: 'DePIN', t1: 0.040248, pass: 0.067058, uni: 0.067058, top10: '54.1%' },
-    { id: 'RENDER', name: 'Render, Ethereum', tick: 'RENDER', sec: 'DePIN', t1: 0.027335, pass: 0.036197, uni: 0.036197, top10: '38.7%' },
+    { id: 'RENDER', name: 'Render, Ethereum', tick: 'RNDR', sec: 'DePIN', t1: 0.027335, pass: 0.036197, uni: 0.036197, top10: '38.7%' },
     { id: 'DIMO', name: 'DIMO', tick: 'DIMO', sec: 'DePIN', t1: 0.024943, pass: 0.027951, uni: 0.027951, top10: '39.3%' },
     { id: 'RENDER-SOL', name: 'Render, Solana', tick: 'RENDER', sec: 'DePIN', t1: 0.023676, pass: 0.025143, uni: 0.026531, top10: '41.0%' },
     { id: 'GRASS', name: 'Grass', tick: 'GRASS', sec: 'DePIN', t1: 0.023109, pass: 0.015864, uni: 0.023109, top10: '40.0%' },
@@ -8515,7 +8515,7 @@
     { prod: 'USDe', grp: 'offshore', ppsi: false, m1: 'None to Light', m2: 'Hybrid', m3: 'Offshore', m4: 'Block-US', m5: 'Synthetic', cls: 'Offshore-targeted' },
     { prod: 'FDUSD', grp: 'offshore', ppsi: false, m1: 'Light to Full', m2: 'Hybrid', m3: 'Offshore (BVI)', m4: 'Block-US', m5: 'Offshore variant', cls: 'Offshore-targeted' },
     { prod: 'USDY', grp: 'offshore', ppsi: false, m1: 'Full', m2: 'Issuer-direct (non-US)', m3: 'Offshore (BVI)', m4: 'Block-US', m5: 'Offshore variant', cls: 'Offshore-targeted' },
-    { prod: 'USDM', grp: 'offshore', ppsi: false, m1: 'Full', m2: 'Secondary only', m3: 'Offshore (Bermuda)', m4: 'Block-US', m5: 'Offshore (yield-bearing)', cls: 'Offshore-targeted' }
+    { prod: 'USDM', grp: 'offshore', ppsi: false, m1: 'Full', m2: 'Secondary only', m3: 'Offshore (Bermuda)', m4: 'Block-US', m5: 'Offshore (yield ended)', cls: 'Offshore-targeted' }
   ];
 
   function initA3Explorer(){
@@ -9453,7 +9453,7 @@
 
         var spRows = [
           { label: 'Gemini (GUSD) bank-deposit reserve recycling share', val: 100, max: 100, badge: '~100% bank deposits', note: 'Reserves remain inside commercial banking perimeter' },
-          { label: 'Circle (USDC) bank-deposit reserve recycling share', val: 14, max: 100, badge: '~14% bank deposits', note: '86% in short-duration Treasuries and repo via Circle Reserve Fund (BNY)' },
+          { label: 'Circle (USDC) bank-deposit reserve recycling share', val: 14, max: 100, badge: '~14% bank deposits', note: '84% in Treasuries and repo, August 2025' },
           { label: 'Fed + ON RRP 26-week forecast-error variance share', val: 2.2, max: 100, badge: '2.2% of supply variance', note: 'Securities held outright. Earlier drafts reported 13.9% on the mortgage-backed-securities series. The five-week half-life in earlier drafts is withdrawn.' },
           { label: 'Tether (USDT) bank-deposit reserve recycling share', val: 4, max: 100, badge: '~4% bank deposits', note: 'Predominantly Treasury bills and repo; minimal commercial-bank deposit recycling' }
         ];
@@ -9470,7 +9470,7 @@
         sumEl.innerHTML =
           '<div class="b4-stat"><span class="b4-stat__label">Tier 1 gateway volume swing</span><span class="b4-stat__val">63% -> 13% -> 57%</span><span class="b4-stat__sub">51.8 pp drop (2.7 SD below normal) during SVB weekend</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Escape-valve peak retention</span><span class="b4-stat__val">Curve 3pool 12.35x</span><span class="b4-stat__sub">$2.33B/d vs 28-day baseline as swaps exited USDC</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Within-Tier 1 divergence</span><span class="b4-stat__val">Coinbase 2.63x vs Circle 1.39x</span><span class="b4-stat__sub">Near-identical CLII (0.85 vs 0.92), opposite stress retention</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Within-Tier 1 divergence</span><span class="b4-stat__val">Coinbase 2.63x vs Circle 1.39x</span><span class="b4-stat__sub">Near-identical CLII (0.85 vs 0.92), sharply different stress retention</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">PSM reserve-chain contagion</span><span class="b4-stat__val">DAI, USDP ($0.91), GUSD ($0.96)</span><span class="b4-stat__sub">Depegged with zero direct SVB bank exposure via DAI PSM</span></div>';
 
         var svbRows = [
@@ -9586,7 +9586,7 @@
       { name: 'USDC (Circle / State MTL + GENIUS J3)', overall: 2.7, legal: 3.3, legalGate: 'Non-Equivalent', op: 3.2, opGate: 'Non-Equivalent', econ: 2.0, econGate: 'Non-Equivalent', disc: 'Partial', bind: 'Economic / Settlement Finality FAIL (13% SVB par divergence)' },
       { name: 'OUSG (Ondo Delaware LP Wrapper)', overall: 2.6, legal: 2.3, legalGate: 'Non-Equivalent', op: 2.7, opGate: 'Non-Equivalent', econ: 2.7, econGate: 'Non-Equivalent', disc: 'Partial', bind: 'Legal / Rights Parity FAIL & composed BUIDL -> USDC settlement chain' },
       { name: 'USYC (Circle / Cayman-Bermuda J6xJ7)', overall: 2.5, legal: 2.3, legalGate: 'Non-Equivalent', op: 2.3, opGate: 'Non-Equivalent', econ: 2.0, econGate: 'Non-Equivalent', disc: 'Partial', bind: 'Economic / Collateral Operability FAIL & Marex prime-broker custody' },
-      { name: 'SoFiUSD (SoFi Bank Non-Deposit J2S)', overall: 2.5, legal: 2.3, legalGate: 'Non-Equivalent', op: 2.3, opGate: 'Non-Equivalent', econ: 2.7, econGate: 'Non-Equivalent', disc: 'Partial', bind: 'Legal / Rights Parity FAIL ($99.76M/$100.01M uninsured demand deposits)' },
+      { name: 'SoFiUSD (SoFi Bank Non-Deposit J2S)', overall: 2.5, legal: 2.3, legalGate: 'Non-Equivalent', op: 2.3, opGate: 'Non-Equivalent', econ: 2.7, econGate: 'Non-Equivalent', disc: 'Partial', bind: 'Legal / Rights Parity FAIL ($99.76M/$100.01M uninsured demand deposits at April 30, 2026)' },
       { name: 'USD1 (WLF / BitGo OCC Trust J3F)', overall: 2.4, legal: 2.3, legalGate: 'Non-Equivalent', op: 2.7, opGate: 'Non-Equivalent', econ: 1.7, econGate: 'Non-Equivalent', disc: 'Partial', bind: 'Economic / Settlement Finality FAIL (0 passing cells across 11 tests)' },
       { name: 'USDT (Tether / El Salvador CNAD J8)', overall: 2.1, legal: 1.0, legalGate: 'Non-Equivalent', op: 2.5, opGate: 'Non-Equivalent', econ: 2.0, econGate: 'Non-Equivalent', disc: 'Partial', bind: 'Legal / Rights Parity & Cat 5 Insolvency FAIL (fails 6 of 7 insolvency dimensions)' }
     ];
@@ -9600,7 +9600,7 @@
       { id: 'J4', name: 'Delaware LP / UCC secured-transactions rules [OUSG, USDY]', pass: 2, part: 4, fail: 1, verdict: 'PARTIAL (Note) / AMBIGUOUS (LP)', note: 'D2/D3 PASS; D4 FAIL (no product statute); D5 Partial(+) on first-to-file lien priority backstop for the note, LP fails' },
       { id: 'J6', name: 'Cayman fund (CIMA / Companies Act) [USYC fund]', pass: 0, part: 7, fail: 0, verdict: 'AMBIGUOUS (0 Pass, 7 Partial)', note: 'CIMA Segregation of Assets Rule; Companies Act redeemed-vs-unredeemed rank split (Primeo / Herald)' },
       { id: 'J5', name: 'BVI fund (Insolvency Act 2003) [BUIDL]', pass: 0, part: 6, fail: 1, verdict: 'AMBIGUOUS (D5 rehypothecation FAIL)', note: 'Mutual Funds Regulations custodian segregation PARTIAL, but no statutory rehypothecation limit in BVI fund law (D5 FAIL)' },
-      { id: 'J2S', name: 'US insured bank, non-deposit stablecoin [SoFiUSD]', pass: 0, part: 5, fail: 2, verdict: 'AMBIGUOUS (D1 & D5 FAIL)', note: 'Not a deposit: FDIC insurance & depositor preference disclaimed; $99.76M/$100.01M uninsured cash' },
+      { id: 'J2S', name: 'US insured bank, non-deposit stablecoin [SoFiUSD]', pass: 0, part: 5, fail: 2, verdict: 'AMBIGUOUS (D1 & D5 FAIL)', note: 'Not a deposit: FDIC insurance & depositor preference disclaimed; $99.76M/$100.01M uninsured cash at April 30, 2026' },
       { id: 'J3F', name: 'OCC uninsured national trust bank [USD1, PYUSD]', pass: 0, part: 4, fail: 3, verdict: 'AMBIGUOUS (D3, D5, D7 FAIL)', note: 'OCC receivership rules for uninsured national banks; NYDFS layer scoped away; no statutory rehypothecation constraint' },
       { id: 'J8', name: 'El Salvador (CNAD / quiebra) [USDT]', pass: 0, part: 1, fail: 6, verdict: 'FAIL (6/7 Fail)', note: 'Zero statutory segregation, priority, or rehypothecation limits; 3-jurisdiction split (SV/BVI/HK)' },
       { id: 'J10', name: 'No-entity protocol [DAI]', pass: 0, part: 0, fail: 7, verdict: 'FAIL* (7/7 Structural Inapplicability)', note: 'No legal entity, debtor, claim, or insolvency forum exists; Black Thursday resolved outside law' }
@@ -10096,11 +10096,11 @@
         rulebook: 'GENIUS Act (permitted issuers) / State money transmitter license / Trust',
         claim: 'A claim on reserves, by contract or statute',
         insolvency: 'GENIUS Act holder priority (when active); state/offshore split today',
-        stress2am: 'On-chain swaps stay live; direct fiat mint/burn bottlenecked by banking hours',
+        stress2am: 'On-chain swaps stay live; direct fiat mint/burn mostly bottlenecked by banking hours',
         rows: [
           { q: 'What the holder owns', a: 'A claim on reserves, by contract or statute.', note: 'The holder\'s claim runs through the issuer. The reserve bank holds the assets.' },
           { q: 'If the issuer fails', a: 'Holder priority under the GENIUS Act, once that provision is in effect. Until then it depends on the charter.', note: 'A New York trust, an uninsured national trust, and an offshore regime each put the holder in a different place in line.' },
-          { q: 'When banks are closed', a: 'Transfers on the public chain stay open. Turning the token into dollars waits on bank hours.', note: 'In the SVB weekend the exchange price moved off par, by about 13 percent.' },
+          { q: 'When banks are closed', a: 'Transfers on the public chain stay open. Turning the token into dollars mostly waits on bank hours, though Circle now offers some customers redemption around the clock.', note: 'In the SVB weekend the exchange price moved off par, by about 13 percent.' },
           { q: 'Can another institution settle it', a: 'On the secondary market, yes, subject to a blocklist. Direct mint and redeem runs through approved accounts and bank wires.', note: 'A secondary-market transfer moves the token. Redemption for dollars is a separate step.' },
           { q: 'Does the holder receive the yield', a: 'The issuer keeps the interest on the reserves.', note: 'Yield shows up in wrappers and in fees to distributors.' }
         ]
@@ -10113,7 +10113,7 @@
         rows: [
           { q: 'What the holder owns', a: 'A deposit at that one bank.', note: 'The token is a new record of a liability the bank already had. An HSBC token is an HSBC deposit.' },
           { q: 'If the issuer fails', a: 'The same protection as that bank\'s other deposits: FDIC insurance up to $250,000, then depositor preference.', note: 'The answer is a bank-failure rule, stated in statute.' },
-          { q: 'When banks are closed', a: 'Moves inside that bank can run around the clock.', note: 'The use is internal: intraday cash, collateral, and transfers on that bank\'s own books.' },
+          { q: 'When banks are closed', a: 'Moves inside that bank can run around the clock.', note: 'The use began inside one bank: intraday cash, collateral, and transfers on its own books. In August 2026 HSBC and Standard Chartered made a live payment between the two banks with such deposits.' },
           { q: 'Can another institution settle it', a: 'Redeemable only at the bank that issued it.', note: 'Settlement stays on that bank\'s books.' },
           { q: 'Does the holder receive the yield', a: 'Any interest is that bank\'s deposit rate.', note: 'A money-market fund passes portfolio yield to the holder. This token carries the bank\'s own deposit terms.' }
         ]
@@ -10124,7 +10124,7 @@
         insolvency: 'FDIA depositor preference (J2); MVEP Legal & Economic Indeterminate (3.7)',
         stress2am: '24/7 transfer on the issuer\'s rail; settlement at other banks depends on a clearing layer',
         rows: [
-          { q: 'What the holder owns', a: 'A bank deposit recorded on a ledger other banks can accept.', note: 'It is built to be fungible across institutions. JPMD is the example.' },
+          { q: 'What the holder owns', a: 'A bank deposit on a ledger of its own, which could settle at other banks that accept it.', note: 'The split from a tokenized deposit is this site\'s usage. JPMD is the example.' },
           { q: 'If the issuer fails', a: 'Depositor preference if the issuing bank fails. On the MVEP scorecard, JPMD grades Non-Equivalent on legal equivalence (2.7) and operational equivalence (3.0), and Indeterminate on economic equivalence (3.7).', note: 'Strength scores run from 1.0 to 5.0. All 14 products in the matrix fail rights parity (Category 1).' },
           { q: 'When banks are closed', a: 'Can settle around the clock among banks that accept the rail.', note: 'The weekend question is which banks have agreed to take it.' },
           { q: 'Can another institution settle it', a: 'Yes, at banks that have agreed to take it. The path being built includes JPMorgan, DBS, and BNY.', note: 'If one token becomes the default, settlement can concentrate in one bank. Several accepted tokens would be a network instead.' },
@@ -10140,7 +10140,7 @@
           { q: 'What the holder owns', a: 'A fund share, a partnership interest, or a secured note, depending on the wrapper.', note: 'BENJI, BUIDL, and OUSG each use their own legal claim.' },
           { q: 'If the issuer fails', a: 'A registered fund such as BENJI passes the insolvency tests used in MVEP. BUIDL and OUSG, as offshore or private wrappers, come out ambiguous on that matrix.', note: 'BENJI is a 7-of-7 pass. BUIDL and OUSG stay in the ambiguous column.' },
           { q: 'When banks are closed', a: 'A Saturday margin call meets a limited pool of stablecoins and a net asset value that waits until markets open.', note: 'Instant redemption, where it exists, is only as large as that pool.' },
-          { q: 'Can another institution settle it', a: 'Only up to the pool and the whitelist. The cash it turns into is often a stablecoin.', note: 'Instant redemption pays out in a stablecoin such as USDC, so the wrapper inherits that stablecoin\'s weekend limits. USYC, BUIDL, and BENJI can also sit in off-exchange margin pools without the holder choosing the counterparty.' },
+          { q: 'Can another institution settle it', a: 'Another approved holder can take over the fund share. Instant cash goes only as far as the pool, and it is often a stablecoin.', note: 'Instant redemption pays out in a stablecoin such as USDC, so the wrapper inherits that stablecoin\'s weekend limits. USYC, BUIDL, and BENJI can also sit in off-exchange margin pools without the holder choosing the counterparty.' },
           { q: 'Does the holder receive the yield', a: 'Yes. The holder receives the fund value or its dividend.', note: 'This is where yield goes when payment stablecoin issuers are barred from paying holders interest.' }
         ]
       }
@@ -10182,7 +10182,7 @@
         focus: 'Transfer-agent single point of failure, corporate actions, and DTC vs on-chain books',
         steps: [
           { step: '1. Classify', pct: 100, tool: 'Tokenization Infrastructure Map (Three Strategies)', action: 'Classify as Strategy 1 (Regulated Collateral Circuit), Strategy 2 (Multi-Issuer Yield Stack), or Strategy 3 (Tokenized Equity Rails).' },
-          { step: '2. Trace', pct: 90, tool: ' Investor Claim & Custody Chain Audit', action: 'Separate direct registered ownership on a Delaware stock ledger from Jersey SPV tracker certificates (xStocks) or OTC derivatives (Robinhood).' },
+          { step: '2. Trace', pct: 90, tool: ' Investor Claim & Custody Chain Audit', action: 'Separate direct registered ownership on a Delaware stock ledger from Jersey SPV tracker certificates (xStocks) or OTC derivatives (Robinhood\'s Classic Stock Tokens).' },
           { step: '3. Map', pct: 88, tool: '10-Entity Shared-Dependency Matrix', action: 'Audit cross-strategy chokepoints: Securitize (S2 and S3, and S1 with BUIDL), BNY, Canton Network, and Chainlink CCIP/oracles.' },
           { step: '4. Compare', pct: 82, tool: 'MVEP Cat 2 (System of Record) & Cat 3 (Reconciliation)', action: 'Verify authoritative book hierarchy when 24/7 token transfers cross ex-dividend, split, or proxy-record cutoffs.' },
           { step: '5. Stress', pct: 80, tool: 'Shared-Operator Outage & Off-Hours Drift Simulator', action: 'Test a single-operator transfer-agent halt or weekend price divergence against closed cash equity markets.' },
@@ -10196,9 +10196,9 @@
         focus: 'Fiscal sustainability (S2R > 1), payer concentration, and threshold-induced reputation collapse',
         steps: [
           { step: '1. Classify', pct: 100, tool: 'Burn Mechanism Classification (Who Burns the Tokens?)', action: 'Classify payment architecture: Direct burn (Helium), Direct fee (Livepeer), Buy-and-burn (GEODNET), or Relayer.' },
-          { step: '2. Trace', pct: 90, tool: 'Five-Class PCA Exclusion Typology (Governance Concentration)', action: 'Strip burn, locker, bridge, foundation, and treasury addresses before computing holder concentration (2.4x median bias).' },
+          { step: '2. Trace', pct: 90, tool: 'Five-Class PCA Exclusion Typology (Governance Concentration)', action: 'Strip burn addresses, foundation and treasury custody (locks included), staking pools, bridges, and exchange wallets before computing holder concentration (2.4x median bias).' },
           { step: '3. Map', pct: 85, tool: 'Voting Power Against Holdings & Insider Wallet Check', action: 'Check whether voting HHI stands above holding HHI (15 of 18 protocols) and list insider wallets among the top holders.' },
-          { step: '4. Compare', pct: 82, tool: 'Subsidy-to-Revenue (S2R) & Demand-Payer HHI Matrix', action: 'Pair trailing S2R trajectory with on-chain burn-signer HHI (Helium 0.27; Top-5 payers = 90% of burn).' },
+          { step: '4. Compare', pct: 82, tool: 'Subsidy-to-Revenue (S2R) & Demand-Payer HHI Matrix', action: 'Pair trailing S2R trajectory with on-chain burn-signer HHI (Helium 0.27, top 5 signing addresses = 90% of burn).' },
           { step: '5. Stress', pct: 92, tool: 'Operational-Risk Runs (ValOS/NORS) & PID Battery (58,800 Runs)', action: 'Test 14-day PID emission cadence and set the reputation recovery threshold below what the uptime measure itself sustains.' },
           { step: '6. Decide', pct: 75, tool: 'Constitutional Parameter & Treasury Covenant Gate', action: 'Bound emission responsiveness, set multi-source demand disclosures, and enforce timelocked parameter governance.' }
         ]
@@ -10213,7 +10213,7 @@
           { step: '2. Trace', pct: 92, tool: 'x402 Settlement Fingerprint & Proxy-Leg Reconciliation', action: 'Trace EIP-3009 / SPL settlement through the facilitator set and strip 2-hop proxy double-counting (-36.6% on Base).' },
           { step: '3. Map', pct: 90, tool: 'Count vs Value Facilitator HHI & Buyer Cardinality', action: 'Measure facilitator HHI on both count and dollar layers and compute payments per distinct buyer (26.7 Base vs 144k Polygon).' },
           { step: '4. Compare', pct: 85, tool: 'CLII-AI (5 dimensions) & MVEP-AI (10 categories)', action: 'Audit which agent did what, and who bears the loss when a push payment cannot be reversed.' },
-          { step: '5. Stress', pct: 88, tool: 'Outcome Test of Warnings and Hard Gates', action: 'Compare how often warnings repeat (84% for the top warning) with how often hard gates hold (99.73%, 30,056 of 30,136 stopped).' },
+          { step: '5. Stress', pct: 88, tool: 'Outcome Test of Warnings and Hard Gates', action: 'Compare how often warnings repeat (82% for the top warning) with how often hard gates hold (99.73%, 30,056 of 30,136 stopped).' },
           { step: '6. Decide', pct: 78, tool: 'Operator Limits & Sign-Off', action: 'Decide which actions need a hard gate, which checks can be trusted, and what may leave the fleet.' }
         ]
       }
@@ -10521,7 +10521,7 @@
       var structs = {
         ousd: {
           hops: '1 Hop (Issuer -> Partner Businesses)',
-          holderPay: 'None announced (0 bps to end holders)',
+          holderPay: 'None announced by July 2, 2026 (0 bps to end holders)',
           exposure: 'Outside all 4 texts facially; pivots on calibration & custody holder status',
           bars: [
             { text: 'GENIUS Act ban on issuers paying holders yield (Enacted statute)', pct: 15, badge: 'Outside facially', note: 'Statute bars issuer-to-holder yield; OUSD pays distribution partners, unless partner omnibus wallet is deemed the holder' },
@@ -10533,23 +10533,23 @@
         usdc: {
           hops: '2 Hops ($907.9M Circle -> Coinbase -> Customer Rewards)',
           holderPay: 'Yes (Advertised platform rewards on held USDC)',
-          exposure: 'Directly targeted by the 2-prong presumption of the OCC and FDIC proposals & the CLARITY yield ban',
+          exposure: 'Arguably within the 2-prong presumption of the OCC and FDIC proposals, and within the CLARITY yield ban',
           bars: [
             { text: 'GENIUS Act ban on issuers paying holders yield (Enacted statute)', pct: 65, badge: 'Contested (Reiners custody theory)', note: 'If exchange omnibus wallet is the statutory holder, balance-proportional revenue share faces direct statutory tension' },
-            { text: 'OCC Proposed Rule for its stablecoin issuers (2-prong presumption)', pct: 95, badge: 'Facially triggers both prongs', note: 'Issuer pays related party (Prong 1) and party pays holder rewards (Prong 2); shifts rebuttal burden to issuer' },
-            { text: 'FDIC Proposed Rule for its stablecoin issuers (the same 2-prong presumption)', pct: 95, badge: 'Facially triggers both prongs', note: 'The same trigger as the OCC proposal: the issuer pays a related party, and that party pays holder rewards' },
+            { text: 'OCC Proposed Rule for its stablecoin issuers (2-prong presumption)', pct: 95, badge: 'Arguably triggers both prongs', note: 'Issuer pays related party (Prong 1) and party pays holder rewards (Prong 2); shifts rebuttal burden to issuer' },
+            { text: 'FDIC Proposed Rule for its stablecoin issuers (the same 2-prong presumption)', pct: 95, badge: 'Arguably triggers both prongs', note: 'The same trigger as the OCC proposal: the issuer pays a related party, and that party pays holder rewards' },
             { text: 'CLARITY Act service-provider yield ban (Senate-stage print)', pct: 95, badge: 'Prohibits Hop 2 customer rewards', note: 'Expressly bars service providers from paying yield to US customers solely for holding stablecoin balances' }
           ]
         },
         direct: {
           hops: '1 Direct Hop (Issuer -> Token Holder)',
           holderPay: 'Yes (Direct cash, token, or rebase interest)',
-          exposure: 'Categorically prohibited across all enacted and proposed texts',
+          exposure: 'Prohibited by the GENIUS Act and the OCC and FDIC proposals. The CLARITY ban does not reach issuers',
           bars: [
             { text: 'GENIUS Act ban on issuers paying holders yield (Enacted statute)', pct: 100, badge: 'Categorically prohibited', note: 'Bars any form of interest or yield paid by a permitted or foreign issuer solely in connection with holding, use, or retention' },
             { text: 'OCC Proposed Rule for its stablecoin issuers', pct: 100, badge: 'Categorically prohibited', note: 'Direct prohibition on OCC-supervised Permitted Payment Stablecoin Issuers' },
             { text: 'FDIC Proposed Rule for its stablecoin issuers', pct: 100, badge: 'Categorically prohibited', note: 'Direct prohibition on FDIC-supervised subsidiary stablecoin issuers' },
-            { text: 'Market-structure consequence (Dollar v3 / Seven Dollars)', pct: 100, badge: 'Pushes yield into wrappers', note: 'Direct holder yield must use registered money market funds (BENJI) or offshore and private placement wrappers (BUIDL, OUSG, USDY)' }
+            { text: 'CLARITY Act service-provider yield ban (Senate-stage print)', pct: 10, badge: 'Does not reach issuers', note: 'Covers digital-asset service providers and their affiliates, and leaves permitted issuers to the GENIUS Act' }
           ]
         },
         merchant: {
@@ -10560,7 +10560,7 @@
             { text: 'GENIUS Act yield ban ("solely" qualifier)', pct: 10, badge: 'Permitted (Not solely for holding)', note: 'Conditioned on commercial purchase or bona fide transaction rather than balance retention' },
             { text: 'OCC Proposed Rule Preamble', pct: 5, badge: 'Expressly permitted', note: 'Preamble confirms rule does not bar merchants from independently offering discounts for stablecoin payment' },
             { text: 'CLARITY Act Yield Ban Carve-Out', pct: 15, badge: 'Permitted activity carve-out', note: 'Permits rewards based on bona fide activities not economically equivalent to deposit interest' },
-            { text: 'CEA April 2026 Bank-Lending Estimate', pct: 20, badge: '$2.1B (~0.02% of total loans)', note: 'CEA white paper finds the entire yield prohibition shifts bank lending by only ~0.02% at baseline' }
+            { text: 'FDIC Proposed Rule Preamble', pct: 20, badge: 'Silent on merchant discounts', note: 'The FDIC preamble does not carry the OCC sentence on discounts that a merchant offers on its own' }
           ]
         }
       };
@@ -10570,12 +10570,12 @@
           title: 'Move 1: Finalize OCC 2-prong presumption as proposed',
           titleSub: 'Not the outcome at the OCC: its final rule of October 23, 2026 eliminated the presumption',
           ousdStatus: 'SURVIVES INTACT',
-          usdcStatus: 'Presumptively barred (rebuttal burden)',
+          usdcStatus: 'Arguably presumed barred (rebuttal burden)',
           shift: 'Economics migrate from 2-hop holder rewards to 1-hop consortium revenue share',
           bars: [
-            { label: 'Announced OUSD 1-hop business revenue share viability', pct: 92, val: 'Survives (Prong 2 absent)', note: 'Without a holder-facing second hop, the OCC presumption never attaches; matches Senate rejection of Warren/Hickenlooper amendments' },
-            { label: 'Incumbent 2-hop exchange customer rewards (USDC model) viability', pct: 20, val: 'Triggers both prongs', note: 'Requires formal rebuttal or restructuring away from balance-based retail rewards' },
-            { label: 'Administrative-law & statutory-authority defensibility', pct: 90, val: 'High (Statute-faithful)', note: 'Respects the legislative record where Congress declined to bar third-party revenue sharing directly' }
+            { label: 'Announced OUSD 1-hop business revenue share viability', pct: 92, val: 'Survives (Prong 2 absent)', note: 'Without a holder-facing second hop, the OCC presumption never attaches' },
+            { label: 'Incumbent 2-hop exchange customer rewards (USDC model) viability', pct: 20, val: 'Arguably triggers both prongs', note: 'Requires formal rebuttal or restructuring away from balance-based retail rewards' },
+            { label: 'Administrative-law & statutory-authority defensibility', pct: 90, val: 'High (Statute-faithful)', note: 'Keeps to payments that end with a holder, which is what the statute names' }
           ]
         },
         m2: {
@@ -10585,8 +10585,8 @@
           shift: 'Forces OUSD consortium agreements to calibrate on transaction flow or flat tiers',
           bars: [
             { label: 'OUSD viability under volume- or tier-calibrated partner share', pct: 85, val: 'Survives', note: 'Originating transaction volume or governance tier is not a balance-held interest payment' },
-            { label: 'OUSD viability under partner-custodied balance calibration', pct: 25, val: 'Reached by broadened rule', note: 'A broadened trigger would treat balance-proportional payments to custodying partners as indirect yield; neither proposal does so as written' },
-            { label: 'Administrative-law & statutory-authority defensibility', pct: 35, val: 'Vulnerable to APA challenge', note: 'Extends by agency rule what the Senate floor record explicitly considered and declined to enact' }
+            { label: 'OUSD viability under partner-custodied balance calibration', pct: 25, val: 'Reached by broadened rule', note: 'A broadened trigger would treat balance-proportional payments to custodying partners as indirect yield; none of the proposals does so as written' },
+            { label: 'Administrative-law & statutory-authority defensibility', pct: 35, val: 'Vulnerable to APA challenge', note: 'Extends by agency rule a ban that the statute writes only for payments to holders' }
           ]
         },
         m3: {
@@ -10595,9 +10595,9 @@
           usdcStatus: 'Decided by definition direction',
           shift: 'Resolves the Reiners omnibus-custody question in one stroke',
           bars: [
-            { label: 'OUSD viability if "holder" = ultimate economic customer', pct: 95, val: 'Fully open (Defuses custody theory)', note: 'Partner exchanges are intermediaries, not holders, leaving Hop 1 completely outside the GENIUS yield ban' },
+            { label: 'OUSD viability if "holder" = ultimate economic customer', pct: 95, val: 'Open, subject to review for evasion (Defuses custody theory)', note: 'Partner exchanges are intermediaries, not holders, so Hop 1 stays outside the GENIUS yield ban unless it serves to evade it' },
             { label: 'OUSD viability if "holder" = omnibus custodial key controller', pct: 30, val: 'Arms partner-as-holder theory', note: 'Omnibus-custodying partners become statutory holders; balance-based share faces "solely" litigation' },
-            { label: 'Outcome in the final rules (statutorily due July 18, 2026)', pct: 100, val: 'OCC: holder = beneficial owner', note: 'Neither proposal defined the term; the OCC final rule of October 23, 2026 does: a payment stablecoin holder is the beneficial owner, not a custodian that only controls the stablecoin for others. The FDIC, NCUA and Federal Reserve rules are pending' }
+            { label: 'Outcome in the final rules (statutorily due July 18, 2026)', pct: 100, val: 'OCC and FDIC: holder = beneficial owner', note: 'No proposal defined the term. The final rules of the OCC (October 23, 2026) and the FDIC (December 14, 2026) do: a payment stablecoin holder is the beneficial owner, not a custodian that only controls the stablecoin for others. The NCUA and Federal Reserve rules are pending' }
           ]
         },
         m4: {
@@ -10606,8 +10606,8 @@
           usdcStatus: 'Governed by the CLARITY yield ban if enacted',
           shift: 'Leaves consortium distribution open federally and refers the third-party question to Congress',
           bars: [
-            { label: 'Announced OUSD 1-hop revenue share viability', pct: 96, val: 'Undisturbed federally', note: 'Even if Congress later enacts the CLARITY yield ban, that ban closes Hop 2 (customer rewards), not Hop 1' },
-            { label: 'Distribution-layer capture of Treasury reserve float', pct: 90, val: 'High (TDRC ControlScore shift)', note: 'Confirms briefings core theorem: holders are excluded while reserve carry flows to distribution partners' },
+            { label: 'Announced OUSD 1-hop revenue share viability', pct: 96, val: 'Undisturbed federally', note: 'Even if Congress later enacts the CLARITY yield ban, that ban narrows Hop 2 (customer rewards for holding), not Hop 1' },
+            { label: 'Distribution-layer capture of Treasury reserve float', pct: 90, val: 'High (TDRC ControlScore shift)', note: 'Reserve income flows to distribution partners, and holders get only what a partner passes on' },
             { label: 'Moves that could reach the announced design', pct: 50, val: 'Move 2 and Move 3, each in one version', note: 'Only a broad Move 2 or control-based Move 3 reaches OUSD, and only if its undisclosed calibration is balance-based' }
           ]
         }
@@ -10687,18 +10687,18 @@
     if(tcmagRoot){
       var curTcmag = 'all';
       var tcmagRows = [
-        { type: 'direct', pct: 95, name: '1. Compliance (cross-jurisdictional)', mvep: 'MVEP Cat 1 (Rights Parity) + Cat 8 (Governance)', note: 'Direct overlap; MVEP adds explicit 3-tier statutory and ISO 17442 LEI entity-identification rigor.' },
-        { type: 'gap', pct: 35, name: '2. Multi-Bank / Multi-Issuer Architecture', mvep: 'MVEP v2 Gap Candidate (Anchored in Three Strategies)', note: 'Working hypothesis, not yet tested: without Ubyx-style clearing, deposit-token settlement consolidates around one or two issuers within 24 months of launch.' },
-        { type: 'partial', pct: 70, name: '3. Accounting Standards (Cash-equivalent treatment)', mvep: 'MVEP Cat 2 (System of Record) + Cat 9 (Disclosures)', note: 'Partial overlap; TCMAG emphasizes corporate balance-sheet valuation classification.' },
-        { type: 'buyer', pct: 25, name: '4. Integrated (Corporate TMS / ERP connectivity)', mvep: 'Buyer-side treasury scope (Outside operator diagnostic)', note: 'Enterprise workflow integration requirement rather than an issuer/operator equivalence property.' },
-        { type: 'direct', pct: 95, name: '5. Secure (Key management & custody resilience)', mvep: 'MVEP Cat 4 (Custody) + Cat 7 (Reorg / Exception Handling)', note: 'Direct overlap on qualified custody control of movements and key compromise containment.' },
-        { type: 'gap', pct: 35, name: '6. Interoperability (Cross-chain & cross-rail)', mvep: 'MVEP v2 Gap Candidate', note: 'Candidate for MVEP v2 expansion covering cross-network settlement and bridge-free fungibility.' },
-        { type: 'gap', pct: 35, name: '7. Confidentiality (Commercial transaction privacy)', mvep: 'MVEP v2 Gap Candidate', note: 'Candidate for MVEP v2 expansion balancing corporate payment confidentiality with supervisory auditability.' },
+        { type: 'partial', pct: 70, name: '1. Compliance (cross-jurisdictional)', mvep: 'MVEP Cat 1 (Rights Parity) + Cat 2 (System of Record) + Cat 5 (Insolvency Posture) + Cat 8 (Governance)', note: 'Partial overlap: MVEP asks for legal analysis by jurisdiction and does not test compliance as such. It names no entity identifier, and this briefing proposes the LEI (ISO 17442).' },
+        { type: 'gap', pct: 35, name: '2. Multi-Bank / Multi-Issuer Architecture', mvep: 'Gap candidate for a later version of MVEP (Anchored in Three Strategies)', note: 'Working hypothesis, not yet tested: without Ubyx-style clearing, deposit-token settlement consolidates around one or two issuers within 24 months of launch.' },
+        { type: 'partial', pct: 70, name: '3. Accounting Standards (Classification, valuation, disclosure)', mvep: 'MVEP Cat 2 (System of Record) + Cat 9 (Disclosures)', note: 'Partial overlap; TCMAG emphasizes corporate balance-sheet valuation classification.' },
+        { type: 'buyer', pct: 25, name: '4. Integrated (Corporate TMS / ERP connectivity)', mvep: 'Buyer-side treasury scope (Outside the test of a product)', note: 'Enterprise workflow integration requirement rather than an issuer/operator equivalence property.' },
+        { type: 'direct', pct: 95, name: '5. Secure (Key management & custody resilience)', mvep: 'MVEP Cat 4 (Custody) + Cat 7 (Reorg / Exception Handling) + Cat 8 (Governance)', note: 'Direct overlap on qualified custody control of movements and key compromise containment.' },
+        { type: 'gap', pct: 35, name: '6. Interoperability (Cross-chain & cross-rail)', mvep: 'Gap candidate for a later version of MVEP', note: 'Candidate for an expansion covering cross-network settlement and bridge-free fungibility.' },
+        { type: 'gap', pct: 35, name: '7. Confidentiality (Commercial transaction privacy)', mvep: 'Gap candidate for a later version of MVEP', note: 'Candidate for an expansion balancing corporate payment confidentiality with supervisory auditability.' },
         { type: 'partial', pct: 72, name: '8. Functional Equivalence (Pooling, sweeping, netting)', mvep: 'MVEP Cat 10 (Collateral Operability)', note: 'Partial overlap; MVEP tests 2am Saturday collateral mobility while TCMAG covers intraday treasury sweeps.' },
         { type: 'partial', pct: 75, name: '9. 24/7 Operations (Always-on settlement & liquidity)', mvep: 'MVEP Cat 6 (Settlement Finality) + Cat 10', note: 'Partial overlap; MVEP tests weekend banking-hour redemption gaps and finite instant-pool capacity.' },
         { type: 'direct', pct: 96, name: '10. Controls (Maker-checker, SOD, audit trails)', mvep: 'MVEP Cat 8 (Governance) + Cat 3 (Reconciliation)', note: 'Direct overlap; MVEP specifies 3-of-5 / 4-of-7 multisig and 48h/7d timelock benchmarks.' },
-        { type: 'direct', pct: 100, name: '11. Settlement Finality (Legal & technical irrevocability)', mvep: 'MVEP Cat 6 (Settlement Finality)', note: 'Direct name and substance match: combines technical confirmation, par value integrity, and halt rules.' },
-        { type: 'direct', pct: 78, name: '12. Operational Resilience (Incident recovery & continuity)', mvep: 'MVEP Cat 7 (Reorg / Exception Handling)', note: 'Direct overlap on incident and exception handling (MVEP Category 7).' }
+        { type: 'direct', pct: 100, name: '11. Settlement Finality (Legal finality)', mvep: 'MVEP Cat 6 (Settlement Finality)', note: 'Direct name match. MVEP also asks for value integrity, halt rules, and loss allocation.' },
+        { type: 'direct', pct: 78, name: '12. Operational Resilience (Errors, reversals, disputes)', mvep: 'MVEP Cat 7 (Reorg / Exception Handling)', note: 'Direct overlap on incident and exception handling (MVEP Category 7).' }
       ];
 
       function renderTcmag(){
@@ -10708,8 +10708,8 @@
         var list = tcmagRows.filter(function(r){ return curTcmag === 'all' || r.type === curTcmag; });
         sumEl.innerHTML =
           '<div class="b4-stat"><span class="b4-stat__label">Principles displayed</span><span class="b4-stat__val">' + list.length + ' of 12</span><span class="b4-stat__sub">TCMAG April 21, 2026 corporate-treasury principles</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Direct or partial MVEP coverage</span><span class="b4-stat__val">8 of 12 principles</span><span class="b4-stat__sub">5 direct overlaps or name matches + 3 partial overlaps with MVEP v9</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">MVEP v2 expansion shortlist</span><span class="b4-stat__val">3 operator gap candidates</span><span class="b4-stat__sub">Multi-Bank/Multi-Issuer, Interoperability, and Confidentiality</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Direct or partial MVEP coverage</span><span class="b4-stat__val">8 of 12 principles</span><span class="b4-stat__sub">4 direct overlaps or name matches + 4 partial overlaps with MVEP of March 2026</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Shortlist for a later version of MVEP</span><span class="b4-stat__val">3 gap candidates</span><span class="b4-stat__sub">Multi-Bank/Multi-Issuer, Interoperability, and Confidentiality</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Hypothesized tipping horizon</span><span class="b4-stat__val">24 months (untested)</span><span class="b4-stat__sub">Window before settlement consolidates without neutral clearing</span></div>';
         barsEl.innerHTML = readingList(list.map(function(r){ return { name: r.name, val: r.mvep, note: r.note }; }));
       }
@@ -10739,33 +10739,33 @@
           rh: 'OTC derivative contract against Robinhood Europe UAB',
           bx: 'Jersey SPV tracker certificate backed 1:1 by segregated shares',
           vote: 'Neither grants ordinary shareholder voting rights',
-          protection: 'Robinhood: EUR 22,000 Lithuania scheme · xStocks: Security Agent lien',
+          protection: 'Robinhood: claim on the firm itself · xStocks: Security Agent lien',
           bars: [
             { name: 'Backed xStocks: Collateral segregation & issuer-insolvency remoteness', pct: 82, val: '1:1 SPV shares + Security Agent', note: 'Liechtenstein-approved prospectus + ISIN; holders are secured creditors of the Jersey SPV collateral pool' },
             { name: 'Robinhood Stock Tokens: Simplicity of single-counterparty wrapper', pct: 75, val: 'Closed-loop MiFID broker contract', note: 'No external custody chain for the user to manage, but 100% counterparty credit exposure to Robinhood Europe UAB' },
-            { name: 'Direct registered shareholder parity (Delaware stock-ledger law / Strategy 1 benchmark)', pct: 15, val: '0 of 2 (Economic exposure only)', note: 'Both June 30, 2025 European launches are intermediary wrappers rather than direct transfer-agent book-entry shares' }
+            { name: 'Direct registered shareholder parity (benchmark: Delaware stock-ledger law)', pct: 15, val: '0 of 2 (Economic exposure only)', note: 'Both June 30, 2025 European launches are intermediary wrappers rather than direct transfer-agent book-entry shares' }
           ]
         },
         liquidity: {
           rh: '24/5 internalized principal dealer (±0.5% price collar)',
-          bx: '24/7 multi-venue CEX + Solana/EVM DeFi (Kraken, Bybit, Raydium, Jupiter)',
+          bx: '24/7 onchain and 24/5 on Kraken at launch (Kraken, Bybit, Raydium, Jupiter)',
           vote: 'Off-hours trade-off: Robinhood halts/queues vs xStocks weekend price drift',
           protection: 'Arbitrage-linked spread compression vs single-dealer price certainty',
           bars: [
-            { name: 'Backed xStocks: Multi-venue composability & 24/7 market access', pct: 92, val: '24/7 across CEX + Solana DeFi', note: 'Freely transferable SPL/ERC-20 tokens allow market makers and DeFi routers to arbitrage spreads across venues' },
+            { name: 'Backed xStocks: Multi-venue composability & 24/7 market access', pct: 92, val: '24/7 onchain, 24/5 on Kraken at launch', note: 'Freely transferable tokens allow market makers and DeFi routers to arbitrage spreads across venues' },
             { name: 'Robinhood Stock Tokens: Reference-price collar stability during 24/5 hours', pct: 85, val: '±0.5% collar (24/5)', note: 'Internalized principal execution prevents weekend gap drift by halting or queuing when reference markets close' },
             { name: 'Backed xStocks: Weekend off-hours NAV tracking tightness', pct: 45, val: 'Weekend drift risk', note: 'When US cash equity markets are closed Saturday/Sunday, on-chain prices can diverge until underlying creation/redemption reopens Monday' }
           ]
         },
         tech: {
-          rh: 'Closed Arbitrum instance (no external wallet withdrawals at launch)',
-          bx: 'Open ERC-20 & Solana SPL + Chainlink CCIP, Data Streams & PoR',
+          rh: 'Public Arbitrum One, with no withdrawals to external wallets at launch',
+          bx: 'Open Solana SPL at launch and ERC-20 later, with Chainlink CCIP, Data Streams & PoR in the design',
           vote: 'Dividends: In-app cash credit (Robinhood) vs collateral/token accrual (xStocks)',
           protection: 'Attack surface: Single-broker platform risk vs multi-chain bridge/oracle stack',
           bars: [
-            { name: 'Backed xStocks: Self-custody portability & DeFi collateral utility', pct: 95, val: 'Full ERC-20 / SPL transferability', note: 'Can be withdrawn to self-custody wallets and composed into permissionless lending and liquidity pools' },
+            { name: 'Backed xStocks: Self-custody portability & DeFi collateral utility', pct: 95, val: 'Full SPL transferability, ERC-20 later', note: 'Can be withdrawn to self-custody wallets and composed into permissionless lending and liquidity pools' },
             { name: 'Robinhood Stock Tokens: Bridge & smart-contract exploit insulation', pct: 88, val: 'Closed app perimeter', note: 'Walled garden eliminates public bridge (CCIP) and DEX oracle manipulation vectors at the cost of zero portability' },
-            { name: 'Backed xStocks: Cross-chain dependency surface (CCIP + Data Streams + PoR)', pct: 65, val: 'Multi-oracle / bridge reliance', note: 'Requires continuous synchronization across custodian share counts, Chainlink Proof of Reserve, and cross-chain messaging' }
+            { name: 'Backed xStocks: Cross-chain dependency surface (CCIP + Data Streams + PoR)', pct: 65, val: 'Multi-oracle / bridge reliance', note: 'Requires continuous synchronization across custodian share counts and Chainlink Proof of Reserve, and cross-chain messaging once a token stands on more than one chain' }
           ]
         }
       };
@@ -10777,7 +10777,7 @@
         var d = eqDims[curEqDim] || eqDims.claim;
         sumEl.innerHTML =
           '<div class="b4-stat"><span class="b4-stat__label">Robinhood Stock Tokens</span><span class="b4-stat__val">' + d.rh + '</span><span class="b4-stat__sub">Closed-loop Arbitrum OTC derivative model</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Backed xStocks</span><span class="b4-stat__val">' + d.bx + '</span><span class="b4-stat__sub">Open ERC-20 / Solana SPL tracker certificate model</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Backed xStocks</span><span class="b4-stat__val">' + d.bx + '</span><span class="b4-stat__sub">Open Solana SPL tracker certificate model, ERC-20 later</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Governance &amp; corporate actions</span><span class="b4-stat__val">' + d.vote + '</span><span class="b4-stat__sub">Rights parity vs underlying US NMS common stock</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Primary protection / trade-off</span><span class="b4-stat__val">' + d.protection + '</span><span class="b4-stat__sub">Continuity inside one broker vs open network effects</span></div>';
         barsEl.innerHTML = readingList(d.bars);
@@ -10868,25 +10868,25 @@
         if(curMech === 'literature'){
           sumEl.innerHTML =
             '<div class="b4-stat"><span class="b4-stat__label">1974 investor-to-issuer-pay shift</span><span class="b4-stat__val">~20% of a rating grade</span><span class="b4-stat__sub">Jiang, Stanford, and Xie (2012) natural experiment</span></div>' +
-            '<div class="b4-stat"><span class="b4-stat__label">CDO model vs assigned AAA size</span><span class="b4-stat__val">+12.1% larger AAA tranche</span><span class="b4-stat__sub">Griffin and Tang (2012) across 916 CDOs</span></div>' +
-            '<div class="b4-stat"><span class="b4-stat__label">Model-implied valuation gap</span><span class="b4-stat__val">-20.1% lower (BBB vs AAA)</span><span class="b4-stat__sub">Counterfactual if model outputs had governed unadjusted</span></div>' +
+            '<div class="b4-stat"><span class="b4-stat__label">CDO model vs assigned AAA size</span><span class="b4-stat__val">+12.1 points of AAA</span><span class="b4-stat__sub">75.5% AAA against 63.4% by the model, in the draft of 2009. Griffin and Tang (2012), 916 CDOs</span></div>' +
+            '<div class="b4-stat"><span class="b4-stat__label">Model-implied valuation gap</span><span class="b4-stat__val">-20.1% lower (BBB vs AAA)</span><span class="b4-stat__sub">Counterfactual with the agency\'s model and its default standards</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">Structural origin</span><span class="b4-stat__val">White (2010)</span><span class="b4-stat__sub">Post-2008 reforms left the issuer-pays model intact</span></div>';
           var rows = [
-            { name: 'Jiang, Stanford & Xie (2012): S&P switch to issuer-pays (1974 natural experiment)', pct: 80, val: '+0.20 grade inflation on conflicted bonds', note: 'Ratings rose to match Moody\'s only on bonds with higher expected fees or lower credit quality' },
-            { name: 'Griffin & Tang (2012): 916 CDOs out-of-model AAA tranche adjustment', pct: 88, val: '+12.1% AAA size | -20.1% valuation gap', note: 'Had the rater followed its own model without positive adjustments, AAA tranches would have averaged BBB' },
-            { name: 'Voluntary stablecoin rating selection (Offshore / non-chartered pull)', pct: 75, val: 'Seller-commissioned marketing signal', note: 'Issuers choose whether to seek and pay for a score; strongest pull for issuers outside domestic bank charters' }
+            { name: 'Jiang, Stanford & Xie (2012): S&P switch to issuer-pays (1974 natural experiment)', pct: 80, val: 'About 0.20 of a grade higher on conflicted bonds', note: 'Ratings rose to match Moody\'s only on bonds with higher expected fees or lower credit quality' },
+            { name: 'Griffin & Tang (2012): 916 CDOs out-of-model AAA tranche adjustment', pct: 88, val: '+12.1 points of AAA | -20.1% valuation gap', note: 'Had the rater followed its own model and default standards, AAA tranches would have averaged BBB' },
+            { name: 'Voluntary stablecoin rating selection (Offshore / non-chartered pull)', pct: 75, val: 'Paid credit rating as a marketing signal', note: 'Issuers choose whether to seek and pay for a credit rating. S&P says that issuers do not pay for its stablecoin assessments' }
           ];
           barsEl.innerHTML = readingList(rows);
         } else {
           sumEl.innerHTML =
-            '<div class="b4-stat"><span class="b4-stat__label">New automation surface</span><span class="b4-stat__val">Zero human circuit-breaker</span><span class="b4-stat__sub">Smart contracts read on-chain feeds directly into LTV &amp; haircuts</span></div>' +
-            '<div class="b4-stat"><span class="b4-stat__label">Cadence mismatch</span><span class="b4-stat__val">Monthly review vs hours-scale run</span><span class="b4-stat__sub">SVB weekend depeg unfolded in hours; attestations run monthly</span></div>' +
-            '<div class="b4-stat"><span class="b4-stat__label">OUSD consortium mutation</span><span class="b4-stat__val">140+ partner overlap</span><span class="b4-stat__sub">Distributors funding the coin include DeFi lending consumers</span></div>' +
+            '<div class="b4-stat"><span class="b4-stat__label">New automation surface</span><span class="b4-stat__val">Zero human circuit-breaker</span><span class="b4-stat__sub">Smart contracts can read on-chain feeds directly into LTV &amp; haircuts</span></div>' +
+            '<div class="b4-stat"><span class="b4-stat__label">Cadence mismatch</span><span class="b4-stat__val">Analysts\' review vs hours-scale run</span><span class="b4-stat__sub">SVB weekend depeg unfolded in hours, and reserve reports come monthly or quarterly</span></div>' +
+            '<div class="b4-stat"><span class="b4-stat__label">OUSD consortium mutation</span><span class="b4-stat__val">140+ partner overlap</span><span class="b4-stat__sub">Some distributors are lending protocols that could read a score</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">Buyer-side complement</span><span class="b4-stat__val">MVEP + CLII</span><span class="b4-stat__sub">Run by the party at risk before automated leverage executes</span></div>';
           var cRows = [
             { name: '1. Correlated parameter cascade across DeFi lending protocols', pct: 92, val: 'Simultaneous LTV / haircut trigger', note: 'When multiple lending contracts key collateral parameters to one on-chain rating feed, a single revision propagates everywhere at once' },
-            { name: '2. Monitoring cadence lag vs stablecoin stress speed', pct: 85, val: 'Monthly/periodic vs hours-scale run', note: 'Periodic rating reviews and monthly reserve attestations lag intraday banking or peg shocks' },
-            { name: '3. OUSD distributor-funded consortium loop (140+ partners)', pct: 80, val: 'Funder = Amplifier = Automated Consumer', note: 'Consortium partners receiving reserve revenue share overlap with the DeFi lending protocols consuming the on-chain score' }
+            { name: '2. Monitoring cadence lag vs stablecoin stress speed', pct: 85, val: 'Reviews and reports vs hours-scale run', note: 'Rating reviews and monthly or quarterly reserve reports can lag intraday banking or peg shocks' },
+            { name: '3. OUSD distributor-funded consortium loop (140+ partners)', pct: 80, val: 'Possible overlap of funder, amplifier, and automated consumer', note: 'Some partners that share the reserve revenue are lending protocols. They could read an on-chain score if a rater covered OUSD' }
           ];
           barsEl.innerHTML = readingList(cRows);
         }
@@ -10966,7 +10966,7 @@
           tdrc: 'Issuer-dominant: IssuerScore at least 4, and ahead of ControlScore by at least 2',
           bars: [
             { name: 'Reserve carry retention & settlement-object concentration', pct: 90, val: 'High issuer spread capture', note: 'Two dominant issuers capture Treasury bill float while interfaces remain thin pass-throughs' },
-            { name: 'Token-contract freeze & lawful-order compliance (GENIUS Act issuer requirements)', pct: 85, val: 'Issuer-level admin key', note: 'Supervisory obligations concentrate at mint/burn onboarding and contract-level sanctions blacklists' },
+            { name: 'Ability to freeze & lawful-order compliance (GENIUS Act issuer requirements)', pct: 85, val: 'Often an issuer admin key', note: 'Supervisory obligations concentrate at mint/burn onboarding and contract-level sanctions blacklists' },
             { name: 'Downstream DeFi & secondary-venue visibility', pct: 35, val: 'Limited beyond first hop', note: 'Issuer-only gating struggles to monitor composed wrappers or omnibus exchange routing without router hooks' }
           ]
         },
@@ -10977,7 +10977,7 @@
           tdrc: 'None. The classifier weighs apps against issuers, and here market infrastructure sets the terms',
           bars: [
             { name: 'Transfer-agent & CSD canonical record authority (MVEP Cat 2)', pct: 95, val: 'Authoritative ownership book', note: 'Matches Strategy 1 (Regulated Collateral Circuit) and Strategy 3 (Tokenized Equity Rails) where registered books govern' },
-            { name: 'Collateral eligibility & clearinghouse haircut gating (CFTC clearing organization reporting)', pct: 88, val: 'Venue & clearing organization admission gate', note: 'Clearing organizations and exchanges define which tokenized instruments qualify as margin' },
+            { name: 'Collateral eligibility & clearinghouse haircut gating (CFTC risk management rules for clearing organizations)', pct: 88, val: 'Venue & clearing organization admission gate', note: 'Clearing organizations and exchanges define which tokenized instruments qualify as margin' },
             { name: 'Permissionless secondary-market composability', pct: 30, val: 'Constrained by allowlists', note: 'High institutional legibility, but whitelist transfer restrictions limit open DeFi liquidity' }
           ]
         }
@@ -11005,14 +11005,14 @@
         sumEl.innerHTML =
           '<div class="b4-stat"><span class="b4-stat__label">Proposed governance standards</span><span class="b4-stat__val">9 operating metrics</span><span class="b4-stat__sub">Turns abstract CLARITY debate into auditable operator performance</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Due-process core</span><span class="b4-stat__val">Time-to-release (p50 / p95)</span><span class="b4-stat__sub">Measures how long lawful users wait when a hold fires</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Accuracy core</span><span class="b4-stat__val">False-positive &amp; appeal win rate</span><span class="b4-stat__sub">Penalizes over-blocking as well as under-blocking</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Accuracy core</span><span class="b4-stat__val">False-positive &amp; appeal win rate</span><span class="b4-stat__sub">Measures over-blocking. Missed transfers need a measure of their own</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Provenance core</span><span class="b4-stat__val">Tamper-evident audit logs</span><span class="b4-stat__sub">Coverage, retention, and override sign-off</span></div>';
         var mRows = [
-          { name: '1. Time-to-release (Median p50 & 95th percentile p95 from hold to resolution)', pct: 95, val: 'Latency SLA', note: 'Prevents indefinite silent freezes on customer working capital' },
-          { name: '2. False-positive rate & 3. Customer appeal win rate', pct: 92, val: 'Screening precision', note: 'Measures how often automated screening flags legitimate transfers that are overturned on review' },
-          { name: '4. Appeal throughput (Cases/day/reviewer & backlog age) & 5. Hold-duration distribution', pct: 86, val: 'Reviewer capacity', note: 'Exposes operational bottlenecks during high-volume market stress' },
-          { name: '6. Share of flows via compliant defaults & 7. Case-documentation quality', pct: 82, val: 'Routing coverage', note: 'Tracks default sweep/router penetration and evidentiary completeness per freeze event' },
-          { name: '8. Audit-log completeness (Tamper evidence) & 9. Override governance', pct: 90, val: 'Accountability trail', note: 'Requires named signer attribution and post-incident audit for every emergency override' }
+          { name: '1. Time-to-release (Median p50 & 95th percentile p95 from hold to resolution)', pct: 95, val: 'Latency SLA', note: 'Shows how long customer money stays frozen. Holds still open need a count of their own' },
+          { name: '2. False-positive rate and appeal win rate', pct: 92, val: 'Screening precision', note: 'Measures how often automated screening flags legitimate transfers that are overturned on review' },
+          { name: '3. Appeal throughput (Cases/day/reviewer & backlog age)', pct: 86, val: 'Reviewer capacity', note: 'Exposes operational bottlenecks during high-volume market stress' },
+          { name: '4. Share of flows via compliant defaults & 5. Audit-log completeness (Tamper evidence)', pct: 82, val: 'Routing coverage and record', note: 'Tracks how much volume runs on approved routes, and whether the log of it is complete and tamper-evident' },
+          { name: '6. Hold-duration distribution, 7. Case-documentation quality, 8. Repeat-offender patterns & 9. Override governance', pct: 90, val: 'What regulators and counterparties inspect', note: 'How holds behave in practice, reason codes and evidence, the same actor or route triggering holds again, and who can bypass a default' }
         ];
         barsEl.innerHTML = '<ol class="fg-route">' + mRows.map(function(b, i){
           return '<li class="fg-route__step"><span class="fg-route__num">' + (i + 1) + '</span><div class="fg-route__body"><p class="fg-route__name">' + b.name + '</p><p class="fg-route__q">' + b.val + '</p><p class="fg-route__ask">' + b.note + '</p></div></li>';
@@ -11061,20 +11061,20 @@
         if(curDv3 === 'levers'){
           sumEl.innerHTML =
             '<div class="b4-stat"><span class="b4-stat__label">Organizing architecture</span><span class="b4-stat__val">5 interacting policy levers</span><span class="b4-stat__sub">Tightening one lever shifts commercial pressure to the others</span></div>' +
-            '<div class="b4-stat"><span class="b4-stat__label">Payment-stablecoin perimeter</span><span class="b4-stat__val">GENIUS Act</span><span class="b4-stat__sub">1:1 liquid reserves, monthly disclosures, holder priority in insolvency, 0% holder yield</span></div>' +
+            '<div class="b4-stat"><span class="b4-stat__label">Payment-stablecoin perimeter</span><span class="b4-stat__val">GENIUS Act</span><span class="b4-stat__sub">1:1 liquid reserves, monthly disclosures, holder priority in insolvency, no issuer-paid yield for holding</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">Bank execution perimeter</span><span class="b4-stat__val">OCC letter on riskless principal trades</span><span class="b4-stat__sub">Permits national bank crypto intermediation; operational risk remains</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">2030 to 2035 end state</span><span class="b4-stat__val">4-object hybrid stack</span><span class="b4-stat__sub">Stablecoins (cash leg), deposit tokens, tokenized deposits &amp; MMF wrappers</span></div>';
           var lRows = [
-            { name: 'Lever 1: Who can issue in practice (Federal permitted issuer, State-certified, or insured bank subsidiary)', pct: 90, val: 'GENIUS 3-lane charter map', note: 'Sets the entry gate and determines whether nonbanks or bank subsidiaries dominate issuance' },
-            { name: 'Lever 2: Where yield is allowed to live (GENIUS yield ban vs registered fund and private placement wrappers)', pct: 95, val: 'Drives wrapper & sweep migration', note: 'Barring interest on payment stablecoins pushes yield into tokenized MMFs (BENJI, BUIDL) and distributor revenue share' },
-            { name: 'Lever 3: Layer 0 reserve placement & backstop expectations (T-bills, RRP vs commercial banks)', pct: 88, val: 'Governs panic & run direction', note: 'Reserve custody location determines whether stress triggers flight-to-T-bills or bank deposit outflows' },
+            { name: 'Lever 1: Who can issue in practice (Federal qualified issuer, State qualified issuer, or subsidiary of an insured bank or credit union)', pct: 90, val: 'GENIUS 3-lane charter map', note: 'Sets the entry gate and determines whether nonbanks or bank subsidiaries dominate issuance' },
+            { name: 'Lever 2: Where yield is allowed to live (GENIUS yield ban vs registered fund and private placement wrappers)', pct: 95, val: 'Drives wrapper & sweep migration', note: 'Barring interest on payment stablecoins pushes yield into tokenized funds (BENJI, BUIDL) and distributor revenue share' },
+            { name: 'Lever 3: Private stack or public spine (a hard ban, a soft ban or a later reversal on a retail central bank digital currency)', pct: 88, val: 'Decides who owns the base layer', note: 'Layer 0 (reserve placement, Fed access and backstops) sits below all five levers and decides who absorbs stress' },
             { name: 'Lever 4: Offshore dollar perimeter (Treasury GENIUS Act foreign issuer rules)', pct: 82, val: 'USDT vs US-regulated gateways', note: 'Determines whether offshore coins can route through US interfaces or remain segmented offshore' },
-            { name: 'Lever 5: Open public spine vs private walled-garden bank ledgers', pct: 85, val: 'Interoperability determinant', note: 'Decides whether deposit tokens achieve cross-bank fungibility or fragment into single-bank islands' }
+            { name: 'Lever 5: Open rails vs walled-garden bank ledgers', pct: 85, val: 'Interoperability determinant', note: 'Decides whether deposit tokens achieve cross-bank fungibility or fragment into single-bank islands' }
           ];
           barsEl.innerHTML = readingList(lRows);
         } else {
           sumEl.innerHTML =
-            '<div class="b4-stat"><span class="b4-stat__label">Anchor Fed study</span><span class="b4-stat__val">Dec 17, 2025 FEDS Note</span><span class="b4-stat__sub">Du, Sonawane, and Watsky (DOI 10.17016/2380-7172.3958)</span></div>' +
+            '<div class="b4-stat"><span class="b4-stat__label">Anchor Fed study</span><span class="b4-stat__val">Dec 17, 2025 FEDS Note</span><span class="b4-stat__sub">Jessie Jiaxu Wang (DOI 10.17016/2380-7172.3970)</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">Three Fed deposit channels</span><span class="b4-stat__val">Reduce, Recycle, Restructure</span><span class="b4-stat__sub">Synthesized in Dollar v3 as deposit-funding mutation</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">Observed deposit recycling</span><span class="b4-stat__val">4% to 100% by issuer</span><span class="b4-stat__sub">Tether ~4%, Circle ~14%, Gemini ~100% (Routing the Dollar)</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">Supervisory blind spot</span><span class="b4-stat__val">FDIC resolution &amp; assessment proposals</span><span class="b4-stat__sub">Concentrated uninsured wholesale reserve deposits raise run risk</span></div>';
@@ -11097,10 +11097,10 @@
           '<div class="b4-stat"><span class="b4-stat__label">Point-of-use disclosure</span><span class="b4-stat__val">3CRD template</span><span class="b4-stat__sub">Legal claim, reserve composition, and custody location at the wallet surface</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Who keeps the income</span><span class="b4-stat__val">TDRC, 0 to 6</span><span class="b4-stat__sub">Same classifier as the frameworks page: the app, or the issuer</span></div>';
         var rRows = [
-          { name: '1. Par redemption & 2. Clear insolvency claim priority (MVEP Cat 1, 5 & 6)', pct: 95, val: 'Core legal/economic floor', note: '1:1 convertibility under stress and statutory holder priority without administrative-insolvency traps' },
+          { name: '1. Par redemption & 2. Clear insolvency claim priority (MVEP Cat 1, 5 & 6)', pct: 95, val: 'Core legal/economic floor', note: '1:1 redemption at par under normal conditions, and a clear legal claim that comes first in insolvency' },
           { name: '3. Reserve transparency & 4. Stress-tested weekend liquidity (3CRD + MVEP Cat 4 & 10)', pct: 90, val: 'Custody & 2am Saturday readiness', note: 'Named reserve banks, custodian concentration caps, and 24/7 conversion paths' },
-          { name: '5. Due-process freezes & 6. Small-value privacy / data minimization', pct: 85, val: 'Constitutional & user-rights floor', note: 'Notice, appeal SLAs, and time limits on holds; protection against warrantless bulk surveillance' },
-          { name: '7. Real portability, cross-rail interoperability & macro-stability monitoring', pct: 88, val: 'Open-network anti-lock-in', note: 'Ability to move balances across wallets and banks without punitive exit fees or walled-garden lock-in' }
+          { name: '5. Portability across wallets and issuers & 6. Interoperability', pct: 88, val: 'Open-network anti-lock-in', note: 'Ability to move balances across wallets and banks without punitive exit fees or walled-garden lock-in' },
+          { name: '7. Macro-stability monitoring', pct: 85, val: 'Concentration and shared flows', note: 'The share of stablecoins in the Treasury bill market, reserves held at a few custodians or banks, and flows that move together under stress' }
         ];
         barsEl.innerHTML = readingList(rRows);
       }
@@ -11431,7 +11431,7 @@
           frameworks: 'CLII-AI, MVEP-AI & the agent operating layer',
           bars: [
             { name: 'Multi-agent runtime coordination', pct: 98, val: '25 typical / 68 peak concurrent agents', note: 'Built production operating layer across 166,000+ commits, 292 pre-commit checks, and 33 canonical state files' },
-            { name: 'Outcome measurement of warnings and hard gates', pct: 96, val: '168,956 advisory firings · 30,056 of 30,136 gate attempts refused', note: 'Found that 84% of the top warning\'s firings were repeats, against a 99.73% hold rate for hard gates' },
+            { name: 'Outcome measurement of warnings and hard gates', pct: 96, val: '168,956 advisory firings · 30,056 of 30,136 gate attempts refused', note: 'Found that 82% of the top warning\'s firings were repeats, against a 99.73% hold rate for hard gates' },
             { name: 'Intellectual property & international AI supervisory policy', pct: 94, val: '177 USPTO filings · FSB AI consultation', note: '167 patent families covering provenance, verifiers, and fleet governance; Frontiers in Blockchain publication' }
           ]
         },
@@ -11511,10 +11511,10 @@
         if(curLens === 'agency'){
           /* letters:explorer-agencies START (generated from scripts/letters_registry.json; edit the registry, then: python3 scripts/render_letters.py --write) */
           sumEl.innerHTML =
-            '<div class="b4-stat"><span class="b4-stat__label">Federal comment letters</span><span class="b4-stat__val">62 letters (+4 international)</span><span class="b4-stat__sub">Filed April 10 to December 22, 2026 across 55 dockets</span></div>' +
+            '<div class="b4-stat"><span class="b4-stat__label">Federal comment letters</span><span class="b4-stat__val">62 letters (+4 international)</span><span class="b4-stat__sub">Filed April 10 to December 22, 2026 across 56 dockets</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">Recipient agencies</span><span class="b4-stat__val">11 federal agencies</span><span class="b4-stat__sub">SEC, FDIC, OCC, FinCEN, CFTC, Federal Reserve, NCUA, Treasury, OFAC, CFPB, IRS</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">Numbered recommendations</span><span class="b4-stat__val">303 concrete asks</span><span class="b4-stat__sub">Every ask indexed with statutory &amp; empirical citations</span></div>' +
-            '<div class="b4-stat"><span class="b4-stat__label">Initial 10-day sprint</span><span class="b4-stat__val">8 letters (Apr 10 to 20)</span><span class="b4-stat__sub">7 rulemakings across 6 docket IDs and 6 agencies</span></div>';
+            '<div class="b4-stat"><span class="b4-stat__label">Initial 10-day sprint</span><span class="b4-stat__val">8 letters (Apr 10 to 20)</span><span class="b4-stat__sub">7 rulemakings, each on its own docket, at 6 agencies</span></div>';
           var aRows = [
             { name: 'SEC (18 letters: strategic plan, Regulation Crypto Assets and its paperwork, tokenized stock, transfer agents, custody, broker-dealers, audit trail, interval funds, cross trades, tokenized share disclosure, and exchange and clearing agency filings)', val: '18 letters · 82 recommendations', note: 'Asks for tests that a reader can check against the public ledger: who controls a crypto asset, which record governs a tokenized security, and what a client owns if a custodian fails' },
             { name: 'FDIC (10 letters: stablecoin issuer standards, subsidiary applications, resolution submissions, deposit insurance assessments, Bank Secrecy Act and sanctions standards, confidential information disclosure, bank mergers, IT examinations, custodial deposits)', val: '10 letters · 49 recommendations', note: 'Asks for conditional pass-through deposit insurance for stablecoin reserve deposits (issuer standards letter, Recommendation 7), and for resolution submissions to keep the information that predicts a run' },
@@ -11713,7 +11713,7 @@
           { name: 'Milestone 2: July 18, 2026 (Statutory Rulemaking Deadline, 12 months)', pct: 100, val: 'Elapsed (no final rule by the deadline)', note: 'No primary regulator issued a final rule by September 20, 2026, so the 120-day prong cannot fall before January 18, 2027.' },
           { name: 'Milestone 3: November 30, 2026 (Comment Close on Federal Reserve Issuer Rules & Treasury State-Certification Rule)', pct: 100, val: 'Closed (Month 16)', note: 'Closed the initial notice-and-comment round across all primary federal payment stablecoin regulators' },
           { name: 'Milestone 4: January 18, 2027 (Statutory Effective Date, 18 months after enactment)', pct: 75, val: 'Binding effective date (Month 18)', note: 'The 18-month prong of the GENIUS Act sets the effective date at January 18, 2027. Final rules were still open on September 20, 2026.' },
-          { name: 'Milestone 5: July 18, 2028 (Digital Asset Service Provider Perimeter Lock)', pct: 40, val: 'Month 36 enforcement gate', note: 'Three years after enactment, digital asset service providers may offer or sell to U.S. persons only payment stablecoins issued by qualified permitted issuers or compliant foreign issuers' }
+          { name: 'Milestone 5: July 18, 2028 (Digital Asset Service Provider Perimeter Lock)', pct: 40, val: 'Month 36 enforcement gate', note: 'Three years after enactment, digital asset service providers may offer or sell to persons in the United States only payment stablecoins issued by qualified permitted issuers or compliant foreign issuers' }
         ];
         barsEl.innerHTML = readingList(sRows);
       }
@@ -11831,13 +11831,13 @@
     if(datRoot){
       var curDat = 'all';
       var datItems = [
-        { cat: 'feeds', pct: 100, name: 'Letters registry (/letters/letters.json)', badge: 'JSON · 62 federal + 4 international + 1 open letter · 55 dockets', note: 'Complete machine-readable record of dockets, agencies, frameworks, 303 recommendations, and proceeding outcomes' },
-        { cat: 'feeds', pct: 96, name: 'Recommendation index (/letters/recommendations.csv)', badge: 'CSV · 331 rows', note: 'Flat one-row-per-ask export with letter number, agency, filing date, ask summary, full text, topics, and status' },
+        { cat: 'feeds', pct: 100, name: 'Letters registry (/letters/letters.json)', badge: 'JSON · 62 federal + 4 international + 1 open letter · 56 dockets', note: 'Complete machine-readable record of dockets, agencies, frameworks, 303 recommendations in federal letters and 28 in international responses, and proceeding outcomes' },
+        { cat: 'feeds', pct: 96, name: 'Recommendation index (/letters/recommendations.csv)', badge: 'CSV · 331 rows', note: 'Flat one-row-per-ask export with letter number, agency, filing date, short ask, summary, topics, and status' },
         { cat: 'feeds', pct: 92, name: 'GENIUS Act rulemaking tracker (/trackers/genius-act/genius-act.json)', badge: 'JSON · 19 rulemakings', note: 'Every implementing rulemaking under the GENIUS Act with regulation ID number, Federal Register citation, comment window, and status' },
         { cat: 'feeds', pct: 95, name: 'MVEP scorecard & composite rating (/data/mvep/*.csv)', badge: '2 CSVs · 154 cells + 14 ratings', note: 'Exhibit 1 (11 rows x 14 products) and Exhibit 3 non-compensatory composite ratings mirrored from mvep-replication' },
         { cat: 'feeds', pct: 90, name: 'Patent portfolio registry (/patents/patents.json)', badge: 'JSON · 177 filings · 167 families', note: 'All 177 USPTO provisional serial numbers and descriptions grouped across the 8 technical problem areas' },
         { cat: 'feeds', pct: 94, name: 'Fleet commit series (/agent-infrastructure/commits-per-3-days.json)', badge: 'JSON · 101 3d bins + 303 1d bins', note: '165,972 commits in series (166,204 on ref) from March 2 through December 29, 2026 in America/New_York time' },
-        { cat: 'feeds', pct: 85, name: 'Compiled comment letters packet (/letters/all-letters.pdf)', badge: 'PDF · Bookmarked compilation', note: 'All 62 federal comment letters assembled in filing order with cover table of contents and PDF outline bookmarks' },
+        { cat: 'feeds', pct: 85, name: 'Compiled comment letters packet (/letters/all-letters.pdf)', badge: 'PDF · Bookmarked compilation', note: '61 of the 62 federal comment letters (No. 24 was filed as comment-box text) in filing order with cover table of contents and PDF outline bookmarks' },
         { cat: 'feeds', pct: 82, name: 'Syndication feeds (/letters/feed.xml & /notes/feed.xml)', badge: 'Atom XML · 2 feeds', note: 'Subscribe to new regulatory filings and dated status/event notes' },
         { cat: 'tracka', pct: 100, name: 'Routing the Dollar replication (GitHub v43-post-conference + #a1-routing-explorer)', badge: 'SSRN 6267698 · $60.6T panel', note: '157-week 9-chain panel, 51-address Ethereum gateway registry, Johansen conditional randomization null, and SVB/BUSD scripts' },
         { cat: 'tracka', pct: 98, name: 'Minimum Viable Equivalence Pack replication (GitHub mvep-replication + #a2-mvep-explorer)', badge: 'SSRN 6363138 · 14 products · 20 regimes', note: 'Exhibit 1 scorecard, Exhibit 2 20-regime Category 5 insolvency matrix (140 primary-source cells), and Exhibit 3 rating generator' },
@@ -11845,7 +11845,7 @@
         { cat: 'tracka', pct: 86, name: 'Three Tokenization Strategies explorer (#a4-strategy-explorer)', badge: 'SSRN 6483198 · 10-entity dependency matrix', note: 'Interactive shared-operator outage simulator (Securitize, BNY, Canton Network, Chainlink) and corporate-actions cutoff matrix' },
         { cat: 'tracka', pct: 90, name: 'Who Controls Agentic Payments? explorer (#c4-x402-explorer & #x402-memo-explorer)', badge: 'SSRN 7396241 · 138 facilitator addresses', note: 'Base, Solana, and Polygon facilitator HHI (count vs value leaders), buyer-cardinality classifier, and Meridian 2-hop reconciliation' },
         { cat: 'trackb', pct: 100, name: 'Governance Concentration replication (GitHub v1.0.4 + #b2-gov-explorer)', badge: 'Frontiers 9:1853465 · 52 protocols', note: 'The package holds the data of the printed article. The explorer shows holding concentration in 50 protocols and voting power against holdings in 18' },
-        { cat: 'trackb', pct: 94, name: 'Who Burns the Tokens? replication (GitHub + #b3-burns-explorer)', badge: 'SSRN 6483619 · 34m Helium S2R + 13 protocols', note: 'Helium 34-month burn-to-emission series, Top-5 payer HHI (0.27), and 13-protocol payment-architecture observability matrix' },
+        { cat: 'trackb', pct: 94, name: 'Who Burns the Tokens? replication (GitHub + #b3-burns-explorer)', badge: 'SSRN 6483619 · 34m Helium S2R + 13 protocols', note: 'Helium 34-month burn-to-emission series, burn-signer HHI (0.27), and 13-protocol payment-architecture observability matrix' },
         { cat: 'trackb', pct: 96, name: 'Adaptive Tokenomics replication (GitHub adaptive-tokenomics-v2.8 + #b1-meshnet-explorer)', badge: 'SSRN 6364158 · 58,800 runs, 300 seeds', note: '5-year MeshNet Monte Carlo comparing PID vs static emissions across Competitor, Regulatory, Bear, and Bull shocks' },
         { cat: 'trackb', pct: 96, name: 'Operational Risk replication (GitHub b4-operational-risk-replication + #b4-oprisk-explorer)', badge: 'SSRN 6352118 · 54,400 runs', note: 'The corrected model, one row for each run, and the programs behind every reading. The explorer shows the reputation threshold and the controller against the static schedule' }
       ];
@@ -11858,7 +11858,7 @@
         sumEl.innerHTML =
           '<div class="b4-stat"><span class="b4-stat__label">Items displayed</span><span class="b4-stat__val">' + list.length + ' of 17</span><span class="b4-stat__sub">8 live site feeds + 9 SSRN papers (7 with replication code)</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Interactive explorers</span><span class="b4-stat__val">On every paper and briefing page</span><span class="b4-stat__sub">Every SSRN paper, briefing, and core hub has an interactive tool</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">Content &amp; data licence</span><span class="b4-stat__val">CC BY 4.0</span><span class="b4-stat__sub">Free to reuse with attribution and link; code per repo licence</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">Content &amp; data licence</span><span class="b4-stat__val">CC BY 4.0</span><span class="b4-stat__sub">Free to reuse with attribution, a link to the licence and a note of changes; each repository sets its own terms</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Citation support</span><span class="b4-stat__val">Formatted citation + BibTeX</span><span class="b4-stat__sub">One-click Copy citation &amp; Copy BibTeX on every paper, letter and note page</span></div>';
         barsEl.innerHTML = readingList(list.map(function(b){ return { name: b.name, val: b.badge, note: b.note }; }));
       }
@@ -12088,7 +12088,7 @@
     { cat: 'Hub', title: 'Field Guide: How to Evaluate a Tokenized Product', url: '/overview/', kw: 'start here overview 4 dollar objects 6 step decision map classify trace map compare stress decide' },
     { cat: 'Hub', title: 'Frameworks Directory (MVEP, CLII, TDRC, 3CRD, MGCPT, CLII-AI, MVEP-AI)', url: '/frameworks/', kw: 'frameworks scorecard clii mvep tdrc 3crd mgcpt valos nors s2r' },
     { cat: 'Hub', title: 'Research Library (9 SSRN Papers, 1 Memo, 6 Briefings)', url: '/research/', kw: 'papers ssrn frontiers track a track b tokenomics depin' },
-    { cat: 'Hub', title: 'Federal Comment Letter Program (62 Letters, 55 Dockets, 303 Asks)', url: '/letters/', kw: 'letters occ fdic fincen ofac treasury sec cftc ncua fed fsb' },
+    { cat: 'Hub', title: 'Federal Comment Letter Program (62 Letters, 56 Dockets, 303 Asks)', url: '/letters/', kw: 'letters occ fdic fincen ofac treasury sec cftc ncua fed fsb' },
     { cat: 'Hub', title: '303-Recommendation Index (Filterable Table & CSV Export)', url: '/letters/recommendations/', kw: 'recommendations asks table csv filter topic agency' },
     { cat: 'Tracker', title: 'GENIUS Act Rulemaking Tracker (19 Implementing Actions)', url: '/trackers/genius-act/', kw: 'genius act s 1582 pub l 119-27 january 18 2027 effective date tracker' },
     { cat: 'Hub', title: 'Agent Infrastructure: Operating Layer for Concurrent AI Fleets', url: '/agent-infrastructure/', kw: 'ai agents fleet 166000 commits 30056 hard gates 168956 advisories' },
@@ -12110,11 +12110,11 @@
     { cat: 'Paper', title: 'Operational Risk in Token Economies: Adaptive Issuance and a Reputation Score Under Infrastructure Failures', url: '/papers/operational-risk/', kw: 'ssrn 6352118 valos nors operational risk 54,400 runs adaptive controller static schedule compression ratio reputation threshold 0.99 0.95 0.90' },
 
     { cat: 'Briefing', title: 'The Control Layer of Agentic Payments (x402 Empirical Memo)', url: '/papers/agentic-payments-control-layer/', kw: 'x402 memo 138 facilitator addresses meridian 2-hop proxy buyer cardinality' },
-    { cat: 'Briefing', title: 'The Oracle Problem in Stablecoin Ratings (Issuer-Pays vs On-Chain Feeds)', url: '/papers/oracle-problem-stablecoin-ratings/', kw: 'credit ratings moodys sp white jiang griffin tang ousd consortium' },
+    { cat: 'Briefing', title: 'The Oracle Problem in Stablecoin Ratings (What a Paid Rating Would Do On Chain)', url: '/papers/oracle-problem-stablecoin-ratings/', kw: 'credit ratings moodys sp white jiang griffin tang ousd consortium' },
     { cat: 'Briefing', title: 'Tokenized Cash Management Principles (12 TCMAG Principles vs 10 MVEP)', url: '/papers/mvep-tcmag-comparison/', kw: 'tcmag corporate treasurers multi-bank interoperability confidentiality lei' },
     { cat: 'Briefing', title: 'Open USD (OUSD) & the GENIUS Yield Boundary', url: '/papers/ousd-yield-boundary/', kw: 'ousd open standard 140 partners 2 hop yield prohibition section 4(a)(11) coinbase circle $907.9m' },
     { cat: 'Briefing', title: 'Dollar v3: Four Dollar Objects, Layer 0 & Deposit Funding Mutation', url: '/papers/dollar-v3/', kw: 'dollar v3 feds note reduce recycle restructure occ il 1188' },
-    { cat: 'Briefing', title: 'The Control Layer War: CLARITY Act Defaults, Holds & Routing', url: '/papers/control-layer-war/', kw: 'clarity act hr 5403 router-centric issuer-centric time-to-release' },
+    { cat: 'Briefing', title: 'The Control Layer War: CLARITY Act Defaults, Holds & Routing', url: '/papers/control-layer-war/', kw: 'clarity act hr 3633 router-centric issuer-centric time-to-release' },
     { cat: 'Briefing', title: 'Tokenized Equity Vehicles: Robinhood Stock Tokens vs Backed xStocks', url: '/papers/tokenized-equity/', kw: 'robinhood arbitrum backed xstocks jersey spv solana spl' },
 
     { cat: 'Explorer', title: 'Interactive MVEP 14-Product Scorecard & Self-Assessment Tool', url: '/frameworks/#mvep-scorecard', kw: 'mvep interactive scorecard calculator 14 products' },
@@ -12395,7 +12395,7 @@
           preread: '/agent-infrastructure/#ai-control-explorer',
           prereadLabel: 'Fleet Advisory vs Hard-Gate Explorer',
           deliverables: [
-            { name: '1. Outcome Audit of Warnings and Hard Gates', pct: 98, val: '99.73% hold benchmark', note: 'Measures how often warnings repeat (84% for the top warning), and shows which actions need a hard gate' },
+            { name: '1. Outcome Audit of Warnings and Hard Gates', pct: 98, val: '99.73% hold benchmark', note: 'Measures how often warnings repeat (82% for the top warning), and shows which actions need a hard gate' },
             { name: '2. Many Agents on One Codebase', pct: 94, val: '25 typical / 68 peak agents', note: 'Agents stay out of each other\'s way, and started work reaches its end' },
             { name: '3. x402 Facilitator Concentration & Control Audit', pct: 90, val: 'MVEP-AI 10 categories', note: 'Finds invented references, checks that pass by mistake, and agentic payments with no named party' }
           ]
@@ -12499,7 +12499,7 @@
       var works = {
         rtd: {
           title: 'Routing the Dollar: Gateway Infrastructure, Monetary Policy Transmission, and the Dollar\'s International Functions in Digital Markets',
-          year: '2026', venue: 'SSRN Working Paper 6267698 (Prepared for FRBNY Fifth Conference on International Roles of the U.S. Dollar)',
+          year: '2026', venue: 'SSRN Working Paper 6267698 (Prepared for FRBNY Fifth Conference on the International Roles of the U.S. Dollar)',
           doi: '10.2139/ssrn.6267698', url: 'https://tokenization.systems/papers/routing-the-dollar/', key: 'zukowski2026routing'
         },
         mvep: {
@@ -12556,7 +12556,7 @@
         sumEl.innerHTML =
           '<div class="b4-stat"><span class="b4-stat__label">1. Research program</span><span class="b4-stat__val">9 SSRN papers</span><span class="b4-stat__sub">One also peer-reviewed (Frontiers in Blockchain), plus 1 memo &amp; 6 briefings</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">2. Diligence frameworks</span><span class="b4-stat__val">13 frameworks</span><span class="b4-stat__sub">MVEP, CLII, TDRC, 3CRD, MGCPT, and eight more, plus the CLII-AI and MVEP-AI extensions</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">3. Regulatory engagement</span><span class="b4-stat__val">62 federal letters (+FSB)</span><span class="b4-stat__sub">303 recommendations across 55 dockets and 11 federal agencies</span></div>' +
+          '<div class="b4-stat"><span class="b4-stat__label">3. Regulatory engagement</span><span class="b4-stat__val">62 federal letters (+FSB)</span><span class="b4-stat__sub">303 recommendations across 56 dockets and 11 federal agencies</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">4. Agent fleet &amp; IP</span><span class="b4-stat__val">177 USPTO applications</span><span class="b4-stat__sub">Across 167 patent families · 166,000+ commits · 99.73% gate hold</span></div>';
         var pRows = [
           { name: 'Pillar 1: Empirical Research (/research/): Track A (Programmable Money) & Track B (Tokenomics & DePIN)', pct: 100, val: '9 SSRN papers + 1 memo & 6 briefings', note: 'Covers $60.6T stablecoin transfers across 9 chains, 14 tokenized dollar products, 20 insolvency regimes, x402 facilitators, and 52 DAO protocols' },

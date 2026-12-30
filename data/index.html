@@ -53,10 +53,10 @@
   <meta name="author" content="Zach Zukowski" />
   <meta name="keywords" content="tokenization research data, stablecoin data, comment letters dataset, GENIUS Act tracker JSON, replication code, CLII, MVEP" />
   <title>Data and Code | Tokenization Systems</title>
-  <meta name="description" content="The datasets behind the site and the papers: the letters registry as JSON and CSV, the GENIUS Act tracker, and each paper&#x27;s replication code, with licences." />
+  <meta name="description" content="The datasets behind the site and the papers: the letters registry as JSON and CSV, the GENIUS Act tracker, and the papers&#x27; replication code where it is public, with licences." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Data and code" />
-  <meta property="og:description" content="The datasets behind the site and the papers: the letters registry as JSON and CSV, the GENIUS Act tracker, and each paper&#x27;s replication code, with licences." />
+  <meta property="og:description" content="The datasets behind the site and the papers: the letters registry as JSON and CSV, the GENIUS Act tracker, and the papers&#x27; replication code where it is public, with licences." />
   <meta property="og:url" content="https://tokenization.systems/data/" />
   <meta property="og:site_name" content="Tokenization Systems" />
   <meta property="og:image" content="https://tokenization.systems/Publication-Images/Routing_The_Dollar_CLII.png" />
@@ -68,7 +68,7 @@
   <meta name="twitter:site" content="@CryptoZach" />
   <meta name="twitter:creator" content="@CryptoZach" />
   <meta name="twitter:title" content="Data and code" />
-  <meta name="twitter:description" content="The datasets behind the site and the papers: the letters registry as JSON and CSV, the GENIUS Act tracker, and each paper&#x27;s replication code, with licences." />
+  <meta name="twitter:description" content="The datasets behind the site and the papers: the letters registry as JSON and CSV, the GENIUS Act tracker, and the papers&#x27; replication code where it is public, with licences." />
   <meta name="twitter:image" content="https://tokenization.systems/Publication-Images/Routing_The_Dollar_CLII.png" />
   <meta name="twitter:image:alt" content="Tokenization Systems data and code: datasets, replication material and licences" />
   <link rel="icon" href="/Publication-Images/Zachcoin-32.png" type="image/png" sizes="32x32" />
@@ -84,7 +84,7 @@
       "@type": "DataCatalog",
       "name": "Tokenization Systems data and code",
       "url": "https://tokenization.systems/data/",
-      "description": "The datasets behind the site and the papers: the letters registry as JSON and CSV, the GENIUS Act tracker, and each paper's replication code, with licences.",
+      "description": "The datasets behind the site and the papers: the letters registry as JSON and CSV, the GENIUS Act tracker, and the papers' replication code where it is public, with licences.",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "creator": {
         "@id": "https://tokenization.systems/#organization"
@@ -115,7 +115,7 @@
           "@type": "Dataset",
           "name": "Tokenization Systems recommendation index",
           "url": "https://tokenization.systems/letters/recommendations.csv",
-          "description": "One row per recommendation across the federal comment letters, with status.",
+          "description": "One row per recommendation across the federal comment letters and the international responses, with status.",
           "license": "https://creativecommons.org/licenses/by/4.0/",
           "creator": {
             "@id": "https://tokenization.systems/#organization"
@@ -291,21 +291,21 @@
       </nav>
       <p class="kicker kicker--subpage"><span class="kicker-dot" aria-hidden="true"></span> Data and code</p>
       <h1 style="font-size:clamp(1.75rem, 3vw, 2.5rem);margin:0 0 var(--space-md);letter-spacing:-0.01em;">Data and code.</h1>
-      <p class="about-lede"><strong>What can be downloaded, reproduced and cited: the datasets the site maintains and the replication material behind each paper.</strong> Research content is published under CC BY 4.0; code carries the licence stated in its repository.</p>
+      <p class="about-lede"><strong>What can be downloaded, reproduced and cited: the datasets the site maintains and the replication material behind each paper.</strong> Research content on this site is published under CC BY 4.0. Each replication repository sets its own terms.</p>
 
       <h2 id="site-datasets">Datasets the site maintains</h2>
-      <p>These files are regenerated from one registry whenever a letter is filed or an outcome is verified, so they are as current as the pages that cite them. The registry's last verification date is inside each file.</p>
+      <p>The files on the letters and the tracker are regenerated from one registry whenever a letter is filed or an outcome is verified, and the two JSON files among them carry its last verification date. The scorecard, the patent list, the commit series and the notes feed each follow their own source.</p>
       <div class="letters-timeline-table" role="region" aria-label="Site datasets">
         <table class="letters-timeline letters-outcomes letters-stackable data-table data-sets">
           <thead><tr><th>Dataset</th><th>Format</th><th>Contents</th></tr></thead>
           <tbody>
             <tr><td data-label="Dataset"><a href="/letters/letters.json">Letters registry</a></td><td data-label="Format">JSON</td><td data-label="Contents">Every federal comment letter, each international response and the open letter: docket, comment period, agencies, frameworks, recommendations with their status, the proceedings' outcomes and the watch list.</td></tr>
-            <tr><td data-label="Dataset"><a href="/letters/recommendations.csv">Recommendation index</a></td><td data-label="Format">CSV</td><td data-label="Contents">One row per recommendation: letter number, agency, filing date, proceeding, the ask, the full text, topics, status and a link to the anchor on the letter page.</td></tr>
+            <tr><td data-label="Dataset"><a href="/letters/recommendations.csv">Recommendation index</a></td><td data-label="Format">CSV</td><td data-label="Contents">One row per recommendation: letter number, agency, filing date, proceeding, the ask, a summary of the recommendation, topics, status and a link to the anchor on the letter page.</td></tr>
             <tr><td data-label="Dataset"><a href="/trackers/genius-act/genius-act.json">GENIUS Act rulemaking tracker</a></td><td data-label="Format">JSON</td><td data-label="Contents">One record per implementing rulemaking: identifiers, Federal Register publication, comment close, status, sources, next dates and the statutory frame.</td></tr>
             <tr><td data-label="Dataset"><a href="/data/mvep/mvep_scorecard_data.csv">MVEP scorecard (Exhibit 1)</a>, <a href="/data/mvep/mvep_composite_rating_data.csv">composite rating (Exhibit 3)</a></td><td data-label="Format">CSV</td><td data-label="Contents">The MVEP paper's 154 verdicts (eleven rows by fourteen products, each with the source tag that locates it in the paper) and the per-product rating record, as in the paper&rsquo;s December 20, 2026 version; they drive the <a href="/frameworks/#mvep-scorecard">interactive scorecard</a>. Provenance in <a href="/data/mvep/SOURCE.txt">SOURCE.txt</a>.</td></tr>
-            <tr><td data-label="Dataset"><a href="/patents/patents.json">Patent portfolio registry</a></td><td data-label="Format">JSON</td><td data-label="Contents">All 177 filed USPTO patent applications across 167 families, grouped into eight problem areas with serial numbers and subject descriptions; drives the <a href="/patents/">patent portfolio explorer</a>.</td></tr>
+            <tr><td data-label="Dataset"><a href="/patents/patents.json">Patent portfolio registry</a></td><td data-label="Format">JSON</td><td data-label="Contents">All 177 filed USPTO patent applications across 167 families, grouped into eight problem areas with serial numbers and subject descriptions; made from the <a href="/patents/">patent portfolio page</a>.</td></tr>
             <tr><td data-label="Dataset"><a href="/agent-infrastructure/commits-per-3-days.json">Fleet commit series</a></td><td data-label="Format">JSON</td><td data-label="Contents">Three-day and daily commit counts on the mainline branch from March 2026 through the latest complete three-day window; drives the <a href="/agent-infrastructure/#ai-commit-chart">interactive commit chart</a>.</td></tr>
-            <tr><td data-label="Dataset"><a href="/letters/all-letters.pdf">The letters, compiled</a></td><td data-label="Format">PDF</td><td data-label="Contents">All federal letters in filing order with a contents page and bookmarks.</td></tr>
+            <tr><td data-label="Dataset"><a href="/letters/all-letters.pdf">The letters, compiled</a></td><td data-label="Format">PDF</td><td data-label="Contents">The federal letters in filing order with a contents page and bookmarks. Letter 24, filed as text in a comment box, is listed there and stands on its own page of the site.</td></tr>
             <tr><td data-label="Dataset"><a href="/letters/feed.xml">Letters feed</a>, <a href="/notes/feed.xml">notes feed</a></td><td data-label="Format">Atom</td><td data-label="Contents">New letters as they are filed; notes on rulemaking status and events as they are published.</td></tr>
           </tbody>
         </table>
@@ -319,7 +319,7 @@
       </ul>
 
       <h2 id="papers">Replication material by paper</h2>
-      <p>Each SSRN paper lists its data and code on its own page; this table collects the links. Where a repository is tagged, the tag is the version the paper reports.</p>
+      <p>Each SSRN paper lists its data and code on its own page; this table collects the links. Where a repository is tagged, the link opens that release.</p>
       <div class="letters-timeline-table" role="region" aria-label="Replication material by paper">
         <table class="letters-timeline letters-outcomes letters-stackable data-table">
           <thead><tr><th>Paper</th><th>Code &amp; interactive explorer</th><th>Status</th></tr></thead>
@@ -329,19 +329,19 @@
           <tr><td data-label="Paper"><a href="/papers/seven-dollars/">Seven Dollars</a><br><span class="letters-outcome-id">March 2026; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6483118" target="_blank" rel="noopener noreferrer">SSRN 6483118</a></span></td><td data-label="Code"><a href="https://github.com/Research-Publications-and-Data/Seven-Dollars/tree/v1.1.0" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="/papers/seven-dollars/#a3-dollars-explorer">Interactive explorer</a></td><td data-label="Status">Replication repository (tag v1.1.0) + 8-product eligibility &amp; 11-product design explorer</td></tr>
           <tr><td data-label="Paper"><a href="/papers/three-strategies/">Three Tokenization Strategies</a><br><span class="letters-outcome-id">March 2026; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6483198" target="_blank" rel="noopener noreferrer">SSRN 6483198</a></span></td><td data-label="Code"><a href="/papers/three-strategies/#a4-strategy-explorer">Interactive explorer</a></td><td data-label="Status">10-entity shared-dependency outage &amp; corporate-actions explorer live; GitHub release pending</td></tr>
           <tr><td data-label="Paper"><a href="/papers/who-controls-agentic-payments/">Who Controls Agentic Payments?</a><br><span class="letters-outcome-id">September 2026; <a href="https://doi.org/10.2139/ssrn.7396241" target="_blank" rel="noopener noreferrer">SSRN 7396241</a></span></td><td data-label="Code"><a href="/papers/who-controls-agentic-payments/#c4-x402-explorer">Interactive explorer</a></td><td data-label="Status">No replication package published; interactive facilitator HHI and buyer-cardinality explorer live</td></tr>
-          <tr><td data-label="Paper"><a href="/papers/governance-concentration/">Auditing Governance Concentration Beyond Token Allocation</a><br><span class="letters-outcome-id">August 2026; <a href="https://doi.org/10.3389/fbloc.2026.1853465" target="_blank" rel="noopener noreferrer">Frontiers in Blockchain 9:1853465; SSRN 6599278</a></span></td><td data-label="Code"><a href="https://github.com/Research-Publications-and-Data/Tokenomics-As-Institutional_Design/tree/v1.0.4" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="/papers/governance-concentration/#b2-gov-explorer">Interactive explorer</a></td><td data-label="Status">Replication repository (tag v1.0.4, the data of the printed article) + explorer of holdings in 50 protocols and votes in 18</td></tr>
+          <tr><td data-label="Paper"><a href="/papers/governance-concentration/">Auditing Governance Concentration Beyond Token Allocation</a><br><span class="letters-outcome-id">August 2026; <a href="https://doi.org/10.3389/fbloc.2026.1853465" target="_blank" rel="noopener noreferrer">Frontiers in Blockchain 9:1853465; SSRN 6599278</a></span></td><td data-label="Code"><a href="https://github.com/Research-Publications-and-Data/Tokenomics-As-Institutional_Design/tree/v1.0.4" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="/papers/governance-concentration/#b2-gov-explorer">Interactive explorer</a></td><td data-label="Status">Replication repository (tag v1.0.4, with the data of the printed article, which names tag v1.0.3) + explorer of holdings in 50 protocols and votes in 18</td></tr>
           <tr><td data-label="Paper"><a href="/papers/who-burns-the-tokens/">Who Burns the Tokens?</a><br><span class="letters-outcome-id">April 2026; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6483619" target="_blank" rel="noopener noreferrer">SSRN 6483619</a></span></td><td data-label="Code"><a href="https://github.com/Research-Publications-and-Data/Tokenomics-As-Institutional_Design" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="/papers/who-burns-the-tokens/#b3-burns-explorer">Interactive explorer</a></td><td data-label="Status">Replication repository (shared with the governance paper) + 34-month Helium S2R &amp; 13-protocol demand-HHI explorer</td></tr>
-          <tr><td data-label="Paper"><a href="/papers/adaptive-tokenomics/">Adaptive Tokenomics</a><br><span class="letters-outcome-id">March 2026; <a href="https://doi.org/10.2139/ssrn.6364158" target="_blank" rel="noopener noreferrer">SSRN 6364158</a></span></td><td data-label="Code"><a href="https://github.com/Research-Publications-and-Data/Tokenomics-as-Systems-Engineering-Protocols-Labor-and-the-Design-of-Autonomous-Systems/tree/adaptive-tokenomics-v2.8/meshnet-simulation" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="/papers/adaptive-tokenomics/#b1-meshnet-explorer">Interactive explorer</a></td><td data-label="Status">Replication package (tag adaptive-tokenomics-v2.8) with one row for each run + explorer for four emission policies, 300 runs each</td></tr>
+          <tr><td data-label="Paper"><a href="/papers/adaptive-tokenomics/">Adaptive Tokenomics</a><br><span class="letters-outcome-id">March 2026; <a href="https://doi.org/10.2139/ssrn.6364158" target="_blank" rel="noopener noreferrer">SSRN 6364158</a></span></td><td data-label="Code"><a href="https://github.com/Research-Publications-and-Data/Tokenomics-as-Systems-Engineering-Protocols-Labor-and-the-Design-of-Autonomous-Systems/tree/adaptive-tokenomics-v2.8/meshnet-simulation" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="/papers/adaptive-tokenomics/#b1-meshnet-explorer">Interactive explorer</a></td><td data-label="Status">Replication package (tag adaptive-tokenomics-v2.8) with one row for each of the 58,800 main runs + explorer for four emission policies, 300 runs each</td></tr>
           <tr><td data-label="Paper"><a href="/papers/operational-risk/">Operational Risk in Token Economies</a><br><span class="letters-outcome-id">March 2026; <a href="https://doi.org/10.2139/ssrn.6352118" target="_blank" rel="noopener noreferrer">SSRN 6352118</a></span></td><td data-label="Code"><a href="https://github.com/Research-Publications-and-Data/b4-operational-risk-replication" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="/papers/operational-risk/#b4-oprisk-explorer">Interactive explorer</a></td><td data-label="Status">Replication package 2.0 with the corrected model and all 54,400 runs + explorer of the reputation threshold and of the controller against the static schedule</td></tr>
           </tbody>
         </table>
       </div>
-      <p>The briefings and essays on the <a href="/research/">research page</a> rest on public documents cited in their text and carry no separate datasets. The datasets do not yet carry archival DOIs; cite the SSRN abstract number, or the journal DOI where one exists.</p>
+      <p>The briefings and essays on the <a href="/research/">research page</a> rest on public documents cited in their text and carry no separate datasets. The package of Operational Risk in Token Economies has an archival DOI, <a href="https://doi.org/10.5281/zenodo.21499744" target="_blank" rel="noopener noreferrer">10.5281/zenodo.21499744</a>. The other datasets do not yet carry one. For them, cite the SSRN abstract number, or the journal DOI where one exists.</p>
 
       <figure class="b4-explorer" id="data-catalog-explorer" aria-labelledby="dat-exp-title">
         <div class="b4-explorer__head">
           <div>
-            <p class="b4-explorer__kicker">Interactive data &amp; replication explorer · 8 machine-readable feeds · explorers on every paper and briefing page</p>
+            <p class="b4-explorer__kicker">Interactive data &amp; replication explorer · 8 groups of data files · explorers on every paper and briefing page</p>
             <h3 id="dat-exp-title" class="b4-explorer__title">Filter machine-readable datasets and replication packages by domain</h3>
           </div>
         </div>
@@ -351,7 +351,7 @@
               <span class="b4-explorer__control-label">Domain</span>
               <div class="b4-explorer__pills">
                 <button type="button" class="b4-pill is-active" data-dat-cat="all" aria-pressed="true">All datasets &amp; replication packages (17)</button>
-                <button type="button" class="b4-pill" data-dat-cat="feeds" aria-pressed="false">Live JSON / CSV / Atom feeds (8)</button>
+                <button type="button" class="b4-pill" data-dat-cat="feeds" aria-pressed="false">JSON, CSV, Atom and PDF (8 groups)</button>
                 <button type="button" class="b4-pill" data-dat-cat="tracka" aria-pressed="false">Track A: Dollar &amp; tokenization papers (5)</button>
                 <button type="button" class="b4-pill" data-dat-cat="trackb" aria-pressed="false">Track B: Tokenomics &amp; DePIN replication (4)</button>
               </div>
@@ -362,13 +362,13 @@
           <div class="b4-explorer__bars" id="dat-cat-bars"></div>
         </div>
         <figcaption class="b4-explorer__foot">
-          All research content and data tables are published under CC BY 4.0; replication repositories carry their stated open-source licences.
+          Research content and data tables on this site are published under CC BY 4.0. Each replication repository sets its own terms.
         </figcaption>
       </figure>
 
       <h2 id="cite">How to cite and reuse</h2>
       <p class="about-cite">Zukowski, Z. (2026). Tokenization Systems letters registry [data set]. Tokenization Systems. https://tokenization.systems/letters/letters.json (retrieved on the date you downloaded it)</p>
-      <p>Research content is CC BY 4.0: reuse it with attribution and a link. Code is governed by its repository's licence. For a dataset that is not published here, or for the exhibit files behind a paper, write to <a href="mailto:Zach@Tokenization.Systems?subject=Data%20request">Zach@Tokenization.Systems</a> with the paper and the exhibit you need.</p>
+      <p>Research content on this site is CC BY 4.0: reuse it with attribution, a link to the licence and a note of any changes. Each replication repository sets its own terms. For a dataset that is not published here, or for the exhibit files behind a paper, write to <a href="mailto:Zach@Tokenization.Systems?subject=Data%20request">Zach@Tokenization.Systems</a> with the paper and the exhibit you need.</p>
     </section>
   </main>
     <!-- site-chrome:footer START (generated from _partials/footer.html; edit the partial, then: python3 scripts/render_chrome.py --write) -->

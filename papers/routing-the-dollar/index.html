@@ -52,14 +52,13 @@
   <meta property="og:image:width" content="3200" />
   <meta property="og:image:height" content="1800" />
   <meta property="og:site_name" content="Tokenization Systems" />
-  <meta property="og:image:alt" content="Control Layer Intensity Index across 19 gateway entities" />
+  <meta property="og:image:alt" content="Schematic of the Control Layer Intensity Index: six kinds of gateway from a dense to a thin control layer" />
   <link rel="canonical" href="https://tokenization.systems/papers/routing-the-dollar/" />
   <meta name="citation_title" content="Routing the Dollar: Gateway Infrastructure, Monetary Policy Transmission, and the Dollar&#x27;s International Functions in Digital Markets" />
   <meta name="citation_author" content="Zach Zukowski" />
   <meta name="citation_author_institution" content="Tokenization Systems" />
   <meta name="citation_publication_date" content="2026/02/18" />
   <meta name="citation_doi" content="10.2139/ssrn.6267698" />
-  <meta name="citation_fulltext_html_url" content="https://tokenization.systems/papers/routing-the-dollar/" />
   <meta name="citation_language" content="en" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -67,7 +66,7 @@
   <meta name="twitter:title" content="Routing the Dollar: Gateway Infrastructure, Monetary Policy Transmission, and the Dollar&#x27;s International Functions in Digital Markets" />
   <meta name="twitter:description" content="Stablecoin supply nearly doubled after September 2024 rate cut. 19 gateway operators scored across five regulatory dimensions. 35 months of on-chain data." />
   <meta name="twitter:image" content="https://tokenization.systems/Publication-Images/Routing_The_Dollar_CLII.png" />
-  <meta name="twitter:image:alt" content="Control Layer Intensity Index across 19 gateway entities" />
+  <meta name="twitter:image:alt" content="Schematic of the Control Layer Intensity Index: six kinds of gateway from a dense to a thin control layer" />
   <meta name="twitter:creator" content="@CryptoZach" />
 
   <link rel="icon" href="/Publication-Images/Zachcoin-32.png" type="image/png" sizes="32x32" />
@@ -179,7 +178,7 @@
           "name": "What is a stablecoin gateway?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A gateway is the specific operator that routes tokenized value at an entry or exit point: the issuer who mints, the exchange or custodian who holds, the transfer agent who keeps record, the validator who orders transactions, or the protocol maintainer who can upgrade the contract."
+            "text": "A gateway is the specific operator that routes tokenized value at an entry or exit point: the issuer who mints, the exchange or custodian who holds, the transfer agent who keeps record, the validator or block builder who orders transactions, or the protocol maintainer who can upgrade the contract."
           }
         }
       ]
@@ -344,7 +343,7 @@
       <figure class="paper-cover brief-figure" aria-labelledby="brief-clii-caption">
         <picture>
           <source type="image/webp" srcset="/Publication-Images/Routing_The_Dollar_CLII.webp" />
-          <img src="/Publication-Images/Routing_The_Dollar_CLII.png" width="3200" height="1800" alt="Control Layer Intensity Index across 19 gateway entities" loading="eager" fetchpriority="high" />
+          <img src="/Publication-Images/Routing_The_Dollar_CLII.png" width="3200" height="1800" alt="Schematic of the Control Layer Intensity Index: six kinds of gateway from a dense to a thin control layer" loading="eager" fetchpriority="high" />
         </picture>
         <figcaption id="brief-clii-caption">The Control Layer Intensity Index (CLII), a scoring framework that measures the operational control a stablecoin operator exercises over issuance, routing, custody, and compliance, classifies regulatory intensity across 19 gateway entities on five dimensions. The CLII measures compliance posture; it is a classification tool for where obligations attach, not a predictor of how a gateway performs under stress. Tier 1 above 0.75; Tier 2 from 0.30 to 0.75; Tier 3 below 0.30. Tier cutoffs are author-calibrated CLII thresholds, not industry standards.</figcaption>
       </figure>
@@ -485,8 +484,8 @@
         <p>Stablecoin supply and Federal Reserve balance-sheet variables move together in a long-run equilibrium relationship (cointegration) that is dollar-specific, with a co-movement sign that flips by regime. Under a conditional randomization null whose size is 0.05 by construction, stablecoin supply cointegrates with the Federal Reserve&rsquo;s securities held outright and overnight reverse repo (ON RRP) balances at two of the four lag orders with adequate residuals (trace = 46.01 against a 43.3 critical value at lag 8, p = 0.025; block bootstrap p = 0.032), while Bitcoin (p = 0.81) and Ethereum (p = 0.58) do not. The paper uses the Federal Reserve&rsquo;s securities portfolio rather than total assets because total assets include emergency lending facilities that peaked at $354 billion in March 2023 (excess kurtosis 41.6 versus 0.02 for securities held outright).</p>
         <p>The relationship should not be summarized as a simple, always-inverse story. Co-movement flips by regime: strongly positive during COVID-era quantitative easing, near zero during bivariate tightening (180-day rolling mean correlation +0.06 before the September 2024 cut), and strongly negative during easing (when rates are falling). The cointegration itself holds in both the tightening and easing subsamples (p = 0.031, and a marginal p = 0.048), while the inverse level correlation is strongest during easing (r = &minus;0.98).</p>
         <p>The strongest mechanism-consistent evidence comes from the yield spread between 3-month Treasury bills and on-chain lending rates: past values of that spread help forecast stablecoin supply growth (Granger F = 11.30, p = 0.001), with similar results using either Compound or Aave as the on-chain rate source. (Granger causality is a statistical test for whether past values of one variable help predict another; despite the name, it is not a test of true causation.) Fed and ON RRP shocks jointly account for 2.2% of stablecoin supply variance at 26 weeks (earlier drafts reported 13.9% on the mortgage-backed-securities series). The five-week half-life that earlier drafts gave for deviations from the long-run equilibrium is withdrawn.</p>
-        <p>Across all 25 FOMC meetings in the sample window, no baseline-adjusted policy announcement effect survives Bonferroni correction for multiple testing (the largest unadjusted result, supply growth five days after neutral holds, reaches p = 0.002 and falls to p = 0.092 once the pre-existing supply trend is removed), so the evidence sits in the slower equilibrium and yield-spread channels, not in high-frequency reactions to rate decisions.</p>
-        <p>Issuers hold reserves in Treasury bills and keep the spread between what those reserves earn and what they pay holders (nothing, under current U.S. stablecoin law). During tightening, that spread widens and every dollar of stablecoin issued becomes more profitable. During easing, the issuer&apos;s margin shrinks, but rate cuts compress the gap between Treasury bill yields and on-chain lending rates, making stablecoin-denominated lending more competitive. The paper treats both channels as consistent with money-market transmission; direct capital-flow measurement is outside the scope here.</p>
+        <p>Across all 25 FOMC meetings in the sample window, no baseline-adjusted policy announcement effect survives Bonferroni correction for multiple testing (the largest unadjusted result, supply growth five days after neutral holds, reaches p = 0.002 and rises to p = 0.092 once the pre-existing supply trend is removed), so the evidence sits in the slower equilibrium and yield-spread channels, not in high-frequency reactions to rate decisions.</p>
+        <p>Issuers hold reserves mostly in Treasury bills and repo, pay holders no interest, and keep what is left of the yield after payments to distributors such as Coinbase. The GENIUS Act will forbid issuer interest from January 18, 2027. During tightening, that margin widens and every dollar of stablecoin issued becomes more profitable. During easing, the issuer&apos;s margin shrinks, but rate cuts compress the gap between Treasury bill yields and on-chain lending rates, making stablecoin-denominated lending more competitive. The paper treats both channels as consistent with money-market transmission; direct capital-flow measurement is outside the scope here.</p>
         <p>This relationship distributes unevenly across gateway types. Institutional gateways (Tier 1 and Tier 2) share the aggregate inverse pattern. Permissionless protocol volumes (Tier 3) trend in the opposite direction, rising alongside decentralized finance usage growth, not in lockstep with the Fed policy series used here. The aggregate number masks a structural split.</p>
         <p class="brief-what-this-means"><strong>What this means:</strong> The paper supports a dollar-specific transmission channel consistent with money-market mechanics rather than a blanket claim that stablecoin supply always moves mechanically opposite the Fed's balance sheet.</p>
       </section>
@@ -494,7 +493,7 @@
       <section class="brief-findings" aria-labelledby="deep-finding2-heading">
         <h2 id="deep-finding2-heading">2. Concentration sits in the routing layer</h2>
         <p>The CLII classifies regulatory intensity across 19 gateway entities. On Ethereum, the monitored routing surface breaks down as: Tier 2 at 55% of gross volume, Tier 1 at 41%, and Tier 3 at 4%. After netting out internal rebalancing transfers (where gateways move funds between their own wallets, inflating gross volume), Tier 2 falls to 50% and Tier 1 rises to 47%, so the market is closer to regulated/offshore near-parity than the gross numbers suggest.</p>
-        <p>Tier 1 is effectively a two-firm market: Coinbase accounts for 56% of Tier 1 volume and Circle 44%. Entity-level concentration (HHI = 2,742 gross, 2,583 net, where the Herfindahl-Hirschman Index measures market concentration and values above 1,800 indicate a highly concentrated market under the 2023 DOJ/FTC Merger Guidelines) exceeds the threshold for a highly concentrated market, and the three-tier index stands at 5,021 (against a three-group mathematical floor of 3,333).</p>
+        <p>Tier 1 is effectively a two-firm market: Coinbase accounts for 56% of Tier 1 volume and Circle 44%. Entity-level concentration (HHI = 2,742 gross, 2,583 net, where the Herfindahl-Hirschman Index measures market concentration and values above 1,800 indicate a highly concentrated market under the 2023 DOJ/FTC Merger Guidelines) exceeds the threshold for a highly concentrated market, and the daily three-tier index averages 5,021 (against a three-group mathematical floor of 3,333).</p>
         <p>That concentration extends below the gateway layer. In the monthly counterparty network, unique counterparties fell 25% and cross-gateway transaction-pairs dropped from 5.8% to 2.6% even as volume doubled. One market-making firm (Wintermute) saw its share of identified counterparty volume rise from 1.4% to 19.9%, making intermediary concentration part of the control-layer story alongside gateway concentration.</p>
         <p>Control environments also differ by chain. Tier 1 handles 41% of monitored gateway volume on Ethereum, about 18% of measured institutional transfers on Solana, and none on Tron, where all measured gateway volume runs through offshore exchanges and the Tether treasury. (Earlier drafts gave Tier 3 protocols 58% of Tron&rsquo;s volume; that comparison is withdrawn.) The token mix differs by chain, so these shares do not hold the token constant: Ethereum&rsquo;s and Solana&rsquo;s pool USDC and USDT, and Tron&rsquo;s is USDT alone. For USDT, Tier 1 handles 10.8% of monitored volume on Ethereum and none on Tron.</p>
         <p class="brief-what-this-means"><strong>What this means:</strong> Token-level supply tells you who issued the dollar. Gateway-level flow data tell you who routed it, where risk is concentrating, and which control environment applies.</p>
@@ -532,7 +531,7 @@
         Tier 1 is a Coinbase-Circle duopoly: 56% / 44% of Tier 1 volume<br>
         Counterparties declined 25% · cross-gateway share 5.8% → 2.6%<br>
         Wintermute intermediary share: 1.4% → 19.9%<br>
-        Entity HHI 2,742 gross / 2,583 net (highly concentrated by DOJ/FTC 1,800 standard) · three-tier HHI 5,021<br>
+        Entity HHI 2,742 gross / 2,583 net (highly concentrated by DOJ/FTC 1,800 standard) · three-tier HHI 5,021 (all daily averages)<br>
         3,804 monthly transaction-pair relationships</span></p>
         <p><span class="key-num" aria-hidden="true">4</span><span class="key-num-copy"><strong>SVB stress episode</strong><br>
         Tier 1 share: 63% → 13% → 57%<br>
@@ -554,7 +553,7 @@
         <p>Dollar stablecoins extend the dollar's exchange, store-of-value, and funding functions into blockchain markets, largely outside the Federal Reserve's standard supervisory perimeter. This paper argues the policy-relevant unit is the gateway (the issuer, exchange, or protocol that routes stablecoin value), because the same dollar token inherits different compliance, monetary, and stress properties depending on which gateway processes it. These are descriptive findings; none should be read as causal estimates.</p>
         <p><strong>Data.</strong> Daily Ethereum gateway transfers (19 entities, 51 addresses, 27.7% of USDC/USDT volume), monthly counterparty networks (15 gateways, 35 months, 3,804 unique transaction-pair relationships), multi-chain flow decomposition across 9 blockchains ($60.6T Artemis-filtered transfer volume), and stress-episode windows around the SVB crisis and the BUSD regulatory action.</p>
         <p><strong>Monetary transmission.</strong> Stablecoin supply is cointegrated with Fed balance-sheet variables, consistent with money-market transmission. Under a conditional randomization null on the Federal Reserve&rsquo;s securities held outright and ON RRP balances, cointegration rejects at two of the four adequate lags (trace = 46.01 against a 43.3 critical value at lag 8, p = 0.025), while Bitcoin (p = 0.81) and Ethereum (p = 0.58) do not. The relation holds in both the tightening and easing subsamples (p = 0.031, and a marginal p = 0.048), while inverse level correlations are strongest during easing (r = &minus;0.98). A yield-spread channel provides mechanism-consistent evidence: it forecasts stablecoin supply growth at lag 1 (Granger F = 11.30, p = 0.001). Fed and ON RRP innovations jointly account for 2.2% of stablecoin supply variance at 26 weeks (earlier drafts reported 13.9% on the mortgage-backed-securities series). The five-week half-life in earlier drafts is withdrawn. Across all 25 FOMC decisions in the sample window, no baseline-adjusted announcement effect survives Bonferroni correction. The co-movement distributes unevenly: institutional gateways share the aggregate negative correlation (Tier 1 r = &minus;0.56, Tier 2 r = &minus;0.45), while permissionless protocol volumes trend positively (Tier 3 r = +0.37).</p>
-        <p><strong>Gateway classification.</strong> The Control Layer Intensity Index (CLII) classifies regulatory intensity across five weighted dimensions: Regulatory License 25%, Reserve Transparency 20%, Freeze/Blacklist Capability 20%, Compliance Infrastructure 20%, Geographic Restrictions/Sanctions 15%. Tier 1 above 0.75; Tier 2 from 0.30 to 0.75; Tier 3 below 0.30. The CLII measures operational control intensity across routing, custody, and compliance functions. Circle (0.92) and Coinbase (0.85) produced opposite flow retention during SVB (1.39x vs. 2.63x) based on entity-specific banking exposure. Concentration increased as volume grew: unique counterparties declined 25%, cross-gateway connections fell from 5.8% to 2.6%, and Wintermute's share of identified counterparty volume rose from 1.4% to 19.9%.</p>
+        <p><strong>Gateway classification.</strong> The Control Layer Intensity Index (CLII) classifies regulatory intensity across five weighted dimensions: Regulatory License 25%, Reserve Transparency 20%, Freeze/Blacklist Capability 20%, Compliance Infrastructure 20%, Geographic Restrictions/Sanctions 15%. Tier 1 above 0.75; Tier 2 from 0.30 to 0.75; Tier 3 below 0.30. The CLII measures operational control intensity across routing, custody, and compliance functions. Circle (0.92) and Coinbase (0.85) showed sharply different flow retention during SVB (1.39x vs. 2.63x) based on entity-specific banking exposure. Concentration increased as volume grew: unique counterparties declined 25%, cross-gateway connections fell from 5.8% to 2.6%, and Wintermute's share of identified counterparty volume rose from 1.4% to 19.9%.</p>
         <p><strong>Stress transmission.</strong> Two stress episodes bracket the range of gateway-level reallocation. During SVB, gateway transfer volume rotated across dollar gateways; Tier 1 share collapsed from 63% to 13% and recovered to 57% after banking-sector interventions. Three issuers with no direct SVB exposure saw their stablecoins depeg through reserve-chain contagion (DAI directly, then Paxos&rsquo;s USDP and Gemini&rsquo;s GUSD via DAI&rsquo;s PSMs). During the BUSD wind-down (no peg pressure), displaced capital migrated to USDT and Binance-adjacent routing, with limited rotation into the highest-CLII venues in the same window. Wintermute&rsquo;s role expanded materially during the migration; precise volume figures require a dedicated methodology not reconstructed in this paper. In both episodes, the salient variation was entity-level, and volume moved in directions that token-level frameworks would not have predicted.</p>
         <p><strong>Deposit displacement.</strong> The paper does not find evidence that stablecoin growth displaces bank deposits at current scale (first-differenced correlation = +0.12, near zero). The more relevant finding is that deposit recycling varies sharply by issuer: Tether 3.69% bank deposits, Circle 14.24%, Gemini 100%. The monetary impact of stablecoin growth depends on which issuer absorbs it and which banks hold those reserves.</p>
       </div>
@@ -590,7 +589,7 @@
           <li class="audience-chip">Market infrastructure teams</li>
         </ul>
       </div>
-        <p class="paper-metadata-strip">SSRN · Prepared for the Fifth Conference on International Roles of the U.S. Dollar,<br>Federal Reserve Board and Federal Reserve Bank of New York, June 2026</p>
+        <p class="paper-metadata-strip">SSRN · Prepared for the Fifth Conference on the International Roles of the U.S. Dollar,<br>Federal Reserve Board and Federal Reserve Bank of New York, June 2026</p>
         
       </section>
 
@@ -599,7 +598,7 @@
         <div class="companion-cards">
           <a href="/papers/mvep/" class="companion-card">
             <strong>Minimum Viable Equivalence Pack</strong>
-            <span>The diligence framework applied to the gateways this paper identifies.</span>
+            <span>A diligence framework for tokenized products, to set beside the gateway scores of this paper.</span>
           </a>
           <a href="/papers/control-layer-war/" class="companion-card">
             <strong>The Control Layer War</strong>
@@ -615,7 +614,7 @@
         </div>
       </div>
       <div class="brief-meta paper-submission-contact" id="submission-contact">
-        <p>Prepared for the Fifth Conference on International Roles of the U.S. Dollar, Federal Reserve Board and Federal Reserve Bank of New York, June 22-23, 2026.</p>
+        <p>Prepared for the Fifth Conference on the International Roles of the U.S. Dollar, Federal Reserve Board and Federal Reserve Bank of New York, June 22-23, 2026.</p>
         <p class="paper-contact-strip">Want to discuss Fed-stablecoin transmission, gateway concentration, or stress-routing analysis? <a href="mailto:Zach@Tokenization.Systems?subject=Routing%20the%20Dollar%20-%20Discussion">Zach@Tokenization.Systems</a></p>
       </div>
     </article>

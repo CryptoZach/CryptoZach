@@ -1133,7 +1133,7 @@ def gen_letters_json(m):
         "verified_on": m.verified_on,
         "outcome_states": m.reg["_meta"]["outcome_states"],
         "recommendation_statuses": m.reg["_meta"]["recommendation_statuses"],
-        "letters": [public_letter(l) for l in m.filing_order()],
+        "letters": [{**public_letter(l), "recommendations": [{**r, "status": m.rec_status(l, r)} for r in l["recommendations"]]} for l in m.filing_order()],
         "proceedings": m.procs,
         "watch": m.current_watch(),
     }
@@ -1862,8 +1862,8 @@ def gen_explorers(m, problems):
     agency_name = lambda k: (f"{esc(ex['agencies'][k]['name'])} ({plural(ag[k][0], 'letter')}: {esc(ex['agencies'][k]['topics'])})")
     named = [a for l in m.federal for a in l["agencies"]]
     recipients = sorted(set(named), key=lambda a: (-named.count(a), a))
-    # 7 rulemakings of the April batch shared 6 docket numbers (the same rule as check_letter_count.py's D).
-    dockets = len({l["proceeding"] for l in m.federal}) - 1
+    # One docket for each proceeding (the same rule as check_letter_count.py's D).
+    dockets = len({l["proceeding"] for l in m.federal})
     first, last = min(l["filed"] for l in m.federal), max(l["filed"] for l in m.federal)
     supplements = sum(1 for l in m.federal if l.get("supplements"))
 
@@ -1881,7 +1881,7 @@ def gen_explorers(m, problems):
          f"Filed {fmt_range(first, last)} across {dockets} dockets"),
         ("Recipient agencies", f"{len(recipients)} federal agencies", esc(", ".join(recipients))),
         ("Numbered recommendations", f"{m.n_recs} concrete asks", "Every ask indexed with statutory &amp; empirical citations"),
-        ("Initial 10-day sprint", "8 letters (Apr 10 to 20)", "7 rulemakings across 6 docket IDs and 6 agencies"),
+        ("Initial 10-day sprint", "8 letters (Apr 10 to 20)", "7 rulemakings, each on its own docket, at 6 agencies"),
     ]) + rows("aRows", [
         (agency_name(k), f"{plural(ag[k][0], 'letter')} · {recs(ag[k][1])}", esc(ex["agencies"][k]["note"])) for k in by_recs
     ] + [("International (" + esc(and_list(l["agency_display"] for l in intl)) + ")", plural(len(intl), "response"),

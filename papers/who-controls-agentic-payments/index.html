@@ -49,17 +49,16 @@
   <meta property="og:description" content="Control-layer measurement of agentic payments: x402 facilitator concentration clears merger-guidelines thresholds on every chain; leaders can differ by layer." />
   <meta property="og:url" content="https://tokenization.systems/papers/who-controls-agentic-payments/" />
   <meta property="og:image" content="https://tokenization.systems/Publication-Images/Control_Layer.webp" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="675" />
+  <meta property="og:image:width" content="1401" />
+  <meta property="og:image:height" content="933" />
   <meta property="og:site_name" content="Tokenization Systems" />
-  <meta property="og:image:alt" content="Control layer diagram: agentic payments route through a small set of facilitator operators that verify the authorization, submit settlement on chain, and pay the gas." />
+  <meta property="og:image:alt" content="Control layer illustration: value flows through a device with routing defaults, holds and freezes, sweeps, and audit logs" />
   <link rel="canonical" href="https://tokenization.systems/papers/who-controls-agentic-payments/" />
   <meta name="citation_title" content="Who Controls Agentic Payments? Facilitator Concentration, Subsidy Pipelines, and Settlement Accountability in x402" />
   <meta name="citation_author" content="Zach Zukowski" />
   <meta name="citation_author_institution" content="Tokenization Systems" />
   <meta name="citation_publication_date" content="2026/09/05" />
   <meta name="citation_doi" content="10.2139/ssrn.7396241" />
-  <meta name="citation_fulltext_html_url" content="https://tokenization.systems/papers/who-controls-agentic-payments/" />
   <meta name="citation_language" content="en" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -67,7 +66,7 @@
   <meta name="twitter:title" content="Who Controls Agentic Payments?" />
   <meta name="twitter:description" content="Control-layer measurement of agentic payments: x402 facilitator concentration clears merger-guidelines thresholds on every chain; leaders can differ by layer." />
   <meta name="twitter:image" content="https://tokenization.systems/Publication-Images/Control_Layer.webp" />
-  <meta name="twitter:image:alt" content="Control layer diagram for agentic payments: buyers authorize, facilitators settle, and the facilitator layer is where operational power sits." />
+  <meta name="twitter:image:alt" content="Control layer illustration: value flows through a device with routing defaults, holds and freezes, sweeps, and audit logs" />
   <meta name="twitter:creator" content="@CryptoZach" />
 
   <link rel="icon" href="/Publication-Images/Zachcoin-32.png" type="image/png" sizes="32x32" />
@@ -291,7 +290,7 @@
 
 
       <div class="paper-thesis">
-        <p>Agentic payments are usually described by their tokens and their throughput. The more consequential question is who routes them. When an agent pays over x402, the value moves as a familiar stablecoin, but the payment clears through a facilitator: the operator that verifies the authorization, submits settlement on chain, and pays the gas. The buyer never broadcasts.</p>
+        <p>Agentic payments are usually described by their tokens and their throughput. The more consequential question is who routes them. When an agent pays over x402, the value usually moves as a familiar stablecoin, but the payment clears through a facilitator: the operator that verifies the authorization, submits settlement on chain, and pays the gas. The buyer never broadcasts.</p>
         <p>That makes a small set of operators the locus of three questions token-level measurement cannot reach: how concentrated the settlement layer is, what happens to the agents depending on a facilitator when it fails or withdraws, and which supervisor holds it to account. This paper measures all three across the three chains the x402scan facilitator registry covers.</p>
       </div>
 
@@ -299,7 +298,7 @@
         <h2 id="at-a-glance-heading">At a glance</h2>
         <p><strong>Question</strong><br />Who controls agentic payments: how concentrated is the facilitator layer that settles them, how much of the measured activity is organic, and where does accountability sit in the chain that delivers an agent-initiated payment?</p>
         <p><strong>Answer</strong><br />The settlement layer is more concentrated than the stablecoin gateway layer beneath it, the count layer and the value layer can have different leaders, a subsidized pipeline carried most payments in May and almost a third in July, and no layer of the composition chain currently composes accountability.</p>
-        <p><strong>Evidence base</strong><br />A settlement census across Base, Polygon and Solana, built from the x402scan facilitator registry (138 address entries across 29 facilitators and 3 networks) merged with two curated attribution maps, validated at payment level. On Base the merged set accounts for 92.3 percent of the authorization events of the 30 days to the May 2026 census, a conservative lower bound on coverage. For June and July it also counts 15 Base addresses that the registry has listed under Coinbase since June 22.</p>
+        <p><strong>Evidence base</strong><br />A settlement census across Base, Polygon and Solana, built from the x402scan facilitator registry (138 address entries across 29 facilitators and 3 networks on June 11, 2026) merged with two curated attribution maps, validated at payment level. On Base the merged set accounts for 92.3 percent of the authorization events of the 30 days to the May 2026 census, a conservative lower bound on coverage. For June and July it also counts 15 Base addresses that the registry has listed under Coinbase since June 22.</p>
       </aside>
 
       <div class="paper-key-numbers">
@@ -465,7 +464,7 @@
       <div class="paper-abstract">
         <h2>What this paper changes</h2>
         <p>Existing x402 measurement counts transactions, estimates volume, and filters wash activity. That work answers "how much," and its answers disagree by an order of magnitude depending on filters. This paper asks "through whom," which is the question that determines financial-stability and consumer-protection exposure, for the same reason it mattered for stablecoins in the program's earlier gateway work.</p>
-        <p>Two structural properties of the protocol make the question answerable. Under the default per-payment schemes the buyer never broadcasts, so every payment settled that way passes through a facilitator and the facilitator layer is observable at per-payment granularity from public chain data. And settlement is a one-way authorization, so the payment is irreversible once submitted. The first property is what makes the measurement possible today; the paper discusses why that observability is likely temporary.</p>
+        <p>Two structural properties of the protocol make the question answerable. Under the default per-payment schemes the buyer never broadcasts, so every payment settled that way passes through a facilitator and the facilitator layer is observable at per-payment granularity from public chain data. And settlement is a one-way transfer without a chargeback, so the payment is irreversible once the chain has finalized it. The first property is what makes the measurement possible today; the paper discusses why that observability is likely temporary.</p>
 
         <h2>Core findings</h2>
         <p>Five results organize the paper: concentration above both antitrust thresholds on every chain measured; count and value layers that can have different leaders, as on Solana and, until June, on Base; a subsidized pipeline that carried most cross-chain counts in May and almost a third in July, exposed by buyer cardinality; a value layer that is small measured against its own rails; and a composition chain with no accountable layer.</p>
@@ -473,7 +472,7 @@
 
         <h2>Methods and data</h2>
         <p><strong>Settlement fingerprint.</strong> The dominant exact-EVM scheme settles via <code>transferWithAuthorization()</code> on EIP-3009 tokens, in practice USDC: the buyer signs an EIP-712 authorization off chain and the facilitator submits it, which leaves a per-payment record attributable to the submitting operator.</p>
-        <p><strong>Census frame.</strong> Three merged sources: the machine-readable x402scan facilitator registry (138 address entries across 29 facilitators and 3 networks) plus two curated attribution maps. On Base the merged set accounts for 92.3 percent of the authorization events of the 30 days to the May 2026 census, which is a conservative lower bound on coverage because the denominator includes non-x402 EIP-3009 traffic. For June and July the census also counts the 15 Base addresses that the registry added under Coinbase on June 22, because the chain ties them to Coinbase's pool.</p>
+        <p><strong>Census frame.</strong> Three merged sources: the machine-readable x402scan facilitator registry (138 address entries across 29 facilitators and 3 networks on June 11, 2026) plus two curated attribution maps. On Base the merged set accounts for 92.3 percent of the authorization events of the 30 days to the May 2026 census, which is a conservative lower bound on coverage because the denominator includes non-x402 EIP-3009 traffic. For June and July the census also counts the 15 Base addresses that the registry added under Coinbase on June 22, because the chain ties them to Coinbase's pool.</p>
         <p><strong>The buyer-cardinality classifier.</strong> Events per distinct buyer per month, computed at submitter, facilitator or chain level, flags candidate pipeline activity for investigation, using settlement data only.</p>
         <p><strong>Denominator discipline.</strong> Concentration claims are anchored to the July 2026 snapshot, with the payment-level-validated May 2026 snapshot retained throughout as the baseline, and the measured numbers reproduce from the committed artifacts listed in the paper's reproducibility appendix, with the exceptions it names.</p>
 

@@ -40,13 +40,13 @@
   <meta name="theme-color" content="#0a0c10" />
 
   <title>Tokenized Equity: Robinhood Tokens vs xStocks | Tokenization Systems</title>
-  <meta name="description" content="Compares Robinhood Stock Tokens (closed-loop OTC derivative) and Backed xStocks (open share-backed certificates). Diligence questions for claim quality." />
+  <meta name="description" content="Compares the Robinhood Stock Tokens of June 2025 (closed-loop OTC derivative) and Backed xStocks (open share-backed certificates). Diligence questions for claim quality." />
   <meta name="author" content="Zach Zukowski" />
   <meta name="keywords" content="tokenized equity, Robinhood Stock Tokens, Backed xStocks, tokenized securities, Arbitrum, Solana, ERC-20, custody, market structure, DLT pilot, MiCA, MiFID, prospectus" />
 
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Tokenized Equity: Robinhood Tokens vs xStocks" />
-  <meta property="og:description" content="Compares Robinhood Stock Tokens (closed-loop OTC derivative) and Backed xStocks (open share-backed certificates). Diligence questions for claim quality." />
+  <meta property="og:description" content="Compares the Robinhood Stock Tokens of June 2025 (closed-loop OTC derivative) and Backed xStocks (open share-backed certificates). Diligence questions for claim quality." />
   <meta property="og:url" content="https://tokenization.systems/papers/tokenized-equity/" />
   <meta property="og:image" content="https://tokenization.systems/Publication-Images/Tokenized-Equity-Image.webp" />
   <meta property="og:image:width" content="1600" />
@@ -58,7 +58,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@CryptoZach" />
   <meta name="twitter:title" content="Tokenized Equity: Robinhood Tokens vs xStocks" />
-  <meta name="twitter:description" content="Compares Robinhood Stock Tokens (closed-loop OTC derivative) and Backed xStocks (open share-backed certificates). Diligence questions for claim quality." />
+  <meta name="twitter:description" content="Compares the Robinhood Stock Tokens of June 2025 (closed-loop OTC derivative) and Backed xStocks (open share-backed certificates). Diligence questions for claim quality." />
   <meta name="twitter:image" content="https://tokenization.systems/Publication-Images/Tokenized-Equity-Image.webp" />
   <meta name="twitter:image:alt" content="Tokenized equity: digital tokens and traditional stock representation" />
   <meta name="twitter:creator" content="@CryptoZach" />
@@ -124,7 +124,7 @@
           "name": "What are Robinhood Stock Tokens?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Robinhood Stock Tokens are closed-loop OTC derivative contracts inside the Robinhood Europe UAB app. Arbitrum-based, EU-only, 24/5 trading. The investor's claim is on Robinhood Europe, not on the underlying U.S. equity directly."
+            "text": "The Robinhood Stock Tokens of June 2025, called Classic Stock Tokens since July 2026, are closed-loop OTC derivative contracts inside the Robinhood Europe UAB app. Arbitrum-based, for customers in the EEA, 24/5 trading. The investor's claim is on Robinhood Europe, not on the underlying U.S. equity directly."
           }
         },
         {
@@ -140,7 +140,7 @@
           "name": "How do Robinhood Stock Tokens and Backed xStocks differ in legal claim?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Robinhood Stock Tokens are derivative contracts: the investor's claim is on Robinhood Europe as the contract counterparty. Backed xStocks are certificates issued by a Jersey SPV: the investor's claim is on the SPV and, indirectly, on the underlying shares the SPV holds."
+            "text": "The Robinhood Stock Tokens of June 2025, called Classic Stock Tokens since July 2026, are derivative contracts: the investor's claim is on Robinhood Europe as the contract counterparty. Backed xStocks are certificates issued by a Jersey SPV: the investor is a creditor of the SPV, and a Security Agent can sell the shares the SPV holds and pay out the proceeds if it defaults."
           }
         },
         {
@@ -266,13 +266,13 @@
 
 
 
-      <p class="paper-thesis">Two June 30, 2025 tokenized-equity launches in Europe took different paths to the same goal: giving users on crypto rails access to U.S. equities. <strong>Robinhood Stock Tokens</strong> are closed-loop OTC derivative contracts inside the Robinhood Europe UAB app (Arbitrum-based, EU-only, 24/5 trading). <strong>Backed xStocks</strong> are freely transferable tracker certificates issued through a Jersey special purpose vehicle (SPV) and backed 1:1 by segregated shares, distributed across Kraken, Bybit, and Solana DeFi venues (ERC-20 and SPL, 24/7 trading). The core trade-off is broker-wrapped synthetic exposure with internal liquidity versus open, collateralized, multi-venue tokenized certificates with composability and more technical risk.</p>
+      <p class="paper-thesis">Two June 30, 2025 tokenized-equity launches in Europe took different paths to the same goal: giving users on crypto rails access to U.S. equities. <strong>Robinhood Stock Tokens</strong> are closed-loop OTC derivative contracts inside the Robinhood Europe UAB app (Arbitrum-based, EEA customers only, 24/5 trading). Since July 2026 they are called Classic Stock Tokens, and the name Stock Tokens stands for a new product that is not covered here. <strong>Backed xStocks</strong> are freely transferable tracker certificates issued through a Jersey special purpose vehicle (SPV) and backed 1:1 by segregated shares, distributed across Kraken, Bybit, and Solana DeFi venues (SPL at launch and ERC-20 later, 24/7 onchain and 24/5 on Kraken at launch). The core trade-off is broker-wrapped synthetic exposure with internal liquidity versus open, collateralized, multi-venue tokenized certificates with composability and more technical risk.</p>
 
       <aside class="brief-at-a-glance" aria-labelledby="at-a-glance-heading">
         <h2 id="at-a-glance-heading">At a glance</h2>
         <p><strong>Question</strong><br />When two tokenized-equity vehicles launch on the same date to put U.S. equities on crypto rails, where does the investor's claim actually sit, and how does that shape liquidity and risk?</p>
-        <p><strong>Answer</strong><br />The two architectures differ most in where the claim rests: Robinhood Stock Tokens are closed-loop OTC derivative contracts, so the holder has a contractual claim on Robinhood Europe as counterparty (covered by Lithuania's compensation scheme up to 22,000 euros), while Backed xStocks are freely transferable tracker certificates backed 1:1 by segregated shares held through a Jersey SPV and secured by a Security Agent. Robinhood centralizes liquidity in one venue with a plus or minus 0.5% price collar; xStocks distribute it across Kraken, Bybit, and Solana DeFi venues, trading continuity for composability and more technical risk. Neither structure gives ordinary shareholder voting rights; both deliver economic exposure, and the article's view that xStocks have stronger long-run network effects is an argument about market structure, not a demonstrated outcome from the June 2025 launch.</p>
-        <p><strong>Evidence base</strong><br />A comparative launch anatomy of two June 30, 2025 European launches (Robinhood Stock Tokens on a closed Arbitrum instance versus Backed xStocks as ERC-20 and Solana SPL certificates), examining legal form, investor claim, liquidity architecture, and risk surface against the late-June/early-July 2025 EU, U.S., and ECB regulatory backdrop.</p>
+        <p><strong>Answer</strong><br />The two architectures differ most in where the claim rests: Robinhood Stock Tokens are closed-loop OTC derivative contracts, so the holder has a contractual claim on Robinhood Europe as counterparty, while Backed xStocks are freely transferable tracker certificates backed 1:1 by segregated shares held through a Jersey SPV and secured by a Security Agent. Robinhood centralizes liquidity in one venue with a plus or minus 0.5% price collar; xStocks distribute it across Kraken, Bybit, and Solana DeFi venues, trading continuity for composability and more technical risk. Neither structure gives ordinary shareholder voting rights; both deliver economic exposure, and the article's view that xStocks have stronger long-run network effects is an argument about market structure, not a demonstrated outcome from the June 2025 launch.</p>
+        <p><strong>Evidence base</strong><br />A comparative launch anatomy of two June 30, 2025 European launches (Robinhood Stock Tokens on Arbitrum One, closed to outside transfers, versus Backed xStocks as Solana SPL certificates), examining legal form, investor claim, liquidity architecture, and risk surface against the late-June/early-July 2025 EU, U.S., and ECB regulatory backdrop.</p>
       </aside>
 
       <section class="brief-findings brief-findings--cards" aria-labelledby="brief-findings-heading">
@@ -281,7 +281,7 @@
           <span class="brief-finding-num" aria-hidden="true">1</span>
           <div class="brief-finding-copy">
             <h3>The central distinction is where the investor’s claim sits</h3>
-            <p>Robinhood users hold a contractual claim on Robinhood Europe (counterparty exposure, Lithuania’s compensation scheme up to €22,000). Backed holders hold tracker certificates backed by shares held through an SPV and secured through a Security Agent (stronger collateral chain if the issuer fails). Neither structure gives ordinary shareholder voting rights; both deliver economic exposure.</p>
+            <p>Robinhood users hold a contractual claim on Robinhood Europe (counterparty exposure). Backed holders hold tracker certificates backed by shares held through an SPV and secured through a Security Agent (stronger collateral chain if the issuer fails). Neither structure gives ordinary shareholder voting rights; both deliver economic exposure.</p>
             <p class="brief-what-this-means"><strong>What this means:</strong> The label "tokenized stock" hides which entity an investor is actually exposed to, so buyers should read the legal claim structure before assuming the two products carry the same risk.</p>
           </div>
         </div>
@@ -330,7 +330,7 @@
         </div>
 
         <figcaption class="b4-explorer__foot">
-          Comparative launch anatomy of the June 30, 2025 European tokenized-equity launches (Robinhood Europe UAB on Arbitrum vs Backed Finance xStocks on Ethereum ERC-20 and Solana SPL).
+          Comparative launch anatomy of the June 30, 2025 European tokenized-equity launches (Robinhood Europe UAB on Arbitrum vs Backed Finance xStocks on Solana SPL).
         </figcaption>
       </figure>
 
@@ -349,34 +349,34 @@
 
       <div class="paper-abstract">
         <h2>Executive summary</h2>
-        <p>This article compares two tokenized-equity launch architectures from the same date: a closed-loop, OTC derivative model (Robinhood on Arbitrum) and an open, share-backed certificate model (Backed xStocks on Ethereum and Solana). The regulatory and central-bank pilots of late June and early July 2025 explain the timing; the article&rsquo;s contribution is the comparative anatomy of legal form, investor claim, liquidity architecture, and risk surface.</p>
+        <p>This article compares two tokenized-equity launch architectures from the same date: a closed-loop, OTC derivative model (Robinhood on Arbitrum) and an open, share-backed certificate model (Backed xStocks on Solana, with Ethereum later in 2025). Regulatory and central-bank steps of late June and early July 2025 form the backdrop; the article&rsquo;s contribution is the comparative anatomy of legal form, investor claim, liquidity architecture, and risk surface.</p>
 
         <h2>1. Product overviews: two architectures</h2>
-        <p><strong>Robinhood Stock Tokens.</strong> OTC derivative contracts on a closed Arbitrum instance. Users buy inside the Robinhood app, cannot withdraw tokens to external wallets, and rely on Robinhood to quote prices, hedge exposure, and manage corporate-action adjustments. The blockchain layer exists but is largely invisible to the end user at launch. Legally closer to contract-for-difference broker contracts than to portable on-chain securities.</p>
-        <p><strong>Backed xStocks.</strong> Transferable tracker certificates (classified as debt securities) issued through a Jersey SPV, backed 1:1 by underlying shares held through custody arrangements and secured by a Security Agent. Launched as ERC-20 and Solana SPL tokens (SPL is the Solana Program Library token standard, Solana's fungible-token primitive analogous to Ethereum's ERC-20), with distribution across Kraken, Bybit, and Solana DeFi venues. Broader chain expansion discussed as a forward path.</p>
+        <p><strong>Robinhood Stock Tokens.</strong> OTC derivative contracts recorded on the public Arbitrum One network. Users buy inside the Robinhood app, cannot withdraw tokens to external wallets, and rely on Robinhood to quote prices, hedge exposure, and manage corporate-action adjustments. The blockchain layer exists but is largely invisible to the end user at launch. Legally closer to contract-for-difference broker contracts than to portable on-chain securities.</p>
+        <p><strong>Backed xStocks.</strong> Transferable tracker certificates (classified as debt securities) issued through a Jersey SPV, backed 1:1 by underlying shares held through custody arrangements and secured by a Security Agent. Launched as Solana SPL tokens (SPL is the Solana Program Library token standard, Solana's fungible-token primitive analogous to Ethereum's ERC-20), with distribution across Kraken, Bybit, and Solana DeFi venues. Ethereum (ERC-20) and other chains followed later in 2025.</p>
         <p><em>Figures:</em> product and rights diagrams appear in the full Medium article.</p>
 
-        <h2>2. Regulatory context: launch catalysts, not blanket approvals</h2>
+        <h2>2. Regulatory context: a backdrop, not blanket approvals</h2>
         <p>The late-June/early-July 2025 regulatory backdrop created a more favorable window for launch but did not amount to a universal approval for tokenized equities as a category.</p>
-        <p><strong>EU:</strong> ESMA&rsquo;s review of the DLT Pilot Regime (in force March 2023) on 25 Jun recommended a permanent framework; MiCA/MiFID templates reduced ambiguity for tokenized instruments.</p>
-        <p><strong>U.S.:</strong> As of the paper&rsquo;s original publication in July 2025, FINRA licensed Dinari (26 Jun) and the SEC remained in an observational posture. Status as of April 2026 is not independently re-verified; readers should check directly with FINRA BrokerCheck and SEC.gov for current status.</p>
-        <p><strong>ECB:</strong> The &ldquo;Pontes/Appia&rdquo; wholesale-DLT pilots (1 Jul) signaled future central-bank-money settlement on DLT rails.</p>
+        <p><strong>EU:</strong> ESMA&rsquo;s review of the DLT Pilot Regime (applied from March 2023) on 25 Jun recommended a permanent framework; MiCA/MiFID templates reduced ambiguity for tokenized instruments.</p>
+        <p><strong>U.S.:</strong> As of the paper&rsquo;s original publication in July 2025, Dinari Securities, a FINRA member, had just been registered by the SEC as a broker-dealer (20 Jun, reported 26 Jun), and the SEC otherwise remained in an observational posture. By its audited report, the firm had not opened any customer account by the end of 2025.</p>
+        <p><strong>ECB:</strong> The &ldquo;Pontes/Appia&rdquo; plan for wholesale DLT settlement (approved 1 Jul) signaled future central-bank-money settlement on DLT rails.</p>
         <p>The analytic point is how each product fits into existing legal frameworks: Robinhood used a non-transferable derivative structure to stay outside the prospectus path, while Backed used a Liechtenstein-approved prospectus and ISIN-bearing securities route.</p>
 
         <h2>3. Technical architecture: closed rails versus open rails</h2>
-        <p><strong>Robinhood:</strong> Closed Arbitrum-based settlement environment with internal custody, broker-controlled execution, and a &plusmn;0.5% price collar around reference prices. Trust concentrates in one broker and one app experience: fewer attack surfaces, more single-firm dependence.</p>
-        <p><strong>xStocks:</strong> Multi-chain architecture using Chainlink&rsquo;s Cross-Chain Interoperability Protocol (CCIP) for cross-chain state synchronization, Data Streams for sub-second pricing, and Proof of Reserve for collateral visibility. Trust distributes across smart contracts, custodians, exchanges, oracles, and bridge infrastructure: more composability, more technical and coordination risk.</p>
+        <p><strong>Robinhood:</strong> Settlement on Arbitrum One that is closed to outside transfers, with internal custody, broker-controlled execution, and a &plusmn;0.5% price collar around reference prices. Trust concentrates in one broker and one app experience: fewer attack surfaces, more single-firm dependence.</p>
+        <p><strong>xStocks:</strong> Launched on Solana and designed for several chains, with Chainlink&rsquo;s Cross-Chain Interoperability Protocol (CCIP) for later transfers between them, Data Streams for sub-second pricing, and Proof of Reserve for collateral visibility. Trust distributes across smart contracts, custodians, exchanges, oracles, and bridge infrastructure: more composability, more technical and coordination risk.</p>
 
         <h2>4. Investor rights and risk: contractual and certificate claims vs. direct share ownership</h2>
         <p>Both products deliver economic exposure through intermediary claims rather than direct registered shareholder status.</p>
-        <p><strong>Robinhood:</strong> Users hold a contractual claim on Robinhood Europe. Dividends pass through in-app. Robinhood can adjust, cash-settle, or terminate support for specific tokens. Investor protection through Lithuania&rsquo;s compensation scheme (&euro;22,000 cap). The central risk is direct platform and counterparty exposure.</p>
+        <p><strong>Robinhood:</strong> Users hold a contractual claim on Robinhood Europe. Dividends pass through in-app. Robinhood can adjust, cash-settle, or terminate support for specific tokens. EU compensation schemes cover client money and instruments that a failed firm cannot return, so a holder should not count on one for this claim. The central risk is direct platform and counterparty exposure.</p>
         <p><strong>Backed:</strong> Holders are creditors of the certificate structure. Dividends accrue through the collateral stack and redemption economics. Holders rely on issuer, custodian, and Security Agent functioning correctly. The central risk is issuer/custodian/oracle/bridge failure, offset by a stronger collateral structure and external transferability.</p>
         <p>The diligence question is claim quality: what exactly does the holder own, what is the claim priority if the issuer fails, and through how many intermediaries does the claim pass?</p>
         <p><em>See Medium for the full rights and risk schematic.</em></p>
 
         <h2>5. Market structure and liquidity: internalized versus network</h2>
-        <p><strong>Robinhood:</strong> Single-dealer internalized liquidity. Robinhood stands in the middle as principal market maker, offering stable app-native execution with opaque but capped spreads. 24/5 trading; activity queued or halted when underlying pricing is unavailable, preserving cleaner reference pricing.</p>
-        <p><strong>xStocks:</strong> Multi-venue arbitrage-linked liquidity across Kraken, Bybit, Raydium, and Jupiter. Spreads initially wider but compress over time through exchange competition, DeFi routing, and market-maker incentives. 24/7 trading, with a real off-hours trade-off: when U.S. equity markets are closed, token trading can drift from the last cash-market print, and arbitrage into real shares may not fully reopen until Monday.</p>
+        <p><strong>Robinhood:</strong> Single-dealer internalized liquidity. Robinhood stands in the middle as principal market maker, offering stable app-native execution. It says that it adds no commission or spread (other fees may apply), and each order carries a 0.5% limit around the reference price. 24/5 trading; activity queued or halted when underlying pricing is unavailable, preserving cleaner reference pricing.</p>
+        <p><strong>xStocks:</strong> Multi-venue arbitrage-linked liquidity across Kraken, Bybit, Raydium, and Jupiter. Spreads initially wider but compress over time through exchange competition, DeFi routing, and market-maker incentives. 24/7 trading onchain (Kraken opened with 24/5), with a real off-hours trade-off: when U.S. equity markets are closed, token trading can drift from the last cash-market print, and arbitrage into real shares may not fully reopen until Monday.</p>
         <p>The article&rsquo;s view is that xStocks have stronger long-run network effects if regulation remains manageable and DeFi integrations deepen. That is an argument about market structure and liquidity dynamics; it is not a demonstrated outcome from the June 2025 launch.</p>
 
         <h2>6. Adoption scenarios (2025-2027)</h2>
