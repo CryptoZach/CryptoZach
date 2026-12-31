@@ -124,7 +124,7 @@
           "name": "What is the CLARITY Act and why does it matter for tokenization?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The CLARITY Act (Digital Asset Market Clarity Act, 119th Congress) is a digital-asset market structure bill that the House passed in July 2025. The essay reads the Senate Banking Committee's draft of January 12, 2026. If a law close to that draft passes, outcomes will be decided by where compliance gets encoded and which interface or routing entity is responsible, not by security-versus-commodity classification."
+            "text": "The CLARITY Act (Digital Asset Market Clarity Act, 119th Congress) is a digital-asset market structure bill that the House passed in July 2025. The essay reads the Senate Banking Committee's draft of January 12, 2026. The essay expects that, if a law close to that draft passes, outcomes will be decided by where compliance gets encoded and which interface or routing entity is responsible, not by security-versus-commodity classification."
           }
         },
         {
@@ -132,7 +132,7 @@
           "name": "Why is the security-vs-commodity debate the wrong center of gravity?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Most CLARITY Act debate is framed as taxonomy: security versus commodity, SEC versus CFTC, DeFi versus CeFi. The essay argues the real outcomes depend on where compliance attaches in practice: interface ownership, routing defaults, sweep logic, hold authority, fee structures, and disclosure obligations."
+            "text": "The essay sees most of the CLARITY Act debate as a debate about taxonomy: security versus commodity, SEC versus CFTC, DeFi versus CeFi. It argues that the real outcomes depend on where compliance attaches in practice: interface ownership, routing defaults, sweep logic, hold authority, fee structures, and disclosure obligations."
           }
         },
         {
@@ -140,7 +140,7 @@
           "name": "What is the control layer in this paper?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The control layer is interfaces, routing defaults, sweep logic, holds and freezes, disclosures, and audit trails: the operational layer where policy becomes executable. Liability, concentration, and value capture often attach at the control layer, not the token level."
+            "text": "The control layer is interfaces, routing defaults, sweep logic, holds and freezes, disclosures, and audit trails: the operational layer where policy becomes executable. Liability, concentration, and value capture can attach at the control layer, not the token level."
           }
         },
         {
@@ -267,12 +267,12 @@
 
 
 
-      <p class="paper-thesis">Most CLARITY Act (the Digital Asset Market Clarity Act, 119th Congress) debate is framed as a taxonomy fight: security versus commodity, SEC versus CFTC, &ldquo;DeFi&rdquo; versus &ldquo;CeFi.&rdquo; The essay argues that this is the wrong center of gravity. If CLARITY passes in anything close to the Senate Banking Committee&rsquo;s draft of January 12, 2026, outcomes will be decided by where compliance gets encoded and who becomes the compelled operator of that compliance. In practice, the bottlenecks concentrate at the control layer (the operator and routing functions that govern issuance, custody, compliance, and redemption of a tokenized instrument): the interfaces people use, the routing defaults that determine where flow goes, the sweep engines that decide what balances become, and the hold and freeze systems on settlement, custody, and ledger infrastructure that turn policy intent into executable, auditable operations. As of December 28, 2026: CLARITY passed the House in July 2025, a Senate committee reported an amended text on June 1, 2026, and on September 15 a vote to take it up in the Senate failed, 49 to 50. Readers should check Congress.gov for current status.</p>
+      <p class="paper-thesis">The essay sees most of the debate on the CLARITY Act (the Digital Asset Market Clarity Act, 119th Congress) as a taxonomy fight: security versus commodity, SEC versus CFTC, &ldquo;DeFi&rdquo; versus &ldquo;CeFi.&rdquo; It argues that this is the wrong center of gravity. It expects that, if CLARITY passes in anything close to the Senate Banking Committee&rsquo;s draft of January 12, 2026, outcomes will be decided by where compliance gets encoded and who becomes the compelled operator of that compliance. In its view, the bottlenecks concentrate at the control layer (the operator and routing functions that govern issuance, custody, compliance, and redemption of a tokenized instrument): the interfaces people use, the routing defaults that determine where flow goes, the sweep engines that decide what balances become, and the hold and freeze systems on settlement, custody, and ledger infrastructure that turn policy intent into executable, auditable operations. As of December 28, 2026: CLARITY passed the House in July 2025, a Senate committee reported an amended text on June 1, 2026, and on September 15 a vote to take it up in the Senate failed, 49 to 50. Readers should check Congress.gov for current status.</p>
 
       <aside class="brief-at-a-glance" aria-labelledby="at-a-glance-heading">
         <h2 id="at-a-glance-heading">At a glance</h2>
         <p><strong>Question</strong><br />Under a CLARITY-style digital-asset regime, who actually bears compliance and where does liability concentrate?</p>
-        <p><strong>Answer</strong><br />The paper argues the outcome will not be decided by the security-versus-commodity taxonomy fight, but by where compliance gets encoded: the interfaces, routing defaults, sweep engines, and hold and freeze systems that turn policy intent into executable, auditable operations. Whoever owns that compliance primitive becomes the chokepoint, and that chokepoint determines where value capture and liability concentrate. This is a policy essay expressing the author's analytical framework, not legal advice or a section-by-section statutory memo.</p>
+        <p><strong>Answer</strong><br />The paper argues the outcome will not be decided by the security-versus-commodity taxonomy fight, but by where compliance gets encoded: the interfaces, routing defaults, sweep engines, and hold and freeze systems that turn policy intent into executable, auditable operations. It expects whoever owns that compliance primitive to become the chokepoint, and income and liability to gather there. The essay argues this and does not test it. The income stays with the owner only while users and rivals cannot easily go around it. A law or a contract can leave the liability with another company. This is a policy essay expressing the author's analytical framework, not legal advice or a section-by-section statutory memo.</p>
         <p><strong>Evidence base</strong><br />The analysis is anchored on the Senate Banking Committee's January 12, 2026 draft of the CLARITY Act (119th Congress) and the GENIUS Act (enacted July 18, 2025), read through the author's control-layer framework of three enforcement equilibria and proposed operating metrics that the essay does not measure in live systems.</p>
       </aside>
 
@@ -290,16 +290,16 @@
           <span class="brief-finding-num" aria-hidden="true">2</span>
           <div class="brief-finding-copy">
             <h3>Three enforcement equilibria will compete</h3>
-            <p>Issuer-centric (issuers and custodians carry most compliance load; interfaces stay light), router-centric (interfaces, defaults, and holds become the enforceable surface; regulated routers emerge), and infrastructure-gated (custody, venues, and market infrastructure define the acceptance standard). CLARITY’s text matters, but implementation chooses the equilibrium.</p>
-            <p class="brief-what-this-means"><strong>What this means:</strong> The same statute can land on very different parts of the stack, so the decisions made during implementation, not the legislative text alone, will determine who carries the compliance burden.</p>
+            <p>Issuer-centric (issuers and custodians carry most compliance load; interfaces stay light), router-centric (interfaces, defaults, and holds become the enforceable surface; regulated routers emerge), and infrastructure-gated (custody, venues, and market infrastructure define the acceptance standard). In the essay’s words, CLARITY’s text matters, but implementation chooses the equilibrium. The three can overlap. From January 18, 2027 the GENIUS Act requires stablecoin issuers to be able to freeze tokens and to obey lawful orders, whatever duties interfaces get.</p>
+            <p class="brief-what-this-means"><strong>What this means:</strong> The same statute can land on very different parts of the stack, so the decisions made during implementation, and not the legislative text alone, will shape who carries the compliance burden.</p>
           </div>
         </div>
         <div class="brief-finding">
           <span class="brief-finding-num" aria-hidden="true">3</span>
           <div class="brief-finding-copy">
             <h3>The framework is measurable</h3>
-            <p>The essay defines operating metrics that turn design choices into governance problems: time-to-release (median and 95th percentile from hold to resolution), false-positive rate and appeal win rate, appeal throughput (cases per day per reviewer, backlog age), share of flows via compliant defaults, audit-log completeness (coverage, retention, tamper evidence), hold-duration distributions, case-documentation quality, repeat-offender patterns, and override governance. These metrics are proposed standards. The essay does not measure them in live systems.</p>
-            <p class="brief-what-this-means"><strong>What this means:</strong> Because the control layer can be scored on concrete operating metrics, oversight can move from abstract debate to auditable performance once operators and supervisors agree to track these standards.</p>
+            <p>The essay defines operating metrics that turn design choices into governance problems: time-to-release (median and 95th percentile from hold to resolution), false-positive rate and appeal win rate, appeal throughput (cases per day per reviewer, backlog age), share of flows via compliant defaults, audit-log completeness (coverage, retention, tamper evidence), hold-duration distributions, case-documentation quality, repeat-offender patterns, and override governance. These metrics are proposed standards. The essay does not measure them in live systems. None of them counts prohibited transfers that pass unseen, and the release times leave out holds that are still open. Both need a count of their own. One bank in a <a href="https://www.hkma.gov.hk/media/eng/doc/key-functions/banking-stability/aml-cft/AMLCFT_Regtech-Case_Studies_and_Insights_Volume_2.pdf#page=15" target="_blank" rel="noopener noreferrer">report of the Hong Kong Monetary Authority</a> from September 2023 tracks the fraud it misses as well as its false alarms.</p>
+            <p class="brief-what-this-means"><strong>What this means:</strong> Concrete operating metrics can move oversight from abstract debate to auditable performance. Operators and supervisors first have to agree to track them, and to count the transfers that screening misses.</p>
           </div>
         </div>
       </section>
@@ -317,7 +317,7 @@
         </div>
 
         <div class="b4-explorer__panel" id="clw-panel-equil" role="tabpanel" aria-labelledby="clw-tab-equil">
-          <p class="fg-route-key"><strong>How to read this.</strong> Each scenario puts the compliance duty and the income in a different place. The regime line uses the same rule as the <a href="/frameworks/#tdrc-simulator">frameworks classifier</a>: a side leads at 4 or more, with a lead of 2 or more. The notes describe where the duty and the income sit. CLII stays the separate 0-to-1 gateway score.</p>
+          <p class="fg-route-key"><strong>How to read this.</strong> Each scenario assumes a different place for the compliance duty and the income. In practice the three can overlap. The regime line uses the same rule as the <a href="/frameworks/#tdrc-simulator">frameworks classifier</a>: a side leads at 4 or more, with a lead of 2 or more. The notes describe where the scenario puts the duty and the income. CLII stays the separate 0-to-1 gateway score.</p>
           <div class="b4-explorer__controls">
             <div class="b4-explorer__control-group" role="group" aria-label="Select CLARITY implementation equilibrium">
               <span class="b4-explorer__control-label">Implementation equilibrium</span>
@@ -363,23 +363,26 @@
 
       <div class="paper-abstract">
         <h2>What this piece changes</h2>
-        <p>Most CLARITY analysis debates what tokens should be called. This piece shifts the question to who must do what when compliance becomes operational. The central insight is that the actor who owns the compliance primitive (the screening system, the routing engine, the hold workflow, the audit log) becomes the chokepoint, and that chokepoint determines where value capture and liability concentrate.</p>
+        <p>The essay takes the CLARITY debate to be mostly about what tokens should be called. It asks instead who must do what when compliance becomes operational. Its central claim is that the actor who owns the compliance primitive (the screening system, the routing engine, the hold workflow, the audit log) becomes the chokepoint, and that income and liability gather there.</p>
+        <p>The question is older than the essay. <a href="https://doi.org/10.1093/jfr/fjaa010" target="_blank" rel="noopener noreferrer">Zetzsche, Arner, and Buckley</a> wrote in 2020 that rules for decentralized finance should focus on the part of the value chain that concentrates again. In 2023 a <a href="https://acpr.banque-france.fr/en/publications-and-statistics/publications/decentralised-or-disintermediated-finance-what-regulatory-response" target="_blank" rel="noopener noreferrer">discussion paper of the French banking supervisor</a> proposed that web interfaces check customers&rsquo; identity before they give access (<a href="https://acpr.banque-france.fr/system/files/import/acpr/medias/documents/20230403_finance_decentralisee_desintermediee_fr.pdf#page=42" target="_blank" rel="noopener noreferrer">page 42, in French</a>). The same year the <a href="https://www.bankofengland.co.uk/paper/2023/dp/regulatory-regime-for-systemic-payment-systems-using-stablecoins-and-related-service-providers" target="_blank" rel="noopener noreferrer">Bank of England</a> proposed that one entity answer for the risks across the whole payment chain of a systemic stablecoin. The essay puts the question to the CLARITY draft.</p>
 
         <h2>Core arguments</h2>
+        <p>The essay argues these four points and does not measure them. This page adds sources and limits.</p>
         <h3>1. The operator rule: value follows the compliance primitive</h3>
-        <p>When a compliance artifact becomes mandatory, the actor that owns it becomes the chokepoint. The compelled operator is typically the interface, router, or default owner. Required artifacts: screening, policy routing, audit logs, and hold workflows. The failure modes run in both directions: over-blocking produces false positives, complaints, churn, and political blowback; under-blocking produces enforcement, sanctions exposure, and reputational damage.</p>
+        <p>When a compliance artifact becomes mandatory, the essay expects the actor that owns it to become the chokepoint. The essay&rsquo;s typical compelled operator is the interface, router, or default owner. Required artifacts: screening, policy routing, audit logs, and hold workflows. The failure modes run in both directions: over-blocking produces false positives, complaints, churn, and political blowback; under-blocking produces enforcement, sanctions exposure, and reputational damage. A <a href="https://doi.org/10.1007/s12525-025-00832-5" target="_blank" rel="noopener noreferrer">case study of MakerDAO</a> published in November 2025 describes such a chokepoint: the companies that check identities take on a gatekeeper role.</p>
+        <p>The Senate draft names more than the front end. Its guidance on sanctions and money laundering covers web applications that U.S. persons own or operate. That guidance leaves out protocols, validators, and wallets for a person&rsquo;s own custody. The draft also makes registered intermediaries set up risk controls before they route orders through a decentralized trading protocol. Its temporary holds are voluntary, and stablecoin issuers and digital asset service providers can use them. A court&rsquo;s order to freeze binds the issuer.</p>
 
         <h3>2. Two mechanics that decide market structure</h3>
         <p><strong>Holds turn compliance into workflow.</strong> If holds and freezes become standard on settlement, custody, and ledger infrastructure, the advantage goes to whoever owns the operational machinery: reversible state transitions, case management and reviewer tooling, notices, evidence packs, and exception handling. Weak operators lose on operations (slow error resolution, weak audit logs, brittle escalations), not on ideology.</p>
-        <p><strong>Routing defaults become the product surface.</strong> In regimes that constrain token-level yield, defaults become the product: stablecoin balances swept into cash wrappers, payments routed through preferred rails, rewards implemented at the interface through &ldquo;activity&rdquo; rules, compliance implemented through routing, logs, and holds. Defaults shape flow; flow determines rents.</p>
+        <p><strong>Routing defaults become the product surface.</strong> In regimes that constrain token-level yield, defaults become the product: stablecoin balances swept into cash wrappers, payments routed through preferred rails, rewards implemented at the interface through &ldquo;activity&rdquo; rules, compliance implemented through routing, logs, and holds. Defaults shape flow, and in the essay&rsquo;s view flow determines rents. Contracts count as well. Under its agreement with Circle, Coinbase receives half of the reserve income on USDC that sits on neither company&rsquo;s platform, after some deductions.</p>
 
         <h3>3. Three fault lines that flip the switch</h3>
-        <p><strong>Rewards: where yield is allowed to live.</strong> If token-level interest is constrained, yield migrates to wrappers, sweeps, and default allocators. Whoever controls that allocation layer captures the economics.</p>
+        <p><strong>Rewards: where yield is allowed to live.</strong> The essay expects that a limit on token-level interest moves yield to wrappers, sweeps, and default allocators. It also expects whoever controls that allocation layer to capture the economics. Payments to distributors are older than the law. Circle booked more than $900 million of distribution costs under its agreements with Coinbase for 2024, and the GENIUS Act came in July 2025. A platform can also pay rewards <a href="https://www.bis.org/publications/fsi-brief-27-stablecoin-related-yields-some-regulatory-approaches" target="_blank" rel="noopener noreferrer">out of its own funds</a>. The Senate draft would bar such rewards when they are paid only for holding the coin. <a href="https://doi.org/10.3390/jrfm18110594" target="_blank" rel="noopener noreferrer">Lenz and Tymcio</a> argued in October 2025 that distribution, and not issuance, will be the key to a successful stablecoin. In their view, competition pushes distributors to pay a large part of the income out to their users.</p>
         <p><strong>App-layer scope: control-based versus code-based perimeter.</strong> The core DeFi question: do obligations attach to who can route and modify outcomes, or to who wrote the software? The essay asks whether &ldquo;routing control&rdquo; will become the practical test. Entities that can run compliance at scale convert it into distribution advantage.</p>
         <p><strong>Tokenization: loophole narratives versus operational stack reality.</strong> Institutions scale tokenization when liability is legible, records reconcile, and finality is defensible. The infrastructure that can produce repeatable, auditable equivalence evidence captures value. This connects directly to the <a href="/papers/mvep/">Minimum Viable Equivalence Pack (MVEP)</a> framework, a ten-category diagnostic for assessing whether a tokenized product&rsquo;s structural architecture provides the functional equivalents of traditional financial instrument protections.</p>
 
         <h3>4. &ldquo;Truth-in-equivalence&rdquo; is the price of institutional scale</h3>
-        <p>Every serious tokenized product needs an equivalence pack: rights mapping (legal and economic equivalence), records and reconciliation (how ledgers match, how breaks are resolved), custody and segregation (including insolvency posture), finality and exception handling (reorgs, reversals, dispute resolution), and governance and audit logs (who can change what; how it is proven after the fact). Without documented equivalence, a product is a pilot, not an institutional offering.</p>
+        <p>Every serious tokenized product needs an equivalence pack: rights mapping (legal and economic equivalence), records and reconciliation (how ledgers match, how breaks are resolved), custody and segregation (including insolvency posture), finality and exception handling (reorgs, reversals, dispute resolution), and governance and audit logs (who can change what; how it is proven after the fact). The essay calls a product without documented equivalence a pilot. Such products are already accepted, though. Binance takes the tokenized funds BUIDL (BlackRock) and USYC (Circle) as collateral for institutional derivatives trading, and the <a href="/papers/mvep/">companion paper on equivalence</a> grades both Non-Equivalent. Before an institution relies on a product, it should have in writing how the product differs from the reference instrument, and what covers the difference.</p>
 
         <h2>Two decision overlays</h2>
         <h3>For Congressional staff: five questions that determine outcomes</h3>
@@ -400,7 +403,7 @@
         </ul>
 
         <h2>What problem it solves</h2>
-        <p>CLARITY will be positioned as clarity about what things are. It will function as clarity about who must do what, and who becomes responsible when something goes wrong. Token labels matter; routers, defaults, and holds decide outcomes. This piece maps where compliance becomes code, liability becomes workflow, and value capture shifts toward regulated routers and infrastructure gatekeepers.</p>
+        <p>In the essay&rsquo;s view, CLARITY will be positioned as clarity about what things are, and it will function as clarity about who must do what, and who becomes responsible when something goes wrong. Token labels matter, but routers, defaults, and holds decide outcomes. This piece maps where compliance becomes code and liability becomes workflow. It argues that value capture shifts toward regulated routers and infrastructure gatekeepers.</p>
 
         <h2>Anchor evidence / policy inputs</h2>
         <p>This is a control-layer policy essay. It is anchored on:</p>
@@ -416,8 +419,9 @@
         <ul>
           <li>This is a policy essay expressing the author&rsquo;s analytical framework; it is not legal advice or a section-by-section statutory memo.</li>
           <li>The text analyzed here is the Senate Banking Committee&rsquo;s draft of January 12, 2026; the text that the committee reported on June 1, 2026 and later versions could materially change the mapping.</li>
-          <li>The three enforcement equilibria are scenarios for where compliance could concentrate; implementation will determine which dominates.</li>
-          <li>Operating metrics (time-to-release, false-positive rate, audit-log completeness, etc.) are proposed monitoring standards, not observed measurements from live systems.</li>
+          <li>The three enforcement equilibria are scenarios for where compliance could concentrate. They can overlap. The explorer on this page assumes where the income goes in each of them. The essay does not test which one will dominate.</li>
+          <li>Operating metrics (time-to-release, false-positive rate, audit-log completeness, etc.) are proposed monitoring standards, not observed measurements from live systems. They do not count prohibited transfers that pass unseen.</li>
+          <li>The rule that income and liability follow the owner of a compliance step is an argument that the essay does not test. The full memo names what would break the income advantage: a duty to let users switch, standard routing rules, and defaults that users choose themselves.</li>
         </ul>
       </div>
 
@@ -432,6 +436,7 @@
         <span class="paper-audience-tag">Bank strategists</span>
         <span class="paper-audience-tag">DeFi builders</span>
       </div>
+        <p class="paper-description-note"><strong>Where this page differs from the essay on Medium (December 31, 2026):</strong> The essay states three rules without limits. First, value follows the actor that owns a mandatory compliance step. Second, yield moves to wrappers and sweeps when interest on the token is limited. Third, a product without documented equivalence is a pilot. This page gives the limits of each. It also says whom the Senate draft names, what the nine metrics leave out, and who asked the same question before. The explorer&rsquo;s split of the income is an addition of this page.</p>
         <p class="paper-metadata-strip">Medium · Policy / Payments / Compliance / Market Infrastructure</p>
       </section>
 

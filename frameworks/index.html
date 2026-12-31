@@ -223,7 +223,7 @@
           "name": "What is the difference between MVEP and TCMAG principles?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MVEP (Minimum Viable Equivalence Pack) is a diligence-evaluation framework that defines pass-fail tests, evidence artifacts, and escalation criteria for tokenized products. TCMAG (Tokenized Cash Management Advisory Group) Principles articulate buyer-side requirements that corporate treasurers expect from tokenized cash solutions. TCMAG defines what corporates want; MVEP defines how to verify whether an operator delivers."
+            "text": "MVEP (Minimum Viable Equivalence Pack) is a diligence-evaluation framework that defines pass-fail tests, evidence artifacts, and escalation criteria for tokenized products. TCMAG (Tokenized Cash Management Advisory Group) Principles articulate buyer-side requirements that corporate treasurers expect from tokenized cash solutions. TCMAG says what corporate treasurers want. MVEP tests whether a product is what it claims to be. Its evidence bears on eight of TCMAG's twelve principles, on seven of them only in part."
           }
         },
         {
@@ -302,7 +302,7 @@
         {
           "@type": "DefinedTerm",
           "name": "Control layer",
-          "description": "The set of interfaces, routing defaults, sweep logic, holds and freezes, disclosures, and audit trails that turn policy into executable operations across tokenized rails. Liability, concentration, and value capture often attach at the control layer in practice.",
+          "description": "The set of interfaces, routing defaults, sweep logic, holds and freezes, disclosures, and audit trails that turn policy into executable operations across tokenized rails. Liability, concentration, and value capture can attach at the control layer.",
           "url": "https://tokenization.systems/frameworks/#control-layer",
           "inDefinedTermSet": "https://tokenization.systems/frameworks/",
           "mainEntityOfPage": "https://tokenization.systems/papers/control-layer-war/"
@@ -1363,7 +1363,7 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
           <h3>Credit Migration Model <span class="framework-status-badge" aria-label="Framework status: in development">In development</span></h3>
           <p class="card-eyebrow">Deposit analysis &middot; Funding-structure shift</p>
           <p><strong>What it does.</strong> Tracks where deposit balances sit and how they move as stablecoin reserve growth scales: which banks gain or lose funding, how funding quality changes, and whether reserves reduce, recycle, or restructure deposits.</p>
-          <p><strong>Why it matters.</strong> Bank funding can become more concentrated (fewer banks hold larger shares), more skewed toward institutional depositors than retail, and more vulnerable to rapid withdrawal as stablecoin-serving banks absorb reserves. That is the mechanism the Federal Reserve highlights in its December 2025 note. The essay&apos;s term &quot;deposit mutation&quot; is the author&apos;s synthesis; the Fed describes the underlying mechanism as deposits being reduced, recycled, or restructured.</p>
+          <p><strong>Why it matters.</strong> Bank funding can become more concentrated (fewer banks hold larger shares), more skewed toward institutional depositors than retail, and more vulnerable to rapid withdrawal as stablecoin-serving banks absorb reserves. A <a href="https://doi.org/10.17016/2380-7172.3970" target="_blank" rel="noopener noreferrer">Federal Reserve staff note</a> of December 2025 (Wang) highlights that mechanism and describes deposits as reduced, recycled, or restructured. &quot;Deposit mutation&quot; is the term of the essay Dollar v3.</p>
           <p><strong>What triggers re-evaluation.</strong> A change in which assets issuers hold as reserves, concentration of reserves at fewer banks, a shift in how redemptions are processed, or a change in which banks absorb new reserve inflows.</p>
           <p class="framework-card-action"><a class="action secondary" href="/papers/dollar-v3/">Open Dollar v3 <span aria-hidden="true">→</span></a></p>
         </article>
@@ -1378,15 +1378,15 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
         <article class="card card--polished card--accent-b" id="dollar-v3-regime-classifier" style="grid-column: span 12;">
           <h3>Tokenized Dollar Regime Classifier (TDRC)</h3>
           <p class="card-eyebrow">Market structure &middot; Equilibrium classification</p>
-          <p><strong>What it does.</strong> Classifies the U.S. tokenized-dollar market by which layer dominates, in income and in control: the apps, wallets, and routers users go through, or the issuers. <strong>ControlScore</strong> (0 to 6) measures the app layer: how much flow must pass an app with a legal duty, how far automatic sweeps and yield wrappers have spread, and how routine it is to hold or freeze a transfer. <strong>IssuerScore</strong> (0 to 6) measures the issuer: how concentrated the settlement dollar is, how much of the interest on reserves the issuer keeps, and whether the issuer still decides who can mint and redeem. Each score is three parts, and each part runs from 0 to 2. The reading uses a three-month average, and weekly readings under stress. Control-dominant means ControlScore is at least 4 and leads IssuerScore by at least 2. Issuer-dominant is the same test in the other direction. Otherwise neither side leads.</p>
-          <p><strong>Why it matters.</strong> It names who keeps the income and who carries the compliance duty, and whether policy is moving that split. Safety and solvency sit outside this score. CLII, on its own 0-to-1 scale, scores how regulated a gateway is.</p>
+          <p><strong>What it does.</strong> Classifies the U.S. tokenized-dollar market by which layer dominates on six signals of income and control: the apps, wallets, and routers users go through, or the issuers. <strong>ControlScore</strong> (0 to 6) measures the app layer: how much flow must pass an app with a legal duty, how far automatic sweeps and yield wrappers have spread, and how routine it is to hold or freeze a transfer. <strong>IssuerScore</strong> (0 to 6) measures the issuer: how concentrated the settlement dollar is, how much of the interest on reserves the issuer keeps, and whether the issuer still decides who can mint and redeem. Each score is three parts, and each part runs from 0 to 2. The reading uses a three-month average, and weekly readings under stress. Control-dominant means ControlScore is at least 4 and leads IssuerScore by at least 2. Issuer-dominant is the same test in the other direction. Otherwise neither side leads.</p>
+          <p><strong>Why it matters.</strong> It says which layer leads, and whether policy is moving that lead. The share of the reserve interest that the issuer keeps is one of the six inputs, so the reading cannot prove who keeps the income. Safety and solvency sit outside this score. CLII, on its own 0-to-1 scale, scores how regulated a gateway is.</p>
           <p><strong>What triggers re-evaluation.</strong> Three or more of six leading policy signposts moving the same direction in a quarter (GENIUS implementation rulemaking; CBDC (central bank digital currency) posture; bank deposit-token launches; offshore perimeter tightening; committee leadership plus markup calendar changes; SEC-CFTC 2026 Joint Final Rule on Crypto Taxonomy), or two or more component scores flipping in a quarter.</p>
 
           <div class="b4-explorer" id="tdrc-simulator" role="region" aria-labelledby="tdrc-sim-title" style="margin-top: 1.15rem; margin-bottom: 0.75rem;">
             <div class="b4-explorer__head">
               <div>
                 <p class="b4-explorer__kicker">Interactive classifier &middot; two scores, each 0 to 6</p>
-                <h4 id="tdrc-sim-title" class="b4-explorer__title">Who keeps the income: the app the user opens, or the company that issues the dollar?</h4>
+                <h4 id="tdrc-sim-title" class="b4-explorer__title">Which layer leads: the app the user opens, or the company that issues the dollar?</h4>
               </div>
             </div>
             <div class="b4-explorer__panel">
@@ -1403,7 +1403,7 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
                   </div>
                   <div>
                     <dt>The call</dt>
-                    <dd>Control-dominant when ControlScore is at least 4 and leads IssuerScore by at least 2. Issuer-dominant is the same test the other way. Otherwise the reading is split: the higher score is below 4, or the lead is less than 2. A higher score means that layer holds more of the income and the operating rules.</dd>
+                    <dd>Control-dominant when ControlScore is at least 4 and leads IssuerScore by at least 2. Issuer-dominant is the same test the other way. Otherwise the reading is split: the higher score is below 4, or the lead is less than 2. A higher score means that the layer has more of what its three parts count.</dd>
                   </div>
                 </dl>
               </div>
@@ -1412,8 +1412,8 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
                   <span class="b4-explorer__control-label">Start from a scenario, or set each part yourself</span>
                   <div class="b4-explorer__pills" id="tdrc-preset-buttons">
                     <button type="button" class="b4-pill is-active" data-tdrc-preset="baseline" aria-pressed="true">2026 baseline: neither side leads</button>
-                    <button type="button" class="b4-pill" data-tdrc-preset="control" aria-pressed="false">Apps keep the income</button>
-                    <button type="button" class="b4-pill" data-tdrc-preset="issuer" aria-pressed="false">Issuers keep the reserve interest</button>
+                    <button type="button" class="b4-pill" data-tdrc-preset="control" aria-pressed="false">Apps and wallets lead</button>
+                    <button type="button" class="b4-pill" data-tdrc-preset="issuer" aria-pressed="false">Issuers lead</button>
                     <button type="button" class="b4-pill" data-tdrc-preset="bank" aria-pressed="false">A bank owns both the app and the deposit</button>
                   </div>
                 </div>
@@ -1717,7 +1717,7 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
             </tr>
             <tr>
               <td><a href="#credit-migration-model">Credit Migration Model</a> <span class="framework-status-badge" aria-label="Framework status: in development">In development</span></td>
-              <td>Tracks how stablecoin reserve growth shifts bank deposit concentration, funding stability, and whether reserves reduce, recycle, or restructure commercial bank deposits</td>
+              <td>Tracks how stablecoin reserve growth shifts bank deposit concentration, funding stability, and whether reserves reduce, recycle, or restructure commercial bank deposits, the three effects named in a Federal Reserve staff note of December 2025 (Wang)</td>
               <td><a href="/papers/dollar-v3/"><em>Dollar v3</em></a></td>
             </tr>
             <tr>
@@ -1727,7 +1727,7 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
             </tr>
             <tr>
               <td><a href="#dollar-v3-regime-classifier"><strong>TDRC</strong> (Tokenized Dollar Regime Classifier)</a></td>
-              <td>Says which layer dominates the U.S. tokenized-dollar market, the apps or the issuers. ControlScore (0 to 6) is the app, wallet, and router. IssuerScore (0 to 6) is the company that issues the dollar and keeps the interest on its reserves.</td>
+              <td>Says which layer dominates the U.S. tokenized-dollar market, the apps or the issuers. ControlScore (0 to 6) is the app, wallet, and router. IssuerScore (0 to 6) is the company that issues the dollar and earns the interest on its reserves.</td>
               <td><a href="/papers/dollar-v3/"><em>Dollar v3</em></a></td>
             </tr>
           </tbody>

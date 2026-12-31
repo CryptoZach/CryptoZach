@@ -142,10 +142,10 @@
         },
         {
           "@type": "Question",
-          "name": "Why do TCMAG principles and MVEP categories need to be paired?",
+          "name": "What does MVEP add for a treasurer who works with TCMAG's principles?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "TCMAG defines what treasurers want. MVEP defines how a buyer tests whether a product is what it claims to be. Without MVEP, TCMAG principles remain aspirational; without TCMAG, MVEP risks evaluating against the wrong specification. The two together cover both what the buyer expects and how the buyer tests a product."
+            "text": "TCMAG says what treasurers require. MVEP says how a buyer tests whether a product is what it claims to be. Evidence collected for MVEP bears on eight of the twelve principles, on seven of them only in part. A treasurer can also check a product against the principles directly, from its contracts, legal opinions, and procedures."
           }
         },
         {
@@ -153,7 +153,7 @@
           "name": "What does the comparison reveal about gaps in current tokenized-cash diligence?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "TCMAG principles articulate requirements but do not specify pass-fail tests, evidence artifacts, or escalation criteria. MVEP supplies those layers. The paper identifies which TCMAG principles are pre-tested in MVEP and which require additional diligence work."
+            "text": "TCMAG's principles state requirements. They name no pass or fail test and no required evidence. MVEP has both for its own ten categories. These touch eight of the twelve principles, one directly and seven in part. Multi-bank use, integration with treasury and ERP systems, interoperability, and confidentiality have no MVEP category and need a check of their own."
           }
         },
         {
@@ -267,13 +267,13 @@
 
 
 
-      <p class="paper-thesis">On April 21, 2026, the Tokenized Cash Management Advisory Group (TCMAG) published twelve principles articulating what corporate treasurers require from tokenized cash solutions. The principles operate at the requirement-articulation level: they define what corporates expect, not how to evaluate whether a specific product delivers. This briefing maps TCMAG's twelve buyer-side requirements against the Tokenization Systems research program's Minimum Viable Equivalence Pack (MVEP), the ten-category framework with which a buyer tests a tokenized product, and identifies three TCMAG-unique principles as candidates for a later version of MVEP. The versions up to December 2026 keep the ten categories. The frameworks are complementary, not competing: treasurers who adopt TCMAG as their requirements framework need an MVEP-style test to evaluate candidate products; a product that does well on MVEP brings measurable evidence for the principles that the two share, and the other four need a check of their own.</p>
+      <p class="paper-thesis">On April 21, 2026, the Tokenized Cash Management Advisory Group (TCMAG) published twelve principles articulating what corporate treasurers require from tokenized cash solutions. The principles operate at the requirement-articulation level: they define what corporates expect, not how to evaluate whether a specific product delivers. This briefing maps TCMAG's twelve buyer-side requirements against the Tokenization Systems research program's Minimum Viable Equivalence Pack (MVEP), the ten-category framework with which a buyer tests a tokenized product, and identifies three TCMAG-unique principles as candidates for a later version of MVEP. The versions up to December 2026 keep the ten categories. The frameworks are complementary, not competing: treasurers who adopt TCMAG's requirements can use MVEP for part of the work. The evidence that MVEP asks for bears on eight of the twelve principles, on seven of them only in part. The other four need a check of their own, and whether a product meets a principle has to be decided for each one.</p>
 
       <aside class="brief-at-a-glance" aria-labelledby="at-a-glance-heading">
         <h2 id="at-a-glance-heading">At a glance</h2>
         <p><strong>Question</strong><br />How do TCMAG's twelve buyer-side principles for tokenized corporate cash relate to MVEP's ten-category diligence framework for tokenized products, and where do the two leave gaps?</p>
-        <p><strong>Answer</strong><br />The two frameworks are complementary, not competing: eight of TCMAG's twelve principles map directly or partially to MVEP categories, so the requirements and the test of a product work on the same problem. Three TCMAG principles (Multi-Bank / Multi-Issuer, Interoperability, and Confidentiality) have no clean MVEP equivalent and surface as gap candidates for a later version of MVEP, while the fourth TCMAG-unique principle (TMS / ERP integration) concerns the buyer's own systems and is appropriately outside a test of the product. This is a comparative positioning briefing, not a formal academic paper, and the expansion candidates are analytical proposals rather than committed framework revisions.</p>
-        <p><strong>Evidence base</strong><br />The mapping rests on a twelve-principle-to-ten-category comparison table pairing TCMAG's principles (published April 21, 2026) against the published MVEP framework (SSRN 6363138, March 2026 version), with the Multi-Bank case grounded in the deposit-token competition finding from Three Tokenization Strategies (SSRN 6483198).</p>
+        <p><strong>Answer</strong><br />The two frameworks are complementary, not competing: eight of TCMAG's twelve principles map to MVEP categories, one directly and seven in part. Three TCMAG principles (Multi-Bank / Multi-Issuer, Interoperability, and Confidentiality) have no MVEP equivalent and are candidates for a later version of MVEP. The fourth principle without a category, integration with treasury (TMS) and ERP systems, has two sides. Whether the provider offers standard interfaces can be tested on a product. Connecting them to the company's own systems is the buyer's work. This is a comparative positioning briefing, not a formal academic paper, and the expansion candidates are analytical proposals rather than committed framework revisions.</p>
+        <p><strong>Evidence base</strong><br />The mapping rests on a twelve-principle-to-ten-category comparison table pairing TCMAG's principles (published April 21, 2026) against the published MVEP framework (SSRN 6363138, version of April 2026). Which category matches which principle is the author's own judgement. The part on the Multi-Bank principle draws on Three Tokenization Strategies (SSRN 6483198). The forecast of 24 months in that part is this program's own, is untested, and stands in no paper.</p>
       </aside>
 
       <section class="brief-findings brief-findings--cards" aria-labelledby="brief-findings-heading">
@@ -282,31 +282,31 @@
         <span class="brief-finding-num" aria-hidden="true">1</span>
         <div class="brief-finding-copy">
           <h3>Eight of twelve TCMAG principles map directly or partially to MVEP categories</h3>
-          <p>Compliance, accounting standards, security, functional equivalence, 24/7 operations, controls, settlement finality, and operational resilience all have direct or partial coverage in MVEP's ten-category framework. The two frameworks are operating on the same problem from different sides.</p>
-          <p class="brief-what-this-means"><strong>What this means:</strong> The two frameworks largely reinforce each other, so a product that does well on one is well positioned against most of the other.</p>
+          <p>One matches directly: settlement finality. MVEP asks for the point at which a transfer is final in law. Seven match in part: compliance, accounting standards, security, functional equivalence, 24/7 operations, controls, and operational resilience. A partial match shares a subject and not the whole requirement. On security, for example, MVEP asks who holds the keys and tests no other security standard. On controls, it asks who must approve a change to the product's contract. TCMAG asks that maker-checker steps and segregated duties in the company's own workflows stay in place.</p>
+          <p class="brief-what-this-means"><strong>What this means:</strong> Evidence collected for MVEP can be used again for these eight principles. On seven of them it leaves a part open, because a shared subject is not a requirement that has been met.</p>
         </div>
       </div>
       <div class="brief-finding">
         <span class="brief-finding-num" aria-hidden="true">2</span>
         <div class="brief-finding-copy">
           <h3>Three TCMAG principles surface genuine gap candidates for a later version of MVEP</h3>
-          <p>Multi-Bank / Multi-Issuer architecture, Interoperability, and Confidentiality have no clean MVEP equivalents and represent dimensions that a later version of MVEP could add. The fourth TCMAG-unique principle (TMS / ERP integration) concerns the buyer's own systems and is appropriately outside a test of the product.</p>
+          <p>Multi-Bank / Multi-Issuer architecture, Interoperability, and Confidentiality have no clean MVEP equivalents and represent dimensions that a later version of MVEP could add. The fourth principle without a category asks solutions to integrate with treasury (TMS) and ERP systems &ldquo;using standard interfaces.&rdquo; Whether a provider offers them can be tested, and that test fits the Interoperability candidate. Connecting them to the company's own systems is the buyer's work and stays outside a test of the product.</p>
           <p class="brief-what-this-means"><strong>What this means:</strong> A future MVEP revision has a concrete, pre-scoped shortlist of operator-structural dimensions to add.</p>
         </div>
       </div>
       <div class="brief-finding">
         <span class="brief-finding-num" aria-hidden="true">3</span>
         <div class="brief-finding-copy">
-          <h3>Deposit-token competition explains why Multi-Bank / Multi-Issuer is load-bearing</h3>
-          <p>The entity issuing the dominant deposit token could capture settlement-layer rent (Three Tokenization Strategies, SSRN 6483198). Without cross-institution clearing infrastructure (Ubyx-style, where Ubyx is a TCMAG sponsor), the program predicts the deposit-token market will consolidate around one or two issuers within <strong>24 months</strong> of launch. TCMAG's Multi-Bank principle is operationally enforceable only when supported by a clearing layer with the right structural properties.</p>
-          <p class="brief-what-this-means"><strong>What this means:</strong> Without a properly structured clearing layer, the Multi-Bank principle stays aspirational while, on the program's prediction, the market consolidates around one or two issuers.</p>
+          <h3>Using several banks is one requirement, and changing between them at par is another</h3>
+          <p>TCMAG's second principle asks for &ldquo;standardized, multi-institution architectures&rdquo; and for no dependence on one provider. That can be met without any clearing between the banks: a company holds the tokens of several banks and redeems each with its issuer. Moving from one issuer to another at par is a further step, and clearing between issuers makes it easier. That step matters for competition. The issuer of a dominant deposit token could capture the fees of the settlement layer (Three Tokenization Strategies, SSRN 6483198). Without such clearing, this program predicts, the market consolidates around one or two issuers within <strong>24 months</strong> of its launch. The clearer could be Ubyx, a TCMAG sponsor, or another. The prediction is untested.</p>
+          <p class="brief-what-this-means"><strong>What this means:</strong> Two questions belong apart: can the company use several issuers, and can it change from one to another at par? The principle covers the first. TCMAG's work program of June 2026 lists the second as a use case of its own.</p>
         </div>
       </div>
       <div class="brief-finding">
         <span class="brief-finding-num" aria-hidden="true">4</span>
         <div class="brief-finding-copy">
           <h3>GLEIF and the LEI standard provide the natural identifier layer</h3>
-          <p>MVEP Categories 1 (Rights Parity) and 8 (Governance) anchor on operator entity identification. The Legal Entity Identifier per ISO 17442 is the canonical scheme for legal entities globally. GLEIF being a TCMAG sponsor affirms market acceptance; explicit LEI alignment in a later version of MVEP would strengthen the framework's interoperability with global financial-system standards without paradigmatic change.</p>
+          <p>MVEP Categories 1 (Rights Parity) and 8 (Governance) anchor on operator entity identification. The Legal Entity Identifier (LEI) is ISO's standard for identifying legal entities (ISO 17442). GLEIF, which runs the LEI system, is a TCMAG sponsor. That shows its own interest, not how many treasurers use LEIs, and none of the twelve principles names the LEI. The Financial Stability Board found in October 2024 that the markets for securities and over-the-counter derivatives use it widely. Yet &ldquo;<a href="https://www.fsb.org/uploads/P211024-2.pdf" target="_blank" rel="noopener noreferrer">broader adoption of the LEI remains a challenge</a>.&rdquo; A later version of MVEP could name the LEI without other changes.</p>
           <p class="brief-what-this-means"><strong>What this means:</strong> Adopting the existing LEI scheme lets MVEP plug into global financial-system standards for operator identity without inventing a new one.</p>
         </div>
       </div>
@@ -315,7 +315,7 @@
       <figure class="b4-explorer" id="tcmag-crosswalk-explorer" aria-labelledby="tcmag-exp-title">
         <div class="b4-explorer__head">
           <div>
-            <p class="b4-explorer__kicker">Interactive crosswalk explorer · 12 TCMAG buyer principles vs 10 MVEP operator categories</p>
+            <p class="b4-explorer__kicker">Interactive crosswalk explorer · 12 TCMAG principles beside 10 MVEP categories</p>
             <h3 id="tcmag-exp-title" class="b4-explorer__title">Filter the 12 TCMAG principles by MVEP coverage or inspect the 3 candidates for a later version of MVEP</h3>
           </div>
         </div>
@@ -325,10 +325,10 @@
               <span class="b4-explorer__control-label">Coverage alignment</span>
               <div class="b4-explorer__pills">
                 <button type="button" class="b4-pill is-active" data-tcmag-filter="all" aria-pressed="true">All 12 TCMAG principles</button>
-                <button type="button" class="b4-pill" data-tcmag-filter="direct" aria-pressed="false">Direct overlap or name match (4)</button>
-                <button type="button" class="b4-pill" data-tcmag-filter="partial" aria-pressed="false">Partial coverage (4)</button>
+                <button type="button" class="b4-pill" data-tcmag-filter="direct" aria-pressed="false">Direct match (1)</button>
+                <button type="button" class="b4-pill" data-tcmag-filter="partial" aria-pressed="false">Partial coverage (7)</button>
                 <button type="button" class="b4-pill" data-tcmag-filter="gap" aria-pressed="false">Gap candidates for a later version (3)</button>
-                <button type="button" class="b4-pill" data-tcmag-filter="buyer" aria-pressed="false">Buyer-side TMS / ERP scope (1)</button>
+                <button type="button" class="b4-pill" data-tcmag-filter="buyer" aria-pressed="false">TMS / ERP integration (1)</button>
               </div>
             </div>
           </div>
@@ -337,7 +337,7 @@
           <div class="b4-explorer__bars" id="tcmag-exp-bars"></div>
         </div>
         <figcaption class="b4-explorer__foot">
-          Sources: Tokenized Cash Management Advisory Group (TCMAG) Principles (April 21, 2026); <a href="/papers/mvep/">Minimum Viable Equivalence Pack</a> (SSRN 6363138); <a href="/papers/three-strategies/">Three Tokenization Strategies</a> (SSRN 6483198).
+          Sources: Tokenized Cash Management Advisory Group, <a href="https://www.prnewswire.com/news-releases/tokenized-cash-management-advisory-group-publishes-core-principles-for-digital-money-302748191.html" target="_blank" rel="noopener noreferrer">twelve principles of April 21, 2026</a>; <a href="/papers/mvep/">Minimum Viable Equivalence Pack</a> (SSRN 6363138); <a href="/papers/three-strategies/">Three Tokenization Strategies</a> (SSRN 6483198).
         </figcaption>
       </figure>
 
@@ -359,7 +359,7 @@
 
       <div class="paper-abstract">
         <h2>What this briefing changes</h2>
-        <p>TCMAG launched as a corporate-treasury-side voice in the tokenized cash conversation, articulating twelve principles that define what treasurers expect from tokenized solutions. The Tokenization Systems research program has been building the complementary test: MVEP, a ten-category diligence framework with which a buyer checks whether a tokenized product is what it claims to be. This briefing maps the two frameworks and frames their relationship as complementary rather than competing. Treasurers, operators, and regulators are working different sides of the same problem; the frameworks are designed to interoperate.</p>
+        <p>TCMAG launched as a corporate-treasury-side voice in the tokenized cash conversation, articulating twelve principles that define what treasurers expect from tokenized solutions. The Tokenization Systems research program has been building the complementary test: MVEP, a ten-category diligence framework with which a buyer checks whether a tokenized product is what it claims to be. This briefing maps the two frameworks and reads them as complementary, not competing. MVEP first came out in March 2026 and TCMAG's principles on April 21, so the matches below were found afterwards and not designed.</p>
 
         <h2>Mapping table: twelve TCMAG principles to ten MVEP categories</h2>
         <div class="structure-table-wrap">
@@ -385,17 +385,17 @@
             <tr>
               <td>3. Accounting Standards</td>
               <td>Category 2 (System of Record) + Category 9 (Disclosures)</td>
-              <td>Partial; TCMAG emphasizes valuation classification more</td>
+              <td>Partial. MVEP asks for one authoritative record and true disclosures, not for an accounting treatment</td>
             </tr>
             <tr>
               <td>4. Integrated (TMS / ERP)</td>
               <td>Not in MVEP</td>
-              <td>TCMAG-side scope; outside operator-structural diagnostic</td>
+              <td>Not covered. Standard interfaces fit the Interoperability candidate. The rest is the buyer's part</td>
             </tr>
             <tr>
               <td>5. Secure (key management)</td>
               <td>Category 4 (Custody) + Category 7 (Reorg / Exception Handling) + Category 8 (Governance)</td>
-              <td>Direct overlap</td>
+              <td>Partial. MVEP tests who holds the keys and who can move the assets. It tests no other security standard</td>
             </tr>
             <tr>
               <td>6. Interoperability</td>
@@ -410,58 +410,60 @@
             <tr>
               <td>8. Functional Equivalence (pooling, sweeping, netting)</td>
               <td>Category 10 (Collateral Operability)</td>
-              <td>Partial; MVEP focuses on collateral; TCMAG broader on treasury operations</td>
+              <td>Partial. MVEP tests whether collateral turns into cash in time, not a company's pooling, sweeping, or netting</td>
             </tr>
             <tr>
               <td>9. 24/7 Operations</td>
               <td>Category 6 (Settlement Finality) + Category 10 (Collateral Operability)</td>
-              <td>Partial; MVEP focuses on finality, TCMAG on always-on availability</td>
+              <td>Partial. MVEP asks whether collateral turns into cash on a weekend, not whether every service always runs</td>
             </tr>
             <tr>
               <td>10. Controls (maker-checker, SOD, audit trails)</td>
               <td>Category 8 (Governance) + Category 3 (Records and Reconciliation)</td>
-              <td>Direct overlap</td>
+              <td>Partial. MVEP looks at changes to the product's contract, TCMAG at the company's own workflows</td>
             </tr>
             <tr>
               <td>11. Settlement Finality</td>
               <td>Category 6 (Settlement Finality)</td>
-              <td>Direct name match</td>
+              <td>Direct. MVEP asks for the point at which a transfer is final in law</td>
             </tr>
             <tr>
               <td>12. Operational Resilience</td>
               <td>Category 7 (Reorg / Exception Handling)</td>
-              <td>Direct overlap</td>
+              <td>Partial. MVEP asks for a plan for faults of the blockchain, not for mistaken or disputed payments</td>
             </tr>
           </tbody>
         </table>
         </div>
 
-        <h2>Why "Multi-Bank / Multi-Issuer" is load-bearing</h2>
-        <p>TCMAG's second principle explicitly rejects single-provider dependency. The Tokenization Systems research program offers an analytical anchor for why this matters. The deposit-token competition argument in <a href="/papers/three-strategies/">Three Tokenization Strategies</a> (SSRN 6483198) holds that the entity issuing the dominant deposit token could capture settlement-layer rent. If only JPMorgan's JPMD reached scale, JPMorgan would hold the payment layer for tokenized corporate cash. On that argument, who clears between issuers helps decide the market structure. The program's testable prediction: with no cross-institution clearing layer, the deposit-token market consolidates around one or two issuers within 24 months of launch; with cross-institution clearing such as Ubyx's pre-funding model, a competitive equilibrium holds.</p>
-        <p>This is not a theoretical concern. Ubyx is a TCMAG sponsor, and Ubyx's CEO Tony McLaughlin (former Citi executive, Regulated Liability Network designer) has engaged the deposit-token clearing thesis directly. The clearing layer is the structural mechanism that makes TCMAG's Multi-Bank principle operational rather than aspirational. Without it, the principle is a corporate preference that the market cannot enforce.</p>
+        <h2>Using several issuers, and changing between them at par</h2>
+        <p>TCMAG's second principle rejects dependence on a single provider. <a href="/papers/three-strategies/">Three Tokenization Strategies</a> (SSRN 6483198) gives a reason why that matters: the entity that issues a dominant deposit token could capture the fees of the settlement layer. If only JPMorgan's JPMD reached scale, JPMorgan would hold the payment layer for tokenized corporate cash. Whether it would earn those fees depends on its prices, its costs, and the terms of access. JPMD itself runs on Base and Ethereum, public chains that charge a fee of their own for each transaction. If several deposit tokens reach scale, the paper calls clearing at par between them essential.</p>
+        <p>This program adds a prediction that stands in no paper and is untested. Without clearing between the issuers, by Ubyx or another clearer, the market consolidates around one or two of them within 24 months of its launch. The prediction fixes neither the day of the launch nor the share that would count, so a test has to fix both first. Nor does it say that clearing would keep the market competitive. A review of the research on mobile payments says that &ldquo;interoperability does not directly imply that competition will be fierce&rdquo; (<a href="https://www.bis.org/publications/working-paper-1092-mobile-payments-and-interoperability-insights-academic-literature" target="_blank" rel="noopener noreferrer">BIS Working Paper 1092</a>, 2023). Cause and effect can also run the other way, because banks may agree on common clearing when none of them dominates. And connection can favor the largest. Peru made its digital wallets connect in 2023. A <a href="https://doi.org/10.18235/0013871" target="_blank" rel="noopener noreferrer">study of 2025</a> finds that this raised the concentration of bank deposits by about 2 percent.</p>
+        <p>Three Tokenization Strategies names two candidates for such clearing. Ubyx is a TCMAG sponsor. The <a href="https://www.ubyx.xyz/ubyx-whitepaper.pdf" target="_blank" rel="noopener noreferrer">white paper</a> of its chief executive, Tony McLaughlin (March 2025), describes the design for stablecoins. Issuers fund accounts at settlement banks in advance, and a bank that receives a token collects its face value from these accounts. Ubyx says that it <a href="https://www.prnewswire.com/news-releases/bitgo-invests-in-ubyx-and-joins-as-a-settlement-agent-to-accelerate-institutional-digital-asset-infrastructure-302709990.html" target="_blank" rel="noopener noreferrer">supports tokenized deposits</a> too. It does not guarantee redemption. <a href="https://www.theclearinghouse.org/payment-systems/Articles/2026/06/Major-Financial-Institutions-Unveil-Bank-Led-On-Chain-Money-Initiative" target="_blank" rel="noopener noreferrer">The Clearing House</a>, owned by 25 of the largest US financial institutions, announced its own network for tokenized deposits in June 2026. A third design needs no private clearer: the banks settle with each other in tokenized central bank money (Garratt and Shin, <a href="https://www.bis.org/publications/bulletin-73-stablecoins-versus-tokenised-deposits-implications-singleness-money" target="_blank" rel="noopener noreferrer">BIS Bulletin 73</a>, 2023).</p>
+        <p>TCMAG's second principle depends on none of them. A company can hold the tokens of several banks and redeem each with its issuer. TCMAG's <a href="https://www.prnewswire.com/news-releases/tokenized-cash-management-advisory-group-publishes-the-scope-of-its-work-program-302795905.html" target="_blank" rel="noopener noreferrer">work program of June 2026</a> treats the change from one issuer to another as a use case of its own. There, instruments of different issuers become fungible &ldquo;through redemption at par into cash.&rdquo;</p>
         <p>Implication for MVEP: a later version should add a Multi-Issuer Compatibility category that scores whether an operator's technical and governance architecture supports corporates holding balances across multiple issuers without operational penalty. This would be the measurement that gives the requirement teeth.</p>
 
         <h2>Structural alignment with the LEI standard</h2>
         <p>The Global Legal Entity Identifier Foundation (GLEIF) is a TCMAG sponsor. The Legal Entity Identifier (LEI) per ISO 17442 is the canonical legal-entity identifier in global financial systems. MVEP Categories 1 (Rights Parity) and 8 (Governance) anchor on operator entity identification: who holds the obligation, who can change parameters, who is liable in stress.</p>
-        <p>MVEP currently treats entity identification as implicit. The framework refers to "the issuer," "the custodian," and "the intermediary" without specifying which canonical identifier scheme bounds those entities. In practice, the LEI standard already provides the answer. A later version of MVEP would benefit from explicit alignment: "operator entity identification follows the LEI standard per ISO 17442; category scoring anchors on LEI-canonical entity boundaries." This is a one-paragraph addition that strengthens MVEP's interoperability with global financial-system standards without paradigmatic change.</p>
+        <p>MVEP currently treats entity identification as implicit. The framework refers to "the issuer," "the custodian," and "the intermediary" without specifying which canonical identifier scheme bounds those entities. The LEI can close part of that gap. It names a legal entity and its reported parent companies. It does not say what that entity owes to a holder or who may act for it. So the contracts and the powers to sign still have to be read. A later version of MVEP could add one paragraph: "operator entity identification follows the LEI standard per ISO 17442; category scoring anchors on LEI-canonical entity boundaries."</p>
 
-        <h2>The operator-layer thesis underneath both frameworks</h2>
-        <p>Both TCMAG's principles and MVEP's categories operationalize a deeper claim: that the appropriate locus of regulatory and diligence attention is the operator and router layer, not the token itself. TCMAG's twelve principles score nothing. They state what a solution must meet on compliance, security, interoperability, controls, finality, and resilience, and most of that rests with the operator behind the token. The token is the carrier; the operator is the unit of accountability.</p>
-        <p>This is the same orientation <a href="/papers/routing-the-dollar/">Routing the Dollar</a> (SSRN 6267698) develops at the regulatory-policy level. When the depeg of USDC spread through Dai's Peg Stability Module and reached USDP and GUSD during the SVB weekend in March 2023, the operator-layer transmission channels (PSM mechanics, reserve-bank concentration, redemption-pathway design) determined the contagion path. TCMAG's principles, MVEP's categories, and the program's broader operator-layer regulatory thesis converge on the same locus.</p>
+        <h2>Operator, instrument, and route</h2>
+        <p>Most of what TCMAG requires rests with the operator behind the token. Its twelve principles say what a solution must meet on compliance, security, interoperability, controls, finality, and resilience, and they score nothing. The token has to be examined as well. TCMAG asks for a clear classification and valuation of the instrument in the accounts. The first category of MVEP asks whether the token gives the same legal claim as the instrument behind it. International guidance asks for both sides too. For stablecoin arrangements of systemic importance, <a href="https://www.bis.org/publications/application-principles-financial-market-infrastructures-stablecoin-arrangements-final-version" target="_blank" rel="noopener noreferrer">CPMI and IOSCO</a> (July 2022) ask for clear lines of responsibility, for instance through identifiable legal entities. They also ask for a stablecoin with little or no credit or liquidity risk. So a review should name the instrument, the entities responsible, and the route of a payment. It should give each duty to the party that controls it.</p>
+        <p><a href="/papers/routing-the-dollar/">Routing the Dollar</a> (SSRN 6267698) develops the operator's side for regulation. Its findings are descriptive, not causal estimates. The SVB weekend of March 2023 shows how the design of a product can carry stress to others. A <a href="https://www.federalreserve.gov/econres/notes/feds-notes/in-the-shadow-of-bank-run-lessons-from-the-silicon-valley-bank-failure-and-its-impact-on-stablecoins-20251217.html" target="_blank" rel="noopener noreferrer">note of December 2025</a> by Federal Reserve staff (Du, Sonawane, and Watsky) traces how the depeg of USDC reached Dai. The channel was Dai's Peg Stability Module. Two more such modules then carried it to USDP and GUSD. One episode cannot say whether the operator, the route, or the holder's claim matters most.</p>
 
         <h2>Expansion candidates for a later version of MVEP</h2>
         <p>Three TCMAG principles without clean MVEP equivalents are worth treating as candidate categories for a later version of MVEP:</p>
         <ul>
           <li><strong>Multi-Issuer Compatibility:</strong> does the operator's technical and governance architecture support corporates holding balances across multiple issuers without operational penalty? Scores operators on walled-garden versus open-architecture dimensions.</li>
-          <li><strong>Interoperability Surface:</strong> does the operator's infrastructure produce vendor lock-in or open-standard compatibility? Distinct from multi-issuer compatibility (which concerns single-corporate multi-counterparty relationships); interoperability concerns cross-chain and cross-protocol message flow.</li>
-          <li><strong>Privacy Architecture:</strong> does the operator support balance and transaction privacy while preserving audit-trail access for regulators and counterparty verification? Maps to different primitives across operators (off-chain orchestration at Partior; zero-knowledge approaches at Aztec-style infrastructure; permissioned ledgers at consortium chains).</li>
+          <li><strong>Interoperability Surface:</strong> does the operator's infrastructure produce vendor lock-in or open-standard compatibility? Distinct from multi-issuer compatibility (which concerns single-corporate multi-counterparty relationships); interoperability concerns cross-chain and cross-protocol message flow. It could also test whether the provider offers standard interfaces for treasury and ERP systems.</li>
+          <li><strong>Privacy Architecture:</strong> does the operator support balance and transaction privacy while preserving audit-trail access for regulators and counterparty verification? Maps to different primitives across operators (a private, permissioned network at Partior, zero-knowledge approaches at Aztec-style infrastructure).</li>
         </ul>
-        <p>These are flagged as analytical fuel for any future MVEP revision cycle, not immediate cause to revise the published MVEP framework. The published MVEP (SSRN 6363138, March 2026 version) is live and defensible against the eight TCMAG principles that map directly or partially. The three-category gap is the analytical opportunity, not a flaw in the current framework.</p>
-        <p>The TMS / ERP Integration principle is appropriately TCMAG-side: it concerns buyer-side integration with corporate treasury management systems and enterprise resource planning platforms, not operator-structural properties.</p>
+        <p>These are flagged as analytical fuel for any future MVEP revision cycle, not immediate cause to revise the published MVEP framework. The version compared here (SSRN 6363138, April 2026) covers one of the twelve principles directly and seven in part. The gaps follow from its purpose. MVEP asks whether a product is what it claims to be, not whether it suits a company's treasury.</p>
+        <p>TCMAG's fourth principle, integration with treasury management (TMS) and enterprise resource planning (ERP) systems, gets no category of its own here. Standard interfaces are the provider's part, and the interoperability test can include them. Connecting them to the company's own systems is the buyer's part.</p>
 
         <h2>Engagement context</h2>
-        <p>The TCMAG sponsor list overlaps with several entities the Tokenization Systems research program has analyzed or engaged. Ubyx (Tony McLaughlin) is in active dialogue regarding the deposit-token clearing thesis. HSBC, Barclays, and Lloyds Bank are tokenized deposit issuers whose architectures fit naturally within MVEP scoring. Partior is a candidate Tier 1 case study for CLII (Control Layer Intensity Index) scoring. GLEIF keeps the identifier standard that MVEP Categories 1 and 8 could refer to. SAP carries the ERP integration relevance that TCMAG's fourth principle requires.</p>
-        <p>MVEP is a gate that a buyer runs on a product. This briefing also proposes a use on operators: ecosystem participants engaging with TCMAG can use the framework as a measurement layer that turns the principles that the two share into measurable diligence outcomes. Issuers of tokenized deposits, stablecoins, and tokenized money market funds can self-assess against the ten MVEP categories alongside TCMAG's twelve principles to identify structural gaps and engagement opportunities.</p>
+        <p>The TCMAG sponsor list overlaps with several entities the Tokenization Systems research program has analyzed or engaged. Ubyx's chief executive, Tony McLaughlin, exchanged views with the author on clearing between deposit tokens in spring 2026. HSBC, Barclays, and Lloyds Bank are tokenized deposit issuers whose architectures fit naturally within MVEP scoring. Partior is a candidate Tier 1 case study for CLII (Control Layer Intensity Index) scoring. GLEIF runs the identifier system that MVEP Categories 1 and 8 could refer to. SAP carries the ERP integration relevance that TCMAG's fourth principle requires.</p>
+        <p>MVEP is a gate that a buyer runs on a product. This briefing also proposes a use on operators: ecosystem participants engaging with TCMAG can use the evidence and the tests of MVEP for the principles that the two share. Issuers of tokenized deposits, stablecoins, and tokenized money market funds can self-assess against the ten MVEP categories alongside TCMAG's twelve principles to identify structural gaps and engagement opportunities.</p>
 
         <h2>Limitations</h2>
         <ul>
@@ -469,7 +471,7 @@
           <li>TCMAG's principles are the published initial set as of April 21, 2026. TCMAG has indicated the principles will be refined through ongoing engagement; this briefing reflects the initial publication.</li>
           <li>The three expansion candidates are analytical proposals, not committed framework revisions. Any MVEP revision cycle will evaluate them on their own merits alongside other candidates.</li>
           <li>The LEI alignment note is a structural observation; it does not modify the published MVEP framework or its category definitions.</li>
-          <li>Dated April 22, 2026, this briefing reads the March 2026 version of MVEP. MVEP v2 was posted to SSRN in July 2026.</li>
+          <li>Dated April 22, 2026, this briefing reads the version of MVEP dated April 2026. The first version, of March 2026, had nine categories. MVEP v2 was posted to SSRN in July 2026.</li>
         </ul>
       </div>
 
@@ -486,6 +488,8 @@
         <span class="paper-audience-tag">Policy designers</span>
       </div>
         <p class="paper-metadata-strip">Briefing &middot; Tokenized Cash &middot; Treasury Operations &middot; Operator Diligence</p>
+        <p class="paper-description-note"><strong>Corrections (December 31, 2026):</strong> MVEP is a buyer's test of a product. A good result there is no proof that a product meets TCMAG's principles, and the statement that it shows compliance is withdrawn. One principle, settlement finality, matches directly and seven match in part. Compliance, security, controls, and operational resilience had counted as direct matches. The version of MVEP compared here is dated April 2026, not March. The second principle does not depend on clearing between issuers. The statement that such clearing keeps the market competitive is withdrawn, and the forecast of 24 months is marked as this program's own.</p>
+        <p class="paper-description-note">That the issuer of a dominant deposit token captures settlement fees is a possibility, not a finding. The provider's part of the integration with treasury systems can be tested, and the briefing had left all of it to the buyer. A review has to look at the token as well as at its operator. The sponsorship of GLEIF shows no adoption of the LEI. Partior runs a private, permissioned network, which the briefing had called off-chain orchestration.</p>
       </section>
 
 <section class="companions" aria-labelledby="companions-heading">
@@ -501,7 +505,7 @@
           </a>
           <a href="/papers/routing-the-dollar/" class="companion-card">
             <strong>Routing the Dollar</strong>
-            <span>The operator-layer transmission frame underlying both TCMAG and MVEP.</span>
+            <span>The gateway analysis behind the operator's side of this briefing.</span>
           </a>
         </div>
       </section>
