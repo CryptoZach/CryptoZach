@@ -27,7 +27,9 @@ except the feed, which is generated whole):
     letters/<slug>/index.html (every letter page)
         status-badge       the status chip inside the bottom "Docket and status" block
         outcome            condensed status under that heading: as-of date, recommendation
-                           disposition, cross-references; a long note folds
+                           disposition, cross-references; a long note folds. A letter whose record
+                           holds `corrections` ends it with a folded list of what the letter
+                           got wrong and what is right (gen_corrections)
         official-references
                            a collapsed block holding the letter's docket, RIN, Federal
                            Register citation and posted comment id: the one place on a
@@ -858,7 +860,45 @@ def gen_outcome(m, l):
                     "</details>"]
         else:
             out.append(f'<p class="letter-outcome-note">{body}</p>')
-    return out
+    return out + gen_corrections(l)
+
+
+def gen_corrections(l):
+    """What we have found wrong in a letter since it was filed, folded under one line that says how many statements it is.
+
+    A filed letter is never changed, so its page says what is right. Each record of the letter's `corrections` in the
+    registry holds `date` (the day of the correction), `text` (what the letter says and what is right, in plain words,
+    without an identifier) and `sources` (title, url, ref), the first original that settles it. validate_corrections()
+    refuses a record without them.
+    """
+    fixes = l.get("corrections") or []
+    if not fixes:
+        return []
+    out = ['<details class="letter-status-more letter-corrections">',
+           f"  <summary>Corrections to this letter ({len(fixes)})</summary>",
+           '  <p class="letter-outcome-note">The letter stands here as it was filed. These statements in it are wrong or too strong.</p>',
+           '  <ul class="letter-outcome-recs">']
+    for c in fixes:
+        srcs = "; ".join(source_link(s) for s in c["sources"])
+        out.append(f'    <li>{esc(c["text"])} Source: {srcs}. <span class="letters-outcome-id">Corrected {esc(fmt_date(c["date"]))}.</span></li>')
+    return out + ["  </ul>", "</details>"]
+
+
+def validate_corrections(letters):
+    """One line for each correction record that a reader could not check: no day, no text, no source with an address, or a dash."""
+    bad = []
+    for l in letters:
+        for i, c in enumerate(l.get("corrections") or [], 1):
+            where = f"registry: {l['slug']} correction {i}"
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c.get("date") or ""):
+                bad.append(f"{where}: date is not YYYY-MM-DD")
+            if not (c.get("text") or "").strip().endswith("."):
+                bad.append(f"{where}: text is missing or does not end with a period")
+            if not c.get("sources") or not all(s.get("title") and s.get("url") for s in c["sources"]):
+                bad.append(f"{where}: no source with a title and an address")
+            if re.search("[\u2013\u2014]", c.get("text") or ""):
+                bad.append(f"{where}: text holds a dash")
+    return bad
 
 
 def gen_official_references(m, l):
@@ -1522,6 +1562,11 @@ def selftest():
         ("a registry paper missing from the tags fires",
          run(page=good_page.replace('href="/papers/routing-the-dollar/"', 'href="/papers/other/"')), 1),
         ("a section reference is not an id", run(page=good_page.replace(">MVEP<", ">MVEP, Section 3(a)<")), 0),
+        ("a correction with its day, words and source passes",
+         validate_corrections([{"slug": "x", "corrections": [{"date": "2026-12-31", "text": "It is so.", "sources": [{"title": "T", "url": "https://x.org"}]}]}]), 0),
+        ("a correction without a source fires", validate_corrections([{"slug": "x", "corrections": [{"date": "2026-12-31", "text": "It is so.", "sources": []}]}]), 1),
+        ("a correction with a dash and no day fires twice", validate_corrections([{"slug": "x", "corrections": [
+            {"text": "It is " + chr(0x2014) + " so.", "sources": [{"title": "T", "url": "https://x.org"}]}]}]), 2),
         ("a listed agency passes", check_agencies_listed([{"slug": "x", "number": 1, "agency": "IRS"}], AGENCY_ORDER), 0),
         ("the explorers total what the registry holds", explorer_case(), 0),
         ("an agency with no explorer row fires", explorer_case(drop="agency"), 1),
@@ -1750,6 +1795,7 @@ def check_hub_reading_order(text, problems):
 
 def verify_registry_against_pages(m, problems):
     problems.extend(check_frameworks_and_papers(m.letters, m.frameworks, m.framework_papers, m.pages))
+    problems.extend(validate_corrections(m.letters))
     problems.extend(check_agencies_listed(m.letters, AGENCY_ORDER))
     for l in m.letters:
         rel = f"letters/{l['slug']}/index.html"
