@@ -6881,6 +6881,7 @@
     var areaEl = document.getElementById('ai-cc-area');
     var glowEl = document.getElementById('ai-cc-glow-line');
     var lineEl = document.getElementById('ai-cc-line');
+    var gapEl = document.getElementById('ai-cc-gap');
     var peakEl = document.getElementById('ai-cc-peak');
     var titleRight = document.getElementById('ai-cc-title-right');
     var footerEl = document.getElementById('ai-cc-footer');
@@ -6932,6 +6933,9 @@
       var s1 = Array.isArray(doc.series_1d) && doc.series_1d.length ? doc.series_1d : null;
       var raw = [];
       var cum = 0;
+      /* A window that lost a quarter of its hours or more to a stop of the machines is not drawn: its low count says
+         nothing about the work. scripts/render_commit_chart.py lists them. The cumulative line has no such dip. */
+      var offline = curMode === 'cum' ? [] : ((curMode === '1d' && s1 ? doc.offline_1d : doc.offline_3d) || []);
 
       if(curMode === '1d' && s1){
         for(var d = 0; d < s1.length; d++){
@@ -6943,6 +6947,7 @@
             value: s1[d],
             rawCommits: s1[d],
             spanDays: 1,
+            off: offline.indexOf(d) !== -1,
             cum: cum
           });
         }
@@ -6957,10 +6962,13 @@
             value: curMode === 'cum' ? cum : s3[i],
             rawCommits: s3[i],
             spanDays: 3,
+            off: offline.indexOf(i) !== -1,
             cum: cum
           });
         }
       }
+
+      while(raw.length > 1 && raw[raw.length - 1].off) raw.pop();
 
       if(curRange === '90' || curRange === '30'){
         var daysBack = curRange === '90' ? 90 : 30;
@@ -6971,7 +6979,7 @@
       var n = raw.length;
       var maxVal = 0;
       for(var j = 0; j < n; j++){
-        if(raw[j].value > maxVal) maxVal = raw[j].value;
+        if(!raw[j].off && raw[j].value > maxVal) maxVal = raw[j].value;
       }
       var stepUnit = curMode === 'cum' ? 15000 : (curMode === '1d' ? 500 : 1000);
       if(maxVal <= 2000 && curMode === '3d') stepUnit = 500;
@@ -6985,6 +6993,7 @@
         var y = Y0 - item.value * perUnit;
         return {
           idx: idx,
+          off: item.off,
           x: x,
           y: y,
           start: item.start,
@@ -6998,7 +7007,7 @@
           perUnit: perUnit,
           xStep: xStep
         };
-      });
+      }).filter(function(p){ return !p.off; });
     }
 
     function fmtRangeNoYear(a, b){
@@ -7025,8 +7034,8 @@
       }
       var unitLabel = curMode === '1d' ? (points.length + ' days') : (points.length + ' three-day bins');
       return '<strong>' + sumWindow.toLocaleString() + '</strong> commits across ' + unitLabel +
-        ' · Peak <strong>' + peak.value.toLocaleString() + '</strong> (' + fmtRangeNoYear(peak.start, peak.end) + ')' +
-        ' · Latest <strong>' + last.value.toLocaleString() + '</strong> (' + fmtRangeNoYear(last.start, last.end) + ')';
+        (peak === last ? ' · Peak and latest <strong>' : ' · Peak <strong>') + peak.value.toLocaleString() + '</strong> (' + fmtRangeNoYear(peak.start, peak.end) + ')' +
+        (peak === last ? '' : ' · Latest <strong>' + last.value.toLocaleString() + '</strong> (' + fmtRangeNoYear(last.start, last.end) + ')');
     }
 
     function drawChart(){
@@ -7068,8 +7077,23 @@
       var ptsStr = points.map(function(p){ return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
       var polyStr = X0.toFixed(1) + ',' + Y0.toFixed(1) + ' ' + ptsStr + ' ' + points[n - 1].x.toFixed(1) + ',' + Y0.toFixed(1);
       if(areaEl) areaEl.setAttribute('points', polyStr);
-      if(glowEl) glowEl.setAttribute('points', ptsStr);
-      if(lineEl) lineEl.setAttribute('points', ptsStr);
+      var lineStr = '', gapStr = '', before = null;
+      points.forEach(function(p){
+        var xy = p.x.toFixed(1) + ',' + p.y.toFixed(1);
+        if(before === null || p.idx - before.idx > 1){
+          lineStr += ' M' + xy + ' L' + xy;
+          if(before !== null) gapStr += ' M' + before.xy + ' L' + xy;
+        } else {
+          lineStr += ' L' + xy;
+        }
+        before = { idx: p.idx, xy: xy };
+      });
+      [glowEl, lineEl].forEach(function(el){
+        if(!el) return;
+        if(el.tagName.toLowerCase() === 'path') el.setAttribute('d', lineStr.trim());
+        else el.setAttribute('points', ptsStr);
+      });
+      if(gapEl) gapEl.setAttribute('d', gapStr.trim());
 
       if(peakEl){
         var pk = points[0];
