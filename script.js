@@ -8843,7 +8843,7 @@
         });
       } else {
         var recs = [
-          { label: 'Community Dune dashboard (May)', val: 179793, col: '#94a3b8', note: '$179,793 (49-addr map; misses Meridian)' },
+          { label: 'Community Dune dashboard (May)', val: 179793, col: '#94a3b8', note: '$179,793 (all its chains, 49-addr map, misses Meridian)' },
           { label: 'Base raw transfer-sum (uncorrected)', val: 1030242, col: '#dc2626', note: '$1,030,242 (counts Meridian twice)' },
           { label: 'Base payment-validated (corrected)', val: 652336, col: '#10b981', note: '$652,336 (-36.7% correction; HHI 4,045)' },
           { label: 'Cross-chain May 2026 (corrected)', val: 939777, col: '#0ea5e9', note: '$939,777 across 8.80M payments (3 chains)' },
@@ -10336,11 +10336,11 @@
         name: 'Agentic systems & x402 payment rails',
         clii: 'Bottom to middle tier (split by facilitator / harness)',
         gate: 'Non-Equivalent (Cat 1, 6, 8 & 10 bind)',
-        seam: 'Irreversible push-payment + unlicensed facilitator layer (July 2026 Base HHI: 9,267 by count, 4,803 by dollars)',
+        seam: 'Irreversible push-payment + facilitator layer without a license of its own (July 2026 Base HHI: 9,267 by count, 4,803 by dollars)',
         bars: [
-          { label: 'CLII-AI D1: Regulatory licensing & supervisory perimeter', pct: 25, val: 'Bottom tier, illustrative (unlicensed facilitator layer)', note: 'x402 facilitators broadcast EIP-3009 / SPL authorizations without money-transmitter or payment-institution licensing' },
+          { label: 'CLII-AI D1: Regulatory licensing & supervisory perimeter', pct: 25, val: 'Bottom tier, illustrative (no license for the facilitator role as such)', note: 'x402 facilitators broadcast EIP-3009 / SPL authorizations. We know of no license for the role as such, and a money transmission rule can reach an operator by what it does' },
           { label: 'CLII-AI D3: Access gating, holds & actuator enforcement', pct: 68, val: 'Middle tier, illustrative (hard gates vs protocol irreversibility)', note: 'Fleet hard gates hold 99.73% (30,056/30,136), but once x402 settles on-chain no protocol chargeback exists' },
-          { label: 'MVEP-AI Cat 2 & 3: System of record & reconciliation', pct: 85, val: 'Pass on the fleet\'s own records; Fail on unattributed sellers', note: 'The fleet can tell who works on what; 24 of the top 25 Base x402 sellers in May 2026 resolve to no named operator' },
+          { label: 'MVEP-AI Cat 2 & 3: System of record & reconciliation', pct: 85, val: 'Pass on the fleet\'s own records; Fail on unattributed sellers', note: 'The fleet can tell who works on what; most of the top 25 Base x402 sellers in May 2026 resolve to no named operator' },
           { label: 'MVEP-AI Cat 6 & CSA: Execution finality & subsidy distortion', pct: 35, val: 'Fail (36.6% proxy overcount; 144k/buyer Polygon fleet)', note: 'Requires buyer-cardinality filtering and payment-level proxy-leg deduplication before trusting volume' }
         ]
       },
@@ -11184,7 +11184,7 @@
             '<div class="b4-stat"><span class="b4-stat__label">Base May count HHI</span><span class="b4-stat__val">6,205 (CDP 77.2%)</span><span class="b4-stat__sub">More than 3.4x the DOJ/FTC 1,800 threshold</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">Base May corrected USD HHI</span><span class="b4-stat__val">4,045 (Meridian 57.3%)</span><span class="b4-stat__sub">5,621 raw before removing Meridian&rsquo;s $377.4k inner proxy leg and fluxa&rsquo;s forwarded transfers</span></div>' +
             '<div class="b4-stat"><span class="b4-stat__label">Meridian retained fee</span><span class="b4-stat__val">0.99% (99 bps)</span><span class="b4-stat__sub">Directly observable on-chain across 17 active buyers</span></div>' +
-            '<div class="b4-stat"><span class="b4-stat__label">Top-25 Base seller identity</span><span class="b4-stat__val">1 of 25 named</span><span class="b4-stat__sub">One is a registered facilitator&rsquo;s own address. None of the others resolves to a named operator from public records</span></div>';
+            '<div class="b4-stat"><span class="b4-stat__label">Top-25 Base seller identity</span><span class="b4-stat__val">Some named, most not</span><span class="b4-stat__sub">Public directories name a service or an operator for some of the 25. The settlement record itself names none</span></div>';
           var fRows = [
             { name: 'coinbase (CDP facilitator): 2,290,425 payments | $168,516 USD', pct: 77.2, val: '77.2% count share · 25.8% value share', note: 'Dominates the message/transaction layer on Base' },
             { name: 'mrdn (Meridian proxy facilitator): 11,088 payments | $373,610 corrected USD', pct: 57.3, val: '0.4% count share · 57.3% value share', note: 'Dominates the dollar layer on Base via 2-hop proxy settlement (99 bps fee, 17 active buyers)' },

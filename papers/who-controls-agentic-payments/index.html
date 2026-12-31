@@ -134,7 +134,7 @@
           "name": "What is a facilitator, and why measure it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In x402, an autonomous agent signs a payment authorization off chain and never broadcasts it. A facilitator validates the authorization, submits the settlement transaction, and fronts the gas. It is the only party that touches every payment it carries, and it exercises discretion at each step: which authorizations to broadcast, when, on which chain, at what fee. To the paper's knowledge, no license, registration or capital requirement attaches to the role as such. Token-level statistics cannot see this layer, because they treat the network as a homogeneous pool rather than asking whose infrastructure each payment traversed."
+            "text": "In x402, the buyer signs a payment authorization off chain and never broadcasts it. A facilitator validates the authorization, submits the settlement transaction, and fronts the gas. It is the only party that touches every payment it carries, and it exercises discretion at each step: which chains to serve, which authorizations to broadcast, when, and at what fee. To the paper's knowledge, no license, registration or capital requirement attaches to the role as such. Token-level statistics cannot see this layer, because they treat the network as a homogeneous pool rather than asking whose infrastructure each payment traversed."
           }
         },
         {
@@ -174,7 +174,7 @@
           "name": "Where does accountability sit in an agentic payment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "At no layer that currently composes. Under the default exact schemes, settlement is push-payment and irreversible at the protocol layer, so there is no chargeback path. The facilitator role carries, to the paper's knowledge, no license or registration of its own. On Polygon throughout, and on Base's value layer in May, the leading operator has a direct economic interest in the measured volume. The sell-side endpoints are pseudonymous. The paper reports this as a composition-chain census rather than an assertion."
+            "text": "At no layer that currently composes. Under the default exact schemes, settlement is push-payment and irreversible at the protocol layer, so there is no chargeback path. The facilitator role carries, to the paper's knowledge, no license or registration of its own. On Polygon throughout, and on Base's value layer in May, the leading operator has a direct economic interest in the measured volume. The settlement record ends at addresses and names no legal person. The paper reports this as a composition-chain census rather than an assertion."
           }
         },
         {
@@ -182,7 +182,7 @@
           "name": "Why do published x402 volume figures disagree so much?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Where their windows can be matched, the divergences reduce chiefly to attribution-set and filter choices, and the paper reconciles them rather than picking a favourite. Published 30-day estimates span an order of magnitude. The widely cited May 2026 community dashboard volume of 179,793 dollars reflects an address set that misses Meridian entirely; the same month recomputes to 1,030,242 dollars raw on Base. That reconciliation is itself a result: measurement infrastructure, not the underlying activity, explains most of the disagreement."
+            "text": "Where their windows can be matched, the divergences reduce chiefly to attribution-set and filter choices, and the paper reconciles them rather than picking a favourite. Published 30-day estimates span an order of magnitude. The widely cited May 2026 community dashboard volume of 179,793 dollars, a total over all its chains, reflects an address set that misses Meridian entirely; the same month recomputes to 1,030,242 dollars raw on Base alone. That reconciliation is itself a result: measurement infrastructure, not the underlying activity, explains most of the disagreement."
           }
         }
       ]
@@ -367,7 +367,7 @@
           <span class="brief-finding-num" aria-hidden="true">5</span>
           <div class="brief-finding-copy">
             <h3>No layer of the composition chain composes accountability</h3>
-            <p>Under the default exact schemes, settlement is push-payment and irreversible at the protocol layer, so no chargeback path exists. The facilitator role carries, to the paper's knowledge, no license or registration of its own. On Polygon throughout, and on Base's value layer in May, the leading operator has a direct economic interest in the measured volume. The sell-side endpoints are pseudonymous. In May, <strong>99.66 percent of the 110,727 distinct buyers</strong> authorizing on Base used exactly one facilitator within the month.</p>
+            <p>Under the default exact schemes, settlement is push-payment and irreversible at the protocol layer, so no chargeback path exists. The facilitator role carries, to the paper's knowledge, no license or registration of its own. On Polygon throughout, and on Base's value layer in May, the leading operator has a direct economic interest in the measured volume. The settlement record ends at addresses and names no legal person. In May, <strong>99.66 percent of the 110,727 distinct buyers</strong> authorizing on Base used exactly one facilitator within the month.</p>
             <p class="brief-what-this-means"><strong>What this means:</strong> The exposure to a single facilitator is measured, although one month's use does not show whether a buyer had a fallback. The composition chain currently lacks an operator layer where a harmed agent's principal can seek redress.</p>
           </div>
         </div>
@@ -449,7 +449,7 @@
             <div class="b4-exp__card">
               <span class="b4-exp__label">Community dashboard gap</span>
               <strong class="b4-exp__val" id="c4-d-dash">$179,793 vs $652,336</strong>
-              <span class="b4-exp__sub" id="c4-d-dash-sub">May 2026 volume on Base: a community query with a 49-address EVM set misses Meridian ($373.6K corrected)</span>
+              <span class="b4-exp__sub" id="c4-d-dash-sub">May 2026: a community query over all its chains, with a 49-address EVM set that misses Meridian ($373.6K corrected), against Base alone</span>
             </div>
           </div>
 
@@ -464,11 +464,11 @@
       <div class="paper-abstract">
         <h2>What this paper changes</h2>
         <p>Existing x402 measurement counts transactions, estimates volume, and filters wash activity. That work answers "how much," and its answers disagree by an order of magnitude depending on filters. This paper asks "through whom," which is the question that determines financial-stability and consumer-protection exposure, for the same reason it mattered for stablecoins in the program's earlier gateway work.</p>
-        <p>Two structural properties of the protocol make the question answerable. Under the default per-payment schemes the buyer never broadcasts, so every payment settled that way passes through a facilitator and the facilitator layer is observable at per-payment granularity from public chain data. And settlement is a one-way transfer without a chargeback, so the payment is irreversible once the chain has finalized it. The first property is what makes the measurement possible today; the paper discusses why that observability is likely temporary.</p>
+        <p>Two structural properties of the protocol make the question answerable. Under the default per-payment schemes the buyer never broadcasts, so every payment settled that way passes through a facilitator, a role that the seller may fill itself, and the facilitator layer is observable at per-payment granularity from public chain data. And settlement is a one-way transfer without a chargeback, so the payment is irreversible once the chain has finalized it. The first property is what makes the measurement possible today; the paper discusses why that observability is likely temporary.</p>
 
         <h2>Core findings</h2>
         <p>Five results organize the paper: concentration above both antitrust thresholds on every chain measured; count and value layers that can have different leaders, as on Solana and, until June, on Base; a subsidized pipeline that carried most cross-chain counts in May and almost a third in July, exposed by buyer cardinality; a value layer that is small measured against its own rails; and a composition chain with no accountable layer.</p>
-        <p>A sixth, methodological result conditions the rest: vendor and community measurements of this market diverge by an order of magnitude, and where their windows can be matched the divergences reduce chiefly to attribution-set and filter choices. The widely cited May 2026 community dashboard volume of $179,793 reflects an address set that misses Meridian entirely; the same month recomputes to $1,030,242 raw on Base. Reconciling those readings is itself a contribution, because it shows that measurement infrastructure rather than underlying activity explains most of the disagreement.</p>
+        <p>A sixth, methodological result conditions the rest: vendor and community measurements of this market diverge by an order of magnitude, and where their windows can be matched the divergences reduce chiefly to attribution-set and filter choices. The widely cited May 2026 community dashboard volume of $179,793, a total over all its chains, reflects an address set that misses Meridian entirely; the same month recomputes to $1,030,242 raw on Base alone. Reconciling those readings is itself a contribution, because it shows that measurement infrastructure rather than underlying activity explains most of the disagreement.</p>
 
         <h2>Methods and data</h2>
         <p><strong>Settlement fingerprint.</strong> The dominant exact-EVM scheme settles via <code>transferWithAuthorization()</code> on EIP-3009 tokens, in practice USDC: the buyer signs an EIP-712 authorization off chain and the facilitator submits it, which leaves a per-payment record attributable to the submitting operator.</p>
