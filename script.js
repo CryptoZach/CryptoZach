@@ -7648,7 +7648,7 @@
     { id: 'POKT', name: 'Pokt Network', tick: 'POKT', sec: 'DePIN', t1: 0.089859, pass: 0.02204, uni: 0.044035, top10: '66.7%' },
     { id: 'IOTX', name: 'IoTeX', tick: 'IOTX', sec: 'DePIN', t1: 0.080958, pass: 0.019637, uni: 0.125881, top10: '80.9%' },
     { id: 'GEOD', name: 'GEODNET', tick: 'GEOD', sec: 'DePIN', t1: 0.060457, pass: 0.06662, uni: 0.071275, top10: '62.3%' },
-    { id: 'MOR', name: 'Morpheus AI', tick: 'MOR', sec: 'DePIN', t1: 0.046366, pass: 0.013357, uni: 0.017713, top10: '55.4%' },
+    { id: 'MOR', name: 'Morpheus AI', tick: 'MOR', sec: 'DePIN', t1: 0.046366, pass: 0.017712, uni: 0.017713, top10: '55.4%' },
     { id: 'LPT', name: 'Livepeer', tick: 'LPT', sec: 'DePIN', t1: 0.046229, pass: 0.024223, uni: 0.033561, top10: '56.0%' },
     { id: 'IO', name: 'io.net', tick: 'IO', sec: 'DePIN', t1: 0.040248, pass: 0.067058, uni: 0.067058, top10: '54.1%' },
     { id: 'RENDER', name: 'Render, Ethereum', tick: 'RNDR', sec: 'DePIN', t1: 0.027335, pass: 0.036197, uni: 0.036197, top10: '38.7%' },
@@ -7704,24 +7704,24 @@
       sectorSub: '2.0x higher on average in DePIN \u00b7 16 DePIN rows (Render on each of its two chains) and 15 DeFi protocols',
       test: 'd = 0.81 (p = 0.060)',
       testSub: 'Mann-Whitney test \u00b7 not statistically significant \u00b7 12 of 31 leave-one-out checks below 0.05 \u00b7 permutation p = 0.028',
-      link: '\u03c1 = 0.15 (p = 0.285)',
-      linkSub: 'Not statistically significant \u00b7 Insiders among today\u2019s 10 largest holders: \u03c1 = 0.30 (p = 0.065), not significant'
+      link: '\u03c1 = 0.11 (p = 0.457)',
+      linkSub: 'Not statistically significant \u00b7 Insiders among today\u2019s 10 largest holders: \u03c1 = 0.11 (p = 0.522), not significant'
     },
     pass: {
       sector: '0.038 vs 0.026',
       sectorSub: '1.4x higher on average in DePIN \u00b7 staked tokens count for the voters who staked them',
-      test: 'd = 0.31 (p = 0.138)',
-      testSub: 'The main test, Mann-Whitney \u00b7 not statistically significant \u00b7 0 of 31 leave-one-out checks below 0.05 \u00b7 permutation p = 0.44',
-      link: '\u03c1 = 0.32 (p = 0.023)',
-      linkSub: 'Weak and fragile \u00b7 Insiders among today\u2019s 10 largest holders: \u03c1 = 0.17 (p = 0.295), not significant'
+      test: 'd = 0.32 (p = 0.109)',
+      testSub: 'The main test, Mann-Whitney \u00b7 not statistically significant \u00b7 2 of 31 leave-one-out checks below 0.05 \u00b7 permutation p = 0.43',
+      link: '\u03c1 = 0.26 (p = 0.067)',
+      linkSub: 'Not statistically significant \u00b7 Insiders among today\u2019s 10 largest holders: \u03c1 = -0.06 (p = 0.713), not significant'
     },
     uni: {
       sector: '0.057 vs 0.026',
       sectorSub: '2.2x higher on average in DePIN \u00b7 every staking contract is left out, in both sectors',
       test: 'd = 0.53 (p = 0.109)',
       testSub: 'Mann-Whitney test \u00b7 not statistically significant \u00b7 1 of 31 leave-one-out checks below 0.05 \u00b7 permutation p = 0.11',
-      link: '\u03c1 = 0.31 (p = 0.027)',
-      linkSub: 'Weak and fragile \u00b7 Insiders among today\u2019s 10 largest holders: \u03c1 = 0.19 (p = 0.251), not significant'
+      link: '\u03c1 = 0.27 (p = 0.058)',
+      linkSub: 'Not statistically significant \u00b7 Insiders among today\u2019s 10 largest holders: \u03c1 = -0.03 (p = 0.850), not significant'
     }
   };
 
@@ -10205,7 +10205,7 @@
         focus: 'Fiscal sustainability (S2R > 1), payer concentration, and threshold-induced reputation collapse',
         steps: [
           { step: '1. Classify', pct: 100, tool: 'Burn Mechanism Classification (Who Burns the Tokens?)', action: 'Classify payment architecture: Direct burn (Helium), Direct fee (Livepeer), Buy-and-burn (GEODNET), or Relayer.' },
-          { step: '2. Trace', pct: 90, tool: 'Five-Class PCA Exclusion Typology (Governance Concentration)', action: 'Strip burn addresses, foundation and treasury custody (locks included), staking pools, bridges, and exchange wallets before computing holder concentration (2.4x median bias).' },
+          { step: '2. Trace', pct: 90, tool: 'Five-Class PCA Exclusion Typology (Governance Concentration)', action: 'Strip burn addresses, foundation and treasury custody (locks included), staking pools, bridges, and exchange wallets before computing holder concentration (raw lists overstate it 3.4x at the median).' },
           { step: '3. Map', pct: 85, tool: 'Voting Power Against Holdings & Insider Wallet Check', action: 'Check whether voting HHI stands above holding HHI (15 of 18 protocols) and list insider wallets among the top holders.' },
           { step: '4. Compare', pct: 82, tool: 'Subsidy-to-Revenue (S2R) & Demand-Payer HHI Matrix', action: 'Pair trailing S2R trajectory with on-chain burn-signer HHI (Helium 0.27, top 5 signing addresses = 90% of burn).' },
           { step: '5. Stress', pct: 92, tool: 'Operational-Risk Runs (ValOS/NORS) & PID Battery (58,800 Runs)', action: 'Test 14-day PID emission cadence and set the reputation recovery threshold below what the uptime measure itself sustains.' },
