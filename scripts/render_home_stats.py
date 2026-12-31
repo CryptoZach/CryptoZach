@@ -18,10 +18,16 @@ The generated region is bounded by:
 
 Modes:
     --check   (default) verify the committed region matches what the registry would
-              generate; exit 1 on drift. Wired into CI (build-deploy.yml) and usable
-              as a local gate. Complements scripts/check_home_stats.py (which checks
-              tile values independently of the markers).
-    --write   regenerate the region in place.
+              generate; exit 1 on drift, on a lost marker, or on an index.html that
+              cannot be read: the deploy stops on 1 alone. Exit 2, which it passes
+              with a warning, is for a registry that cannot be read. Wired into CI
+              (build-deploy.yml) and usable as a local gate. Complements
+              scripts/check_home_stats.py (which checks tile values independently
+              of the markers).
+    --write   regenerate the region in place; exit 2 when a marker is lost.
+
+CZ_HOME_STATS_LOST_MARKER=warn in the environment of the check gives a lost marker
+the exit 2 that it had until 2026-12-30, so one deploy can go out without the block.
 
 Resolves the tree from cwd (falling back to the script's clone), so it runs from
 either clone. Depends only on the stdlib.
@@ -98,7 +104,7 @@ def main():
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--write", action="store_true", help="regenerate the region in place")
     mode.add_argument("--check", action="store_true",
-                      help="verify the region matches the registry (default); exit 1 on drift")
+                      help="verify the region matches the registry (default); exit 1 on drift or a lost marker")
     args = ap.parse_args()
     do_write = args.write
 
@@ -113,14 +119,20 @@ def main():
         print("render_home_stats: ERROR registry has no home_stats.", file=sys.stderr)
         return 2
 
-    with open(hero_path, encoding="utf-8") as fh:
-        lines = fh.read().split("\n")
+    try:
+        with open(hero_path, encoding="utf-8") as fh:
+            lines = fh.read().split("\n")
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"render_home_stats: ERROR reading {HERO_FILE_REL}: {e}", file=sys.stderr)
+        return 1
 
     try:
         start_idx, end_idx, indent = locate_region(lines)
     except ValueError as e:
         print(f"render_home_stats: ERROR {e}", file=sys.stderr)
-        return 2
+        # 1 in the check (2026-12-30, Claude Code pid 1271415): the deploy passes a 2 with a warning,
+        # so a page that had lost its block went out with its figures compared with nothing.
+        return 2 if do_write or os.environ.get("CZ_HOME_STATS_LOST_MARKER") == "warn" else 1
 
     tile_indent = indent if indent else "          "
     current = lines[start_idx + 1:end_idx]
