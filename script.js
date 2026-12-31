@@ -7930,7 +7930,7 @@
 })();
 
 /* ==========================================================================
-   Three Tokenization Strategies Dependency & Outage Matrix (/papers/three-strategies/)
+   Three Tokenization Strategies: shared entities and corporate actions (/papers/three-strategies/)
    ========================================================================== */
 (function(){
   'use strict';
@@ -7948,172 +7948,197 @@
     '10. Collateral operability'
   ];
 
-  /* Base cell text from Section 9 Table (MVEP Application Across Strategies) */
-  var S1_BASE = ['DTC securities', 'DTC register', 'Canton atomic', 'DTC / BNY', 'SIPA + DTC', 'JPMD + Canton', 'Canton consensus', 'DTC + banks', 'DTC framework', '24/7 3-path'];
-  var S2_BASE = ['Fund share rights', 'Multi-TA / Oasis', '5 x 3 chains', 'Multi-custodian', 'By underlying', 'Chain-dependent', 'Bridge / multi', 'Router multisig', 'Composed NAV', 'Multi-pool router'];
-  var S3_BASE = ['SEC same-CUSIP', 'DTC + digital TA', 'Corp-action gap', 'DTC custody', 'SIPA NMS', 'T+1 or NYSE T+0', 'Nasdaq / NYSE', 'Exchange rules', 'SEC disclosures', 'Venue whitelist'];
+  /* Base cell text from the paper's table of grades (MVEP grades by strategy) */
+  var S1_BASE = ['Same DTC entitlement', 'DTC keeps the record', 'DTC: two records', 'DTC', 'By where it is held', 'Atomic, finality open', 'Canton consensus', 'DTC + banks', 'DTC framework', '3 paths in the design'];
+  var S2_BASE = ['Fund share rights', 'Several registers', '5 funds, 3 chains', 'Several custodians', 'By fund structure', 'By chain', 'Multi-chain, bridge risk', 'Router multisig', 'Still needed', 'Pools, one router'];
+  var S3_BASE = ['Same rights required', 'DTC, agent or tokenizer', 'No cut-off hour found', 'DTC, or a broker-dealer', 'SIPA at a broker', 'T+1 or T+0', 'By network', 'Exchange governance', 'SEC-mandated', 'Wallet lists decide'];
 
-  /* Codes per strategy x MVEP category, derived from the paper's words (SSRN version of October 24, 2026) by one rule:
-     2 = a stress scenario (for 3A with the corporate-actions section that develops it) in which this operator fails or is hit names the category as failing, degrading or the binding question
-     1 = Figure 1, the strategy or deposit-token text, or the MVEP table gives this operator a part in the category
-         (transfer agent or register: 2, custody: 4, deposit-token issuer: 5 and 6, cash-leg settlement or clearing: 6)
+  /* Codes per strategy x MVEP category, derived from the paper's words (version of December 29, 2026) by one rule:
+     2 = a stress scenario in which this entity fails or is hit names the category
+     1 = Figure 1, the strategy or deposit-token text, or the table of grades gives this entity a part in the category
+         (transfer agent or register: 2, custody: 4, deposit-token issuer: 5 and 6, settlement or clearing: 6, a route into a stablecoin: 10)
      0 = the paper names no link */
   var A4_ENTITIES = {
     securitize: {
-      /* S1, S2: transfer agent (Fig. 1, Section 5). S3: 3C "Category 2 ... freezes", "Category 10 ... degrades". */
+      /* S1: transfer agent of BUIDL where it is posted (2). S2: the same (2), and its facility for BUIDL holders with Ethena (10).
+         S3: Scenario 3C names 2 and 10. At OKXICE the tokenizer holds the shares through a broker-dealer (4). */
       span: 'S2 and S3, and S1 with BUIDL',
-      spanSub: 'Transfer agent for BUIDL (S1 & S2) and first digital TA on NYSE Digital Trading Platform (S3; NYSE: SECZ)',
-      scen: 'Scenario 3C outage',
-      scenSub: 'A 72-hour outage halts minting, burning, and register updates for the securities that rely on Securitize on the NYSE platform (3C). A Securitize failure would degrade Strategies 2 and 3 at the same time, and Strategy 1 wherever BUIDL is posted as collateral',
+      spanSub: 'Transfer agent for BUIDL (S2, and S1 where BUIDL is posted). In S3 tokenization provider of OKXICE and first digital transfer agent named for the NYSE\u2019s planned platform',
+      scen: '72-hour failure (with Scenario 3C)',
+      scenSub: 'The paper assumes that one failure stops all its services. That would reach BUIDL and OKXICE at the same time, and part of the NYSE\u2019s platform once it opens. DTC\u2019s own records do not depend on Securitize',
       mvep: 'Cat. 2 \u2192 Cat. 10',
-      mvepSub: 'System of record (Cat. 2) freezes; collateral operability (Cat. 10) degrades; no fallback digital TA documented',
+      mvepSub: 'The register freezes if it is kept off-chain (Cat. 2), and no new collateral can be minted (Cat. 10). For BUIDL and OKXICE no named fallback was found',
       s1: [0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-      s2: [0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-      s3: [0, 2, 0, 0, 0, 0, 0, 0, 0, 2]
+      s2: [0, 1, 0, 0, 0, 0, 0, 0, 0, 1],
+      s3: [0, 2, 0, 1, 0, 0, 0, 0, 0, 2]
     },
     dtc: {
-      /* S1: 1A names 6 then 10; the Section 9 table names DTC in 1, 2, 4, 5, 8, 9. S3: 3A is a stock split, for which Section 6.3 names 2, 3 and 8, 3B names 6; custody in the table. */
+      /* S1: Scenario 1A (DTCC's node goes down) names 7, 6 with a condition, and 10. The table and the strategy text name DTC in 1, 2, 3, 4, 5, 8, 9.
+         S3: the table names DTC in 1, 2, 3, 4, 6, 7. */
       span: '2 of 3 strategies',
-      spanSub: 'Authoritative securities register and custody backbone (>$100T) via ComposerX in Strategy 1 and Strategy 3',
-      scen: 'Scenarios 1A, 3A & 3B',
-      scenSub: 'Overnight Canton node consensus failure (1A), weekend corporate-actions record-date divergence (3A), or T+1 records behind instant settlement (3B)',
-      mvep: 'Cat. 6 \u2192 Cat. 10 (1A)',
-      mvepSub: 'Settlement finality fails first in 1A and margin calls wait for T+1 channels until Monday. For the stock split of 3A the paper names the register (Cat. 2), reconciliation (Cat. 3) and governance (Cat. 8)',
-      s1: [1, 1, 0, 1, 1, 2, 0, 1, 1, 2],
+      spanSub: 'Mints the tokens, holds the securities and keeps the official record in LedgerScan, its off-chain system (S1, and in S3 the route through DTC and the exchanges)',
+      scen: 'Scenario 1A: DTCC\u2019s node on Canton goes down',
+      scenSub: 'It is 2:47 a.m. on a Saturday. The scenario assumes that every transfer of a DTC token needs that node, so margin calls cannot be met with these tokens. The systems of DTC\u2019s service have a recovery target of at most four hours, which is not a limit',
+      mvep: 'Cat. 7 \u2192 (Cat. 6) \u2192 Cat. 10',
+      mvepSub: 'Exception handling fails first and collateral operability last. Settlement finality follows only if it is unclear whether a transfer has settled',
+      s1: [1, 1, 1, 1, 1, 2, 2, 1, 1, 2],
       s2: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      s3: [0, 2, 2, 1, 0, 2, 0, 2, 0, 0]
+      s3: [1, 1, 1, 1, 0, 1, 1, 0, 0, 0]
     },
     ubyx: {
-      /* Fig. 1: deposit-token clearing in S1 and S2. No scenario has Ubyx itself failing. */
-      span: '2 of 3 strategies',
-      spanSub: 'Many-to-many par-value clearing layer between deposit tokens (JPMD, BNY, Citi) and stablecoins (USDC)',
-      scen: 'Mitigation in Scenario 1B',
-      scenSub: 'Ubyx reroutes the cash leg to BNY or Citi deposit tokens if JPMorgan fails. That holds only if Ubyx has multi-issuer depth by then',
+      /* S1 only, and as an assumption of the paper. No scenario has Ubyx itself failing. */
+      span: '1 of 3 strategies, assumed',
+      spanSub: 'Clearing between deposit tokens (JPMD, BNY, Citi) and stablecoins in S1. No plan of the three banks to use Ubyx was found',
+      scen: 'Its limit in Scenario 1B',
+      scenSub: 'If JPMorgan fails, Ubyx can pay holders of JPMD only as far as the account reaches that the issuer funded in advance. It does not guarantee redemption',
       mvep: 'Cat. 6',
-      mvepSub: 'Clears the cash leg at par across deposit-token issuers. No scenario in the paper has Ubyx itself failing',
+      mvepSub: 'Clearing of the cash leg between issuers. A second candidate is the bank-owned network of The Clearing House, expected in the first half of 2027',
       s1: [0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
-      s2: [0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+      s2: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       s3: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
     },
     canton: {
-      /* S1: 1A names 6 then 10; the table names Canton in 3, 6, 7. S2: one of three deployment chains (Section 3.2; table rows 3, 6, 7). */
-      span: '2 of 3 strategies',
-      spanSub: 'Permissioned-public-hybrid L1 providing atomic DvP settlement in Strategy 1 and institutional deployment in Strategy 2',
-      scen: 'Scenario 1A consensus halt',
-      scenSub: 'At 2:47 AM Saturday, a consensus failure at a Canton node operated by DTCC halts atomic settlement during the overnight margin cycle',
-      mvep: 'Cat. 6 \u2192 Cat. 10',
-      mvepSub: 'Settlement finality (Cat. 6) fails first and collateral operability (Cat. 10) is the terminal failure. The mitigation is a secondary rail with bridge attestations',
-      s1: [0, 0, 1, 0, 0, 2, 1, 0, 0, 2],
+      /* S1: 1A hits settlement on Canton (7, 6 with a condition, 10). The table names its atomic settlement in 3. S2: one of three chains (3, 6, 7).
+         S3: a network of DTC's service since October 28, 2026 (7), and first network of the settlement that Latitude plans (6). */
+      span: '3 of 3 strategies',
+      spanSub: 'To settle asset and cash together in S1, one of three chains in S2, and in S3 a network of DTC\u2019s service since October 28, 2026',
+      scen: 'Scenario 1A: DTCC\u2019s node on Canton goes down',
+      scenSub: 'DTC\u2019s tokens cannot change hands on Canton. A second network helps only tokens that were moved there before the outage, because DTC neither burns nor reissues tokens on a weekend',
+      mvep: 'Cat. 7 \u2192 (Cat. 6) \u2192 Cat. 10',
+      mvepSub: 'Exception handling fails first and collateral operability last. Settlement finality follows only if it is unclear whether a transfer has settled',
+      s1: [0, 0, 1, 0, 0, 2, 2, 0, 0, 2],
       s2: [0, 0, 1, 0, 0, 1, 1, 0, 0, 0],
-      s3: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      s3: [0, 0, 0, 0, 0, 1, 1, 0, 0, 0]
     },
     bny: {
-      /* Fig. 1: custody and settlement in S1 and S2, custody in S3. Section 7: deposit token, ICE margin in S3. 2C names no category. */
-      span: '3 of 3 strategies',
-      spanSub: 'Tokenized deposits (Jan 9, 2026), BUIDL Treasury custodian (S1 & S2), and ICE clearinghouse margin bank (S3)',
-      scen: 'Scenario 2C custodian stress',
-      scenSub: 'A Treasury dislocation that makes the custodians of BUIDL (BNY) and BENJI (JPMorgan) restrict redemptions would degrade four of the five products',
-      mvep: 'None named for 2C',
-      mvepSub: 'BNY has a part in custody, insolvency and settlement (Cat. 4, 5, 6). It can keep that chain inside one regulated bank, with custody fees of about 12 to 20 bps',
-      s1: [0, 0, 0, 1, 1, 1, 0, 0, 0, 0],
-      s2: [0, 0, 0, 1, 1, 1, 0, 0, 0, 0],
-      s3: [0, 0, 0, 1, 1, 1, 0, 0, 0, 0]
+      /* S1: cash leg, an option (5, 6). S2: custodian of BUIDL, 2C names 4. S3: settlement at Latitude, planned for 2027 (6). */
+      span: '2 of 3 strategies, 3 with Latitude',
+      spanSub: 'Deposit tokens as an option for the cash leg (S1), custodian of BUIDL (S2), and settlement at the Latitude venue that Nasdaq plans for 2027 (S3)',
+      scen: 'Scenario 2C: a custodian fails',
+      scenSub: 'A failure at BNY would hit every product that uses it, such as BUIDL, and end with funds that restrict redemptions',
+      mvep: 'Cat. 4',
+      mvepSub: 'The failure of a custodian starts in custody. BNY\u2019s deposit tokens run on its own private ledger and would first have to be brought to Canton',
+      s1: [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+      s2: [0, 0, 0, 2, 0, 0, 0, 0, 0, 0],
+      s3: [0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
     },
     jpmd: {
-      /* S1: 1B "Category 5 ... becomes the binding question"; table row 6 names JPMD. S2: Fig. 1 cash-leg settlement; BENJI custodian (2C). */
-      span: '2 of 3 strategies (primary in S1)',
-      spanSub: 'Kinexys USD deposit token (live on Base; native Canton issuance announced Jan 7, 2026) + BENJI custodian in S2',
-      scen: 'Scenario 1B single-bank outage',
-      scenSub: '100% single-bank deposit exposure on JPMD cash leg; Kinexys outage stops cash settlement unless Ubyx reroutes',
-      mvep: 'Cat. 5',
-      mvepSub: 'Binding Cat. 5 question: depositor status vs unsecured payment-instrument creditor in bank resolution',
-      s1: [0, 0, 0, 0, 2, 1, 0, 0, 0, 0],
-      s2: [0, 0, 0, 1, 1, 1, 0, 0, 0, 0],
+      /* S1: 1B names 7 (outage at Kinexys) and 5 (credit event); cash leg (6). S2: custodian of BENJI, 2C names 4. */
+      span: '2 of 3 strategies',
+      spanSub: 'JPMD is to settle the cash leg once it is issued on Canton (S1). JPMorgan is also the custodian of BENJI (S2)',
+      scen: 'Scenario 1B: outage or credit event',
+      scenSub: 'JPMD is a claim on one bank. An outage at Kinexys, its blockchain division, stops every cash leg in JPMD. A credit event can do the same if counterparties refuse it',
+      mvep: 'Cat. 7 (outage), Cat. 5 (credit event)',
+      mvepSub: 'If JPMorgan were resolved, would holders of JPMD be treated as depositors or as unsecured creditors of a novel payment instrument? For JPMD this is open',
+      s1: [0, 0, 0, 0, 2, 1, 2, 0, 0, 0],
+      s2: [0, 0, 0, 2, 0, 0, 0, 0, 0, 0],
       s3: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
     },
     citi: {
-      /* S1: Section 3.1, step 5. S2: Fig. 1 deposit-token issuer. S3: ICE margin (Section 2). */
-      span: '3 of 3 strategies',
-      spanSub: 'Third deposit token in Ubyx clearing (S1), deposit-token issuer (S2), and tokenized deposits for ICE clearinghouse margin (S3)',
+      /* S1: cash leg, an option (5, 6). No scenario has Citi itself failing. */
+      span: '1 of 3 strategies',
+      spanSub: 'Deposit tokens as an option for the cash leg (S1). Citi Token Services runs on a private ledger that Citi owns and manages',
       scen: 'Mitigation in Scenario 1B',
-      scenSub: 'With BNY, one of the two issuers Ubyx can route the cash leg to if JPMorgan fails. No scenario has Citi itself failing',
-      mvep: 'Cat. 5 & Cat. 6',
-      mvepSub: 'Expands deposit-token competition so settlement-layer rent is competed away at par',
+      scenSub: 'With BNY, one of the two issuers to which new cash legs can move if JPMorgan fails, provided that their tokens have been brought to Canton',
+      mvep: 'Cat. 5 and Cat. 6',
+      mvepSub: 'The deposit tokens of BNY and Citi could reduce the concentration on JPMorgan. No scenario has Citi itself failing',
       s1: [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-      s2: [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-      s3: [0, 0, 0, 0, 1, 1, 0, 0, 0, 0]
-    },
-    ondo: {
-      /* S2: Fig. 1 makes Ondo the yield aggregator, the operator of the composed product: 2A names 8, 2B names 3 then 6; wrapper register, disclosures and redemption from the table. */
-      span: '2 of 3 strategies',
-      spanSub: 'Yield aggregator with the Oasis Pro SEC-registered TA/ATS/BD (S2) and Ondo Global Markets distribution (S3)',
-      scen: 'Scenarios 2A & 2B',
-      scenSub: 'Smart redemption router pause (2A) or a yield-normalization error, with new mints to stop when the NAV delta passes 5 bps (2B)',
-      mvep: 'Cat. 8 (2A); Cat. 3 \u2192 Cat. 6 (2B)',
-      mvepSub: 'The router is the sole critical dependency of S2 and its multisig (Cat. 8) is the entry point. Oasis Pro could close the wrapper Cat. 2 TA gap',
-      s1: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      s2: [0, 1, 2, 0, 0, 2, 0, 2, 1, 1],
+      s2: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       s3: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
     },
-    nasdaq: {
-      /* S1: Fig. 1 "Secondary market", no category named. S3: 3B names 6, 3C names 2 then 10 on both exchanges; order book, chain access and exchange governance from the table. */
+    ondo: {
+      /* S2: possible transfer agent (2), and Ondo Nexus, meant to redeem the tokens of other issuers (10). S3: tokenized equities abroad, which may only track a share (1). */
       span: '2 of 3 strategies',
-      spanSub: 'SEC-approved tokenized equities trading (approval order of March 18, 2026) on the same order book (S3); secondary market in the paper\u2019s map (S1)',
-      scen: 'Scenarios 3B & 3C',
-      scenSub: 'T+1 DTC settlement on Nasdaq vs T+0 instant settlement on NYSE leaves holder status unclear (3B). A Securitize outage hits the securities that rely on it on NYSE (3C)',
-      mvep: 'Cat. 6 (3B); Cat. 2 \u2192 Cat. 10 (3C)',
-      mvepSub: 'Its approved framework implies Architecture C: DTC stays authoritative and the blockchain is the alternative record, which needs continuous reconciliation',
+      spanSub: 'Owns Oasis Pro, a registered transfer agent and broker-dealer (S2), and offers tokenized equities abroad through Ondo Global Markets (S3)',
+      scen: 'No scenario has Ondo itself failing',
+      scenSub: 'In S2 Oasis Pro could keep the register that the composed product needs. In S3 tokens offered abroad may only track a share and lack its rights',
+      mvep: 'Cat. 2 and Cat. 10 (S2), Cat. 1 (S3)',
+      mvepSub: 'Ondo\u2019s own fund OUSG already holds funds of several issuers, and Ondo Nexus is meant to redeem tokens of other issuers. The router that chooses among funds is the paper\u2019s proposal',
+      s1: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      s2: [0, 1, 0, 0, 0, 0, 0, 0, 0, 1],
+      s3: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    nasdaq: {
+      /* S3: 3B names 6. Rights, order book, networks and governance come from the table. No Securitize role at Nasdaq is documented. */
+      span: '1 of 3 strategies',
+      spanSub: 'Its rule for tokenized shares was approved on March 18, 2026: same order book, same CUSIP, settlement through DTC. No start of this trading was found. It also plans Latitude ATS for 2027',
+      scen: 'Scenario 3B: two settlement models',
+      scenSub: 'A share is bought with instant settlement on the NYSE\u2019s planned platform and sold on Nasdaq, where trades settle one business day later. The delay alone is no failure',
+      mvep: 'Cat. 6',
+      mvepSub: 'It is a failure if the two venues fix the moment of finality differently, so that it is unclear who the holder is. No role of Securitize at Nasdaq is documented',
       s1: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       s2: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      s3: [0, 2, 1, 0, 0, 2, 1, 1, 0, 2]
+      s3: [1, 0, 1, 0, 0, 2, 1, 1, 0, 0]
     },
     nyse: {
-      /* S3: 3B names 6, 3C names 2 then 10 on both exchanges; chain access and exchange governance from the table. */
+      /* S3: 3B names 6, 3C names 2 and 10. Rights, order book, networks and governance come from the table. */
       span: '1 of 3 strategies',
-      spanSub: 'Digital Trading Platform (Securitize MoU March 24, 2026) targeting 24/7 T+0 trading with stablecoin and deposit-token funding',
-      scen: 'Scenarios 3B & 3C',
-      scenSub: 'T+0 vs T+1 cross-venue finality divergence (3B) and single-TA reliance on Securitize with no secondary digital TA (3C)',
-      mvep: 'Cat. 6 (3B); Cat. 2 \u2192 Cat. 10 (3C)',
-      mvepSub: 'The paper asks for a definition of finality across venues, and says a secondary digital TA program would need to exist',
+      spanSub: 'Two ways: its own rules for shares that DTC tokenizes, and a separate platform with instant settlement that still awaited approval on December 10, 2026',
+      scen: 'Scenarios 3B and 3C',
+      scenSub: 'If two venues fix finality differently, it is unclear who the holder is (3B). A 72-hour outage at Securitize would halt minting, burning and register updates for the securities that rely on it (3C)',
+      mvep: 'Cat. 6 (3B), Cat. 2 \u2192 Cat. 10 (3C)',
+      mvepSub: 'By November 2026 the NYSE had agreements with five transfer agents besides Securitize. Whether one of them could take over during an outage was not documented',
       s1: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       s2: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      s3: [0, 2, 0, 0, 0, 2, 1, 1, 0, 2]
+      s3: [1, 2, 1, 0, 0, 2, 1, 1, 0, 2]
+    },
+    router: {
+      /* What S2 would add to the five funds. 2A (the router) names 8 as the entry point. 2B (the product's own accounting) names 3, then 6. The table names the router in 10. */
+      span: '1 of 3 strategies',
+      spanSub: 'What S2 would add to the five funds: a router that sends each redemption to the fund with the deepest liquidity, and one net asset value for the product. The paper proposes the router and names no sponsor',
+      scen: 'Scenarios 2A and 2B',
+      scenSub: 'A bug, a governance pause or stale data could halt all routed redemptions (2A). A wrong mapping of one fund\u2019s yield makes the product\u2019s net asset value drift (2B)',
+      mvep: 'Cat. 8 (2A), Cat. 3 \u2192 Cat. 6 (2B)',
+      mvepSub: 'The router would be a single point of failure. For 2B the paper asks for an automatic pause of mints and redemptions, for illustration when the value is more than 5 basis points away from an independent reference',
+      s1: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      s2: [0, 0, 2, 0, 0, 2, 0, 2, 0, 1],
+      s3: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
     }
   };
 
+  /* The example: a cash dividend, a Friday as the record date, a venue that settles at once. A sells to B at 11:47 p.m. */
   var A4_CORP_ARCH = {
     halt: {
-      reg: 'DTC snapshot only',
-      regSub: 'On-chain transfers pause before the record-date cutoff; DTC and blockchain registers match by construction',
-      trade: 'Suspended at window',
-      tradeSub: 'Eliminates record-date divergence (Scenario 3A) by sacrificing continuous weekend liquidity during splits and dividends',
-      rule: 'The traditional market approach',
-      ruleSub: 'Eliminates the reconciliation problem (Cat. 2 & Cat. 3) but partially defeats the value of 24/7 trading',
-      weekendState: 'Trading halted Fri 4 PM to Mon 9 AM (0 weekend transfers)',
-      weekendColor: '#d97706',
-      mondayState: 'DTC & on-chain holder records identical (Holder A = Holder A); zero reconciliation dispute'
+      reg: 'A halt does not say',
+      regSub: 'It gives the slower books time to catch up. It does not say by itself which holder gets the payment, and it need not reach transfers between wallets outside the halted venue',
+      trade: 'Interrupted',
+      tradeSub: 'Since December 6, 2026, Nasdaq and the NYSE halt a share that they list before nine kinds of corporate action, among them splits and mergers. Ordinary cash dividends are not named',
+      rule: 'Part of the value of 24/7 trading',
+      ruleSub: 'The simplest approach: tokenized trading pauses while the corporate action is processed. A venue under the SEC\u2019s order has to stop as well when the primary exchange halts the share',
+      friday: 'Trading halted: Holder A',
+      weekend: 'No trading on the halted venue',
+      color: '#d97706',
+      monday: 'Trading resumes: Holder A',
+      book: 'Holder A',
+      outcome: 'Holder A in both records, unless a wallet outside the venue moves the token'
     },
     chain: {
-      reg: 'Blockchain ledger primary',
-      regSub: 'On-chain holder at the exact record-date block height is authoritative; DTC reconciles downstream to the chain',
-      trade: 'Continuous 24/7 trading',
-      tradeSub: 'Tokenized shares trade uninterrupted across all 6 weekend transfers; atomic smart-contract split at target block',
-      rule: 'Requires new SEC rules',
-      ruleSub: 'Eliminates dual-record conflict (Cat. 3) and preserves 24/7 operability (Cat. 10), but reverses the traditional DTC hierarchy',
-      weekendState: '24/7 trading active (6 weekend transfers settle natively on-chain)',
-      weekendColor: '#10b981',
-      mondayState: 'Blockchain block snapshot defines record holder (Holder G); DTC updates from chain'
+      reg: 'The blockchain',
+      regSub: 'The blockchain defines the holder at the record date, and DTC reconciles to it. SEC staff said in May 2025 that a transfer agent may keep its official holder file on a distributed ledger',
+      trade: 'Continuous',
+      tradeSub: 'Tokenized shares go on trading, also over the weekend',
+      rule: 'DTC\u2019s role changes',
+      ruleSub: 'It settles which record prevails, but it may require new SEC rules for record dates on a blockchain. DTC would turn from keeper of the authoritative record into a reconciliation partner',
+      friday: '11:47 p.m.: A sells to B',
+      weekend: 'Trading goes on',
+      color: '#10b981',
+      monday: 'For Friday it shows Holder B',
+      book: 'Reconciled to the chain: Holder B',
+      outcome: 'Holder B on the blockchain, and DTC reconciles to it'
     },
     dual: {
-      reg: 'DTC priority + sync',
-      regSub: 'Implicit model in Nasdaq SR-NASDAQ-2025-072: DTC remains authoritative; blockchain is the alternative record',
-      trade: '24/7 with divergence window',
-      tradeSub: '6 weekend on-chain transfers create a 65-hour window where on-chain holder (G) and Friday DTC holder (A) diverge',
-      rule: 'Requires dispute protocol',
-      ruleSub: 'Preserves the existing regulatory structure but requires continuous Cat. 3 reconciliation and ex-date claim adjudication',
-      weekendState: '24/7 trading, DTC frozen at Friday close (65h gap)',
-      weekendColor: '#dc2626',
-      mondayState: 'Divergence at open: DTC shows Holder A while blockchain shows Holder G; requires T+1 adjudication'
+      reg: 'DTC first, the chain second',
+      regSub: 'The implicit model in Nasdaq\u2019s approved rule. DTC stays authoritative, and the blockchain is the alternative record',
+      trade: 'Continuous',
+      tradeSub: 'The two records can differ until they are reconciled. At DTC\u2019s own level that window is small. It may be wider in the books below DTC',
+      rule: 'Constant reconciliation',
+      ruleSub: 'It keeps the existing structure. When the records disagree, a set schedule and a procedure for disputes would have to apply. The approval order for Nasdaq\u2019s rule sets none',
+      friday: '11:47 p.m.: A sells to B',
+      weekend: 'Trading goes on, the weekday record may stand still',
+      color: '#dc2626',
+      monday: 'For Friday it shows Holder B',
+      book: 'Catches up on Monday',
+      outcome: 'Holder B on the blockchain, Holder A in the weekday record, until they are reconciled'
     }
   };
 
@@ -8159,7 +8184,7 @@
       });
 
       svg += '<g transform="translate(' + padL + ', 32)" font-size="10.5" fill="currentColor">' +
-        '<rect x="0" y="0" width="11" height="11" rx="2" fill="#dc2626" fill-opacity="0.85"/><text x="15" y="9">Named as failing in a scenario</text>' +
+        '<rect x="0" y="0" width="11" height="11" rx="2" fill="#dc2626" fill-opacity="0.85"/><text x="15" y="9">Named in a scenario that hits it</text>' +
         '<rect x="205" y="0" width="11" height="11" rx="2" fill="#0ea5e9" fill-opacity="0.75"/><text x="220" y="9">Has a part in this category</text>' +
         '<rect x="385" y="0" width="11" height="11" rx="2" fill="currentColor" fill-opacity="0.08"/><text x="400" y="9">No link named in the paper</text>' +
         '</g>';
@@ -8180,9 +8205,9 @@
           var txtWeight = '500';
           var tag = '';
           if(st === 2){
-            fill = '#dc2626'; fOp = '0.20'; stroke = '#dc2626'; sOp = '0.85'; txtWeight = '700'; tag = ' [FAIL]';
+            fill = '#dc2626'; fOp = '0.20'; stroke = '#dc2626'; sOp = '0.85'; txtWeight = '700'; tag = ' [HIT]';
           } else if(st === 1){
-            fill = '#0ea5e9'; fOp = '0.16'; stroke = '#0ea5e9'; sOp = '0.75'; txtWeight = '600'; tag = ' [DEP]';
+            fill = '#0ea5e9'; fOp = '0.16'; stroke = '#0ea5e9'; sOp = '0.75'; txtWeight = '600'; tag = ' [PART]';
           }
           svg += '<rect x="' + x.toFixed(1) + '" y="' + (y + 2) + '" width="' + w.toFixed(1) + '" height="' + (rowH - 4) + '" rx="4" fill="' + fill + '" fill-opacity="' + fOp + '" stroke="' + stroke + '" stroke-opacity="' + sOp + '"/>';
           svg += '<text x="' + (x + 10).toFixed(1) + '" y="' + (y + 17) + '" font-size="11" font-weight="' + txtWeight + '" fill="currentColor">' + texts[c] + tag + '</text>';
@@ -8211,35 +8236,35 @@
       if(!corpSvg) return;
       var svg = '';
       /* Timeline header */
-      svg += '<text x="140" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Fri 4:00 PM EST (Split Announced)</text>';
-      svg += '<text x="440" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Weekend 24/7 Window (65 Hours)</text>';
-      svg += '<text x="740" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Mon 9:00 AM EST (Record Date)</text>';
+      svg += '<text x="140" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Friday, the record date</text>';
+      svg += '<text x="440" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Saturday and Sunday</text>';
+      svg += '<text x="740" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Monday, 9:30 a.m. (open)</text>';
 
-      /* Track 1: DTC Legacy Register */
-      svg += '<text x="24" y="75" font-size="11.5" font-weight="700" fill="currentColor">DTC Register (T+1)</text>';
-      svg += '<rect x="24" y="84" width="230" height="36" rx="6" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.25"/>';
-      svg += '<text x="139" y="106" text-anchor="middle" font-size="11" fill="currentColor">EOD Snapshot: Holder A</text>';
+      /* Track 1: the blockchain */
+      svg += '<text x="24" y="75" font-size="11.5" font-weight="700" fill="currentColor">Blockchain record</text>';
+      svg += '<rect x="24" y="84" width="230" height="36" rx="6" fill="#0ea5e9" fill-opacity="0.14" stroke="#0ea5e9" stroke-opacity="0.6"/>';
+      svg += '<text x="139" y="106" text-anchor="middle" font-size="11" fill="currentColor">' + a.friday + '</text>';
 
-      svg += '<rect x="266" y="84" width="348" height="36" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="4 3"/>';
-      svg += '<text x="440" y="106" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.75">Business-day batch closed (Holder A frozen)</text>';
+      svg += '<rect x="266" y="84" width="348" height="36" rx="6" fill="' + a.color + '" fill-opacity="0.18" stroke="' + a.color + '" stroke-opacity="0.85"/>';
+      svg += '<text x="440" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">' + a.weekend + '</text>';
 
-      svg += '<rect x="626" y="84" width="230" height="36" rx="6" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.25"/>';
-      svg += '<text x="741" y="106" text-anchor="middle" font-size="11" fill="currentColor">' + (curArch === 'chain' ? 'Reconciles to Chain (Holder G)' : 'Opens at Holder A') + '</text>';
+      svg += '<rect x="626" y="84" width="230" height="36" rx="6" fill="' + a.color + '" fill-opacity="0.14" stroke="' + a.color + '" stroke-opacity="0.7"/>';
+      svg += '<text x="741" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">' + a.monday + '</text>';
 
-      /* Track 2: Tokenized Equity Blockchain Ledger */
-      svg += '<text x="24" y="155" font-size="11.5" font-weight="700" fill="currentColor">Blockchain Ledger (24/7)</text>';
-      svg += '<rect x="24" y="164" width="230" height="36" rx="6" fill="#0ea5e9" fill-opacity="0.14" stroke="#0ea5e9" stroke-opacity="0.6"/>';
-      svg += '<text x="139" y="186" text-anchor="middle" font-size="11" fill="currentColor">Block Snapshot: Holder A</text>';
+      /* Track 2: the weekday record */
+      svg += '<text x="24" y="155" font-size="11.5" font-weight="700" fill="currentColor">Weekday record (a broker\u2019s book, or a holder file kept off-chain)</text>';
+      svg += '<rect x="24" y="164" width="230" height="36" rx="6" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.25"/>';
+      svg += '<text x="139" y="186" text-anchor="middle" font-size="11" fill="currentColor">End of day: Holder A</text>';
 
-      svg += '<rect x="266" y="164" width="348" height="36" rx="6" fill="' + a.weekendColor + '" fill-opacity="0.18" stroke="' + a.weekendColor + '" stroke-opacity="0.85"/>';
-      svg += '<text x="440" y="186" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">' + a.weekendState + '</text>';
+      svg += '<rect x="266" y="164" width="348" height="36" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="4 3"/>';
+      svg += '<text x="440" y="186" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.75">May stand still until the next business day</text>';
 
-      svg += '<rect x="626" y="164" width="230" height="36" rx="6" fill="' + a.weekendColor + '" fill-opacity="0.14" stroke="' + a.weekendColor + '" stroke-opacity="0.7"/>';
-      svg += '<text x="741" y="186" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">' + (curArch === 'halt' ? 'Resumes: Holder A' : 'Record Block: Holder G') + '</text>';
+      svg += '<rect x="626" y="164" width="230" height="36" rx="6" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.25"/>';
+      svg += '<text x="741" y="186" text-anchor="middle" font-size="11" fill="currentColor">' + a.book + '</text>';
 
-      /* Bottom Resolution Bar */
+      /* Bottom bar */
       svg += '<rect x="24" y="222" width="832" height="40" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.18"/>';
-      svg += '<text x="440" y="246" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Record-Date Outcome: ' + a.mondayState + '</text>';
+      svg += '<text x="440" y="246" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">At the end of the record date: ' + a.outcome + '</text>';
 
       corpSvg.innerHTML = svg;
     }
@@ -10167,7 +10192,7 @@
         steps: [
           { step: '1. Classify', pct: 100, tool: 'Tokenization Infrastructure Map (Three Strategies)', action: 'Classify as Strategy 1 (Regulated Collateral Circuit), Strategy 2 (Multi-Issuer Yield Stack), or Strategy 3 (Tokenized Equity Rails).' },
           { step: '2. Trace', pct: 90, tool: ' Investor Claim & Custody Chain Audit', action: 'Separate direct registered ownership on a Delaware stock ledger from Jersey SPV tracker certificates (xStocks) or OTC derivatives (Robinhood\'s Classic Stock Tokens).' },
-          { step: '3. Map', pct: 88, tool: '10-Entity Shared-Dependency Matrix', action: 'Audit cross-strategy chokepoints: Securitize (S2 and S3, and S1 with BUIDL), BNY, Canton Network, and Chainlink CCIP/oracles.' },
+          { step: '3. Map', pct: 88, tool: '10-Entity Shared-Dependency Matrix', action: 'Count the strategies that depend on one operator: the Canton Network (all three), Securitize (S2 and S3, and S1 with BUIDL), DTC, JPMorgan and BNY (two each).' },
           { step: '4. Compare', pct: 82, tool: 'MVEP Cat 2 (System of Record) & Cat 3 (Reconciliation)', action: 'Verify authoritative book hierarchy when 24/7 token transfers cross ex-dividend, split, or proxy-record cutoffs.' },
           { step: '5. Stress', pct: 80, tool: 'Shared-Operator Outage & Off-Hours Drift Simulator', action: 'Test a single-operator transfer-agent halt or weekend price divergence against closed cash equity markets.' },
           { step: '6. Decide', pct: 74, tool: 'Settlement & Corporate-Actions Sign-Off', action: 'Require explicit loss-allocation rules for record breaks and multi-issuer deposit-token clearing (Ubyx-style).' }
@@ -11839,7 +11864,7 @@
         { cat: 'tracka', pct: 100, name: 'Routing the Dollar replication (GitHub v43-post-conference + #a1-routing-explorer)', badge: 'SSRN 6267698 · $60.6T panel', note: '157-week 9-chain panel, 51-address Ethereum gateway registry, Johansen conditional randomization null, and SVB/BUSD scripts' },
         { cat: 'tracka', pct: 98, name: 'Minimum Viable Equivalence Pack replication (GitHub mvep-replication + #a2-mvep-explorer)', badge: 'SSRN 6363138 · 14 products · 20 regimes', note: 'Exhibit 1 scorecard, Exhibit 2 20-regime Category 5 insolvency matrix (140 primary-source cells), and Exhibit 3 rating generator' },
         { cat: 'tracka', pct: 92, name: 'Seven Dollars replication (GitHub v1.1.0 + #a3-dollars-explorer)', badge: 'SSRN 6483118 · 8-metric eligibility + 11-product US-holder', note: 'Collateral eligibility by printed rules on three depeg readings, the assessments of earlier versions beside them, and the 5-marker US-holder scorecard' },
-        { cat: 'tracka', pct: 86, name: 'Three Tokenization Strategies explorer (#a4-strategy-explorer)', badge: 'SSRN 6483198 · 10-entity dependency matrix', note: 'Interactive shared-operator outage simulator (Securitize, BNY, Canton Network, Chainlink) and corporate-actions cutoff matrix' },
+        { cat: 'tracka', pct: 86, name: 'Three Tokenization Strategies explorer (#a4-strategy-explorer)', badge: 'SSRN 6483198 · 10 entities and the router', note: 'Shows the part of each entity in the three strategies (Securitize, DTC, BNY, Canton Network and others) and compares three ways to handle corporate actions' },
         { cat: 'tracka', pct: 90, name: 'Who Controls Agentic Payments? explorer (#c4-x402-explorer & #x402-memo-explorer)', badge: 'SSRN 7396241 · 138 facilitator addresses', note: 'Base, Solana, and Polygon facilitator HHI (count vs value leaders), buyer-cardinality classifier, and Meridian 2-hop reconciliation' },
         { cat: 'trackb', pct: 100, name: 'Governance Concentration replication (GitHub v1.0.4 + #b2-gov-explorer)', badge: 'Frontiers 9:1853465 · 52 protocols', note: 'The package holds the data of the printed article. The explorer shows holding concentration in 50 protocols and voting power against holdings in 18' },
         { cat: 'trackb', pct: 94, name: 'Who Burns the Tokens? replication (GitHub + #b3-burns-explorer)', badge: 'SSRN 6483619 · 34m Helium S2R + 13 protocols', note: 'Helium 34-month burn-to-emission series, burn-signer HHI (0.27), and 13-protocol payment-architecture observability matrix' },

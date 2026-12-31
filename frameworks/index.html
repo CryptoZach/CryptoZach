@@ -1013,8 +1013,8 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
         <article class="card card--polished card--accent-b" id="three-strategies-framework">
           <h3>Tokenization Infrastructure Map</h3>
           <p class="card-eyebrow">Classification &middot; Institutional tokenization</p>
-          <p><strong>What it does.</strong> Classifies institutional US-securities tokenization as three strategies: a regulated collateral circuit (tokenized Treasuries + bank-issued deposit tokens), a multi-issuer yield stack (five fund issuers with a smart redemption router), and tokenized equity rails on Nasdaq and NYSE. Maps which entities recur across strategies.</p>
-          <p><strong>Why it matters.</strong> System-level risk lives in the entities that connect the strategies, not in the strategies themselves. Securitize, an SEC-registered transfer agent, serves Strategies 2 and 3, and Strategy 1 wherever BUIDL is posted as collateral; any new strategy that depends on the same transfer agent, custodian, or redemption router inherits that concentration by default.</p>
+          <p><strong>What it does.</strong> Sorts institutional tokenization of US securities into three strategies: a regulated collateral circuit (tokenized Treasuries as margin, deposit tokens of banks as cash), a multi-issuer yield stack (funds of five issuers behind one redemption router), and tokenized equity rails on Nasdaq and the NYSE. Maps which entities stand behind more than one strategy.</p>
+          <p><strong>Why it matters.</strong> A score of a single entity does not show how many products depend on it. If one failure stopped all services of Securitize for 72 hours, as the paper assumes, it would reach the BUIDL fund and the trading venue OKXICE at the same time, and part of the NYSE&rsquo;s platform once it opens. So that number has to be counted as well.</p>
           <p><strong>What triggers re-evaluation.</strong> A fourth strategy emerging, a structural change at a cross-strategy entity, or a regulatory change that re-partitions which entity types can participate.</p>
           <p class="framework-card-action"><a class="action secondary" href="/papers/three-strategies/">Open Three Tokenization Strategies <span aria-hidden="true">→</span></a></p>
         </article>
@@ -1689,7 +1689,7 @@ main > section + section{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(56p
             </tr>
             <tr>
               <td>Tokenization Infrastructure Map</td>
-              <td>Classifies U.S. institutional tokenization into 3 strategies and maps shared transfer-agent, custody, and clearing dependencies</td>
+              <td>Sorts institutional tokenization of US securities into 3 strategies and maps the entities that stand behind more than one</td>
               <td><a href="/papers/three-strategies/"><em>Three Tokenization Strategies</em></a></td>
             </tr>
           </tbody>
