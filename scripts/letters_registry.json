@@ -79,7 +79,7 @@
     "paperwork": {
       "label": "Paperwork collections",
       "order": 12,
-      "blurb": "Paperwork Reduction Act notices on collections that touch tokenized money and markets: the CFPB's electronic fund transfer collection, the banking agencies' Call Report, the CFTC's product and security futures filings, Treasury's intake form for digital asset firms, and the forms of the SEC's proposed Regulation Crypto Assets."
+      "blurb": "Paperwork Reduction Act notices on collections that touch tokenized money and markets: the CFPB's electronic fund transfer collection, the banking agencies' Call Report, the CFTC's product and security futures filings, Treasury's intake form for digital asset firms, and the forms of the SEC's proposed Regulation Crypto Assets. Also the NCUA's Privacy Act notice of a record system for the officials of stablecoin issuers."
     },
     "sec-sro": {
       "label": "SEC exchange and clearing agency filings",
@@ -2314,6 +2314,73 @@
         "2026-24707",
         "Rule 14.5"
       ]
+    },
+    "NCUA-30": {
+      "name": "NCUA: record system NCUA-30 on the officials of prospective and licensed payment stablecoin issuers",
+      "agency": "National Credit Union Administration",
+      "identifier": "System of Records Notice NCUA-30",
+      "fr": "91 Fed. Reg. 80495",
+      "url": "https://www.federalregister.gov/d/2026-24947",
+      "kind": "Privacy Act system of records notice",
+      "outcome": {
+        "state": "open",
+        "status_label": "Comment period closes January 8, 2027",
+        "note": "A Privacy Act notice of a new record system for the NCUA's review of the officials of payment stablecoin issuers. The system took effect when the notice was published, and its routine uses take effect January 8, 2027. The outcome is a revised notice or none, not a rule.",
+        "sources": [
+          {
+            "title": "Federal Register notice of the record system",
+            "url": "https://www.federalregister.gov/d/2026-24947",
+            "ref": "91 Fed. Reg. 80495; FR Doc 2026-24947"
+          }
+        ],
+        "verified_on": "2026-12-30",
+        "final_action": null
+      },
+      "plain_name": "the NCUA's record system for the officials of payment stablecoin issuers",
+      "fr_doc": "2026-24947",
+      "search_terms": [
+        "NCUA-30",
+        "2026-24947",
+        "System of Records",
+        "Privacy Act",
+        "principal shareholder"
+      ]
+    },
+    "SEC-SR-KALSHIEX-2026-05": {
+      "name": "KalshiEX: treatment of ordinary dividends on perpetual security futures",
+      "agency": "U.S. Securities and Exchange Commission",
+      "identifier": "File No. SR-KALSHIEX-2026-05; Release No. 34-107164",
+      "fr": "91 Fed. Reg. 83346",
+      "url": "https://www.federalregister.gov/d/2026-25647",
+      "kind": "Exchange rule change, effective on filing",
+      "outcome": {
+        "state": "open",
+        "status_label": "Comment period closes January 7, 2027",
+        "note": "An exchange rule change, effective December 8, 2026, that moves an ordinary cash dividend from short to long positions in a perpetual security future and lowers the settlement price by the dividend.",
+        "sources": [
+          {
+            "title": "Federal Register notice of the rule change",
+            "url": "https://www.federalregister.gov/d/2026-25647",
+            "ref": "91 Fed. Reg. 83346; FR Doc 2026-25647"
+          },
+          {
+            "title": "The program's comment as the SEC posted it",
+            "url": "https://www.sec.gov/comments/SR-KALSHIEX-2026-05/srkalshiex202605-1200159-4349087.pdf",
+            "ref": "File No. SR-KALSHIEX-2026-05, comment of December 25, 2026"
+          }
+        ],
+        "verified_on": "2026-12-30",
+        "final_action": null
+      },
+      "plain_name": "KalshiEX's rule for ordinary dividends on perpetual security futures",
+      "fr_doc": "2026-25647",
+      "search_terms": [
+        "SR-KALSHIEX-2026-05",
+        "34-107164",
+        "2026-25647",
+        "ordinary dividend",
+        "Rule 14.27"
+      ]
     }
   },
   "watch": [
@@ -2689,7 +2756,7 @@
       },
       "NCUA": {
         "name": "NCUA",
-        "topics": "stablecoin issuer standards and supplemental, Call Report stablecoin schedule",
+        "topics": "stablecoin issuer standards and supplemental, Call Report stablecoin schedule, record system for issuer officials",
         "note": "Asks for the core diversification standards as requirements, not an optional safe harbor, and for Call Report custody figures for each issuer"
       },
       "Joint": {
@@ -10711,6 +10778,142 @@
           "status": "pending",
           "status_note": null,
           "refs": "Rules 14.5(b) and (c), 14.7(a) to (c), 14.23(b), 14.30(c) and 14.40(a); Release No. 34-106422, Exhibit 4 at 94, 95, 109 and 114; 91 Fed. Reg. at 80052 to 80054; 15 U.S.C. 78s(b)(7)(C)"
+        }
+      ]
+    },
+    {
+      "slug": "ncua-30-ppsi-officials-records",
+      "number": 63,
+      "series": "federal",
+      "kind": "principal",
+      "supplements": null,
+      "title": "NCUA: record system on the officials of stablecoin issuers",
+      "short_title": "NCUA issuer officials record system",
+      "headline": "Comment on the NCUA's record system for the officials of payment stablecoin issuers",
+      "h1": "Comment on the NCUA's new record system for the officials of payment stablecoin issuers: name individual principal shareholders among the people it covers",
+      "description": "Privacy Act comment to the NCUA on its record system for stablecoin issuer licensing: the summary names principal shareholders and the lists of covered people do not. One recommendation.",
+      "filed": "2026-12-25",
+      "agency": "NCUA",
+      "agency_display": "NCUA",
+      "agency_long": "National Credit Union Administration (NCUA)",
+      "proceeding": "NCUA-30",
+      "docket": {
+        "label": "System of Records Notice NCUA-30",
+        "url": "https://www.federalregister.gov/d/2026-24947",
+        "rin": null,
+        "fr_citation": "91 Fed. Reg. 80495",
+        "comment_id": null,
+        "comment_url": null,
+        "tracking_number": null,
+        "channel": "email to the NCUA"
+      },
+      "comment_period": {
+        "open": "2026-12-09",
+        "close": "2027-01-08",
+        "note": null
+      },
+      "cycle": "paperwork",
+      "frameworks": [],
+      "frameworks_display": "Notice consistency",
+      "papers": [],
+      "pdf": "/letters/ncua-30-ppsi-officials-records/letter.pdf",
+      "thesis": "The notice's summary says that the record system holds information on officers, directors and principal shareholders of prospective and licensed issuers, but its lists of covered people, record sources and ways of retrieval name only directors and officers.",
+      "gaps_label": "Gaps:",
+      "gaps": "Gaps: the lists leave out principal shareholders, whom the notice's own summary names; the NCUA's licensing proposal would have principal shareholders submit the same biographical and financial report, and a principal shareholder can be an individual.",
+      "card_meta": "2026-12-25 · NCUA · Notice consistency · 1 rec",
+      "rec_count": 1,
+      "cited_by": [],
+      "agencies": [
+        "NCUA"
+      ],
+      "recommendations": [
+        {
+          "n": 1,
+          "id": "rec-1",
+          "ask": "Name individual principal shareholders in the notice's lists",
+          "text": "Name individual principal shareholders in the notice's lists. The notice's summary says that the system holds information on officers, directors and principal shareholders, but its lists of covered individuals, record sources and ways of retrieval name only directors and officers. The NCUA's licensing proposal would have principal shareholders, who can be individuals, submit the same biographical and financial report. In a revised notice, the comment asks, the NCUA should name individual principal shareholders, proposed ones included, as covered individuals if the system holds records about them, as record sources if it collects information from them, and in the retrieval practice if it retrieves records by their names, or say that it excludes them.",
+          "topics": [
+            "disclosure and reporting",
+            "supervision"
+          ],
+          "status": "pending",
+          "status_note": null,
+          "refs": "91 Fed. Reg. at 80495 and 80496; 5 U.S.C. 552a(a)(5) and (e)(4)(B), (E) and (I); proposed 12 CFR 706.105(e)(3)(iii), 91 Fed. Reg. at 6550; Pub. L. 119-27, section 5(c)(3); OCC, Application for License, Management, p. 3"
+        }
+      ]
+    },
+    {
+      "slug": "sec-sr-kalshiex-2026-05-ordinary-dividends",
+      "number": 64,
+      "series": "federal",
+      "kind": "principal",
+      "supplements": null,
+      "title": "SEC: KalshiEX adjustments for ordinary dividends on perpetual security futures",
+      "short_title": "KalshiEX ordinary dividend adjustments",
+      "headline": "Comment on how KalshiEX adjusts a perpetual security future for an ordinary dividend",
+      "h1": "Comment on KalshiEX's rule change for ordinary dividends on perpetual security futures: say what happens to resting orders, and keep the settlement fallback from counting the dividend twice",
+      "description": "Comment to the SEC on how KalshiEX adjusts perpetual security futures for ordinary stock dividends: reprice or cancel resting orders, and keep the settlement fallback from counting the dividend twice. Two recommendations.",
+      "filed": "2026-12-25",
+      "agency": "SEC",
+      "agency_display": "SEC",
+      "agency_long": "U.S. Securities and Exchange Commission (SEC)",
+      "proceeding": "SEC-SR-KALSHIEX-2026-05",
+      "docket": {
+        "label": "File No. SR-KALSHIEX-2026-05",
+        "url": "https://www.federalregister.gov/d/2026-25647",
+        "rin": null,
+        "fr_citation": "91 Fed. Reg. 83346",
+        "comment_id": null,
+        "comment_url": null,
+        "tracking_number": null,
+        "channel": "SEC comment form"
+      },
+      "comment_period": {
+        "open": "2026-12-17",
+        "close": "2027-01-07",
+        "note": null
+      },
+      "cycle": "sec-sro",
+      "frameworks": [],
+      "frameworks_display": "Settlement-fact control",
+      "papers": [],
+      "pdf": "/letters/sec-sr-kalshiex-2026-05-ordinary-dividends/letter.pdf",
+      "thesis": "KalshiEX now moves an ordinary dividend from short to long positions when a stock last trades with its dividend, and lowers the settlement price by the same amount, but it does not say at what price resting orders are carried, and, as the comment reads the rules, one settlement step can count the dividend a second time.",
+      "gaps_label": "Gaps:",
+      "gaps": "Gaps: the adjustment is excepted from the exchange's own rule against carrying resting orders across an adjustment, with no word on their prices; and the settlement fallback adds an index change that includes a fall the settlement price has already taken.",
+      "card_meta": "2026-12-25 · SEC · Settlement-fact control · 2 recs",
+      "rec_count": 2,
+      "cited_by": [],
+      "agencies": [
+        "SEC"
+      ],
+      "home_latest": "two comments sent December 25: to the NCUA on [its record system for the officials of stablecoin issuers](/letters/ncua-30-ppsi-officials-records/), asking it to name individual principal shareholders among the people it covers, and to the SEC on KalshiEX's rule for ordinary stock dividends, asking what happens to orders resting in the book and that the settlement price not count a dividend twice. [Read the comment →](/letters/sec-sr-kalshiex-2026-05-ordinary-dividends/)",
+      "recommendations": [
+        {
+          "n": 1,
+          "id": "rec-1",
+          "ask": "Reprice or cancel resting orders at the dividend adjustment",
+          "text": "Reprice or cancel resting orders at the dividend adjustment. The exchange now credits long positions and debits short positions by the dividend and lowers the settlement price by the same amount, and it excepts that adjustment from its own rule against carrying a resting order across an adjustment. Neither the rule nor the notice says at what price an order is carried. At the first three adjustments, recorded from the public order books on December 22 and 23, 2026, no price level moved down by the dividend. A bid filled at its old price after the adjustment overpays by the dividend and earns no credit for it. The comment asks that the rule either lower each limit order to buy and each stop order to sell by the dividend, rounded down to the price increment, unless the owner has asked otherwise, or cancel those orders and tell their owners. Until then, the exchange's schedule of adjustments should say how resting orders will be treated.",
+          "topics": [
+            "disclosure and reporting",
+            "supervision"
+          ],
+          "status": "pending",
+          "status_note": null,
+          "refs": "Rules 14.13(d), 14.27(a) and (g) and 14.32(a); 91 Fed. Reg. at 83347 and 83348; Nasdaq Equity 4, Rule 4761; FINRA Rule 5330; SR-COIN-2026-002, Rule 1213(d) and (m)"
+        },
+        {
+          "n": 2,
+          "id": "rec-2",
+          "ask": "Keep the settlement fallback from counting the dividend twice",
+          "text": "Keep the settlement fallback from counting the dividend twice. When a contract has no usable trade or quote at the settlement time, or is halted, the exchange takes the prior settlement price plus the net change in the underlying index since then. As the comment reads the rules, once a stock has traded without its dividend this step starts from a price that the dividend has already lowered and adds an index change that includes the same fall. The comment asks for one sentence in the settlement rule: once an adjustment has changed a settlement price, every index value that rests on a price from before the ex-date is put on the same basis, for that calculation alone, before the net change is taken. Until the rule is amended, the exchange should say in the file how it computes the step on an ex-date, and whether the rule or its help page governs.",
+          "topics": [
+            "measurement and data",
+            "disclosure and reporting"
+          ],
+          "status": "pending",
+          "status_note": null,
+          "refs": "Rules 14.12(a) to (d), 14.13(a), 14.26(d) and (e), 14.27(f) and (g)(3) and 14.28(a); 91 Fed. Reg. at 83348; 15 U.S.C. 78s(b)(7)(C)"
         }
       ]
     }
