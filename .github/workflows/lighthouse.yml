@@ -5,6 +5,9 @@ name: Lighthouse budgets (live site)
 # summary and the uploaded reports, and never blocks a deploy that already happened.
 # Tighten an assertion from "warn" to "error" once the live score sits above it for a
 # few weeks; a scheduled run then fails loudly when the site drifts under the budget.
+#
+# The reports stay three days, because one set has about 20 MB. Their scores stay for good, in
+# one small table at refs/notes/site-scores (scripts/keep_site_scores.py).
 
 on:
   workflow_run:
@@ -15,7 +18,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write     # the table of scores
+  actions: write      # old reports go once their scores are in the table
 
 jobs:
   lighthouse:
@@ -41,5 +45,22 @@ jobs:
             https://tokenization.systems/trackers/genius-act/
           configPath: ./lighthouserc.json
           runs: 2
-          uploadArtifacts: true
+          uploadArtifacts: false
           temporaryPublicStorage: false
+
+      - name: Keep the reports for three days
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-results
+          path: .lighthouseci
+          include-hidden-files: true
+          retention-days: 3
+
+      - name: Keep the scores for good
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/keep_site_scores.py

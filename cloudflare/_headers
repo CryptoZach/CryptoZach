@@ -1,0 +1,28 @@
+# What a browser may keep, and for how long. Every other file is asked for anew each time, so a correction shows at once.
+# Cloudflare reads this file. The job deploy-cloudflare puts it beside the built site.
+
+# Every page names these with a mark of their content (?v=...), so a changed file has a new address.
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fonts have no such mark, and they do not change.
+/fonts/*
+  Cache-Control: public, max-age=2592000
+
+# Pictures: most have the mark, some do not. Four hours, as before the move.
+/*.webp
+  Cache-Control: public, max-age=14400
+/*.png
+  Cache-Control: public, max-age=14400
+/*.svg
+  Cache-Control: public, max-age=14400
+/*.jpeg
+  Cache-Control: public, max-age=14400
+/*.gif
+  Cache-Control: public, max-age=14400
+
+# The test address shows the same site a second time. Search engines leave it out.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex

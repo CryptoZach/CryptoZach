@@ -17,6 +17,9 @@ playwright/.cache/
 # Jekyll build output
 _site/
 
+# What the upload tool leaves beside itself
+.wrangler/
+
 # Ruby bundler artifacts. Gemfile.lock is gitignored because the
 # github-pages gem pins transitive deps tightly; lock-file churn in CI
 # is noisy without correctness benefit. bundler-cache in the GHA

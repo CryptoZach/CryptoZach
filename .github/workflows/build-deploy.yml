@@ -2,11 +2,18 @@ name: Build and Deploy to GitHub Pages
 
 # Active deploy path for tokenization.systems. Every push to main (and manual
 # workflow_dispatch) builds the Jekyll site, post-processes CSS, gates on broken
-# image references, and deploys to GitHub Pages. The Pages source is set to
-# "GitHub Actions" (repo Settings > Pages; build_type "workflow"). The deploy
-# step is retry-wrapped (see the deploy job): the Pages backend intermittently
-# returns a transient "Deployment failed, try again later," so a single attempt
-# is not reliable.
+# image references, and hands the same files on to two places:
+#   deploy              GitHub Pages, for as long as this repository is public. The Pages
+#                       source is set to "GitHub Actions" (repo Settings > Pages;
+#                       build_type "workflow"). The step is retry-wrapped (see the job): the
+#                       Pages backend intermittently returns a transient "Deployment failed,
+#                       try again later," so a single attempt is not reliable.
+#   deploy-cloudflare   Cloudflare, as soon as the secret CLOUDFLARE_API_TOKEN exists
+#                       (settings: cloudflare/wrangler.jsonc).
+# The last job writes down what the run did (scripts/write_build_note.py).
+#
+# THE NAME OF THIS WORKFLOW IS READ BY OTHERS: lighthouse.yml starts on it, and the fleet's
+# push watch finds its runs by it. It stays, whatever the place is called.
 
 on:
   push:
@@ -135,6 +142,11 @@ jobs:
           run_check scripts/render_fleet_tables.py --check --quiet
           run_check scripts/test_render_fleet_tables.py
           run_check scripts/measure_onchain_months.py --selftest
+          # The two programs around the upload: what is wrong with a build is said before anything is handed on, and a run
+          # that stopped names its step (2027-01-01).
+          run_check scripts/write_build_note.py --selftest
+          run_check scripts/keep_site_scores.py --selftest
+          run_check cloudflare/prepare.py --selftest
 
       - name: Site hooks test (installer, pre-push, stale-main)
         # Arms in throwaway repositories: the installer returns, a hook copy behind its source is named, and a
@@ -382,13 +394,22 @@ jobs:
               sys.exit(main())
           PY
 
+      - name: Name this build in a small file
+        # https://tokenization.systems/build.json says which commit a visitor gets. Whoever pushed reads it there, without
+        # a sign-in and without asking GitHub.
+        run: |
+          printf '{"commit": "%s", "run": %s, "built": "%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > _site/build.json
+          python3 -m json.tool _site/build.json
+
       - name: Upload build artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./_site
 
   deploy:
-    if: github.repository == 'CryptoZach/CryptoZach'
+    # GitHub Pages serves a public repository only (on the free plan). Once this one is private, the job has no reason
+    # to run, and deploy-cloudflare is the only way to the live site.
+    if: github.repository == 'CryptoZach/CryptoZach' && github.event.repository.private == false
     needs: build
     runs-on: ubuntu-24.04
     environment:
@@ -430,3 +451,98 @@ jobs:
         id: deployment-final
         if: steps.deployment.outcome == 'failure' && steps.deployment-retry.outcome == 'failure'
         uses: actions/deploy-pages@v5
+
+  deploy-cloudflare:
+    # Hands the same files to Cloudflare. Without the key the job says so and does nothing, as long as GitHub Pages serves
+    # the site. In a private repository a missing key is a failure, because then nothing would serve the new build.
+    # The key belongs to this one Worker at Cloudflare, with the role Editor. It can replace the site, as a push can. It
+    # cannot touch the domain, and it opens nothing else in the account.
+    if: github.repository == 'CryptoZach/CryptoZach'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # While GitHub Pages serves the site, an upload that failed here does not call the run a failure.
+    continue-on-error: ${{ github.event.repository.private != true }}
+    permissions:
+      contents: read
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PRIVATE: ${{ github.event.repository.private }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - name: Look for the key
+        id: key
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "here=yes" >> "$GITHUB_OUTPUT"
+          elif [ "$PRIVATE" = "true" ]; then
+            echo "::error::The secret CLOUDFLARE_API_TOKEN is missing, so nothing can serve this build."
+            exit 1
+          else
+            echo "::notice::No key for Cloudflare yet. GitHub Pages serves this build."
+          fi
+
+      - name: Checkout
+        if: steps.key.outputs.here == 'yes'
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        # wrangler needs Node 22.19 or newer. The build job stays on its own version.
+        if: steps.key.outputs.here == 'yes'
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Install the upload tool from its lock file
+        if: steps.key.outputs.here == 'yes'
+        run: npm ci --prefix cloudflare --ignore-scripts --no-audit --no-fund
+
+      - name: Fetch the files of the build
+        if: steps.key.outputs.here == 'yes'
+        uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          path: packed
+
+      - name: Lay out the files and check them
+        if: steps.key.outputs.here == 'yes'
+        run: python3 cloudflare/prepare.py files packed/artifact.tar site
+
+      - name: Find the account of the key
+        if: steps.key.outputs.here == 'yes'
+        run: python3 cloudflare/prepare.py account
+
+      - name: Hand the files to Cloudflare
+        # An upload is one step at Cloudflare: the new version serves as a whole, or the old one stays.
+        if: steps.key.outputs.here == 'yes'
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            # The name of the account stays out of the log.
+            cloudflare/node_modules/.bin/wrangler deploy --config cloudflare/wrangler.jsonc 2>&1 \
+              | sed -E 's#[a-z0-9-]+\.workers\.dev#(account).workers.dev#g' && exit 0
+            echo "Attempt $attempt did not go through."
+            sleep $((attempt * 20))
+          done
+          exit 1
+
+  note:
+    # Writes what this run did into the repository itself, after a failed build too: refs/notes/build-status, one small
+    # file (scripts/write_build_note.py). Its own failure changes nothing about the run.
+    if: always() && github.repository == 'CryptoZach/CryptoZach'
+    needs: [build, deploy, deploy-cloudflare]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Write the build's own note
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/write_build_note.py

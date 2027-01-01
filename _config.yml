@@ -73,6 +73,9 @@ exclude:
   # Build tooling (no Markdown to render, but scoped out for clarity)
   - scripts/
 
+  # The upload to Cloudflare: its settings, its tool and the header rules
+  - cloudflare/
+
   # Chrome partials (source of truth for the stamped header/nav/footer;
   # underscore paths are unserved by Jekyll anyway, listed for clarity)
   - _partials/

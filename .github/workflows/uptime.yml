@@ -1,13 +1,15 @@
 name: Uptime check
 
-# Every thirty minutes, fetch the pages that matter and the letters feed from the live
-# site; each must answer 200 and carry the site name. A failure opens one issue labelled
+# Six times a day, fetch the pages that matter and the letters feed from the live site;
+# each must answer 200 and carry the site name. A failure opens one issue labelled
 # "uptime" (or adds to the open one); a later success closes it. Nothing here touches the
-# site itself.
+# site itself. The fleet's push watch reads the live site every ten minutes from a host
+# of its own, so this is the second pair of eyes. It asked every thirty minutes until
+# January 2027, and GitHub started about three of those 48 a day.
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '17 */4 * * *'
   workflow_dispatch:
 
 permissions:

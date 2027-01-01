@@ -1,0 +1,22 @@
+{
+  // The website at Cloudflare: the files that the build made, and nothing else. No program of ours runs there.
+  // The job deploy-cloudflare in .github/workflows/build-deploy.yml uploads them with the tool that package-lock.json pins.
+  "name": "tokenization-systems",
+  "compatibility_date": "2026-12-17",
+
+  // The test address, tokenization-systems.<account>.workers.dev. It goes off once the domain has moved.
+  "workers_dev": true,
+
+  // No version keeps an address of its own, so a text that was taken down stays down.
+  "preview_urls": false,
+
+  "assets": {
+    "directory": "../site",
+    // /about/ serves about/index.html, and /page serves page.html, as before.
+    "html_handling": "auto-trailing-slash",
+    // An address that does not exist gets 404.html with the number 404.
+    "not_found_handling": "404-page"
+  }
+
+  // No route stands here on purpose. tokenization.systems/* is set in Cloudflare's dashboard, and an upload leaves it alone.
+}

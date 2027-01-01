@@ -7,6 +7,43 @@ SEO Lighthouse score from 92 back to 100.
 
 Performance: 99/100 already. These changes target the remaining headroom.
 
+## 0. The site's files at Cloudflare (added 2027-01-01)
+
+The job `deploy-cloudflare` in `.github/workflows/build-deploy.yml` hands each
+build to Cloudflare as a Worker that holds only files
+(`cloudflare/wrangler.jsonc`). It needs Node 22.19 or newer and the tool that
+`cloudflare/package-lock.json` pins. Four things are set in the dashboard and
+nowhere else:
+
+1. **The Worker.** Workers & Pages > Create, with the name
+   `tokenization-systems`. It is made once by hand, because a key can only be
+   limited to a Worker that exists.
+2. **The key for the upload.** Account API tokens > Create token, scope
+   "Specified Workers" with this one Worker, role Editor. It lies in this
+   repository's secrets as `CLOUDFLARE_API_TOKEN`, with the account's number beside
+   it as `CLOUDFLARE_ACCOUNT_ID`. It can replace the site, as a push can. It opens
+   nothing else in the account.
+3. **www goes to the plain name.** Rules > Redirect Rules, template "Redirect
+   from WWW to root", status 301, query string kept. GitHub Pages does this by
+   itself only for as long as it holds the domain.
+4. **The route.** Workers & Pages > tokenization-systems > Settings > Domains &
+   Routes > Add > Route, zone `tokenization.systems`, pattern
+   `tokenization.systems/*`. From that moment Cloudflare answers with the
+   uploaded files. The DNS records stay as they are.
+
+### Verification
+
+```bash
+curl -s 'https://tokenization.systems/build.json'                                   # the commit that visitors get
+curl -sI 'https://tokenization.systems/' | grep -i '^x-github-request-id'           # expect nothing once the route is set
+curl -sI 'https://www.tokenization.systems/letters/?a=1' | grep -iE '^(HTTP|location)'   # expect 301 to the plain name
+```
+
+### Reversibility
+
+Remove the route in the dashboard. The next request is answered by GitHub Pages
+again, for as long as it holds the site.
+
 ## 1. Extend cache TTL on versioned static assets
 
 **Lighthouse finding**: "Use efficient cache lifetimes, est savings 403 KiB."
@@ -146,6 +183,9 @@ curl -s 'https://tokenization.systems/contact/' | grep -o 'mailto:[^"]*' | head 
 ```
 
 ## 4. Bulk Redirects for the legacy `.html` URLs (added 2026-10-12)
+
+**Not needed any more once the route of section 0 is set (2027-01-01).**
+Cloudflare then reads `_redirects` itself and answers each old address with a 301.
 
 GitHub Pages cannot answer a 301, so the legacy URLs (`/frameworks.html`,
 `/contact.html`, `/resume.html`, `/speaker.html`, `/start-here.html`,

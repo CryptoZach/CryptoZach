@@ -81,6 +81,9 @@ purgecss.config.cjs
 Gemfile
 scripts/inline-critical-css.mjs
 scripts/bump-cache-buster.py
+# How the built site reaches Cloudflare, and the old addresses it answers with a 301 (2027-01-01).
+cloudflare/
+_redirects
 
 [EXCLUDE]
 # Workflow-only paths nested under SERVED-looking dirs that are NOT served. The detector's
