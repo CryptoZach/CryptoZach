@@ -618,11 +618,6 @@ a.plate:hover .stamp.pub{
   font-size:.8125rem;color:var(--ink-soft);line-height:1.5;
   padding-left:.85rem;border-left:1px solid var(--mill-2);
 }
-.filing-no{
-  display:block;margin-top:.2rem;font-family:"JetBrains Mono",monospace;
-  font-size:.75rem;font-weight:700;letter-spacing:.06em;color:var(--accent-text);
-  font-variant-numeric:tabular-nums;
-}
 
 
 /* the footer carries navigation and a subscribe surface again: the chrome swap had
@@ -765,7 +760,7 @@ blockquote::before, .framework-card::before, .clii-exp::before{
 
 /* small-caps labels take the homepage spec */
 .kicker, .section-eyebrow, .card-venue, .card-date, .card-venue-context,
-.badge, .badge-sm, .filing-no, .paper-audience-tag,
+.badge, .badge-sm, .paper-audience-tag,
 .home-stat__label, .access-link{
   font-family: "JetBrains Mono", ui-monospace, Menlo, monospace !important;
   font-weight: 700 !important;
@@ -790,11 +785,11 @@ blockquote::before, .framework-card::before, .clii-exp::before{
 }
 
 /* numbers read as instrument values */
-.home-stat__num, .key-num, .brief-finding-num, .stat-num, .filing-no{
+.home-stat__num, .key-num, .brief-finding-num, .stat-num{
   font-family: "JetBrains Mono", ui-monospace, monospace !important;
   font-variant-numeric: tabular-nums;
 }
-.home-stat__num, .stat-num, .filing-no{color:var(--accent-text) !important}
+.home-stat__num, .stat-num{color:var(--accent-text) !important}
 
 /* Blue markers use the matching contrast ink instead of accent-colored numerals. */
 .brief-finding-num,

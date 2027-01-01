@@ -6,8 +6,8 @@ WHY THIS EXISTS. On 2026-08-04 the /agent-infrastructure/ page was authored,
 committed, pushed, and deployed with no 102(b) review anywhere in the chain. Its
 authoring commit body is thorough about nav wiring, numeric predicates, and what
 the page is not, and never asks the disclosure question once. The page happened
-to be safe: the Synergy provisional (64/120,240) had been filed eight days
-earlier and covers its largest disclosure. That was sequencing done right by a
+to be safe: the Synergy provisional had been filed eight days earlier and
+covers its largest disclosure. That was sequencing done right by a
 different session for a different reason, not a control.
 
 The program already had the procedure
@@ -97,7 +97,7 @@ def main(local_oid, remote_oid):
     w("  A later revert does not undo it.\n")
     w("\n  THE QUESTION: does any page above describe a mechanism that is not already\n")
     w("  in a filed application? Check the portfolio before answering; canonical\n")
-    w("  state can lag a filing by days (it lagged Synergy 64/120,240 by eight).\n")
+    w("  state can lag a filing by days (it lagged the Synergy filing by eight).\n")
     w("    workflow clone: handoff/patent/submissions/*/FILING_ACKNOWLEDGMENT.md\n")
     w("    procedure:      handoff/patent/csa_102b_public_disclosure_verification_2026-06-25.md\n")
     w("\n  ADD ONE LINE to any commit in this push, then push again. Copy one:\n")

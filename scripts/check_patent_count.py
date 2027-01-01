@@ -13,17 +13,17 @@ resume DOCX and PDF files (`resumes/Zukowski_Resume_*.docx` and `.pdf`).
 GROUND TRUTH
 ------------
 `patents/index.html` is the single canonical source:
-  1. `N` (applications) = count of distinct `\\b\\d{2}/\\d{3},\\d{3}\\b` application
-     numbers enumerated inside `<div class="patent-areas">`.
+  1. `N` (applications) = the entries (`<li>`) inside `<div class="patent-areas">`. Each entry
+     is the short name of one application. The page gives a number on request only.
   2. `F` (families) = family count stated in `<p class="patent-intro">` on
      `patents/index.html` (`<N> filed USPTO applications across <F> families`).
   3. `areas` = the `<div class="patent-area">` sections inside `<div class="patent-areas">`,
      each with its heading (`<strong>...</strong>`), problem description, and list of
-     application numbers.
+     names.
 
 WHAT IT CHECKS (AND UPDATES WITH `--write`)
 -------------------------------------------
-  1. No duplicate USPTO application numbers in `<div class="patent-areas">`.
+  1. Every entry in `<div class="patent-areas">` has a name, and each name stands once.
   2. Every application-count mention across `.html`, `.js`, `.md`, `.txt`, and `.xml` files
      (including `"All <N>, grouped by primary function"`, `"<N> USPTO filings"`,
      `"<N> provisional filings"`, and `data-scale-uspto-applications="<N>"`) equals `N`.
@@ -38,6 +38,8 @@ WHAT IT CHECKS (AND UPDATES WITH `--write`)
      ... other <F-4> families`) sums to `F`.
   6. The agent page's subtotal (`covered by <n> of the program's <N> USPTO applications (every
      problem area on the patents page except <area>)`) equals the applications outside that area.
+  7. No page, script or data file holds an application number. This reads the whole tree, because
+     the repository is public and what the build leaves out can be read there.
 
 USAGE
 -----
@@ -137,7 +139,6 @@ FAMILY_PATTERNS = [
     re.compile(r"\(\s*" + NUM_TOKEN + r"\s+families\s*\)", re.I),
 ]
 
-APP_RE = re.compile(r"\b(\d{2}/\d{3},\d{3})\b")
 INTRO_FAMILY_RE = re.compile(
     r'<p class="patent-intro">\s*(?:\d+|[A-Za-z-]+)\s+filed\s+USPTO\s+applications?\s+across\s+'
     + NUM_TOKEN + r"\s+families\b",
@@ -182,11 +183,11 @@ def patent_areas_block(text):
 
 
 def parse_patent_areas(block):
-    """Return list of dicts: [{'name': str, 'description': str, 'apps': [str], 'filings': [{'title': str, 'application_number': str}]}]."""
+    """Return list of dicts: [{'name': str, 'description': str, 'filings': [str]}]. A filing is the short name that its entry gives."""
     areas = []
     pos = 0
     marker_re = re.compile(r'<div class="patent-area(?:\s[^"]*)?"[^>]*>')
-    li_re = re.compile(r'<li\b[^>]*>(.*?)<span class="filing-no"[^>]*>\s*([^<]+?)\s*</span>\s*</li>', re.S)
+    li_re = re.compile(r"<li\b[^>]*>(.*?)</li>", re.S)
     while True:
         mm = marker_re.search(block, pos)
         if not mm:
@@ -208,14 +209,8 @@ def parse_patent_areas(block):
         pm = re.search(r"<p>\s*<strong>([^<]+)</strong>\s*(.*?)</p>", sub, re.S)
         name = pm.group(1).strip() if pm else ""
         desc = re.sub(r"\s+", " ", pm.group(2).strip()) if pm else ""
-        apps = APP_RE.findall(sub)
-        filings = []
-        for lm in li_re.finditer(sub):
-            raw_title = re.sub(r"<[^>]+>", "", lm.group(1))
-            title = re.sub(r"\s+", " ", raw_title).strip()
-            app_no = lm.group(2).strip()
-            filings.append({"title": title, "application_number": app_no})
-        areas.append({"name": name, "description": desc, "apps": apps, "filings": filings})
+        filings = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", entry)).strip() for entry in li_re.findall(sub)]
+        areas.append({"name": name, "description": desc, "filings": filings})
         pos = end_idx
     return areas
 
@@ -224,31 +219,33 @@ NAME_WORDS = 9
 
 
 def long_names(areas, limit=NAME_WORDS):
-    """The listed names with more words than a short name has: [(application number, words)]. The page says that each is a short description."""
-    return [(f["application_number"], len(f["title"].split())) for a in areas for f in a.get("filings") or [] if len(f["title"].split()) > limit]
+    """The listed names with more words than a short name has: [(name, words)]. The page says that each is a short description."""
+    return [(name, len(name.split())) for a in areas for name in a["filings"] if len(name.split()) > limit]
 
 
-def enumerated_count(text):
-    """Distinct application numbers listed in the patent-areas block."""
-    block = patent_areas_block(text)
-    if block is None:
-        return None, []
-    found = APP_RE.findall(block)
-    return len(set(found)), found
+def entry_faults(truth_info):
+    """What is wrong with the list that the count comes from: an entry that the count did not read, one without a name, a name that stands twice."""
+    names = [name.lower() for a in truth_info["areas"] for name in a["filings"]]
+    faults = []
+    if truth_info["n_apps"] != len(names):
+        faults.append(f"{truth_info['n_apps']} entries begin in the list and {len(names)} were read. Each ends with </li> and stands in a problem area")
+    if "" in names:
+        faults.append(f"entries without a name: {names.count('')}")
+    faults += [f'{names.count(name)} entries have the name "{name}". Each application has a name of its own'
+               for name in sorted(set(names)) if name and names.count(name) > 1]
+    return faults
 
 
 def derive_patent_truth(text):
     block = patent_areas_block(text)
     if block is None:
         return None
-    found = APP_RE.findall(block)
-    n_apps = len(set(found))
+    n_apps = len(re.findall(r"<li\b", block))
     areas = parse_patent_areas(block)
     m_fam = INTRO_FAMILY_RE.search(text)
     n_families = token_to_int(m_fam.group("n")) if m_fam else None
     return {
         "n_apps": n_apps,
-        "found_apps": found,
         "n_families": n_families,
         "areas": areas,
     }
@@ -290,6 +287,47 @@ def target_files():
         if p.is_file() and p not in seen:
             seen.add(p)
             yield p
+
+
+# An application number: two digits, a slash and six digits with a comma in the middle. Without the comma it counts where a
+# word for an application stands beside it, because other numbers have that form too.
+NUMBER_RE = re.compile(r"(?<![\d/])\d{2}/(?:\d{3},\d{3}|(?P<bare>\d{6}))(?!\d)")
+BESIDE_RE = re.compile(r"application|patent|provisional|serial|uspto|filing", re.I)
+BESIDE = 60
+NO_TEXT = (".png", ".webp", ".jpg", ".jpeg", ".gif", ".ico", ".ttf", ".woff2", ".pdf", ".docx", ".pyc")
+
+
+def text_files():
+    """Every text file of the tree: the pages, scripts and data that the site serves, and the programs and notes that only the repository shows."""
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = sorted(d for d in dirnames if d not in PRUNE_DIRS)
+        for name in sorted(filenames):
+            if not name.lower().endswith(NO_TEXT):
+                path = Path(dirpath) / name
+                yield path.relative_to(ROOT).as_posix(), path
+
+
+def application_numbers(text):
+    """The lines of a text that hold an application number."""
+    lines = []
+    for i, line in enumerate(text.split("\n"), 1):
+        for m in NUMBER_RE.finditer(line):
+            if not m.group("bare") or BESIDE_RE.search(line[max(0, m.start() - BESIDE):m.end() + BESIDE]):
+                lines.append(i)
+    return lines
+
+
+def check_no_numbers():
+    """(problems, files read): one problem for each text file that holds an application number. It names the file and the line, and it does not repeat
+    the number."""
+    problems = []
+    read = 0
+    for rel, path in text_files():
+        read += 1
+        lines = application_numbers(path.read_text(encoding="utf-8", errors="replace"))
+        if lines:
+            problems.append(f"{rel}:{lines[0]}: {len(lines)} application number(s) from this line on. The site gives a number on request only, so take it out")
+    return problems, read
 
 
 def plan_line(line, n_apps, n_families):
@@ -368,7 +406,7 @@ def plan_subtotal(text, areas):
     kept = [a for a in areas if a["name"].lower() != left_out]
     if len(kept) != len(areas) - 1:
         return text, [f"the subtotal sentence leaves out {left_out!r}, which is no problem area on the patents page"], []
-    want, got = len({n for a in kept for n in a["apps"]}), int(m.group("n"))
+    want, got = sum(len(a["filings"]) for a in kept), int(m.group("n"))
     hit = {"kind": "areas_subtotal", "line": text.count("\n", 0, m.start("n")) + 1, "token": m.group("n"), "value": got,
            "expected": want, "text": f"{got} of the program's applications, all areas except {left_out}"}
     if got == want:
@@ -398,7 +436,7 @@ def check_and_sync_chips(index_path, areas, n_apps, write_mode):
     """Keep the patents filter chips equal to the enumerated area counts."""
     text = index_path.read_text(encoding="utf-8", errors="replace")
     found = list(CHIP_RE.finditer(text))
-    expected = [n_apps] + [len(a["apps"]) for a in areas]
+    expected = [n_apps] + [len(a["filings"]) for a in areas]
     problems = []
     rel = str(index_path.relative_to(ROOT))
     if len(found) != len(expected):
@@ -447,7 +485,7 @@ def check_and_sync_jsonld_areas(index_path, areas, write_mode):
             {
                 "@type": "ListItem",
                 "position": idx,
-                "name": f"{a['name']} ({len(a['apps'])} filings)",
+                "name": f"{a['name']} ({len(a['filings'])} filings)",
                 "description": a["description"],
             }
             for idx, a in enumerate(areas, start=1)
@@ -487,19 +525,17 @@ def check_and_sync_patents_json(truth_info, write_mode):
     flat_filings = []
     for idx, a in enumerate(truth_info["areas"], start=1):
         area_key = re.sub(r"[^a-z0-9]+", "-", a["name"].lower()).strip("-")
-        filings_list = a.get("filings") or [{"title": "", "application_number": app} for app in a["apps"]]
         areas_out.append({
             "order": idx,
             "key": area_key,
             "name": a["name"],
             "description": a["description"],
-            "filing_count": len(filings_list),
-            "filings": [{"name": f["title"], "application_number": f["application_number"]} for f in filings_list],
+            "filing_count": len(a["filings"]),
+            "filings": [{"name": name} for name in a["filings"]],
         })
-        for f in filings_list:
+        for name in a["filings"]:
             flat_filings.append({
-                "application_number": f["application_number"],
-                "name": f["title"],
+                "name": name,
                 "area": a["name"],
                 "area_key": area_key,
                 "status": "Pending before the USPTO",
@@ -507,7 +543,7 @@ def check_and_sync_patents_json(truth_info, write_mode):
     expected_obj = {
         "_generated": "check_patent_count.py from patents/index.html; do not edit by hand",
         "site": "https://tokenization.systems/patents/",
-        "note": "Each name is a short description, not the title as filed.",
+        "note": "Each name is a short description, not the title as filed. Application numbers are given on request.",
         "applications_count": truth_info["n_apps"],
         "families_count": truth_info["n_families"],
         "areas_count": len(areas_out),
@@ -791,7 +827,7 @@ def print_surface_map(truth_info, surface_hits):
     print(f"  - Patent families (F):          {n_fam} ('{w_fam}' / '{w_fam.capitalize()}')")
     print(f"  - Problem areas (K):            {len(truth_info['areas'])}")
     for idx, a in enumerate(truth_info["areas"], start=1):
-        print(f"      {idx}. {a['name']} ({len(a['apps'])} filings)")
+        print(f"      {idx}. {a['name']} ({len(a['filings'])} filings)")
     print("-" * 78)
     by_file = {}
     for h in surface_hits:
@@ -807,7 +843,7 @@ def print_surface_map(truth_info, surface_hits):
         print(f"  {f:52s} [{len(items):2d} hit(s)] ({', '.join(kinds)}) @ {line_str}")
     print("-" * 78)
     print("Atomic update workflow when a new patent application is filed:")
-    print("  1. Add the filing as <li>Short name, not the filed title, ...<span class=\"filing-no\">XX/XXX,XXX</span></li> to patents/index.html")
+    print("  1. Add the filing as <li>Short name, not the filed title</li> to patents/index.html, without its application number")
     print("     (and update the family number in <p class=\"patent-intro\"> if it opens a new family)")
     print("  2. Run: python3 scripts/check_patent_count.py --write  (or: npm run sync:counts)")
     print("     (updates all HTML, meta/OG/Twitter, JSON-LD ItemList, llms.txt, sitemap.xml,")
@@ -842,14 +878,10 @@ def main():
 
     truth = truth_info["n_apps"]
     n_families = truth_info["n_families"]
-    found = truth_info["found_apps"]
 
-    dupes = {a for a in found if found.count(a) > 1}
-    problems = []
-    if dupes:
-        problems.append(f"duplicate application number(s) in the enumeration: {sorted(dupes)}")
-    for number, words in long_names(truth_info["areas"]):
-        problems.append(f"patents/index.html: the name of {number} has {words} words. A short name has {NAME_WORDS} at most, and it is not the title as filed")
+    problems = [f"patents/index.html: {fault}" for fault in entry_faults(truth_info)]
+    for name, words in long_names(truth_info["areas"]):
+        problems.append(f'patents/index.html: the name "{name}" has {words} words. A short name has {NAME_WORDS} at most, and it is not the title as filed')
 
     surface_hits = []
     total_written = 0
@@ -909,6 +941,10 @@ def main():
     surface_hits.extend(r_hits)
     total_written += r_written
 
+    # Last, because --write has made patents.json by now
+    no_probs, no_read = check_no_numbers()
+    problems.extend(no_probs)
+
     checked = len(surface_hits)
 
     if args.map:
@@ -918,7 +954,7 @@ def main():
         print(json.dumps({
             "n_applications": truth,
             "n_families": n_families,
-            "areas": [{"name": a["name"], "count": len(a["apps"])} for a in truth_info["areas"]],
+            "areas": [{"name": a["name"], "count": len(a["filings"])} for a in truth_info["areas"]],
             "mentions_checked": checked,
             "problems": problems,
             "ok": not problems,
@@ -942,7 +978,7 @@ def main():
         print(f"check_patent_count: FAIL. {len(problems)} problem(s).")
         for p_ in problems:
             print("  " + p_)
-        print(f"\nGround truth is the patent-areas enumeration: {truth} distinct applications "
+        print(f"\nGround truth is the patent-areas enumeration: {truth} applications "
               f"across {n_families} families.")
         print("Run `python3 scripts/check_patent_count.py --write` to sync automatically.")
         return 1
@@ -951,7 +987,8 @@ def main():
         print(
             f"check_patent_count: OK. All {checked} patent-count and family-count mention(s) "
             f"agree with N = {truth} ('{NUM_TO_WORD.get(truth, truth)}') applications across "
-            f"F = {n_families} ('{NUM_TO_WORD.get(n_families, n_families)}') families."
+            f"F = {n_families} ('{NUM_TO_WORD.get(n_families, n_families)}') families. "
+            f"No application number in {no_read} text files."
         )
     return 0
 

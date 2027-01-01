@@ -7303,67 +7303,18 @@
       var areaTitle = h3 ? h3.textContent.trim() : ('Area ' + (areaIdx + 1));
       var items = Array.prototype.slice.call(card.querySelectorAll('.patent-filings li, .patent-filing-list li'));
       items.forEach(function(li){
-        var numEl = li.querySelector('.filing-no');
-        var appNo = numEl ? numEl.textContent.trim() : '';
-        var clone = li.cloneNode(true);
-        var cNum = clone.querySelector('.filing-no');
-        if(cNum) cNum.remove();
-        var title = clone.textContent.replace(/\s+/g, ' ').trim();
-        var searchBlob = (title + ' ' + appNo + ' ' + areaTitle).toLowerCase();
+        var title = li.textContent.replace(/\s+/g, ' ').trim();
+        var searchBlob = (title + ' ' + areaTitle).toLowerCase();
         li.setAttribute('data-search', searchBlob);
-        if(numEl){
-          numEl.setAttribute('role', 'button');
-          numEl.setAttribute('tabindex', '0');
-          numEl.setAttribute('title', 'Click to copy application number ' + appNo);
-        }
         allRows.push({
           idx: allRows.length + 1,
           areaIdx: areaIdx,
           areaTitle: areaTitle,
           title: title,
-          appNo: appNo,
           searchBlob: searchBlob,
           li: li
         });
       });
-    });
-
-    function copySerial(el, appNo){
-      if(!appNo) return;
-      function flash(){
-        var orig = el.textContent;
-        el.textContent = 'Copied ' + appNo;
-        el.classList.add('is-copied');
-        setTimeout(function(){
-          el.textContent = orig;
-          el.classList.remove('is-copied');
-        }, 1200);
-      }
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(appNo).then(flash).catch(function(){});
-      } else {
-        flash();
-      }
-    }
-
-    section.addEventListener('click', function(e){
-      var numEl = e.target.closest('.filing-no');
-      if(numEl){
-        var appNo = numEl.getAttribute('data-serial') || numEl.textContent.replace(/^Copied\s+/, '').trim();
-        numEl.setAttribute('data-serial', appNo);
-        copySerial(numEl, appNo);
-      }
-    });
-    section.addEventListener('keydown', function(e){
-      if(e.key === 'Enter' || e.key === ' '){
-        var numEl = e.target.closest('.filing-no');
-        if(numEl){
-          e.preventDefault();
-          var appNo = numEl.getAttribute('data-serial') || numEl.textContent.replace(/^Copied\s+/, '').trim();
-          numEl.setAttribute('data-serial', appNo);
-          copySerial(numEl, appNo);
-        }
-      }
     });
 
     function applyFilters(){
@@ -7396,7 +7347,7 @@
 
       if(statusEl){
         if(!isFiltered){
-          statusEl.textContent = 'Showing all ' + allRows.length + ' applications across ' + cards.length + ' problem areas (click any serial number to copy)';
+          statusEl.textContent = 'Showing all ' + allRows.length + ' applications across ' + cards.length + ' problem areas';
         } else {
           statusEl.textContent = 'Showing ' + matchedFilings + ' of ' + allRows.length + ' applications across ' + visibleAreas + (visibleAreas === 1 ? ' problem area' : ' problem areas');
         }
@@ -10458,7 +10409,7 @@
       sumEl.innerHTML =
         '<div class="b4-stat"><span class="b4-stat__label">Categories shown</span><span class="b4-stat__val">' + filtered.length + ' of 11</span><span class="b4-stat__sub">10 MVEP-AI categories + recursive dependency companion</span></div>' +
         '<div class="b4-stat"><span class="b4-stat__label">Core analytical invariance</span><span class="b4-stat__val">1-to-1 structural map</span><span class="b4-stat__sub">Token label : Gateway gate :: Prompt rule : Hard gate</span></div>' +
-        '<div class="b4-stat"><span class="b4-stat__label">Patent-pending coverage</span><span class="b4-stat__val">177 USPTO filings</span><span class="b4-stat__sub">167 patent families across coordination, provenance, measurement &amp; fleet governance</span></div>' +
+        '<div class="b4-stat"><span class="b4-stat__label">Patent-pending coverage</span><span class="b4-stat__val">203 USPTO filings</span><span class="b4-stat__sub">193 patent families across coordination, provenance, measurement &amp; fleet governance</span></div>' +
         '<div class="b4-stat"><span class="b4-stat__label">Regulatory application</span><span class="b4-stat__val">FSB AI Sound Practices</span><span class="b4-stat__sub">Submitted July 2026; paired with x402 SSRN working paper</span></div>';
 
       barsEl.innerHTML = pairList(filtered);
@@ -11442,12 +11393,12 @@
           url: '/resume/ai-governance-infrastructure/',
           pdf: '/resumes/Zukowski_Resume_AI_Governance_Infrastructure.pdf?v=20261009',
           mandate: 'AI safety/governance teams, multi-agent runtime builders & enterprise AI risk leads',
-          proof: '177 USPTO patent applications (167 families) · 166,000+ fleet commits · 99.73% gate hold',
+          proof: '203 USPTO patent applications (193 families) · 166,000+ fleet commits · 99.73% gate hold',
           frameworks: 'CLII-AI, MVEP-AI & the agent operating layer',
           bars: [
             { name: 'Multi-agent runtime coordination', pct: 98, val: '25 typical / 68 peak concurrent agents', note: 'Built production operating layer across 166,000+ commits, 292 pre-commit checks, and 33 canonical state files' },
             { name: 'Outcome measurement of warnings and hard gates', pct: 96, val: '168,956 advisory firings · 30,056 of 30,136 gate attempts refused', note: 'Found that 82% of the top warning\'s firings were repeats, against a 99.73% hold rate for hard gates' },
-            { name: 'Intellectual property & international AI supervisory policy', pct: 94, val: '177 USPTO filings · FSB AI consultation', note: '167 patent families covering provenance, verifiers, and fleet governance; Frontiers in Blockchain publication' }
+            { name: 'Intellectual property & international AI supervisory policy', pct: 94, val: '203 USPTO filings · FSB AI consultation', note: '193 patent families covering provenance, verifiers, and fleet governance; Frontiers in Blockchain publication' }
           ]
         },
         risk: {
@@ -11778,7 +11729,7 @@
         'Provenance and artifact coherence': 'Which agent made which change, reports whose numbers are out of date, and software that sensitive work depends on',
         'Measurement and detector validity': 'Whether an alarm can be trusted, fair grading in tests of AI systems, and honest measurements',
         'Concurrent repository integrity': 'Many agents changing one codebase, conflicts between their changes, and getting finished work published',
-        'On-chain governance and control attribution': 'Who controls a pseudonymous blockchain system, reputation in governance, and the keys behind tokenized assets',
+        'On-chain governance and control attribution': 'Who controls a pseudonymous blockchain system, reputation and votes in governance, and the keys behind tokenized assets',
         'Evidence and retrieval quality': 'Giving an AI model the right documents, and mistakes in AI-written text'
       };
       var PAT_SUBS = { 'Fleet governance': 'Limits the operator sets on what agents may publish, send, spend, or run' };
@@ -11806,7 +11757,7 @@
           '<div class="b4-stat"><span class="b4-stat__label">USPTO applications</span><span class="b4-stat__val">' + total + ' provisional filings</span><span class="b4-stat__sub">Filed in 2026' + (fam ? ' across ' + fam + ' distinct patent families' : '') + '</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Largest problem area</span><span class="b4-stat__val">' + top.name + ' (' + top.count + ')</span><span class="b4-stat__sub">' + (PAT_SUBS[top.name] || PAT_NOTES[top.name] || '') + '</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">Production validation</span><span class="b4-stat__val">166,000+ fleet commits</span><span class="b4-stat__sub">25 typical / 68 peak concurrent sessions; 99.73% gate hold</span></div>' +
-          (chain ? '<div class="b4-stat"><span class="b4-stat__label">On-chain &amp; tokenized assets</span><span class="b4-stat__val">' + chain.count + ' filings (Area ' + chain.n + ')</span><span class="b4-stat__sub">Reputation, control, and the keys behind tokenized assets</span></div>' : '');
+          (chain ? '<div class="b4-stat"><span class="b4-stat__label">On-chain &amp; tokenized assets</span><span class="b4-stat__val">' + chain.count + ' filings (Area ' + chain.n + ')</span><span class="b4-stat__sub">Reputation, votes, control, and the keys behind tokenized assets</span></div>' : '');
         barsEl.innerHTML = sorted.map(function(x){
           var val = x.count + ' ' + (x.count === 1 ? 'filing' : 'filings') + ' (' + (100 * x.count / total).toFixed(1) + '%)';
           return '<div class="b4-bar-row"><div class="b4-bar-row__top"><span class="b4-bar-row__name">Area ' + x.n + ': ' + x.name + '</span><span class="b4-bar-row__val">' + val + '</span></div><div class="b4-bar-track"><div class="b4-bar-fill" style="width:' + Math.round(100 * x.count / top.count) + '%"></div></div><div class="b4-bar-row__meta">' + (PAT_NOTES[x.name] || '') + '</div></div>';
@@ -11863,7 +11814,7 @@
         { cat: 'feeds', pct: 96, name: 'Recommendation index (/letters/recommendations.csv)', badge: 'CSV · 334 rows', note: 'Flat one-row-per-ask export with letter number, agency, filing date, short ask, summary, topics, and status' },
         { cat: 'feeds', pct: 92, name: 'GENIUS Act rulemaking tracker (/trackers/genius-act/genius-act.json)', badge: 'JSON · 15 rulemakings + 5 collections', note: 'Every implementing rulemaking under the GENIUS Act, and the collections of forms that go with them, with regulation ID number, Federal Register citation, comment window, effective date and status' },
         { cat: 'feeds', pct: 95, name: 'MVEP scorecard & composite rating (/data/mvep/*.csv)', badge: '2 CSVs · 154 cells + 14 ratings', note: 'Exhibit 1 (11 rows x 14 products) and Exhibit 3 non-compensatory composite ratings mirrored from mvep-replication' },
-        { cat: 'feeds', pct: 90, name: 'Patent portfolio registry (/patents/patents.json)', badge: 'JSON · 177 filings · 167 families', note: 'All 177 USPTO provisional serial numbers and descriptions grouped across the 8 technical problem areas' },
+        { cat: 'feeds', pct: 90, name: 'Patent portfolio registry (/patents/patents.json)', badge: 'JSON · 203 filings · 193 families', note: 'The names and status of all 203 USPTO provisional applications, grouped across the 8 technical problem areas' },
         { cat: 'feeds', pct: 94, name: 'Fleet commit series (/agent-infrastructure/commits-per-3-days.json)', badge: 'JSON · 101 3d bins + 303 1d bins', note: '165,972 commits in series (166,204 on ref) from March 2 through December 29, 2026 in America/New_York time' },
         { cat: 'feeds', pct: 85, name: 'Compiled comment letters packet (/letters/all-letters.pdf)', badge: 'PDF · Bookmarked compilation', note: '61 of the 64 federal comment letters (No. 24 was filed as comment-box text) in filing order with cover table of contents and PDF outline bookmarks' },
         { cat: 'feeds', pct: 82, name: 'Syndication feeds (/letters/feed.xml & /notes/feed.xml)', badge: 'Atom XML · 2 feeds', note: 'Subscribe to new regulatory filings and dated status/event notes' },
@@ -12120,7 +12071,7 @@
     { cat: 'Hub', title: '306-Recommendation Index (Filterable Table & CSV Export)', url: '/letters/recommendations/', kw: 'recommendations asks table csv filter topic agency' },
     { cat: 'Tracker', title: 'GENIUS Act Rulemaking Tracker (20 Implementing Actions)', url: '/trackers/genius-act/', kw: 'genius act s 1582 pub l 119-27 january 18 2027 effective date tracker' },
     { cat: 'Hub', title: 'Agent Infrastructure: Operating Layer for Concurrent AI Fleets', url: '/agent-infrastructure/', kw: 'ai agents fleet 166000 commits 30056 hard gates 168956 advisories' },
-    { cat: 'Hub', title: 'Patent-Pending Systems (177 USPTO Applications across 167 Families)', url: '/patents/', kw: 'patents uspto 177 applications 167 families 64/180,865 provenance' },
+    { cat: 'Hub', title: 'Patent-Pending Systems (203 USPTO Applications across 193 Families)', url: '/patents/', kw: 'patents uspto 203 applications 193 families provenance' },
     { cat: 'Hub', title: 'Data & Code Catalog (JSON/CSV Feeds & Replication Repositories)', url: '/data/', kw: 'data code github replication json csv atom feeds' },
     { cat: 'Hub', title: 'Notes (Dated Rulemaking & Market-Structure Dispatches)', url: '/notes/', kw: 'notes october 2026 sec treasury genius act status' },
     { cat: 'Hub', title: 'Advisory, Consulting & Speaking Formats', url: '/speaker-and-advisory/', kw: 'advisory consulting speaking workshops diligence structuring' },
@@ -12154,7 +12105,7 @@
     { cat: 'Resume', title: 'Resume Profile: Asset Management & Tokenization', url: '/resume/asset-management/', kw: 'asset management resume borderless $500m 250 investments layerzero' },
     { cat: 'Resume', title: 'Resume Profile: Stablecoin & Payments Strategy', url: '/resume/stablecoin-payments/', kw: 'stablecoin payments operator resume reserves redemption' },
     { cat: 'Resume', title: 'Resume Profile: Digital Asset Product', url: '/resume/product/', kw: 'product manager resume tokenization lifecycle' },
-    { cat: 'Resume', title: 'Resume Profile: AI Governance & Infrastructure', url: '/resume/ai-governance-infrastructure/', kw: 'ai governance resume clii-ai mvep-ai 51 patents' },
+    { cat: 'Resume', title: 'Resume Profile: AI Governance & Infrastructure', url: '/resume/ai-governance-infrastructure/', kw: 'ai governance resume clii-ai mvep-ai patents' },
     { cat: 'Resume', title: 'Resume Profile: Risk, Controls & Diligence', url: '/resume/risk-controls/', kw: 'risk controls resume thorchain $200m valos nors' }
   ];
 
@@ -12419,7 +12370,7 @@
         'ai-fleet': {
           subject: 'AI agent fleet governance & x402 payment control partnership',
           timeline: 'Design partnership or architecture review',
-          framework: 'CLII-AI + MVEP-AI + Outcome-Graded Hard Gates (177 USPTO filings)',
+          framework: 'CLII-AI + MVEP-AI + Outcome-Graded Hard Gates (203 USPTO filings)',
           preread: '/agent-infrastructure/#ai-control-explorer',
           prereadLabel: 'Fleet Advisory vs Hard-Gate Explorer',
           deliverables: [
@@ -12585,12 +12536,12 @@
           '<div class="b4-stat"><span class="b4-stat__label">1. Research program</span><span class="b4-stat__val">9 SSRN papers</span><span class="b4-stat__sub">One also peer-reviewed (Frontiers in Blockchain), plus 1 memo &amp; 6 briefings</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">2. Diligence frameworks</span><span class="b4-stat__val">13 frameworks</span><span class="b4-stat__sub">MVEP, CLII, TDRC, 3CRD, MGCPT, and eight more, plus the CLII-AI and MVEP-AI extensions</span></div>' +
           '<div class="b4-stat"><span class="b4-stat__label">3. Regulatory engagement</span><span class="b4-stat__val">64 federal letters (+FSB)</span><span class="b4-stat__sub">306 recommendations across 58 dockets and 11 federal agencies</span></div>' +
-          '<div class="b4-stat"><span class="b4-stat__label">4. Agent fleet &amp; IP</span><span class="b4-stat__val">177 USPTO applications</span><span class="b4-stat__sub">Across 167 patent families · 166,000+ commits · 99.73% gate hold</span></div>';
+          '<div class="b4-stat"><span class="b4-stat__label">4. Agent fleet &amp; IP</span><span class="b4-stat__val">203 USPTO applications</span><span class="b4-stat__sub">Across 193 patent families · 166,000+ commits · 99.73% gate hold</span></div>';
         var pRows = [
           { name: 'Pillar 1: Empirical Research (/research/): Track A (Programmable Money) & Track B (Tokenomics & DePIN)', pct: 100, val: '9 SSRN papers + 1 memo & 6 briefings', note: 'Covers $60.6T stablecoin transfers across 9 chains, 14 tokenized dollar products, 20 insolvency regimes, x402 facilitators, and 52 token protocols' },
           { name: 'Pillar 2: Buyer-Side Diagnostic Frameworks (/frameworks/ & /overview/)', pct: 94, val: '13 frameworks', note: 'CLII scores where regulatory obligations attach. MVEP grades whether the product stays equivalent under stress' },
           { name: 'Pillar 3: Federal & International Rulemaking Program (/letters/ & /trackers/genius-act/)', pct: 92, val: '64 federal comment letters · 306 asks', note: 'Applies MVEP, CLII, 3CRD, and MGCPT across OCC, FDIC, FinCEN, Treasury, Federal Reserve, SEC, CFTC, NCUA, and FSB dockets' },
-          { name: 'Pillar 4: Multi-Agent Runtime & Patent Portfolio (/agent-infrastructure/ & /patents/)', pct: 96, val: '177 USPTO filings across 167 families', note: 'Production coordination layer validated across 166,000+ commits, 168,956 advisory firings, and 30,056 hard-gate stops' }
+          { name: 'Pillar 4: Multi-Agent Runtime & Patent Portfolio (/agent-infrastructure/ & /patents/)', pct: 96, val: '203 USPTO filings across 193 families', note: 'Production coordination layer validated across 166,000+ commits, 168,956 advisory firings, and 30,056 hard-gate stops' }
         ];
         barsEl.innerHTML = readingList(pRows);
       }

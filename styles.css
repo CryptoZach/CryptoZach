@@ -20587,8 +20587,8 @@ body #contact .about-card > .card-expand > summary:hover{
       statement and the as-filed subject summaries used to run together in one
       paragraph, so the structure the intro promises was invisible. The label
       becomes an eyebrow, the problem stays prose, and the filings become one
-      row each with the application number on its own line. Nothing in the
-      as-filed summaries is reworded; they are only re-delimited. */
+      row each. Nothing in the as-filed summaries is reworded; they are only
+      re-delimited. */
 body #contact .about-card .card-expand .patent-area > p{
   margin: 0;
 }
@@ -20633,15 +20633,6 @@ body #contact .about-card .card-expand .patent-filings > li::before{
   width: 6px;
   height: 1px;
   background: color-mix(in srgb, var(--accent) 55%, transparent);
-}
-
-body #contact .about-card .card-expand .patent-filings .filing-no{
-  display: block;
-  margin-top: 0.15rem;
-  font-size: 0.8em;
-  letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums lining-nums;
-  color: var(--muted);
 }
 
 
